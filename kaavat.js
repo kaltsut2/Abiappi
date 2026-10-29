@@ -231,6 +231,20 @@ function komentoAtomi(lukija, nimi) {
     return `<munder accentunder="true">${jasennaRyhma(lukija)}<mo>_</mo></munder>`;
   }
   if (nimi === "vec") return `<mover accent="true">${jasennaRyhma(lukija)}<mo>→</mo></mover>`;
+  if (nimi === "underbrace" || nimi === "overbrace") {
+    /* Selite kuuluu kaarisulkeen alle keskelle, ei alaindeksiksi oikealle –
+       siksi \underbrace syö seuraavan _{...}:n itse. */
+    const alla = nimi === "underbrace";
+    const sisus = jasennaRyhma(lukija);
+    const kaari = `<m${alla ? "under" : "over"} accent${alla ? "under" : ""}="true">`
+                + `${sisus}<mo stretchy="true">${alla ? "⏟" : "⏞"}</mo></m${alla ? "under" : "over"}>`;
+    const merkki = alla ? "ala" : "yla";
+    if (lukija.kurkista().laji === merkki) {
+      lukija.ota();
+      return `<m${alla ? "under" : "over"}>${kaari}${jasennaRyhma(lukija)}</m${alla ? "under" : "over"}>`;
+    }
+    return kaari;
+  }
   if (nimi === "hat") return `<mover accent="true">${jasennaRyhma(lukija)}<mo>^</mo></mover>`;
   if (nimi === "abs") return `<mrow><mo>|</mo>${jasennaRyhma(lukija)}<mo>|</mo></mrow>`;
 

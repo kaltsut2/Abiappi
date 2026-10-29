@@ -1,0 +1,227 @@
+{
+ "MAY1": {
+  "nimi": "Luvut ja yhtälöt",
+  "laajuus": 2.0,
+  "pakollinen": true,
+  "sisallot": [
+   {
+    "otsikko": "",
+    "rivit": [
+     "lukujoukot ja peruslaskutoimitukset",
+     "luvun vastaluku, käänteisluku ja itseisarvo",
+     "prosenttilaskenta",
+     "potenssin laskusäännöt (eksponenttina kokonaisluku)",
+     "suoraan ja kääntäen verrannollisuus",
+     "funktio, kuvaajan piirto ja kuvaajan tulkinta",
+     "ensimmäisen asteen yhtälön ratkaiseminen",
+     "yhtälöpari",
+     "neliö- ja kuutiojuuri",
+     "potenssifunktio ja potenssiyhtälö (asteluvut 2 ja 3)"
+    ]
+   }
+  ]
+ },
+ "MAA2": {
+  "nimi": "Funktiot ja yhtälöt 1",
+  "laajuus": 3.0,
+  "pakollinen": true,
+  "sisallot": [
+   {
+    "otsikko": "",
+    "rivit": [
+     "polynomifunktio ja -yhtälö sekä polynomiepäyhtälö",
+     "2. asteen yhtälön ratkaisukaava",
+     "polynomien tulo ja binomikaavat (summan neliö, summan ja erotuksen tulo)",
+     "polynomien tekijät",
+     "potenssifunktio ja potenssiyhtälö (eksponenttina positiivinen kokonaisluku)",
+     "rationaalifunktiot ja -yhtälöt",
+     "juurifunktiot ja -yhtälöt"
+    ]
+   }
+  ]
+ },
+ "MAA3": {
+  "nimi": "Geometria",
+  "laajuus": 2.0,
+  "pakollinen": true,
+  "sisallot": [
+   {
+    "otsikko": "",
+    "rivit": [
+     "kuvioiden ja kappaleiden yhdenmuotoisuus",
+     "sini- ja kosinilause",
+     "monikulmioihin liittyvien pituuksien, kulmien ja pinta-alojen laskeminen",
+     "ympyrän ja sen osien ja siihen liittyvien suorien geometriaa",
+     "suoraan lieriöön ja suoraan kartioon sekä palloon liittyvien pituuksien, pinta-alojen ja tilavuuksien laskeminen"
+    ]
+   }
+  ]
+ },
+ "MAA4": {
+  "nimi": "Analyyttinen geometria ja vektorit",
+  "laajuus": 3.0,
+  "pakollinen": true,
+  "sisallot": [
+   {
+    "otsikko": "",
+    "rivit": [
+     "käyrän yhtälö",
+     "suoran, ympyrän ja paraabelin yhtälö",
+     "yhtälöryhmä",
+     "suorien yhdensuuntaisuus ja kohtisuoruus",
+     "itseisarvoyhtälö",
+     "pisteen etäisyys suorasta",
+     "vektoreiden perusominaisuudet",
+     "tason vektoreiden yhteen- ja vähennyslasku sekä tason vektorin kertominen luvulla",
+     "tason vektoreiden pistetulo, tason vektoreiden välinen kulma"
+    ]
+   }
+  ]
+ },
+ "MAA5": {
+  "nimi": "Funktiot ja yhtälöt 2",
+  "laajuus": 2.0,
+  "pakollinen": true,
+  "sisallot": [
+   {
+    "otsikko": "",
+    "rivit": [
+     "suunnattu kulma ja radiaani",
+     "yksikköympyrä",
+     "sini- ja kosinifunktiot symmetria- ja jaksollisuusominaisuuksineen",
+     "sini- ja kosiniyhtälöiden ratkaiseminen",
+     "murtopotenssi ja sen yhteys juureen",
+     "eksponenttifunktiot ja -yhtälöt",
+     "logaritmi ja logaritmin laskusäännöt",
+     "logaritmifunktiot ja -yhtälöt"
+    ]
+   }
+  ]
+ },
+ "MAA6": {
+  "nimi": "Derivaatta",
+  "laajuus": 3.0,
+  "pakollinen": true,
+  "sisallot": [
+   {
+    "otsikko": "",
+    "rivit": [
+     "funktion raja-arvo, jatkuvuus ja derivaatta",
+     "polynomi- ja rationaalifunktioiden sekä juurifunktion derivaatat",
+     "sini- ja kosinifunktioiden sekä eksponentti- ja logaritmifunktioiden derivaatat •\tfunktioiden tulon ja osamäärän derivaatta",
+     "funktioiden tulon ja osamäärän derivaatta",
+     "yhdistetty funktio ja sen derivointi",
+     "funktion kulun tutkiminen ja ääriarvojen määrittäminen"
+    ]
+   }
+  ]
+ },
+ "MAA7": {
+  "nimi": "Integraalilaskenta",
+  "laajuus": 2.0,
+  "pakollinen": true,
+  "sisallot": [
+   {
+    "otsikko": "",
+    "rivit": [
+     "integraalifunktio ja tärkeimpien alkeisfunktioiden integrointi",
+     "määrätty integraali",
+     "suorakaidesääntö",
+     "pinta-alan ja tilavuuden laskeminen"
+    ]
+   }
+  ]
+ },
+ "MAA8": {
+  "nimi": "Tilastot ja todennäköisyys",
+  "laajuus": 2.0,
+  "pakollinen": true,
+  "sisallot": [
+   {
+    "otsikko": "",
+    "rivit": [
+     "keskiluvut ja keskihajonta",
+     "korrelaatio ja lineaarinen regressio",
+     "klassinen ja tilastollinen todennäköisyys",
+     "permutaatiot ja kombinaatiot",
+     "todennäköisyyden laskusäännöt",
+     "binomijakauma",
+     "diskreetti todennäköisyysjakauma",
+     "diskreetin jakauman odotusarvo"
+    ]
+   }
+  ]
+ },
+ "MAA9": {
+  "nimi": "Talousmatematiikka",
+  "laajuus": 1.0,
+  "pakollinen": true,
+  "sisallot": [
+   {
+    "otsikko": "",
+    "rivit": [
+     "aritmeettinen ja geometrinen lukujono ja niiden summat",
+     "korkolaskut: koron korko, nykyarvo ja diskonttaus",
+     "talletukset ja lainat",
+     "taloudellisiin tilanteisiin soveltuvia matemaattisia malleja, joissa hyödynnetään lukujonoja ja summia"
+    ]
+   }
+  ]
+ },
+ "MAA10": {
+  "nimi": "3D-geometria",
+  "laajuus": 2.0,
+  "pakollinen": false,
+  "sisallot": [
+   {
+    "otsikko": "",
+    "rivit": [
+     "vektoriesitys kolmiulotteisessa koordinaatistossa",
+     "piste- ja ristitulo",
+     "piste, suora ja taso avaruudessa",
+     "kulma avaruudessa",
+     "yhden muuttujan differentiaali- ja integraalilaskennan sovelluksia avaruusgeometriassa",
+     "kahden muuttujan funktio ja pinta avaruudessa"
+    ]
+   }
+  ]
+ },
+ "MAA11": {
+  "nimi": "Algoritmit ja lukuteoria",
+  "laajuus": 2.0,
+  "pakollinen": false,
+  "sisallot": [
+   {
+    "otsikko": "",
+    "rivit": [
+     "algoritmisen ajattelun peruskäsitteet: peräkkäisyys, valinta ja toisto",
+     "vuokaavio",
+     "yksinkertaisten algoritmien, lajittelualgoritmien tai yhtälön numeerisen ratkaisuun liittyvän algoritmin ohjelmointi",
+     "konnektiivit ja totuusarvot",
+     "kokonaislukujenjaollisuus, jakoyhtälö ja kongruenssi",
+     "Eukleideen algoritmi",
+     "aritmetiikan peruslause"
+    ]
+   }
+  ]
+ },
+ "MAA12": {
+  "nimi": "Analyysi ja jatkuva jakauma",
+  "laajuus": 2.0,
+  "pakollinen": false,
+  "sisallot": [
+   {
+    "otsikko": "",
+    "rivit": [
+     "paloittain määritelty funktio",
+     "funktion jatkuvuuden ja derivoituvuuden tutkiminen",
+     "jatkuvien ja derivoituvien funktioiden yleisiä ominaisuuksia",
+     "käänteisfunktio",
+     "funktioiden raja-arvot äärettömyydessä",
+     "epäoleelliset integraalit",
+     "jatkuvat jakaumat, normaalijakauma ja normittaminen"
+    ]
+   }
+  ]
+ }
+}

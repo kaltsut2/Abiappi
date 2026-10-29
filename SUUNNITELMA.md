@@ -149,6 +149,27 @@ valintaa. Kaavat noudattavat MAOLia; vapaasti tarkistettavissa
 Jokainen vaihe päättyy regressioon ja committiin. Pushataan vasta luvalla.
 Testit: `sh tyokalut/testaa.sh`.
 
+## Lähteet
+
+| Mitä | Mistä |
+|---|---|
+| Kurssijako ja keskeiset sisällöt | Lukion opetussuunnitelman perusteet 2019 (OPH-2263-2019), haettu eperusteet-rajapinnasta; kopio `lahde/maa-moduulit.json` |
+| Kaavojen muoto | <https://mafytaulukot.fi> – kaava kirjoitetaan siinä muodossa kuin se siellä on |
+
+Pitkän matematiikan moduulit: MAY1 (yhteinen), MAA2–MAA9 pakollisia,
+MAA10–MAA12 valinnaisia. Aineisto rakennetaan kurssi kerrallaan.
+
+| | Tila |
+|---|---|
+| MAY1 Luvut ja yhtälöt | ✅ 9 alalukua |
+| MAA2 Funktiot ja yhtälöt 1 | ✅ 7 alalukua |
+| MAA3–MAA12 | kesken |
+
+`tyokalut/rakenna_matikka.py` rakentaa `matikka.json`:in. Se on luettavampi
+kuin käsin kirjoitettu JSON ja tarkistaa samalla, että jokaisella tehtävällä
+on täsmälleen yksi oikea vaihtoehto, olemassa oleva alaluku ja sääntöviite
+sekä jokaisella väärällä vaihtoehdolla oma `miksi`.
+
 ## Matikan aineiston muoto
 
 `matikka.json` kirjoitetaan käsin. Kaavat ovat LaTeXia; tekstin seassa ne

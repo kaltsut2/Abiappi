@@ -1,174 +1,1112 @@
 {
-  "nimi": "Pitkä matematiikka",
-  "huomautus": "MALLIAINEISTO. Näyttää kaikki tuetut sisältö- ja tehtävätyypit. Korvataan oikealla kurssiaineistolla.",
-  "luvut": [
+ "nimi": "Pitkä matematiikka",
+ "lahteet": [
+  "Sisältöjaottelu: Lukion opetussuunnitelman perusteet 2019 (OPH-2263-2019), eperusteet.opintopolku.fi",
+  "Kaavojen muoto: mafytaulukot.fi"
+ ],
+ "luvut": [
+  {
+   "otsikko": "MAY1 Luvut ja yhtälöt",
+   "alaluvut": [
     {
-      "otsikko": "MAA2 Polynomifunktiot ja -yhtälöt",
-      "alaluvut": [
-        {
-          "otsikko": "2.1 Potenssien laskusäännöt",
-          "sisalto": [
-            { "tyyppi": "kappale",
-              "teksti": "Potenssien laskusäännöt pätevät, kun kantaluku on sama. Eri kantaluvuilla sääntöjä ei voi käyttää, ellei lauseketta ensin kirjoiteta samaan kantaan." },
-            { "tyyppi": "saanto", "id": "potenssi-tulo", "nimi": "Potenssien tulo",
-              "kaava": "a^m \\cdot a^n = a^{m+n}",
-              "selitys": "Sama kantaluku: eksponentit lasketaan yhteen." },
-            { "tyyppi": "saanto", "id": "potenssi-osamaara", "nimi": "Potenssien osamäärä",
-              "kaava": "\\frac{a^m}{a^n} = a^{m-n}", "ehto": "a \\neq 0",
-              "selitys": "Eksponentit vähennetään. Nimittäjän kantaluku ei saa olla nolla." },
-            { "tyyppi": "saanto", "id": "potenssi-potenssi", "nimi": "Potenssin potenssi",
-              "kaava": "\\left( a^m \\right)^n = a^{mn}",
-              "selitys": "Eksponentit kerrotaan. Tämä sekoittuu helposti tulon sääntöön." },
-            { "tyyppi": "saanto", "id": "potenssi-negatiivinen", "nimi": "Negatiivinen eksponentti",
-              "kaava": "a^{-n} = \\frac{1}{a^n}", "ehto": "a \\neq 0" },
-            { "tyyppi": "esimerkki", "kaava": "2^3 \\cdot 2^4 = 2^{7} = 128",
-              "selitys": "Sama kantaluku 2, joten eksponentit yhteen." },
-            { "tyyppi": "huomio",
-              "teksti": "Yleisin virhe: $2^3 \\cdot 2^4 = 4^7$. Kantaluku ei muutu missään vaiheessa." }
-          ]
-        },
-        {
-          "otsikko": "2.2 Polynomin tekijöihinjako",
-          "sisalto": [
-            { "tyyppi": "kappale",
-              "teksti": "Tekijöihinjaossa etsitään ensin yhteinen tekijä ja vasta sitten kaavoja." },
-            { "tyyppi": "valiotsikko", "teksti": "Muistettavat kaavat" },
-            { "tyyppi": "saanto", "id": "summan-nelio", "nimi": "Summan neliö",
-              "kaava": "(a+b)^2 = a^2 + 2ab + b^2",
-              "selitys": "Keskimmäinen termi $2ab$ unohtuu useammin kuin mikään muu." },
-            { "tyyppi": "saanto", "id": "erotuksen-nelio", "nimi": "Erotuksen neliö",
-              "kaava": "(a-b)^2 = a^2 - 2ab + b^2" },
-            { "tyyppi": "saanto", "id": "neliöiden-erotus", "nimi": "Neliöiden erotus",
-              "kaava": "a^2 - b^2 = (a+b)(a-b)",
-              "selitys": "Toimii vain erotukselle. Summalle $a^2+b^2$ ei ole vastaavaa jakoa reaaliluvuilla." },
-            { "tyyppi": "lista", "rivit": [
-              "Etsi yhteinen tekijä: $6x^2 + 9x = 3x(2x+3)$",
-              "Tunnista kaava: $x^2-9 = (x+3)(x-3)$",
-              "Toisen asteen trinomi: etsi nollakohdat ja kirjoita $a(x-x_1)(x-x_2)$" ] }
-          ]
-        }
-      ]
+     "otsikko": "1.1 Lukujoukot ja peruslaskutoimitukset",
+     "sisalto": [
+      {
+       "tyyppi": "kappale",
+       "teksti": "Lukujoukot sisältyvät toisiinsa: jokainen luonnollinen luku on myös kokonaisluku, jokainen kokonaisluku rationaaliluku ja jokainen rationaaliluku reaaliluku."
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "lukujoukot",
+       "nimi": "Lukujoukot",
+       "kaava": "\\mathbb{N} \\subset \\mathbb{Z} \\subset \\mathbb{Q} \\subset \\mathbb{R}",
+       "selitys": "$\\mathbb{N}$ luonnolliset, $\\mathbb{Z}$ kokonais-, $\\mathbb{Q}$ rationaali- ja $\\mathbb{R}$ reaaliluvut."
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "rationaaliluku",
+       "nimi": "Rationaaliluku",
+       "kaava": "q = \\frac{m}{n}",
+       "ehto": "m \\in \\mathbb{Z},\\ n \\in \\mathbb{Z},\\ n \\neq 0",
+       "selitys": "Jokainen rationaaliluku voidaan kirjoittaa kahden kokonaisluvun osamääränä."
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Irrationaaliluku, kuten $\\sqrt{2}$ tai $\\pi$, ei ole minkään kahden kokonaisluvun osamäärä. Reaaliluvut ovat rationaali- ja irrationaalilukujen yhdiste."
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "laskujarjestys",
+       "nimi": "Laskujärjestys",
+       "kaava": "(\\ )\\ \\rightarrow\\ a^n\\ \\rightarrow\\ \\cdot\\ /\\ \\rightarrow\\ +\\ -",
+       "selitys": "Sulut ensin, sitten potenssit, sitten kerto- ja jakolaskut, viimeisenä yhteen- ja vähennyslaskut."
+      }
+     ]
     },
     {
-      "otsikko": "MAA6 Derivaatta",
-      "alaluvut": [
-        {
-          "otsikko": "6.1 Määrittelyehdot",
-          "sisalto": [
-            { "tyyppi": "kappale",
-              "teksti": "Määrittelyehto kysyy, millä muuttujan arvoilla lauseke on olemassa. Kolme rajoittajaa: nimittäjä, parillinen juuri ja logaritmi." },
-            { "tyyppi": "saanto", "id": "ehto-nimittaja", "nimi": "Nimittäjä",
-              "kaava": "\\frac{1}{g(x)}", "ehto": "g(x) \\neq 0",
-              "selitys": "Nollalla ei jaeta. Negatiiviset arvot kelpaavat." },
-            { "tyyppi": "saanto", "id": "ehto-juuri", "nimi": "Parillinen juuri",
-              "kaava": "\\sqrt{g(x)}", "ehto": "g(x) \\geq 0",
-              "selitys": "Nolla kelpaa, koska $\\sqrt{0}=0$." },
-            { "tyyppi": "saanto", "id": "ehto-logaritmi", "nimi": "Logaritmi",
-              "kaava": "\\ln g(x)", "ehto": "g(x) > 0",
-              "selitys": "Nolla ei kelpaa, toisin kuin juuressa." }
-          ]
-        },
-        {
-          "otsikko": "6.2 Derivoinnin perussäännöt",
-          "sisalto": [
-            { "tyyppi": "saanto", "id": "derivaatta-potenssi", "nimi": "Potenssifunktio",
-              "kaava": "D\\left( x^n \\right) = n x^{n-1}" },
-            { "tyyppi": "saanto", "id": "derivaatta-tulo", "nimi": "Tulon derivaatta",
-              "kaava": "D(fg) = f'g + fg'" },
-            { "tyyppi": "saanto", "id": "derivaatta-ketju", "nimi": "Ketjusääntö",
-              "kaava": "D\\left( f(g(x)) \\right) = f'(g(x)) \\cdot g'(x)",
-              "selitys": "Ulkofunktion derivaatta kertaa sisäfunktion derivaatta." },
-            { "tyyppi": "esimerkki", "kaava": "D\\left( (2x+1)^3 \\right) = 3(2x+1)^2 \\cdot 2 = 6(2x+1)^2",
-              "selitys": "Sisäfunktion derivaatta 2 jää kertoimeksi." }
-          ]
-        }
-      ]
+     "otsikko": "1.2 Vastaluku, käänteisluku ja itseisarvo",
+     "sisalto": [
+      {
+       "tyyppi": "saanto",
+       "id": "vastaluku",
+       "nimi": "Vastaluku",
+       "kaava": "a + (-a) = 0",
+       "selitys": "Luvun ja sen vastaluvun summa on nolla."
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "kaanteisluku",
+       "nimi": "Käänteisluku",
+       "kaava": "a \\cdot \\frac{1}{a} = 1",
+       "ehto": "a \\neq 0",
+       "selitys": "Luvun ja sen käänteisluvun tulo on yksi. Nollalla ei ole käänteislukua."
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "itseisarvo",
+       "nimi": "Itseisarvo",
+       "kaava": "|a| = \\begin{cases} a, & a \\geq 0 \\\\ -a, & a < 0 \\end{cases}",
+       "selitys": "Luvun itseisarvo on sen etäisyys nollasta, joten se ei ole koskaan negatiivinen."
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "itseisarvo-etaisyys",
+       "nimi": "Lukujen etäisyys",
+       "kaava": "|a - b|",
+       "selitys": "Kahden luvun etäisyys toisistaan on niiden erotuksen itseisarvo."
+      },
+      {
+       "tyyppi": "esimerkki",
+       "kaava": "|{-5}| = 5, \\quad |3 - 8| = |{-5}| = 5"
+      }
+     ]
+    },
+    {
+     "otsikko": "1.3 Potenssin laskusäännöt",
+     "sisalto": [
+      {
+       "tyyppi": "kappale",
+       "teksti": "Potenssi $a^n$ tarkoittaa, että kantaluku $a$ kerrotaan itsellään $n$ kertaa. Laskusäännöt pätevät vain samalle kantaluvulle."
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "potenssi-maaritelma",
+       "nimi": "Potenssi",
+       "kaava": "a^n = \\underbrace{a \\cdot a \\cdot \\ldots \\cdot a}_{n \\text{ kpl}}",
+       "ehto": "a \\in \\mathbb{R},\\ n \\in \\mathbb{Z}_+"
+      },
+      {
+       "tyyppi": "valiotsikko",
+       "teksti": "Laskusääntöjä"
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "potenssi-tulo",
+       "nimi": "Samankantaisten potenssien tulo",
+       "kaava": "a^m a^n = a^{m+n}",
+       "selitys": "Eksponentit lasketaan yhteen. Kantaluku ei muutu."
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "potenssi-osamaara",
+       "nimi": "Samankantaisten potenssien osamäärä",
+       "kaava": "\\frac{a^m}{a^n} = a^{m-n}",
+       "ehto": "a \\neq 0"
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "potenssi-tulon",
+       "nimi": "Tulon potenssi",
+       "kaava": "(ab)^n = a^n b^n"
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "potenssi-osamaaran",
+       "nimi": "Osamäärän potenssi",
+       "kaava": "\\left( \\frac{a}{b} \\right)^n = \\frac{a^n}{b^n}",
+       "ehto": "b \\neq 0"
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "potenssi-potenssi",
+       "nimi": "Potenssin potenssi",
+       "kaava": "(a^m)^n = a^{mn}",
+       "selitys": "Tässä eksponentit kerrotaan – tämä sekoittuu helposti tulon sääntöön."
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "potenssi-negatiivinen",
+       "nimi": "Negatiivinen eksponentti",
+       "kaava": "a^{-n} = \\frac{1}{a^n}",
+       "ehto": "a \\neq 0,\\ n \\in \\mathbb{Z}_+"
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "potenssi-nolla",
+       "nimi": "Nolla eksponenttina",
+       "kaava": "a^0 = 1",
+       "ehto": "a \\neq 0"
+      },
+      {
+       "tyyppi": "esimerkki",
+       "kaava": "2^3 \\cdot 2^4 = 2^{7} = 128",
+       "selitys": "Sama kantaluku 2, joten eksponentit yhteen."
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Yleisin virhe on muuttaa kantalukua: $2^3 \\cdot 2^4 \\neq 4^7$. Kantaluku pysyy samana joka säännössä."
+      }
+     ]
+    },
+    {
+     "otsikko": "1.4 Neliö- ja kuutiojuuri",
+     "sisalto": [
+      {
+       "tyyppi": "saanto",
+       "id": "neliojuuri",
+       "nimi": "Neliöjuuri",
+       "kaava": "\\sqrt{a} = b \\Leftrightarrow b^2 = a,\\ b \\geq 0",
+       "ehto": "a \\geq 0",
+       "selitys": "$\\sqrt{a}$ on se ei-negatiivinen luku, jonka neliö on $a$."
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "kuutiojuuri",
+       "nimi": "Kuutiojuuri",
+       "kaava": "\\sqrt[3]{a}",
+       "selitys": "Luku, jonka kuutio on $a$. Kuutiojuuri on määritelty myös negatiivisille luvuille."
+      },
+      {
+       "tyyppi": "valiotsikko",
+       "teksti": "Juuren laskusääntöjä"
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "juuri-tulo",
+       "nimi": "Tulon juuri",
+       "kaava": "\\sqrt[n]{ab} = \\sqrt[n]{a} \\sqrt[n]{b}"
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "juuri-osamaara",
+       "nimi": "Osamäärän juuri",
+       "kaava": "\\sqrt[n]{\\frac{a}{b}} = \\frac{\\sqrt[n]{a}}{\\sqrt[n]{b}}",
+       "ehto": "b \\neq 0"
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Parillinen juuri on määritelty vain ei-negatiiviselle luvulle, pariton kaikille reaaliluvuille. Tästä tulee suurin osa juurilausekkeiden määrittelyehdoista."
+      }
+     ]
+    },
+    {
+     "otsikko": "1.5 Prosenttilaskenta",
+     "sisalto": [
+      {
+       "tyyppi": "saanto",
+       "id": "prosentti",
+       "nimi": "Prosentti",
+       "kaava": "p\\ \\% = \\frac{p}{100}"
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "prosenttiosuus",
+       "nimi": "Prosenttiosuus",
+       "kaava": "\\frac{\\text{osa}}{\\text{kokonaisuus}} \\cdot 100\\ \\%"
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "muutoskerroin",
+       "nimi": "Muutoskerroin",
+       "kaava": "k = 1 + \\frac{p}{100}",
+       "selitys": "Kasvu $p$ prosenttia vastaa kertomista luvulla $k$. Vähennyksessä merkki on miinus."
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Prosenttiyksikkö ja prosentti ovat eri asia: 20 %:sta 25 %:iin on nousu 5 prosenttiyksikköä mutta 25 prosenttia."
+      }
+     ]
+    },
+    {
+     "otsikko": "1.6 Verrannollisuus",
+     "sisalto": [
+      {
+       "tyyppi": "saanto",
+       "id": "suoraan-verrannollinen",
+       "nimi": "Suoraan verrannolliset",
+       "kaava": "\\frac{y}{x} = k \\Leftrightarrow y = kx",
+       "selitys": "Osamäärä on vakio: kun toinen kaksinkertaistuu, niin toinenkin."
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "kaanteen-verrannollinen",
+       "nimi": "Kääntäen verrannolliset",
+       "kaava": "xy = k \\Leftrightarrow y = \\frac{k}{x}",
+       "ehto": "x \\neq 0",
+       "selitys": "Tulo on vakio: kun toinen kaksinkertaistuu, toinen puolittuu."
+      }
+     ]
+    },
+    {
+     "otsikko": "1.7 Funktio ja kuvaaja",
+     "sisalto": [
+      {
+       "tyyppi": "kappale",
+       "teksti": "Funktio liittää jokaiseen määrittelyjoukon alkioon täsmälleen yhden arvon. Kuvaaja on niiden pisteiden joukko, joissa $y = f(x)$."
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "nollakohta",
+       "nimi": "Funktion nollakohta",
+       "kaava": "f(x) = 0",
+       "selitys": "Kohta, jossa kuvaaja leikkaa $x$-akselin."
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "suora",
+       "nimi": "Suoran yhtälö",
+       "kaava": "y = kx + b",
+       "selitys": "$k$ on kulmakerroin ja $b$ kohta, jossa suora leikkaa $y$-akselin."
+      }
+     ]
+    },
+    {
+     "otsikko": "1.8 Ensimmäisen asteen yhtälö ja yhtälöpari",
+     "sisalto": [
+      {
+       "tyyppi": "kappale",
+       "teksti": "Yhtälö on väite, jonka mukaan kaksi lauseketta ovat arvoltaan yhtä suuret. Lukua, jolla yhtälö on tosi, kutsutaan yhtälön ratkaisuksi eli juureksi."
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "ensimmaisen-asteen-yhtalo",
+       "nimi": "Ensimmäisen asteen polynomiyhtälö",
+       "kaava": "ax + b = 0",
+       "ehto": "a \\neq 0"
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "yhtalon-muokkaus",
+       "nimi": "Yhtälön muokkaaminen",
+       "kaava": "a = b \\Leftrightarrow a + c = b + c",
+       "selitys": "Yhtälön molemmille puolille saa tehdä saman laskutoimituksen. Nollalla ei saa kertoa eikä jakaa."
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Yhtälöparin voi ratkaista sijoitus- tai yhteenlaskumenetelmällä. Ratkaisu on se piste, jossa suorat leikkaavat."
+      }
+     ]
+    },
+    {
+     "otsikko": "1.9 Potenssifunktio ja potenssiyhtälö",
+     "sisalto": [
+      {
+       "tyyppi": "saanto",
+       "id": "potenssifunktio",
+       "nimi": "Potenssifunktio",
+       "kaava": "f(x) = x^n",
+       "ehto": "n \\in \\mathbb{Z}_+"
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "potenssiyhtalo-parillinen",
+       "nimi": "Potenssiyhtälö, parillinen aste",
+       "kaava": "x^n = a \\Leftrightarrow x = \\pm \\sqrt[n]{a}",
+       "ehto": "a \\geq 0,\\ n \\text{ parillinen}",
+       "selitys": "Kaksi ratkaisua, koska parillinen potenssi hävittää merkin."
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "potenssiyhtalo-pariton",
+       "nimi": "Potenssiyhtälö, pariton aste",
+       "kaava": "x^n = a \\Leftrightarrow x = \\sqrt[n]{a}",
+       "ehto": "n \\text{ pariton}",
+       "selitys": "Yksi ratkaisu kaikilla $a$:n arvoilla."
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Merkki $\\pm$ unohtuu helposti parillisen asteen yhtälöstä. $x^2 = 9$ ratkaisut ovat $x = 3$ ja $x = -3$."
+      }
+     ]
     }
-  ],
-  "tehtavat": [
-    { "id": "m-ehto-1", "tyyppi": "maarittelyehto", "alaluku": "6.1 Määrittelyehdot",
-      "kaava": "\\frac{1}{x-3}", "saanto": "ehto-nimittaja",
-      "perustelu": "Nimittäjä ei saa olla nolla, joten $x-3 \\neq 0$.",
-      "vaihtoehdot": [
-        { "kaava": "x \\neq 3", "oikein": true },
-        { "kaava": "x > 3", "miksi": "Negatiiviset ja nollaa pienemmät arvot kelpaavat hyvin. Vain nimittäjän nollakohta on kielletty." },
-        { "kaava": "x \\geq 3", "miksi": "Tämä sulkisi pois liikaa ja päästäisi silti nollakohdan mukaan." },
-        { "kaava": "x \\neq -3", "miksi": "Merkkivirhe: $x-3=0$ ratkeaa arvoon $x=3$, ei $-3$." } ] },
-
-    { "id": "m-ehto-2", "tyyppi": "maarittelyehto", "alaluku": "6.1 Määrittelyehdot",
-      "kaava": "\\sqrt{x-2}", "saanto": "ehto-juuri",
-      "perustelu": "Parillisen juuren alla oleva lauseke ei saa olla negatiivinen.",
-      "vaihtoehdot": [
-        { "kaava": "x \\geq 2", "oikein": true },
-        { "kaava": "x > 2", "miksi": "Nolla kelpaa juuren alle: $\\sqrt{0}=0$. Tämä ehto on logaritmin, ei juuren." },
-        { "kaava": "x \\neq 2", "miksi": "Juuri ei ole nimittäjä – negatiivinen sisus on ongelma, ei nolla." },
-        { "kaava": "x \\leq 2", "miksi": "Epäyhtälö on väärinpäin: $x-2 \\geq 0$ antaa $x \\geq 2$." } ] },
-
-    { "id": "m-saanto-1", "tyyppi": "laskusaanto", "alaluku": "2.1 Potenssien laskusäännöt",
-      "kysymys": "Mikä sääntö sieventää tämän?", "kaava": "a^5 \\cdot a^2", "saanto": "potenssi-tulo",
-      "perustelu": "Sama kantaluku ja kertolasku: eksponentit lasketaan yhteen.",
-      "vaihtoehdot": [
-        { "kaava": "a^{m+n}", "oikein": true },
-        { "kaava": "a^{mn}", "miksi": "Eksponentit kerrotaan vain potenssin potenssissa $\\left(a^m\\right)^n$." },
-        { "kaava": "a^{m-n}", "miksi": "Vähennyslasku kuuluu osamäärälle, ei tulolle." },
-        { "kaava": "(2a)^{m+n}", "miksi": "Kantaluku ei muutu missään potenssisäännössä." } ] },
-
-    { "id": "m-saanto-2", "tyyppi": "laskusaanto", "alaluku": "2.2 Polynomin tekijöihinjako",
-      "kysymys": "Millä kaavalla tämä jaetaan tekijöihin?", "kaava": "x^2 - 25",
-      "saanto": "neliöiden-erotus",
-      "perustelu": "Kahden neliön erotus: $x^2-5^2 = (x+5)(x-5)$.",
-      "vaihtoehdot": [
-        { "kaava": "a^2 - b^2 = (a+b)(a-b)", "oikein": true },
-        { "kaava": "(a-b)^2 = a^2 - 2ab + b^2", "miksi": "Tässä ei ole keskimmäistä termiä $-2ab$, joten kyse ei ole erotuksen neliöstä." },
-        { "kaava": "a^2 + b^2 = (a+b)^2", "miksi": "Tämä ei pidä paikkaansa: $(a+b)^2$ sisältää myös termin $2ab$." },
-        { "teksti": "Yhteinen tekijä", "miksi": "Termeillä $x^2$ ja $25$ ei ole yhteistä tekijää." } ] },
-
-    { "id": "m-perustelu-1", "tyyppi": "perustelu", "alaluku": "2.2 Polynomin tekijöihinjako",
-      "kysymys": "Millä perustellaan, ettei yhtälöllä ole reaalijuuria?",
-      "kaava": "x^2 + 2x + 5 = 0",
-      "perustelu": "Diskriminantti $D = 2^2 - 4 \\cdot 1 \\cdot 5 = -16 < 0$, joten reaalijuuria ei ole.",
-      "vaihtoehdot": [
-        { "teksti": "Diskriminantti on negatiivinen: $D = b^2 - 4ac < 0$.", "oikein": true },
-        { "teksti": "Kerroin $a$ on positiivinen.", "miksi": "Kertoimen merkki kertoo paraabelin aukeamissuunnan, ei juurten olemassaoloa." },
-        { "teksti": "Kuvaaja ei leikkaa $y$-akselia.", "miksi": "Juuret ovat $x$-akselin leikkauskohtia. Paraabeli leikkaa $y$-akselin aina." },
-        { "teksti": "Vakiotermi on positiivinen.", "miksi": "Esimerkiksi $x^2-2x+1=0$ on vakiotermiltään positiivinen ja silti sillä on juuri." } ] },
-
-    { "id": "m-valivaihe-1", "tyyppi": "valivaihe", "alaluku": "2.2 Polynomin tekijöihinjako",
-      "kysymys": "Mikä on seuraava välivaihe?", "kaava": "x^2 - 5x + 6 = 0",
-      "perustelu": "Tulon nollasääntöä varten toisen puolen on oltava nolla ja toisen tulomuodossa.",
-      "vaihtoehdot": [
-        { "kaava": "(x-2)(x-3) = 0", "oikein": true },
-        { "kaava": "x(x-5) = -6", "miksi": "Tulon nollasääntöä ei voi käyttää, kun toisella puolella ei ole nollaa." },
-        { "kaava": "x^2 = 5x - 6", "miksi": "Tämä on sama yhtälö toisin kirjoitettuna – ratkaisu ei etene." },
-        { "kaava": "x = 5 \\pm \\sqrt{6}", "miksi": "Ratkaisukaavaa sovellettu väärin: diskriminanttia ei ole laskettu." } ] },
-
-    { "id": "m-valivaihe-2", "tyyppi": "valivaihe", "alaluku": "2.2 Polynomin tekijöihinjako",
-      "kysymys": "Mihin tämä sievenee?", "kaava": "(x+3)^2", "saanto": "summan-nelio",
-      "perustelu": "$(a+b)^2 = a^2 + 2ab + b^2$, jossa $a=x$ ja $b=3$.",
-      "vaihtoehdot": [
-        { "kaava": "x^2 + 6x + 9", "oikein": true },
-        { "kaava": "x^2 + 9", "miksi": "Keskimmäinen termi $2 \\cdot x \\cdot 3 = 6x$ jäi pois. Tämä on kokeiden yleisin yksittäinen virhe." },
-        { "kaava": "x^2 + 3x + 9", "miksi": "Keskimmäinen termi on $2ab$, ei $ab$." },
-        { "kaava": "x^2 - 6x + 9", "miksi": "Merkki kuuluu erotuksen neliölle $(x-3)^2$." } ] },
-
-    { "id": "m-kuvaaja-1", "tyyppi": "kuvaaja", "alaluku": "2.1 Potenssien laskusäännöt",
-      "kysymys": "Mikä kuvaaja vastaa yhtälöä?", "kaava": "y = x^2 - 2",
-      "perustelu": "Paraabeli aukeaa ylöspäin ja huippu on kohdassa $(0,-2)$.",
-      "ikkuna": { "x0": -4, "x1": 4, "y0": -4, "y1": 6 },
-      "vaihtoehdot": [
-        { "lauseke": "x^2-2", "oikein": true },
-        { "lauseke": "x^2+2", "miksi": "Vakiotermi siirtää huippua pystysuunnassa: $+2$ nostaa, $-2$ laskee." },
-        { "lauseke": "2-x^2", "miksi": "Miinusmerkki $x^2$:n edessä kääntäisi paraabelin aukeamaan alaspäin." },
-        { "lauseke": "(x-2)^2", "miksi": "Tämä siirtäisi huippua vaakasuunnassa, ei pystysuunnassa." } ] },
-
-    { "id": "m-kuvaaja-2", "tyyppi": "kuvaaja", "alaluku": "6.1 Määrittelyehdot",
-      "kysymys": "Mikä kuvaaja vastaa yhtälöä?", "kaava": "y = \\frac{1}{x}",
-      "perustelu": "Hyperbeli, joka ei ole määritelty kohdassa $x=0$.",
-      "ikkuna": { "x0": -5, "x1": 5, "y0": -5, "y1": 5 },
-      "vaihtoehdot": [
-        { "lauseke": "1/x", "oikein": true },
-        { "lauseke": "-1/x", "miksi": "Miinusmerkki peilaa käyrän toisiin neljänneksiin." },
-        { "lauseke": "1/(x^2)", "miksi": "Neliö nimittäjässä tekee arvoista aina positiivisia." },
-        { "lauseke": "x", "miksi": "Suora on määritelty kaikkialla – hyperbelillä on katkos nollassa." } ] }
-  ]
+   ]
+  },
+  {
+   "otsikko": "MAA2 Funktiot ja yhtälöt 1",
+   "alaluvut": [
+    {
+     "otsikko": "2.1 Polynomit ja polynomifunktio",
+     "sisalto": [
+      {
+       "tyyppi": "saanto",
+       "id": "polynomi",
+       "nimi": "Polynomifunktio",
+       "kaava": "P(x) = a_n x^n + a_{n-1} x^{n-1} + \\ldots + a_1 x + a_0",
+       "ehto": "a_n \\neq 0",
+       "selitys": "Polynomin aste on korkeimman termin eksponentti $n$."
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "polynomiyhtalo",
+       "nimi": "Polynomiyhtälö",
+       "kaava": "P(x) = 0",
+       "selitys": "$P(x)$ on polynomi."
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "juurten-lukumaara",
+       "nimi": "Juurten lukumäärä",
+       "kaava": "\\text{ratkaisuja} \\leq \\text{polynomin aste}",
+       "selitys": "Polynomiyhtälön $P(x)=0$ ratkaisujen lukumäärä on pienempi tai yhtä suuri kuin polynomin aste."
+      }
+     ]
+    },
+    {
+     "otsikko": "2.2 Muistikaavat ja sulkeiden poistaminen",
+     "sisalto": [
+      {
+       "tyyppi": "saanto",
+       "id": "yhteinen-tekija",
+       "nimi": "Yhteisen tekijän ottaminen",
+       "kaava": "ab + ac = a(b + c)"
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "ryhmittely",
+       "nimi": "Ryhmittely",
+       "kaava": "(a+b)(c+d) = a(c+d) + b(c+d) = ac + ad + bc + bd"
+      },
+      {
+       "tyyppi": "valiotsikko",
+       "teksti": "Muistikaavat"
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "summan-nelio",
+       "nimi": "Summan neliö",
+       "kaava": "(a+b)^2 = a^2 + 2ab + b^2",
+       "selitys": "Keskimmäinen termi $2ab$ unohtuu useammin kuin mikään muu."
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "erotuksen-nelio",
+       "nimi": "Erotuksen neliö",
+       "kaava": "(a-b)^2 = a^2 - 2ab + b^2"
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "summan-ja-erotuksen-tulo",
+       "nimi": "Summan ja erotuksen tulo",
+       "kaava": "(a+b)(a-b) = a^2 - b^2"
+      },
+      {
+       "tyyppi": "esimerkki",
+       "kaava": "(x+3)^2 = x^2 + 2 \\cdot x \\cdot 3 + 3^2 = x^2 + 6x + 9"
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Summalle $a^2 + b^2$ ei ole vastaavaa tekijöihinjakoa reaaliluvuilla."
+      }
+     ]
+    },
+    {
+     "otsikko": "2.3 Polynomin tekijöihin jako",
+     "sisalto": [
+      {
+       "tyyppi": "kappale",
+       "teksti": "Tekijöihin jaossa etsitään ensin yhteinen tekijä, sitten muistikaava, ja vasta viimeisenä nollakohdat."
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "tekijoihin-nollakohdat",
+       "nimi": "Jako nollakohtien avulla",
+       "kaava": "a_n(x - x_1)(x - x_2) \\ldots (x - x_n) = 0",
+       "selitys": "$x_1, x_2, \\ldots$ ovat ne muuttujan arvot, joilla yhtälö on tosi."
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "tulon-nollasaanto",
+       "nimi": "Tulon nollasääntö",
+       "kaava": "ab = 0 \\Leftrightarrow a = 0 \\text{ tai } b = 0",
+       "selitys": "Toimii vain, kun yhtälön toisella puolella on nolla."
+      },
+      {
+       "tyyppi": "lista",
+       "rivit": [
+        "Yhteinen tekijä: $6x^2 + 9x = 3x(2x+3)$",
+        "Muistikaava: $x^2 - 9 = (x+3)(x-3)$",
+        "Nollakohdat: $x^2 - 5x + 6 = (x-2)(x-3)$"
+       ]
+      }
+     ]
+    },
+    {
+     "otsikko": "2.4 Toisen asteen yhtälö",
+     "sisalto": [
+      {
+       "tyyppi": "saanto",
+       "id": "toisen-asteen-yhtalo",
+       "nimi": "Toisen asteen polynomiyhtälö",
+       "kaava": "ax^2 + bx + c = 0",
+       "ehto": "a \\neq 0"
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "ratkaisukaava",
+       "nimi": "Ratkaisukaava",
+       "kaava": "x = \\frac{-b \\pm \\sqrt{b^2-4ac}}{2a}",
+       "ehto": "a \\neq 0"
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "diskriminantti",
+       "nimi": "Diskriminantti",
+       "kaava": "D = b^2 - 4ac",
+       "selitys": "Juurilausekkeen sisus. Sen merkki kertoo ratkaisujen lukumäärän."
+      },
+      {
+       "tyyppi": "lista",
+       "rivit": [
+        "Kaksi ratkaisua, jos $D > 0$",
+        "Yksi ratkaisu, jos $D = 0$",
+        "Ei ratkaisua, jos $D < 0$"
+       ]
+      },
+      {
+       "tyyppi": "esimerkki",
+       "kaava": "x^2 + 2x + 5 = 0,\\quad D = 2^2 - 4 \\cdot 1 \\cdot 5 = -16 < 0",
+       "selitys": "Reaalijuuria ei ole, koska diskriminantti on negatiivinen."
+      }
+     ]
+    },
+    {
+     "otsikko": "2.5 Polynomiepäyhtälö",
+     "sisalto": [
+      {
+       "tyyppi": "kappale",
+       "teksti": "Polynomiepäyhtälö ratkaistaan etsimällä ensin nollakohdat ja päättelemällä sitten merkki kullakin välillä."
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "epayhtalon-merkki",
+       "nimi": "Epäyhtälön kääntyminen",
+       "kaava": "a < b \\Leftrightarrow -a > -b",
+       "selitys": "Epäyhtälömerkki kääntyy, kun molemmat puolet kerrotaan tai jaetaan negatiivisella luvulla."
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "paraabelin-merkki",
+       "nimi": "Toisen asteen lausekkeen merkki",
+       "kaava": "a > 0",
+       "selitys": "Kun $a > 0$, lauseke on negatiivinen nollakohtien välissä ja positiivinen niiden ulkopuolella."
+      }
+     ]
+    },
+    {
+     "otsikko": "2.6 Rationaalifunktiot ja -yhtälöt",
+     "sisalto": [
+      {
+       "tyyppi": "saanto",
+       "id": "rationaalifunktio",
+       "nimi": "Rationaalifunktio",
+       "kaava": "f(x) = \\frac{P(x)}{Q(x)}",
+       "ehto": "Q(x) \\neq 0",
+       "selitys": "Kahden polynomin osamäärä. Nimittäjän nollakohdat eivät kuulu määrittelyjoukkoon."
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "rationaaliyhtalo",
+       "nimi": "Rationaaliyhtälön ratkaiseminen",
+       "kaava": "\\frac{P(x)}{Q(x)} = 0 \\Leftrightarrow P(x) = 0,\\ Q(x) \\neq 0",
+       "selitys": "Osamäärä on nolla vain, jos osoittaja on nolla eikä nimittäjä."
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Nimittäjän nollakohta on tarkistettava aina lopuksi: ratkaisu, joka nollaa nimittäjän, ei kelpaa."
+      }
+     ]
+    },
+    {
+     "otsikko": "2.7 Juurifunktiot ja -yhtälöt",
+     "sisalto": [
+      {
+       "tyyppi": "saanto",
+       "id": "juurifunktio",
+       "nimi": "Juurifunktio",
+       "kaava": "f(x) = \\sqrt{g(x)}",
+       "ehto": "g(x) \\geq 0"
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "juuriyhtalo",
+       "nimi": "Juuriyhtälön ratkaiseminen",
+       "kaava": "\\sqrt{g(x)} = h(x) \\Rightarrow g(x) = h(x)^2",
+       "selitys": "Neliöinti ei ole yhtäpitävä muunnos, joten ratkaisut on tarkistettava alkuperäisessä yhtälössä."
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Neliöinti voi tuottaa valeratkaisuja. Lisäksi $h(x) \\geq 0$, koska neliöjuuri ei ole koskaan negatiivinen."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "tehtavat": [
+  {
+   "id": "may1-ehto-juuri",
+   "tyyppi": "maarittelyehto",
+   "alaluku": "1.4 Neliö- ja kuutiojuuri",
+   "kaava": "\\sqrt{x-2}",
+   "saanto": "neliojuuri",
+   "perustelu": "Parillisen juuren alla oleva lauseke ei saa olla negatiivinen: $x - 2 \\geq 0$.",
+   "vaihtoehdot": [
+    {
+     "kaava": "x \\geq 2",
+     "oikein": true
+    },
+    {
+     "kaava": "x > 2",
+     "miksi": "Nolla kelpaa juuren alle, koska $\\sqrt{0} = 0$. Tämä ehto kuuluu logaritmille."
+    },
+    {
+     "kaava": "x \\neq 2",
+     "miksi": "Juuri ei ole nimittäjä – ongelma on negatiivinen sisus, ei nolla."
+    },
+    {
+     "kaava": "x \\leq 2",
+     "miksi": "Epäyhtälö on väärinpäin: $x-2 \\geq 0$ antaa $x \\geq 2$."
+    }
+   ]
+  },
+  {
+   "id": "maa2-ehto-rationaali",
+   "tyyppi": "maarittelyehto",
+   "alaluku": "2.6 Rationaalifunktiot ja -yhtälöt",
+   "kaava": "\\frac{1}{x-3}",
+   "saanto": "rationaalifunktio",
+   "perustelu": "Nimittäjä ei saa olla nolla, joten $x - 3 \\neq 0$.",
+   "vaihtoehdot": [
+    {
+     "kaava": "x \\neq 3",
+     "oikein": true
+    },
+    {
+     "kaava": "x > 3",
+     "miksi": "Negatiiviset ja nollaa pienemmät arvot kelpaavat. Vain nimittäjän nollakohta on kielletty."
+    },
+    {
+     "kaava": "x \\geq 3",
+     "miksi": "Tämä sulkisi pois liikaa ja päästäisi silti nollakohdan mukaan."
+    },
+    {
+     "kaava": "x \\neq -3",
+     "miksi": "Merkkivirhe: $x - 3 = 0$ ratkeaa arvoon $x = 3$."
+    }
+   ]
+  },
+  {
+   "id": "maa2-ehto-yhdistetty",
+   "tyyppi": "maarittelyehto",
+   "alaluku": "2.7 Juurifunktiot ja -yhtälöt",
+   "kaava": "\\frac{\\sqrt{x}}{x-4}",
+   "saanto": "juurifunktio",
+   "perustelu": "Juuri vaatii $x \\geq 0$ ja nimittäjä $x \\neq 4$. Molempien on oltava voimassa.",
+   "vaihtoehdot": [
+    {
+     "kaava": "x \\geq 0 \\text{ ja } x \\neq 4",
+     "oikein": true
+    },
+    {
+     "kaava": "x \\geq 0",
+     "miksi": "Juuren ehto on oikein, mutta nimittäjä nollautuu kohdassa $x = 4$."
+    },
+    {
+     "kaava": "x \\neq 4",
+     "miksi": "Nimittäjän ehto on oikein, mutta juuri ei ole määritelty negatiivisille arvoille."
+    },
+    {
+     "kaava": "x > 0 \\text{ ja } x \\neq 4",
+     "miksi": "Nolla kelpaa juuren alle eikä nollaa nimittäjää, joten se on mukana."
+    }
+   ]
+  },
+  {
+   "id": "maa2-ehto-kaanteisluku",
+   "tyyppi": "maarittelyehto",
+   "alaluku": "1.2 Vastaluku, käänteisluku ja itseisarvo",
+   "kaava": "\\frac{1}{x^2-9}",
+   "saanto": "rationaalifunktio",
+   "perustelu": "$x^2 - 9 = (x+3)(x-3)$, joten nimittäjä nollautuu kahdessa kohdassa.",
+   "vaihtoehdot": [
+    {
+     "kaava": "x \\neq 3 \\text{ ja } x \\neq -3",
+     "oikein": true
+    },
+    {
+     "kaava": "x \\neq 3",
+     "miksi": "Toinen nollakohta jäi huomaamatta: myös $x = -3$ nollaa nimittäjän."
+    },
+    {
+     "kaava": "x \\neq 9",
+     "miksi": "Nimittäjä on $x^2 - 9$, ei $x - 9$. Nollakohdat ratkaistaan yhtälöstä $x^2 = 9$."
+    },
+    {
+     "kaava": "x \\geq 3",
+     "miksi": "Rationaalilauseke rajoittaa vain nollakohdissa, ei välillä."
+    }
+   ]
+  },
+  {
+   "id": "may1-saanto-tulo",
+   "tyyppi": "laskusaanto",
+   "alaluku": "1.3 Potenssin laskusäännöt",
+   "kysymys": "Mikä sääntö sieventää tämän?",
+   "kaava": "a^5 a^2",
+   "saanto": "potenssi-tulo",
+   "perustelu": "Sama kantaluku ja kertolasku, joten eksponentit lasketaan yhteen.",
+   "vaihtoehdot": [
+    {
+     "kaava": "a^m a^n = a^{m+n}",
+     "oikein": true
+    },
+    {
+     "kaava": "(a^m)^n = a^{mn}",
+     "miksi": "Eksponentit kerrotaan vain potenssin potenssissa, ei tulossa."
+    },
+    {
+     "kaava": "\\frac{a^m}{a^n} = a^{m-n}",
+     "miksi": "Vähennyslasku kuuluu osamäärälle."
+    },
+    {
+     "kaava": "(ab)^n = a^n b^n",
+     "miksi": "Tämä koskee eri kantalukujen tuloa, ei samankantaisia potensseja."
+    }
+   ]
+  },
+  {
+   "id": "may1-saanto-potenssi",
+   "tyyppi": "laskusaanto",
+   "alaluku": "1.3 Potenssin laskusäännöt",
+   "kysymys": "Mikä sääntö sieventää tämän?",
+   "kaava": "(x^3)^4",
+   "saanto": "potenssi-potenssi",
+   "perustelu": "Potenssin potenssissa eksponentit kerrotaan: $(x^3)^4 = x^{12}$.",
+   "vaihtoehdot": [
+    {
+     "kaava": "(a^m)^n = a^{mn}",
+     "oikein": true
+    },
+    {
+     "kaava": "a^m a^n = a^{m+n}",
+     "miksi": "Yhteenlasku antaisi $x^7$. Sulkujen sisältö kerrotaan itsellään neljä kertaa, ei kerran lisää."
+    },
+    {
+     "kaava": "(ab)^n = a^n b^n",
+     "miksi": "Suluissa ei ole tuloa vaan yksi potenssi."
+    },
+    {
+     "kaava": "a^{-n} = \\frac{1}{a^n}",
+     "miksi": "Eksponentit ovat positiivisia, joten käänteisluvulle ei ole tarvetta."
+    }
+   ]
+  },
+  {
+   "id": "maa2-saanto-neliot",
+   "tyyppi": "laskusaanto",
+   "alaluku": "2.2 Muistikaavat ja sulkeiden poistaminen",
+   "kysymys": "Millä kaavalla tämä jaetaan tekijöihin?",
+   "kaava": "x^2 - 25",
+   "saanto": "summan-ja-erotuksen-tulo",
+   "perustelu": "Kahden neliön erotus: $x^2 - 5^2 = (x+5)(x-5)$.",
+   "vaihtoehdot": [
+    {
+     "kaava": "(a+b)(a-b) = a^2 - b^2",
+     "oikein": true
+    },
+    {
+     "kaava": "(a-b)^2 = a^2 - 2ab + b^2",
+     "miksi": "Lausekkeessa ei ole keskimmäistä termiä $-2ab$."
+    },
+    {
+     "kaava": "(a+b)^2 = a^2 + 2ab + b^2",
+     "miksi": "Summan neliö tuottaa kolme termiä, ei kahden neliön erotusta."
+    },
+    {
+     "teksti": "Yhteisen tekijän ottaminen",
+     "miksi": "Termeillä $x^2$ ja $25$ ei ole yhteistä tekijää."
+    }
+   ]
+  },
+  {
+   "id": "maa2-saanto-rationaali",
+   "tyyppi": "laskusaanto",
+   "alaluku": "2.6 Rationaalifunktiot ja -yhtälöt",
+   "kysymys": "Milloin tämä osamäärä on nolla?",
+   "kaava": "\\frac{x-2}{x+1}",
+   "saanto": "rationaaliyhtalo",
+   "perustelu": "Osamäärä on nolla vain, kun osoittaja on nolla eikä nimittäjä.",
+   "vaihtoehdot": [
+    {
+     "kaava": "x - 2 = 0 \\text{ ja } x + 1 \\neq 0",
+     "oikein": true
+    },
+    {
+     "kaava": "x + 1 = 0",
+     "miksi": "Nimittäjän nollakohdassa lauseke ei ole edes määritelty."
+    },
+    {
+     "kaava": "x - 2 = 0 \\text{ tai } x + 1 = 0",
+     "miksi": "Nimittäjän nollakohta ei kelpaa ratkaisuksi missään tilanteessa."
+    },
+    {
+     "kaava": "x - 2 = x + 1",
+     "miksi": "Tämä etsisi kohtaa, jossa osamäärä on yksi, ei nolla."
+    }
+   ]
+  },
+  {
+   "id": "maa2-perustelu-diskriminantti",
+   "tyyppi": "perustelu",
+   "alaluku": "2.4 Toisen asteen yhtälö",
+   "kysymys": "Millä perustellaan, ettei yhtälöllä ole reaalijuuria?",
+   "kaava": "x^2 + 2x + 5 = 0",
+   "saanto": "diskriminantti",
+   "perustelu": "$D = 2^2 - 4 \\cdot 1 \\cdot 5 = -16 < 0$, joten juurilauseke ei ole määritelty reaaliluvuissa.",
+   "vaihtoehdot": [
+    {
+     "teksti": "Diskriminantti on negatiivinen: $D = b^2 - 4ac < 0$.",
+     "oikein": true
+    },
+    {
+     "teksti": "Kerroin $a$ on positiivinen.",
+     "miksi": "Kertoimen merkki kertoo aukeamissuunnan, ei juurten olemassaoloa."
+    },
+    {
+     "teksti": "Kuvaaja ei leikkaa $y$-akselia.",
+     "miksi": "Juuret ovat $x$-akselin leikkauskohtia, ja paraabeli leikkaa $y$-akselin aina."
+    },
+    {
+     "teksti": "Vakiotermi on positiivinen.",
+     "miksi": "Esimerkiksi $x^2 - 2x + 1 = 0$ on vakiotermiltään positiivinen ja sillä on juuri."
+    }
+   ]
+  },
+  {
+   "id": "maa2-perustelu-tulonnolla",
+   "tyyppi": "perustelu",
+   "alaluku": "2.3 Polynomin tekijöihin jako",
+   "kysymys": "Millä perustellaan siirtymä $(x-2)(x-3)=0 \\Rightarrow x=2$ tai $x=3$?",
+   "saanto": "tulon-nollasaanto",
+   "perustelu": "Tulon nollasääntö: tulo on nolla täsmälleen silloin, kun jokin tekijöistä on nolla.",
+   "vaihtoehdot": [
+    {
+     "teksti": "Tulon nollasääntö.",
+     "oikein": true
+    },
+    {
+     "teksti": "Ratkaisukaava.",
+     "miksi": "Ratkaisukaavaa ei tarvita, kun yhtälö on jo tekijöissä."
+    },
+    {
+     "teksti": "Summan neliön kaava.",
+     "miksi": "Lauseke ei ole neliö vaan kahden eri tekijän tulo."
+    },
+    {
+     "teksti": "Diskriminantin merkki.",
+     "miksi": "Diskriminantti kertoo juurten lukumäärän, ei perustele tätä siirtymää."
+    }
+   ]
+  },
+  {
+   "id": "may1-perustelu-itseisarvo",
+   "tyyppi": "perustelu",
+   "alaluku": "1.2 Vastaluku, käänteisluku ja itseisarvo",
+   "kysymys": "Millä perustellaan, että $|a| \\geq 0$ kaikilla reaaliluvuilla?",
+   "saanto": "itseisarvo",
+   "perustelu": "Itseisarvo on määritelty paloittain niin, että negatiivisesta luvusta otetaan vastaluku.",
+   "vaihtoehdot": [
+    {
+     "teksti": "Itseisarvon määritelmä: negatiivisesta luvusta otetaan vastaluku.",
+     "oikein": true
+    },
+    {
+     "teksti": "Neliöjuuri ei ole koskaan negatiivinen.",
+     "miksi": "Tämä pätee, mutta itseisarvoa ei ole määritelty juuren avulla tällä kurssilla."
+    },
+    {
+     "teksti": "Luvun ja vastaluvun summa on nolla.",
+     "miksi": "Tämä on vastaluvun määritelmä eikä kerro itseisarvon merkistä."
+    },
+    {
+     "teksti": "Nollalla ei voi jakaa.",
+     "miksi": "Ei liity itseisarvoon."
+    }
+   ]
+  },
+  {
+   "id": "maa2-valivaihe-tekijat",
+   "tyyppi": "valivaihe",
+   "alaluku": "2.3 Polynomin tekijöihin jako",
+   "kysymys": "Mikä on seuraava välivaihe?",
+   "kaava": "x^2 - 5x + 6 = 0",
+   "saanto": "tulon-nollasaanto",
+   "perustelu": "Tulon nollasääntöä varten toisella puolella on oltava nolla ja toisella tulo.",
+   "vaihtoehdot": [
+    {
+     "kaava": "(x-2)(x-3) = 0",
+     "oikein": true
+    },
+    {
+     "kaava": "x(x-5) = -6",
+     "miksi": "Tulon nollasääntöä ei voi käyttää, kun toisella puolella ei ole nollaa."
+    },
+    {
+     "kaava": "x^2 = 5x - 6",
+     "miksi": "Sama yhtälö toisin kirjoitettuna – ratkaisu ei etene."
+    },
+    {
+     "kaava": "x = 5 \\pm \\sqrt{6}",
+     "miksi": "Ratkaisukaavaa sovellettu väärin: diskriminanttia ei ole laskettu."
+    }
+   ]
+  },
+  {
+   "id": "maa2-valivaihe-nelio",
+   "tyyppi": "valivaihe",
+   "alaluku": "2.2 Muistikaavat ja sulkeiden poistaminen",
+   "kysymys": "Mihin tämä sievenee?",
+   "kaava": "(x+3)^2",
+   "saanto": "summan-nelio",
+   "perustelu": "$(a+b)^2 = a^2 + 2ab + b^2$, jossa $a = x$ ja $b = 3$.",
+   "vaihtoehdot": [
+    {
+     "kaava": "x^2 + 6x + 9",
+     "oikein": true
+    },
+    {
+     "kaava": "x^2 + 9",
+     "miksi": "Keskimmäinen termi $2 \\cdot x \\cdot 3 = 6x$ jäi pois. Tämä on kokeiden yleisin yksittäinen virhe."
+    },
+    {
+     "kaava": "x^2 + 3x + 9",
+     "miksi": "Keskimmäinen termi on $2ab$, ei $ab$."
+    },
+    {
+     "kaava": "x^2 - 6x + 9",
+     "miksi": "Miinusmerkki kuuluu erotuksen neliölle $(x-3)^2$."
+    }
+   ]
+  },
+  {
+   "id": "maa2-valivaihe-juuri",
+   "tyyppi": "valivaihe",
+   "alaluku": "2.7 Juurifunktiot ja -yhtälöt",
+   "kysymys": "Mikä on seuraava välivaihe?",
+   "kaava": "\\sqrt{x+1} = 3",
+   "saanto": "juuriyhtalo",
+   "perustelu": "Molemmat puolet neliöidään, minkä jälkeen ratkaisu on tarkistettava.",
+   "vaihtoehdot": [
+    {
+     "kaava": "x + 1 = 9",
+     "oikein": true
+    },
+    {
+     "kaava": "x + 1 = 3",
+     "miksi": "Juurta ei saa poistaa ilman neliöintiä."
+    },
+    {
+     "kaava": "x = 9",
+     "miksi": "Neliöinti koskee koko juuren sisusta $x+1$, ei pelkkää $x$:ää."
+    },
+    {
+     "kaava": "\\sqrt{x} = 2",
+     "miksi": "Juuren sisältä ei voi vähentää termiä erikseen."
+    }
+   ]
+  },
+  {
+   "id": "may1-valivaihe-potenssiyhtalo",
+   "tyyppi": "valivaihe",
+   "alaluku": "1.9 Potenssifunktio ja potenssiyhtälö",
+   "kysymys": "Mitkä ovat ratkaisut?",
+   "kaava": "x^2 = 16",
+   "saanto": "potenssiyhtalo-parillinen",
+   "perustelu": "Parillisen asteen potenssiyhtälöllä on kaksi ratkaisua, koska $(-4)^2 = 16$ myös.",
+   "vaihtoehdot": [
+    {
+     "kaava": "x = 4 \\text{ tai } x = -4",
+     "oikein": true
+    },
+    {
+     "kaava": "x = 4",
+     "miksi": "Negatiivinen juuri unohtui: parillinen potenssi hävittää merkin."
+    },
+    {
+     "kaava": "x = 8",
+     "miksi": "Tämä olisi jakolasku kahdella, ei neliöjuuri."
+    },
+    {
+     "kaava": "x = \\pm 256",
+     "miksi": "Lauseke korotettiin toiseen sen sijaan että siitä otettiin juuri."
+    }
+   ]
+  },
+  {
+   "id": "may1-valivaihe-rationaali",
+   "tyyppi": "valivaihe",
+   "alaluku": "2.6 Rationaalifunktiot ja -yhtälöt",
+   "kysymys": "Mikä on seuraava välivaihe?",
+   "kaava": "\\frac{2}{x} + \\frac{1}{3} = 1",
+   "perustelu": "Lavennetaan samannimisiksi tai kerrotaan koko yhtälö nimittäjien tulolla $3x$.",
+   "vaihtoehdot": [
+    {
+     "kaava": "6 + x = 3x",
+     "oikein": true
+    },
+    {
+     "kaava": "2 + 1 = x + 3",
+     "miksi": "Murtolukuja ei voi laskea yhteen laskemalla osoittajat ja nimittäjät erikseen."
+    },
+    {
+     "kaava": "\\frac{3}{x} = 1",
+     "miksi": "Eri nimittäjillä olevia murtolukuja ei voi yhdistää näin."
+    },
+    {
+     "kaava": "2x + \\frac{x}{3} = x",
+     "miksi": "Kertominen tehtiin vain osalle termeistä."
+    }
+   ]
+  },
+  {
+   "id": "maa2-kuvaaja-paraabeli",
+   "tyyppi": "kuvaaja",
+   "alaluku": "2.4 Toisen asteen yhtälö",
+   "kysymys": "Mikä kuvaaja vastaa yhtälöä?",
+   "kaava": "y = x^2 - 2",
+   "perustelu": "Paraabeli aukeaa ylöspäin ja huippu on kohdassa $(0, -2)$.",
+   "ikkuna": {
+    "x0": -4,
+    "x1": 4,
+    "y0": -4,
+    "y1": 6
+   },
+   "vaihtoehdot": [
+    {
+     "lauseke": "x^2-2",
+     "oikein": true
+    },
+    {
+     "lauseke": "x^2+2",
+     "miksi": "Vakiotermi siirtää huippua pystysuunnassa: $+2$ nostaa, $-2$ laskee."
+    },
+    {
+     "lauseke": "2-x^2",
+     "miksi": "Miinusmerkki $x^2$:n edessä kääntäisi paraabelin aukeamaan alaspäin."
+    },
+    {
+     "lauseke": "(x-2)^2",
+     "miksi": "Tämä siirtäisi huippua vaakasuunnassa, ei pystysuunnassa."
+    }
+   ]
+  },
+  {
+   "id": "maa2-kuvaaja-hyperbeli",
+   "tyyppi": "kuvaaja",
+   "alaluku": "2.6 Rationaalifunktiot ja -yhtälöt",
+   "kysymys": "Mikä kuvaaja vastaa yhtälöä?",
+   "kaava": "y = \\frac{1}{x}",
+   "perustelu": "Hyperbeli, joka ei ole määritelty kohdassa $x = 0$.",
+   "ikkuna": {
+    "x0": -5,
+    "x1": 5,
+    "y0": -5,
+    "y1": 5
+   },
+   "vaihtoehdot": [
+    {
+     "lauseke": "1/x",
+     "oikein": true
+    },
+    {
+     "lauseke": "-1/x",
+     "miksi": "Miinusmerkki peilaa käyrän toisiin neljänneksiin."
+    },
+    {
+     "lauseke": "1/(x^2)",
+     "miksi": "Neliö nimittäjässä tekee arvoista aina positiivisia."
+    },
+    {
+     "lauseke": "x",
+     "miksi": "Suora on määritelty kaikkialla, hyperbelillä on katkos nollassa."
+    }
+   ]
+  },
+  {
+   "id": "may1-kuvaaja-suora",
+   "tyyppi": "kuvaaja",
+   "alaluku": "1.7 Funktio ja kuvaaja",
+   "kysymys": "Mikä kuvaaja vastaa yhtälöä?",
+   "kaava": "y = 2x - 1",
+   "saanto": "suora",
+   "perustelu": "Kulmakerroin 2 on positiivinen ja suora leikkaa $y$-akselin kohdassa $-1$.",
+   "ikkuna": {
+    "x0": -4,
+    "x1": 4,
+    "y0": -5,
+    "y1": 5
+   },
+   "vaihtoehdot": [
+    {
+     "lauseke": "2x-1",
+     "oikein": true
+    },
+    {
+     "lauseke": "-2x-1",
+     "miksi": "Kulmakertoimen merkki määrää, nouseeko vai laskeeko suora."
+    },
+    {
+     "lauseke": "2x+1",
+     "miksi": "Vakiotermi kertoo $y$-akselin leikkauskohdan."
+    },
+    {
+     "lauseke": "0.5x-1",
+     "miksi": "Kulmakerroin on loivempi kuin yhtälössä."
+    }
+   ]
+  },
+  {
+   "id": "may1-kuvaaja-juuri",
+   "tyyppi": "kuvaaja",
+   "alaluku": "1.4 Neliö- ja kuutiojuuri",
+   "kysymys": "Mikä kuvaaja vastaa yhtälöä?",
+   "kaava": "y = \\sqrt{x}",
+   "saanto": "neliojuuri",
+   "perustelu": "Juurifunktio on määritelty vain, kun $x \\geq 0$, joten kuvaaja alkaa origosta.",
+   "ikkuna": {
+    "x0": -4,
+    "x1": 6,
+    "y0": -3,
+    "y1": 4
+   },
+   "vaihtoehdot": [
+    {
+     "lauseke": "sqrt(x)",
+     "oikein": true
+    },
+    {
+     "lauseke": "x^2",
+     "miksi": "Paraabeli on juurifunktion käänteisfunktio, ei sama käyrä."
+    },
+    {
+     "lauseke": "abs(x)",
+     "miksi": "Itseisarvo on määritelty myös negatiivisilla arvoilla."
+    },
+    {
+     "lauseke": "x/2",
+     "miksi": "Suora kasvaa tasaisesti, juurifunktion kasvu hidastuu."
+    }
+   ]
+  }
+ ]
 }
