@@ -36,7 +36,13 @@ const OPERAATTORIT = {
   land: "∧", wedge: "∧", lor: "∨", vee: "∨", neg: "¬", lnot: "¬",
   therefore: "∴", because: "∵", mid: "∣", colon: ":", prime: "′",
   leqslant: "⩽", geqslant: "⩾", ll: "≪", gg: "≫",
+  nmid: "∤", nleq: "≰", ngeq: "≱", nsubset: "⊄", ncong: "≇",
 };
+
+/* \not kääntää seuraavan merkin. Valmis kieltomerkki on luettavampi kuin
+   päälle ladottu vinoviiva, joten ne ovat tässä taulukossa. */
+const KIELLOT = { "=": "≠", "<": "≮", ">": "≯", "∈": "∉", "≡": "≢",
+                  "∣": "∤", "≤": "≰", "≥": "≱", "⊂": "⊄", "≈": "≉" };
 
 /* Funktionimet ladotaan pystyyn: sin x ei ole s·i·n·x. */
 const FUNKTIOT = ["arcsin", "arccos", "arctan", "sinh", "cosh", "tanh",
@@ -216,8 +222,18 @@ function komentoAtomi(lukija, nimi) {
     }
     return `<msqrt>${jasennaRyhma(lukija)}</msqrt>`;
   }
-  if (nimi === "text" || nimi === "textrm" || nimi === "mathrm" || nimi === "operatorname") {
-    return `<mtext>${suojaa(otaRaakaRyhma(lukija))}</mtext>`;
+  if (nimi === "operatorname" || nimi === "mathrm") {
+    /* Yksikirjaiminen <mi> latoutuisi kursiiviksi, mutta esimerkiksi
+       derivointimerkintä D on taulukkokirjassa pystyssä. */
+    return `<mi mathvariant="normal">${suojaa(otaRaakaRyhma(lukija))}</mi>`;
+  }
+  if (nimi === "text" || nimi === "textrm") {
+    /* Selain tiivistää <mtext>:n reunavälilyönnit pois, jolloin \text{ ja }
+       liimautuisi kiinni viereiseen kaavaan. Sitova välilyönti säilyy. */
+    const teksti = otaRaakaRyhma(lukija)
+      .replace(/^ +/, (v) => "\u00A0".repeat(v.length))
+      .replace(/ +$/, (v) => "\u00A0".repeat(v.length));
+    return `<mtext>${suojaa(teksti)}</mtext>`;
   }
   if (nimi === "mathbb") {
     const kirjain = otaRaakaRyhma(lukija).trim();
@@ -248,6 +264,18 @@ function komentoAtomi(lukija, nimi) {
   if (nimi === "hat") return `<mover accent="true">${jasennaRyhma(lukija)}<mo>^</mo></mover>`;
   if (nimi === "abs") return `<mrow><mo>|</mo>${jasennaRyhma(lukija)}<mo>|</mo></mrow>`;
 
+  if (nimi === "not") {
+    const seuraava = jasennaAtomi(lukija);
+    const merkki = (seuraava.match(/^<mo[^>]*>(.*)<\/mo>$/) || [])[1];
+    if (merkki && KIELLOT[merkki]) return `<mo>${KIELLOT[merkki]}</mo>`;
+    return seuraava.replace(/(<\/m[oi]>)$/, "\u0338$1");
+  }
+  if (nimi === "pmod") {
+    /* Moduli erotetaan lausekkeesta välillä, kuten taulukkokirjassa. */
+    return `<mspace width="0.8em"/><mo stretchy="false">(</mo><mi>mod</mi>`
+         + `<mspace width="0.25em"/>${jasennaRyhma(lukija)}<mo stretchy="false">)</mo>`;
+  }
+  if (nimi === "bmod") return `<mi>mod</mi>`;
   if (nimi === "left" || nimi === "right") return suluton(lukija, nimi);
   if (nimi === "begin") return ymparisto(lukija, otaRaakaRyhma(lukija));
   if (nimi === "end") { otaRaakaRyhma(lukija); return ""; }
@@ -319,10 +347,13 @@ function ymparisto(lukija, nimi) {
   }
   const taulu = rivit.filter((r) => r.length)
     .map((solut) => `<mtr>${solut.map((s) => `<mtd>${s}</mtd>`).join("")}</mtr>`).join("");
-  if (nimi === "cases") {
-    return `<mrow><mo>{</mo><mtable columnalign="left">${taulu}</mtable></mrow>`;
-  }
-  return `<mtable columnalign="center">${taulu}</mtable>`;
+  const SULKEET = { cases: ["{", ""], vmatrix: ["|", "|"], pmatrix: ["(", ")"],
+                    bmatrix: ["[", "]"], Vmatrix: ["‖", "‖"] };
+  const taulukko = `<mtable columnalign="${nimi === "cases" ? "left" : "center"}">${taulu}</mtable>`;
+  const sulut = SULKEET[nimi];
+  if (!sulut) return taulukko;
+  return `<mrow><mo>${sulut[0]}</mo>${taulukko}`
+       + (sulut[1] ? `<mo>${sulut[1]}</mo>` : "") + `</mrow>`;
 }
 
 /* Apuri: pieni kaava ilman <math>-kuorta (juuren aste). */

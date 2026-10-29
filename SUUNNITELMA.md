@@ -159,11 +159,25 @@ Testit: `sh tyokalut/testaa.sh`.
 Pitkän matematiikan moduulit: MAY1 (yhteinen), MAA2–MAA9 pakollisia,
 MAA10–MAA12 valinnaisia. Aineisto rakennetaan kurssi kerrallaan.
 
-| | Tila |
-|---|---|
-| MAY1 Luvut ja yhtälöt | ✅ 9 alalukua |
-| MAA2 Funktiot ja yhtälöt 1 | ✅ 7 alalukua |
-| MAA3–MAA12 | kesken |
+Kaikki kurssit on kirjoitettu. Aineisto on tiedostoissa
+`tyokalut/kurssit/<kurssi>.py`, yksi tiedosto kurssia kohti.
+
+| Kurssi | Alalukuja | Sääntöjä |
+|---|---|---|
+| MAY1 Luvut ja yhtälöt | 9 | 25 |
+| MAA2 Funktiot ja yhtälöt 1 | 7 | 25 |
+| MAA3 Geometria | 7 | 32 |
+| MAA4 Analyyttinen geometria ja vektorit | 8 | 32 |
+| MAA5 Funktiot ja yhtälöt 2 | 8 | 30 |
+| MAA6 Derivaatta | 6 | 29 |
+| MAA7 Integraalilaskenta | 6 | 28 |
+| MAA8 Tilastot ja todennäköisyys | 8 | 30 |
+| MAA9 Talousmatematiikka | 5 | 19 |
+| MAA10 3D-geometria | 6 | 21 |
+| MAA11 Algoritmit ja lukuteoria | 10 | 26 |
+| MAA12 Analyysi ja jatkuva jakauma | 8 | 30 |
+
+Yhteensä 88 alalukua, 327 sääntöä ja 98 tehtävää.
 
 `tyokalut/rakenna_matikka.py` rakentaa `matikka.json`:in. Se on luettavampi
 kuin käsin kirjoitettu JSON ja tarkistaa samalla, että jokaisella tehtävällä

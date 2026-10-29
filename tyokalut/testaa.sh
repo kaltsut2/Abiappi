@@ -11,3 +11,4 @@ python3 -c "import json;[json.load(open(f)) for f in ('sanasto.json','matikka.js
 echo "— yksikkötestit —"
 node tyokalut/testaa_kaavat.js
 node tyokalut/testaa_piirturi.js
+node tyokalut/testaa_aineisto.js
