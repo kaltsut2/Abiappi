@@ -3,6 +3,26 @@
 Sanaston opiskelusovellus keskipitkän ruotsin ylioppilaskoetta varten.
 Rakennetaan `SPEC.md`:n mukaan. Ei palvelinta, ei tunnuksia, ei build-vaihetta.
 
+## Rakenne
+
+Sovellus on jaettu moottoriin ja ainemoduuleihin, jotta matematiikka ja
+myöhemmin englanti voidaan lisätä ruotsin rinnalle. Jako on kuvattu
+`SUUNNITELMA.md`:ssä.
+
+| Tiedosto | Sisältö |
+|---|---|
+| `index.html` | HTML-runko, CSS ja kaksi `<script>`-tagia |
+| `moottori.js` | aineesta riippumaton: tallennus, välitoisto, kuori, harjoitusistunnon runko, liike |
+| `ruotsi.js` | ruotsin moduuli: sanat, kuusi harjoitustyyppiä, ääntäminen |
+
+Tiedostot ovat tavallisia skriptejä eivätkä moduuleja, joten ne jakavat saman
+globaalin näkyvyysalueen. Siksi koodi voitiin siirtää tiedostosta toiseen
+sellaisenaan – **moottori on silti ladattava ensin**.
+
+Moottori ei tunne sanoja. Kaikki mitä se tarvitsee aineesta tulee
+`rekisteroiAine`-sopimuksen kautta: välilehdet piirtäjineen, aineiston
+osoite, `localStorage`-avain, paluunuolen kohde ja yläpalkin otsikko.
+
 ## Tiedostot
 
 | Tiedosto | Mitä |

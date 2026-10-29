@@ -1,0 +1,1088 @@
+"use strict";
+
+/* ==========================================================================
+   Moottori – se osa sovelluksesta, joka ei tiedä mitä ainetta opiskellaan.
+
+   Omistaa tallennuksen, välitoiston, kuoren, harjoitusistunnon rungon ja
+   liikkeen. Aine (ruotsi.js, matikka.js) tuo oman aineistonsa, välilehtensä
+   ja vastauksen tarkistuksensa. Tiedostot ovat tavallisia skriptejä ja
+   jakavat saman globaalin näkyvyysalueen, joten moottori on ladattava ensin.
+   ========================================================================== */
+
+const AINEET = [];
+let aine = null;
+
+/* Aine rekisteröi itsensä latautuessaan. Sopimus on kuvattu SUUNNITELMA.md:ssä. */
+function rekisteroiAine(moduuli) { AINEET.push(moduuli); }
+
+/* Harjoitusnäkymä näyttää vastauksen alla aineen oman lisätiedon – ruotsissa
+   taivutusmuodot, matematiikassa säännön nimen. */
+function aineenLisatieto(tehtava) {
+  return aine.lisatieto ? aine.lisatieto(tehtava) : null;
+}
+
+/* ==========================================================================
+   1. Pikkuapurit
+   ========================================================================== */
+const $ = (valitsin, juuri = document) => juuri.querySelector(valitsin);
+
+function el(tagi, luokka, teksti) {
+  const solmu = document.createElement(tagi);
+  if (luokka) solmu.className = luokka;
+  if (teksti != null) solmu.textContent = teksti;
+  return solmu;
+}
+function lisaa(vanhempi, ...lapset) {
+  for (const lapsi of lapset) if (lapsi) vanhempi.appendChild(lapsi);
+  return vanhempi;
+}
+function nappi(teksti, luokka, kasittelija) {
+  const b = el("button", "nappi " + (luokka || ""), teksti);
+  b.type = "button";
+  if (kasittelija) b.addEventListener("click", kasittelija);
+  return b;
+}
+function ikoni(polku, koko = 22) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "1.7");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  svg.setAttribute("width", koko);
+  svg.setAttribute("height", koko);
+  svg.innerHTML = polku;
+  return svg;
+}
+function sekoita(lista) {
+  const kopio = lista.slice();
+  for (let i = kopio.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [kopio[i], kopio[j]] = [kopio[j], kopio[i]];
+  }
+  return kopio;
+}
+function ilmoita(teksti) { $("#ilmoitus").textContent = teksti; }
+
+const kevytLiike = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+/* ==========================================================================
+   2. Jousi – liike alkaa aina nykyisestä arvosta ja on keskeytettävissä
+   --------------------------------------------------------------------------
+   Vaimennussuhde 1.0 = ei ylitystä (oletus kaikelle). Alle 1.0 vain silloin,
+   kun eleessä itsessään oli liike-energiaa. "Vaste" on sekunteina se, kuinka
+   nopeasti arvo saavuttaa kohteen – ei kesto, jousella ei ole kestoa.
+   ========================================================================== */
+class Jousi {
+  constructor(arvo, { vaimennus = 1, vaste = 0.4, onPaivitys, onValmis } = {}) {
+    this.arvo = arvo;
+    this.kohde = arvo;
+    this.nopeus = 0;
+    this.vaimennus = vaimennus;
+    this.vaste = vaste;
+    this.onPaivitys = onPaivitys;
+    this.onValmis = onValmis;
+    this.kahva = null;
+    this.viimeksi = 0;
+  }
+  /* Uusi kohde ei nollaa nopeutta: liike jatkuu saumatta myös suunnanvaihdossa. */
+  kohti(kohde, nopeus) {
+    this.kohde = kohde;
+    if (nopeus !== undefined) this.nopeus = nopeus;
+    if (kevytLiike.matches) {
+      this.arvo = kohde; this.nopeus = 0;
+      this.onPaivitys?.(this.arvo);
+      this.onValmis?.();
+      return;
+    }
+    if (!this.kahva) {
+      this.viimeksi = performance.now();
+      this.kahva = requestAnimationFrame(this.askel);
+    }
+  }
+  aseta(arvo) {
+    this.pysayta();
+    this.arvo = this.kohde = arvo;
+    this.nopeus = 0;
+    this.onPaivitys?.(arvo);
+  }
+  pysayta() {
+    if (this.kahva) cancelAnimationFrame(this.kahva);
+    this.kahva = null;
+  }
+  askel = (nyt) => {
+    const dt = Math.min((nyt - this.viimeksi) / 1000, 1 / 30);
+    this.viimeksi = nyt;
+    const w = (2 * Math.PI) / this.vaste;
+    const k = w * w;
+    const c = 2 * this.vaimennus * w;
+    // Puolittainen aika-askel pitää integroinnin vakaana myös hitaalla ruudulla.
+    const askeleita = Math.max(1, Math.ceil(dt / (1 / 240)));
+    const h = dt / askeleita;
+    for (let i = 0; i < askeleita; i++) {
+      const kiihtyvyys = -k * (this.arvo - this.kohde) - c * this.nopeus;
+      this.nopeus += kiihtyvyys * h;
+      this.arvo += this.nopeus * h;
+    }
+    this.onPaivitys?.(this.arvo);
+    if (Math.abs(this.arvo - this.kohde) < 0.0015 && Math.abs(this.nopeus) < 0.02) {
+      this.arvo = this.kohde;
+      this.nopeus = 0;
+      this.kahva = null;
+      this.onPaivitys?.(this.arvo);
+      this.onValmis?.();
+      return;
+    }
+    this.kahva = requestAnimationFrame(this.askel);
+  };
+}
+
+/* ==========================================================================
+   4. Vastausten hyväksyminen
+   ========================================================================== */
+function normalisoi(teksti) {
+  return teksti
+    .toLowerCase()
+    .normalize("NFC")
+    .replace(/\([^)]*\)/g, " ")
+    .replace(/[.,!?;:…"'’„”]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+function riisuTarkkeet(teksti) {
+  return teksti.replace(/[åä]/g, "a").replace(/ö/g, "o")
+               .replace(/é/g, "e").replace(/ü/g, "u").replace(/ø/g, "o");
+}
+const PAIVA = 86400000;
+
+const oletusEdistyminen = () => ({
+  versio: 1,
+  kortit: {},
+  virheloki: [],
+  asetukset: { aani: true, aaninimi: null, suodatin: null, naytaLuokka: true,
+               treeniSuunta: "molemmat", treeniMaara: "20" },
+  istunto: { paiva: null, maara: 0 },
+  omatSanat: [],
+  viimeisinLisays: null,   // { aika, idt: [] } – peruutusta varten
+});
+
+let edistyminen = oletusEdistyminen();
+let tallennusOdottaa = null;
+
+function lataaEdistyminen() {
+  try {
+    const raaka = localStorage.getItem(aine.tallennusavain);
+    if (!raaka) return;
+    const data = JSON.parse(raaka);
+    if (data && data.versio === 1) {
+      edistyminen = Object.assign(oletusEdistyminen(), data);
+      edistyminen.asetukset = Object.assign(oletusEdistyminen().asetukset, data.asetukset || {});
+    }
+  } catch (virhe) {
+    console.warn("Edistymistä ei voitu lukea:", virhe);
+  }
+}
+function tallenna() {
+  clearTimeout(tallennusOdottaa);
+  tallennusOdottaa = setTimeout(() => {
+    try {
+      localStorage.setItem(aine.tallennusavain, JSON.stringify(edistyminen));
+    } catch (virhe) {
+      console.warn("Edistymistä ei voitu tallentaa:", virhe);
+    }
+  }, 250);
+}
+
+const uusiTila = (kortinId) => ({
+  cardId: kortinId, stage: 0, graduated: false,
+  interval: 0, easeFactor: 2.5, repetitions: 0,
+  nextReview: null, lapses: 0, virheita: 0, nahty: 0,
+});
+
+function tila(kortti) { return edistyminen.kortit[kortti.id] || null; }
+function tilaTaiUusi(kortti) {
+  let t = edistyminen.kortit[kortti.id];
+  if (!t) { t = uusiTila(kortti.id); edistyminen.kortit[kortti.id] = t; }
+  return t;
+}
+const onAloittamaton = (kortti) => !edistyminen.kortit[kortti.id];
+const onValmistunut = (kortti) => Boolean(tila(kortti)?.graduated);
+
+function tanaan() {
+  const d = new Date();
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+}
+function erääntyy(kortti) {
+  const t = tila(kortti);
+  return Boolean(t?.graduated) && (t.nextReview == null || t.nextReview <= tanaan());
+}
+
+/* SM-2. Laatu: 5 = oikein, 2 = tarkkeet väärin, 0 = väärin. */
+function paivitaValitoisto(t, laatu) {
+  if (laatu >= 3) {
+    t.repetitions += 1;
+    if (t.repetitions === 1) t.interval = 1;
+    else if (t.repetitions === 2) t.interval = 6;
+    else t.interval = Math.round(t.interval * t.easeFactor);
+  } else {
+    t.repetitions = 0;
+    t.interval = 1;
+    t.lapses += 1;
+  }
+  const muutos = 0.1 - (5 - laatu) * (0.08 + (5 - laatu) * 0.02);
+  t.easeFactor = Math.max(1.3, Math.round((t.easeFactor + muutos) * 1000) / 1000);
+  t.nextReview = tanaan() + t.interval * PAIVA;
+}
+
+function kirjaaVirhe(kortti, kirjoitettu, oikea) {
+  edistyminen.virheloki.unshift({
+    aika: Date.now(), kortti: kortti.id,
+    sana: kortti.sana.ruotsi, suunta: kortti.suunta,
+    kirjoitettu: kirjoitettu.trim().slice(0, 80), oikea,
+  });
+  edistyminen.virheloki = edistyminen.virheloki.slice(0, 200);
+}
+
+const LEECH_RAJA = 5;
+const onLeech = (kortti) => (tila(kortti)?.virheita || 0) >= LEECH_RAJA;
+
+/* ==========================================================================
+   6. Näkymän rungot – yhteiset palikat kaikille tehtävätyypeille
+   ========================================================================== */
+const naytto = $("#naytto");
+
+function kysymysLohko(kehote, teksti, vihje, puhuttava, sana) {
+  const lohko = el("div", "kysymys");
+  const kehoterivi = el("p", "kehote t-nano haalein", kehote.toUpperCase());
+  const merkki = sana && aine.sanaMerkki ? aine.sanaMerkki(sana) : null;
+  if (merkki) lisaa(kehoterivi, merkki);
+  lisaa(lohko, kehoterivi);
+  lisaa(lohko, el("p", "sana t-nayttava", teksti));
+  if (vihje) lisaa(lohko, el("p", "vihje t-pieni haalea", vihje));
+  const aani = puhuttava && aine.aaninappi ? aine.aaninappi(puhuttava) : null;
+  if (aani) { aani.style.margin = "0.5rem auto 0"; lisaa(lohko, aani); }
+  return lohko;
+}
+
+function tekstikentta(paikanpitaja) {
+  const kentta = el("input", "kentta");
+  kentta.type = "text";
+  if (paikanpitaja) kentta.placeholder = paikanpitaja;
+  kentta.autocomplete = "off";
+  kentta.autocapitalize = "off";
+  kentta.autocorrect = "off";
+  kentta.spellcheck = false;
+  kentta.enterKeyHint = "done";
+  return kentta;
+}
+
+/* Yksi lomake kaikkeen kirjoittamiseen.
+
+   Vastauskenttä ja palaute jakavat saman ruudun, ja toimintonappi pysyy koko
+   ajan samassa kohdassa: se vain vaihtaa nimensä. Näin sormi ei osu tyhjään
+   siinä hetkessä, kun palaute ilmestyy. Nappi on lukossa 320 ms vastauksen
+   paljastuttua, jottei pohjaan jäänyt Enter ohita palautetta. */
+function vastauslomake({ paikanpitaja, kentat, onTarkista, onJatka }) {
+  const muoto = el("form");
+  const alue = el("div", "vastausalue");
+  const syotelohko = el("div", "syotteet");
+  const syotteet = [];
+
+  if (kentat) {
+    for (const maaritys of kentat) {
+      const rivi = el("label", "kenttarivi");
+      lisaa(rivi, el("span", "t-nano haalein", maaritys.otsikko.toUpperCase()));
+      const kentta = tekstikentta();
+      lisaa(rivi, kentta);
+      lisaa(syotelohko, rivi);
+      syotteet.push(kentta);
+    }
+  } else {
+    const kentta = tekstikentta(paikanpitaja);
+    lisaa(syotelohko, kentta);
+    syotteet.push(kentta);
+  }
+  lisaa(alue, syotelohko);
+
+  const toiminto = nappi("Tarkista", "ensisijainen leve");
+  toiminto.type = "submit";
+  lisaa(muoto, alue, toiminto);
+
+  let vaihe = "kysyy";
+  muoto.addEventListener("submit", (tapahtuma) => {
+    tapahtuma.preventDefault();
+    if (vaihe === "kysyy") {
+      const tulos = onTarkista(syotteet.map((k) => k.value));
+      let palaute = palautelohko(tulos.tulos, tulos.oikea, tulos.lisatieto,
+                                 tulos.kirjoitettu, tulos.taivutus);
+      palaute.classList.add("saapuu");
+      /* Tarkistus ei tunne kaikkia kelvollisia käännöksiä – "jotakin" ja
+         "jotain" ovat kumpikin oikein. Käyttäjä saa kumota tuomion, jolloin
+         kortin tila palautetaan ja arvostellaan uudestaan oikeana. */
+      if (tulos.tulos !== "oikein" && tulos.onHyvaksy) {
+        const hyvaksy = nappi("Hyväksy oikeaksi", "hiljainen leve", () => {
+          tulos.onHyvaksy();
+          const uusi = palautelohko("oikein", tulos.oikea, "Merkitty oikeaksi.",
+                                    null, tulos.taivutus);
+          uusi.classList.add("saapuu");
+          palaute.replaceWith(uusi);
+          palaute = uusi;
+          if (!toiminto.disabled) toiminto.focus();
+        });
+        hyvaksy.style.marginTop = "0.6rem";
+        lisaa(palaute, hyvaksy);
+      }
+      lisaa(alue, palaute);
+      syotelohko.classList.add("poistuu");
+      for (const kentta of syotteet) kentta.disabled = true;
+      toiminto.textContent = "Jatka";
+      toiminto.disabled = true;
+      vaihe = "lukossa";
+      setTimeout(() => {
+        vaihe = "jatkaa";
+        toiminto.disabled = false;
+        toiminto.focus();
+      }, kevytLiike.matches ? 0 : 320);
+    } else if (vaihe === "jatkaa") {
+      onJatka();
+    }
+  });
+
+  muoto._kentat = syotteet;
+  return muoto;
+}
+
+/* Edistyspalkki lähtee aina siitä, mihin se viimeksi jäi. */
+const edistysArvot = new Map();
+function edistyspalkki(avain, osuus) {
+  const palkki = el("div", "edistyspalkki");
+  const tayte = el("i");
+  const edellinen = edistysArvot.get(avain) ?? 0;
+  edistysArvot.set(avain, osuus);
+  tayte.style.transform = `scaleX(${edellinen})`;
+  lisaa(palkki, tayte);
+  if (kevytLiike.matches || Math.abs(osuus - edellinen) < 0.001) {
+    tayte.style.transform = `scaleX(${osuus})`;
+  } else {
+    const jousi = new Jousi(edellinen, {
+      vaimennus: 1, vaste: 0.45,
+      onPaivitys: (arvo) => { tayte.style.transform = `scaleX(${arvo})`; },
+    });
+    requestAnimationFrame(() => jousi.kohti(osuus));
+  }
+  return palkki;
+}
+
+/* Pieni pomppu: ainoa paikka, jossa ylitys on ansaittu, koska jotain valmistui. */
+function pomppaa(solmu) {
+  if (kevytLiike.matches) return;
+  const jousi = new Jousi(1.6, {
+    vaimennus: 0.55, vaste: 0.32,
+    onPaivitys: (arvo) => { solmu.style.transform = `scale(${arvo})`; },
+    onValmis: () => { solmu.style.transform = ""; },
+  });
+  jousi.kohti(1);
+}
+
+function vaihtoehtolohko(vaihtoehdot, onValinta) {
+  // Parillinen määrä asettuu ruudukkoon, pariton pysyy listana.
+  const ruudukko = vaihtoehdot.length === 2 || vaihtoehdot.length === 4;
+  const lohko = el("div", "vaihtoehdot" + (ruudukko ? " ruudukko" : ""));
+  for (const teksti of vaihtoehdot) {
+    const b = el("button", "vaihtoehto", teksti);
+    b.type = "button";
+    b.addEventListener("click", () => onValinta(teksti, lohko));
+    lisaa(lohko, b);
+  }
+  return lohko;
+}
+
+function palautelohko(tulos, oikea, lisatieto, kirjoitettu, taivutus) {
+  const lohko = el("div", "palaute " + tulos);
+  const otsakkeet = {
+    oikein: "Oikein",
+    melkein: "Melkein – tarkista ä/ö/å",
+    vaarin: "Väärin",
+  };
+  lisaa(lohko, el("div", "otsake", otsakkeet[tulos]));
+  if (tulos !== "oikein") {
+    if (kirjoitettu && kirjoitettu.trim()) {
+      const rivi = el("div", "t-pieni");
+      const yli = el("del", null, kirjoitettu.trim());
+      lisaa(rivi, yli);
+      lisaa(lohko, rivi);
+    }
+    lisaa(lohko, el("div", "oikea-vastaus", oikea));
+  }
+  if (taivutus) {
+    const rivi = el("div", "taivutus");
+    lisaa(rivi, el("span", "t-nano haalein", "TAIVUTUS "));
+    lisaa(rivi, el("span", null, taivutus));
+    lisaa(lohko, rivi);
+  }
+  if (lisatieto) lisaa(lohko, el("div", "lisa t-pieni", lisatieto));
+  return lohko;
+}
+
+function jatkaHetkenPaasta(osui, jatko) {
+  // Oikea vastaus ei tarvitse lukuaikaa; väärä tarvitsee.
+  setTimeout(jatko, osui ? 550 : 1400);
+}
+
+/* ==========================================================================
+   9. Kertaa – välitoisto, aina kirjoittamalla
+   ========================================================================== */
+const ISTUNNON_PITUUS = 20;
+
+/* Kynnykset näytetään vain jos aihepiirissä on enemmän sanoja kuin kynnys –
+   pienessä alaluvussa "10 / 20 / Kaikki (6)" olisi kolme tapaa sanoa sama. */
+function maaraVaihtoehdot(kokonaismaara) {
+  const kynnykset = [10, 20].filter((n) => n < kokonaismaara);
+  return [...kynnykset.map((n) => ({ arvo: String(n), nimi: String(n) })),
+          { arvo: "kaikki", nimi: `Kaikki (${kokonaismaara})` }];
+}
+function valittuMaaraTunnus(kokonaismaara) {
+  const vaihtoehdot = maaraVaihtoehdot(kokonaismaara);
+  const tallennettu = edistyminen.asetukset.treeniMaara || "20";
+  return vaihtoehdot.some((v) => v.arvo === tallennettu)
+    ? tallennettu : vaihtoehdot[vaihtoehdot.length - 1].arvo;
+}
+function valittuMaaraLuku(kokonaismaara) {
+  const arvo = valittuMaaraTunnus(kokonaismaara);
+  return arvo === "kaikki" ? kokonaismaara : Math.min(Number(arvo), kokonaismaara);
+}
+
+function segmenttivalinta(vaihtoehdot, valittuArvo, ariaLabel, onValinta) {
+  const valitsin = el("div", "suuntavalinta");
+  valitsin.setAttribute("role", "group");
+  valitsin.setAttribute("aria-label", ariaLabel);
+  for (const vaihtoehto of vaihtoehdot) {
+    const b = el("button", null, vaihtoehto.nimi ?? vaihtoehto.lyhyt);
+    b.type = "button";
+    if (vaihtoehto.pitka) b.setAttribute("aria-label", vaihtoehto.pitka);
+    b.setAttribute("aria-pressed", String(vaihtoehto.arvo === valittuArvo));
+    b.addEventListener("click", () => onValinta(vaihtoehto.arvo));
+    lisaa(valitsin, b);
+  }
+  return valitsin;
+}
+
+/* Harvinainen hetki – erän tai istunnon päätös. Ainoa paikka sovelluksessa,
+   jossa liikettä saa olla enemmän kuin välttämätön. */
+function tyhjaNakyma(otsikko, teksti, toiminto, kuva) {
+  const lohko = el("div", "tyhja");
+  const portaat = [];
+  if (kuva) {
+    const kuori = el("div", "kuva");
+    lisaa(kuori, kuva === "✓" ? valmisMerkki() : el("span", null, kuva));
+    portaat.push(kuori);
+  }
+  portaat.push(el("h2", "t-otsikko", otsikko));
+  portaat.push(el("p", "t-pieni", teksti));
+  if (toiminto) { toiminto.style.marginTop = "1rem"; portaat.push(toiminto); }
+  portaat.forEach((solmu, i) => {
+    solmu.classList.add("porras");
+    solmu.style.animationDelay = (i * 60) + "ms";
+    lisaa(lohko, solmu);
+  });
+  return lohko;
+}
+
+function valmisMerkki() {
+  const svg = ikoni('<circle cx="12" cy="12" r="9.5" opacity="0.28"/><path class="merkkiPiirto" d="m7.5 12.4 3.1 3.1 6-6.4"/>', 44);
+  svg.setAttribute("stroke-width", "1.9");
+  svg.style.color = "var(--oikein)";
+  return svg;
+}
+
+function osastonOtsikko(osasto, maara) {
+  const rivi = el("div", "osasto");
+  rivi.style.setProperty("--laatanvari", osasto.vari);
+  const merkki = el("span", "merkki-kuvake");
+  lisaa(merkki, ikoni(osasto.kuvake, 18));
+  lisaa(rivi, merkki, el("span", "nimi", osasto.nimi), el("span", "pilleri", String(maara)));
+  return rivi;
+}
+
+function laatta(vari, sisalto, numero) {
+  const solmu = el("div", "laatta" + (numero ? " numero" : ""));
+  solmu.style.setProperty("--laatanvari", vari || "var(--luokka-neutraali)");
+  if (numero) solmu.textContent = sisalto;
+  else lisaa(solmu, ikoni(sisalto, 21));
+  return solmu;
+}
+
+let harjoitusIstunto = null;
+
+function aloitaHarjoitus(maaritys, valmiitTehtavat) {
+  edistysArvot.delete("harjoitus");
+  const tehtavat = valmiitTehtavat
+    ? sekoita(valmiitTehtavat)
+    : sekoita(maaritys.tee()).slice(0, ISTUNNON_PITUUS);
+  harjoitusIstunto = { maaritys, tehtavat, indeksi: 0, oikein: 0, vaarin: 0, vaarat: [] };
+}
+
+function harjoitusNakyma(tehtava, indeksi, kokonais, otsikko, onJatka, onTulos) {
+  const lohko = el("div", "pino");
+
+  lisaa(lohko, edistyspalkki("harjoitus", indeksi / kokonais));
+
+  const yla = el("div", "rivi-vali t-nano haalein");
+  lisaa(yla, el("span", null, otsikko.toUpperCase()));
+  lisaa(yla, el("span", null, `${indeksi + 1} / ${kokonais}`));
+  lisaa(lohko, yla);
+
+  const kortti = el("div", "kortti");
+  lisaa(kortti, kysymysLohko(tehtava.kehote, tehtava.kysymys, tehtava.vihje,
+    null, tehtava.sana));
+
+  /* Kirjaa tuloksen. Vain jo aloitetun kortin tilastoja päivitetään: harjoitus
+     ei aloita sanaa eikä siis vie sitä pois Opi-välilehden uusista sanoista. */
+  const kirjaa = (osui, oikeaTeksti, kirjoitettu) => {
+    onTulos(osui);
+    for (const kortti of (aine.kortitTehtavalle ? aine.kortitTehtavalle(tehtava) : [])) {
+      const t = tila(kortti);
+      if (!t) continue;
+      t.nahty += 1;
+      if (!osui) t.virheita += 1;
+    }
+    if (!osui) {
+      kirjaaVirhe({ id: "harjoitus:" + tehtava.sana.id, sana: tehtava.sana, suunta: "harjoitus" },
+                  kirjoitettu || "", oikeaTeksti);
+      if (!harjoitusIstunto.vaarat.includes(tehtava)) harjoitusIstunto.vaarat.push(tehtava);
+    }
+    tallenna();
+  };
+
+  /* Kumoaa juuri kirjatun väärän vastauksen harjoituksessa. */
+  const hyvaksy = () => {
+    onTulos(true);
+    harjoitusIstunto.vaarin = Math.max(0, harjoitusIstunto.vaarin - 1);
+    harjoitusIstunto.vaarat = harjoitusIstunto.vaarat.filter((t) => t !== tehtava);
+    for (const kortti of (aine.kortitTehtavalle ? aine.kortitTehtavalle(tehtava) : [])) {
+      const t = tila(kortti);
+      if (t && t.virheita > 0) t.virheita -= 1;
+    }
+    const i = edistyminen.virheloki.findIndex((v) => v.kortti === "harjoitus:" + tehtava.sana.id);
+    if (i !== -1) edistyminen.virheloki.splice(i, 1);
+    tallenna();
+  };
+
+  if (tehtava.tyyppi === "napit") {
+    lisaa(kortti, vaihtoehtolohko(tehtava.napit, (valittu, palkkiSolmu) => {
+      const osui = tehtava.vastaukset.includes(valittu);
+      for (const b of palkkiSolmu.children) {
+        b.disabled = true;
+        if (tehtava.vastaukset.includes(b.textContent)) b.classList.add("oikein");
+        else if (b.textContent === valittu) b.classList.add("vaarin");
+      }
+      const oikeaTeksti = tehtava.vastaukset[0] + " " + tehtava.sana.ruotsi;
+      kirjaa(osui, oikeaTeksti, valittu);
+      lisaa(kortti, palautelohko(osui ? "oikein" : "vaarin", oikeaTeksti, null, null,
+                                 aineenLisatieto(tehtava)));
+      const jatka = nappi("Jatka", "ensisijainen leve", onJatka);
+      lisaa(kortti, jatka);
+      jatka.focus();
+    }));
+  } else if (tehtava.tyyppi === "kentat") {
+    const muoto = vastauslomake({
+      kentat: tehtava.kentat,
+      onTarkista: (arvot) => {
+        const kaikkiOikein = tehtava.kentat.every((maar, i) =>
+          maar.vastaukset.some((v) => normalisoi(v) === normalisoi(arvot[i] || "")));
+        const oikeaTeksti = tehtava.kentat.map((k) => k.vastaukset[0]).join(", ");
+        kirjaa(kaikkiOikein, oikeaTeksti, arvot.filter(Boolean).join(", "));
+        return {
+          tulos: kaikkiOikein ? "oikein" : "vaarin", oikea: oikeaTeksti,
+          kirjoitettu: arvot.filter(Boolean).join(", "), lisatieto: null,
+          taivutus: aineenLisatieto(tehtava),
+          onHyvaksy: kaikkiOikein ? null : hyvaksy,
+        };
+      },
+      onJatka,
+    });
+    lisaa(kortti, muoto);
+    queueMicrotask(() => muoto._kentat[0]?.focus());
+  } else {
+    const muoto = vastauslomake({
+      paikanpitaja: tehtava.paikanpitaja || "vastaus",
+      onTarkista: ([arvo]) => {
+        const osui = tehtava.vastaukset.some((v) => normalisoi(v) === normalisoi(arvo));
+        const tarkkeet = !osui && tehtava.vastaukset.some(
+          (v) => riisuTarkkeet(normalisoi(v)) === riisuTarkkeet(normalisoi(arvo)));
+        const oikeaTeksti = tehtava.vastaukset.join(" / ");
+        kirjaa(osui, oikeaTeksti, arvo);
+        return {
+          tulos: osui ? "oikein" : (tarkkeet ? "melkein" : "vaarin"),
+          oikea: oikeaTeksti, kirjoitettu: arvo,
+          lisatieto: tarkkeet ? "Kirjainmerkki ratkaisee: kokeessa tämä on virhe." : null,
+          taivutus: aineenLisatieto(tehtava),
+          onHyvaksy: osui ? null : hyvaksy,
+        };
+      },
+      onJatka,
+    });
+    lisaa(kortti, muoto);
+    queueMicrotask(() => muoto._kentat[0].focus());
+  }
+
+  lisaa(lohko, kortti);
+  const linkki = tehtava.sana && aine.teoriaLinkki ? aine.teoriaLinkki(tehtava.sana) : null;
+  if (linkki) lisaa(lohko, linkki);
+  return lohko;
+}
+
+/* ==========================================================================
+   12. Teoria – koko sanasto luettavana, haettavana ja harjoiteltavana
+   ========================================================================== */
+let teoriaHaku = "";
+const teoriaAuki = new Set();   // sisällysluettelossa avatut luvut
+let teoriaKohdistus = null;
+/* Luvun tunnusväri on sen aiheen väri, ei sisällön enemmistön – luvun 6 sanat
+   ovat sanaluokaltaan kaikkea, mutta luku on prepositioita. */
+// Järjestys ratkaisee: "adverbit" sisältää merkkijonon "verbi", joten
+// tarkemmat osumat on testattava ennen väljempiä.
+const LUKUVARIT = [
+  [/adjektiivi/i, "var(--luokka-adjektiivi)"],
+  [/substantiivi/i, "var(--luokka-substantiivi)"],
+  [/prepositio/i, "var(--luokka-prepositio)"],
+  [/ilmauk|sanont/i, "var(--luokka-ilmaus)"],
+  [/sidosteisuus|pikkusan/i, "var(--luokka-adverbi)"],
+  [/adverbi/i, "var(--luokka-adverbi)"],
+  [/verbi/i, "var(--luokka-verbi)"],
+];
+function lukuVari(otsikko) {
+  for (const [kuvio, vari] of LUKUVARIT) if (kuvio.test(otsikko)) return vari;
+  return null;
+}
+function varineliö(vari, luokka = "luvunvari") {
+  const merkki = el("i", luokka);
+  merkki.style.setProperty("--luokkavari", vari || "var(--luokka-neutraali)");
+  return merkki;
+}
+
+function korostaOsumat(teksti, haku) {
+  if (!haku) return document.createTextNode(teksti);
+  const pala = document.createDocumentFragment();
+  const matala = teksti.toLowerCase();
+  const kohde = haku.toLowerCase();
+  let alku = 0;
+  for (;;) {
+    const osuma = matala.indexOf(kohde, alku);
+    if (osuma === -1) break;
+    if (osuma > alku) pala.appendChild(document.createTextNode(teksti.slice(alku, osuma)));
+    pala.appendChild(el("mark", null, teksti.slice(osuma, osuma + kohde.length)));
+    alku = osuma + kohde.length;
+  }
+  pala.appendChild(document.createTextNode(teksti.slice(alku)));
+  return pala;
+}
+
+/* Ristiviittausten kartta: "5.4" → ankkurin id ja otsikko. Rakennetaan
+   sanastosta, jotta viittaus muuttuu linkiksi vain kun kohde on olemassa –
+   näin luvut voi numeroida uudestaan ilman että linkit osoittavat tyhjään. */
+let lukuAnkkurit = new Map();
+function paivitaLukuAnkkurit() {
+  lukuAnkkurit = new Map();
+  const rakenne = aine.rakenne ? aine.rakenne() : null;
+  if (!rakenne) return;
+  const merkitse = (otsikko) => {
+    const numero = otsikko.split(" ")[0];
+    if (/^\d+(\.\d+)?$/.test(numero)) {
+      lukuAnkkurit.set(numero, { id: lukuTunniste(otsikko), otsikko });
+    }
+  };
+  for (const luku of rakenne.luvut) {
+    merkitse(luku.otsikko);
+    for (const alaluku of luku.alaluvut) if (alaluku.otsikko) merkitse(alaluku.otsikko);
+  }
+}
+
+function vieriKohtaan(id) {
+  const vieri = () => {
+    const solmu = document.getElementById(id);
+    if (!solmu) return;
+    // Teoria on kymmeniätuhansia pikseleitä pitkä. Pehmeä vieritys on
+    // lyhyellä matkalla mukava mutta pitkällä pelkkää odottamista, joten
+    // kauas hypätään suoraan.
+    const matka = Math.abs(solmu.getBoundingClientRect().top);
+    const pehmea = !kevytLiike.matches && matka < innerHeight * 2;
+    solmu.scrollIntoView({ behavior: pehmea ? "smooth" : "auto", block: "start" });
+    korostaHetkeksi(solmu);
+  };
+  // Haun aikana kohde ei ole piirrettynä – tyhjennetään haku ensin.
+  if (teoriaHaku) {
+    teoriaHaku = "";
+    piirraYlapalkki();
+    piirraSisalto();
+    requestAnimationFrame(vieri);
+  } else {
+    vieri();
+  }
+}
+
+function lukuTunniste(otsikko) {
+  return "luku-" + otsikko.split(" ")[0].replace(/[.]/g, "-");
+}
+
+/* ==========================================================================
+   13. Levy – materiaali saapuu, ja sen voi vetää pois
+   ========================================================================== */
+function avaaLevy(otsikko, taytaSisalto) {
+  const juuri = $("#levyt");
+  const himmennys = el("div", "himmennys");
+  const levy = el("div", "levy");
+  levy.setAttribute("role", "dialog");
+  levy.setAttribute("aria-modal", "true");
+  levy.setAttribute("aria-label", otsikko);
+
+  const sisus = el("div", "levy-sisus pino");
+  lisaa(sisus, el("div", "kahva"));
+  const ylarivi = el("div", "rivi-vali");
+  lisaa(ylarivi, el("h2", "t-otsikko", otsikko));
+  const sulje = el("button", "kuvakenappi");
+  sulje.type = "button";
+  sulje.setAttribute("aria-label", "Sulje");
+  lisaa(sulje, ikoni('<path d="M18 6 6 18M6 6l12 12"/>', 20));
+  lisaa(ylarivi, sulje);
+  lisaa(sisus, ylarivi);
+  taytaSisalto(sisus, () => sulkeminen());
+  lisaa(levy, sisus);
+  lisaa(juuri, himmennys, levy);
+
+  const korkeus = () => levy.offsetHeight || 1;
+  const asetaSijainti = (osuus) => {
+    levy.style.transform = `translate3d(0, ${osuus * 100}%, 0)`;
+    himmennys.style.opacity = String(Math.max(0, 1 - osuus));
+  };
+
+  // Vaimennus 1.0: paneeli ei pomppaa auetessaan, koska mikään ele ei tuonut
+  // siihen liike-energiaa. Vetämällä suljettaessa nopeus välitetään jouselle.
+  const jousi = new Jousi(1, { vaimennus: 1, vaste: 0.36, onPaivitys: asetaSijainti });
+  requestAnimationFrame(() => jousi.kohti(0));
+
+  let suljettu = false;
+  function sulkeminen(nopeus = 0) {
+    if (suljettu) return;
+    suljettu = true;
+    document.removeEventListener("keydown", nappain);
+    jousi.onValmis = () => { himmennys.remove(); levy.remove(); };
+    jousi.kohti(1, nopeus);
+    if (kevytLiike.matches) { himmennys.remove(); levy.remove(); }
+  }
+  function nappain(tapahtuma) { if (tapahtuma.key === "Escape") sulkeminen(); }
+  document.addEventListener("keydown", nappain);
+  himmennys.addEventListener("click", () => sulkeminen());
+  sulje.addEventListener("click", () => sulkeminen());
+
+  /* Vetäminen: 1:1 sormen kanssa, kumilenkki ylärajalla, heitto projisoidaan. */
+  let veto = null;
+  levy.addEventListener("pointerdown", (tapahtuma) => {
+    if (tapahtuma.target.closest("button, input, select, textarea, a")) return;
+    if (levy.scrollTop > 0) return;
+    levy.setPointerCapture(tapahtuma.pointerId);
+    jousi.pysayta();
+    veto = { alkuY: tapahtuma.clientY, alkuOsuus: jousi.arvo, historia: [] };
+  });
+  levy.addEventListener("pointermove", (tapahtuma) => {
+    if (!veto) return;
+    const siirto = tapahtuma.clientY - veto.alkuY;
+    let osuus = veto.alkuOsuus + siirto / korkeus();
+    if (osuus < 0) osuus = -kumilenkki(-osuus * korkeus(), korkeus()) / korkeus();
+    jousi.arvo = osuus;
+    asetaSijainti(osuus);
+    veto.historia.push({ y: tapahtuma.clientY, t: performance.now() });
+    if (veto.historia.length > 5) veto.historia.shift();
+  });
+  const lopeta = (tapahtuma) => {
+    if (!veto) return;
+    const historia = veto.historia;
+    veto = null;
+    let nopeus = 0;
+    if (historia.length >= 2) {
+      const eka = historia[0];
+      const vika = historia[historia.length - 1];
+      const dt = (vika.t - eka.t) / 1000;
+      if (dt > 0) nopeus = (vika.y - eka.y) / dt;   // px/s
+    }
+    // Projisoidaan lepopiste vauhdista, ei nykyisestä sijainnista.
+    const projektio = jousi.arvo + projisoi(nopeus) / korkeus();
+    if (projektio > 0.4) sulkeminen(nopeus / korkeus());
+    else jousi.kohti(0, nopeus / korkeus());
+  };
+  levy.addEventListener("pointerup", lopeta);
+  levy.addEventListener("pointercancel", lopeta);
+
+  queueMicrotask(() => levy.querySelector("button, input, select")?.focus());
+  return sulkeminen;
+}
+
+function kumilenkki(ylitys, mitta, vakio = 0.55) {
+  return (ylitys * mitta * vakio) / (mitta + vakio * Math.abs(ylitys));
+}
+function projisoi(nopeus, hidastuvuus = 0.998) {
+  return (nopeus / 1000) * hidastuvuus / (1 - hidastuvuus);
+}
+
+function vieEdistyminen() {
+  const sisalto = JSON.stringify(edistyminen, null, 1);
+  const paiva = new Date().toISOString().slice(0, 10);
+  const nimi = `${aine.id}-edistyminen-${paiva}.json`;
+  try {
+    const linkki = el("a");
+    linkki.href = URL.createObjectURL(new Blob([sisalto], { type: "application/json" }));
+    linkki.download = nimi;
+    document.body.appendChild(linkki);
+    linkki.click();
+    setTimeout(() => { URL.revokeObjectURL(linkki.href); linkki.remove(); }, 1000);
+    ilmoita("Edistyminen viety tiedostoon " + nimi);
+    return true;
+  } catch (virhe) {
+    return false;
+  }
+}
+
+function tuoEdistyminen(teksti) {
+  const data = JSON.parse(teksti);
+  if (!data || data.versio !== 1 || typeof data.kortit !== "object") {
+    throw new Error("Tiedosto ei ole tämän sovelluksen edistymistiedosto.");
+  }
+  edistyminen = Object.assign(oletusEdistyminen(), data);
+  edistyminen.asetukset = Object.assign(oletusEdistyminen().asetukset, data.asetukset || {});
+  harjoitusIstunto = null;
+  if (aine.nollaaIstunnot) aine.nollaaIstunnot();
+  tallenna();
+}
+
+function kytkinrivi(otsikko, selite, arvo, onMuutos) {
+  const kuori = el("label", "kytkinrivi");
+  const teksti = el("div", "kasvaa");
+  lisaa(teksti, el("div", null, otsikko));
+  if (selite) lisaa(teksti, el("div", "t-pieni haalea", selite));
+  const kytkin = el("input");
+  kytkin.type = "checkbox";
+  kytkin.checked = Boolean(arvo);
+  kytkin.addEventListener("change", () => onMuutos(kytkin.checked));
+  lisaa(kuori, teksti, kytkin);
+  return kuori;
+}
+
+/* ==========================================================================
+   14b. Varmuuskopiot ja omat sanat
+   ========================================================================== */
+function tekstilaatikko(arvo, vainLuku, rivit = 5) {
+  const laatikko = el("textarea", "kentta laatikko");
+  laatikko.rows = rivit;
+  laatikko.spellcheck = false;
+  laatikko.autocapitalize = "off";
+  if (arvo != null) laatikko.value = arvo;
+  if (vainLuku) laatikko.readOnly = true;
+  return laatikko;
+}
+
+function osio(otsikko, selite) {
+  const lohko = el("div", "pino-tiivis osio");
+  lisaa(lohko, el("p", "t-nano haalein", otsikko.toUpperCase()));
+  if (selite) lisaa(lohko, el("p", "t-pieni haalea", selite));
+  return lohko;
+}
+
+async function kopioiLeikepoydalle(teksti, palaute) {
+  try {
+    await navigator.clipboard.writeText(teksti);
+    palaute("Kopioitu leikepöydälle.");
+  } catch (virhe) {
+    palaute("Selain ei antanut kopioida – valitse teksti ja kopioi käsin.");
+  }
+}
+
+function naytaTeksti(otsikko, teksti) {
+  avaaLevy(otsikko, (sisus) => {
+    const kentta = el("textarea", "kentta");
+    kentta.rows = 10;
+    kentta.value = teksti;
+    kentta.readOnly = true;
+    lisaa(sisus, el("p", "t-pieni haalea", "Kopioi tämä talteen."), kentta);
+    queueMicrotask(() => { kentta.focus(); kentta.select(); });
+  });
+}
+/* Näkyy asetusvalikon alimmalla rivillä, jotta tietää mikä versio on käytössä.
+   1.5 = sanasto ennen yo-listaa, 1.6 = ylioppilaskokeiden 2020–2026 sanasto,
+   1.7 = jako moottoriin ja ainemoduuleihin. */
+const VERSIO = "1.7";
+
+/* Sovellus avautuu aina Teoriaan: sanakirja on se, mitä kesken lukemisen
+   halutaan auki, eikä edellinen välilehti ole seuraavalla kerralla oikea. */
+let valilehti = "teoria";
+const sijainnit = {};
+
+function piirraAlapalkki() {
+  const juuri = $("#alapalkki");
+  juuri.textContent = "";
+  const palkki = el("div", "valilehdet");
+  lisaa(juuri, palkki);
+  for (const lehti of aine.valilehdet) {
+    const b = el("button", "valilehti");
+    b.type = "button";
+    const kuori = el("span");
+    kuori.style.position = "relative";
+    lisaa(kuori, ikoni(lehti.kuvake, 22));
+    const maara = lehti.merkki ? lehti.merkki() : 0;
+    if (maara) {
+      lisaa(kuori, el("span", "merkki", maara > 99 ? "99+" : String(maara)));
+    }
+    lisaa(b, kuori, el("span", "teksti", lehti.nimi));
+    if (lehti.id === valilehti) b.setAttribute("aria-current", "page");
+    b.addEventListener("click", () => vaihdaValilehti(lehti.id));
+    lisaa(palkki, b);
+  }
+}
+
+/* Mihin paluunuoli vie kustakin tilasta. null = ei paluuta. */
+function paluuToiminto() {
+  if (valilehti === "harjoitukset" && harjoitusIstunto) {
+    return () => { harjoitusIstunto = null; piirra(); };
+  }
+  return aine.paluuToiminto ? aine.paluuToiminto() : null;
+}
+
+function piirraYlapalkki() {
+  const paluupaikka = $("#palkin-paluu");
+  paluupaikka.textContent = "";
+  const paluu = paluuToiminto();
+  if (paluu) {
+    const b = el("button", "kuvakenappi paluunappi");
+    b.type = "button";
+    b.setAttribute("aria-label", "Takaisin");
+    lisaa(b, ikoni('<path d="m14.5 5.5-6.5 6.5 6.5 6.5"/>', 22));
+    b.addEventListener("click", paluu);
+    lisaa(paluupaikka, b);
+  }
+
+  const nimi = $("#palkin-nimi");
+  const lisa = $("#palkin-lisa");
+  lisa.textContent = "";
+  const asetusNappi = $("#asetukset-nappi");
+  asetusNappi.hidden = false;
+
+  const lehti = aine.valilehdet.find((v) => v.id === valilehti);
+  if (lehti && lehti.haku) {
+    nimi.hidden = true;
+    const haku = el("div", "hakupalkki");
+    const luuppi = ikoni('<circle cx="11" cy="11" r="6.5"/><path d="m20 20-3.6-3.6"/>', 17);
+    luuppi.classList.add("luuppi");
+    const kentta = el("input");
+    kentta.type = "search";
+    kentta.placeholder = lehti.hakuVihje || "Hae";
+    kentta.value = teoriaHaku;
+    kentta.setAttribute("aria-label", lehti.hakuVihje || "Hae");
+    let ajastin = null;
+    kentta.addEventListener("input", () => {
+      clearTimeout(ajastin);
+      // Lyhyt viive vain siksi, ettei koko sanasto piirry joka näppäimestä.
+      ajastin = setTimeout(() => { teoriaHaku = kentta.value; piirraSisalto(); }, 120);
+    });
+    lisaa(haku, luuppi, kentta);
+    if (teoriaHaku) {
+      const tyhjenna = el("button", "kuvakenappi tyhjenna");
+      tyhjenna.type = "button";
+      tyhjenna.setAttribute("aria-label", "Tyhjennä haku");
+      lisaa(tyhjenna, ikoni('<path d="M18 6 6 18M6 6l12 12"/>', 16));
+      tyhjenna.addEventListener("click", () => { teoriaHaku = ""; piirraYlapalkki(); piirraSisalto(); });
+      lisaa(haku, tyhjenna);
+    }
+    lisa.style.flex = "1";
+    lisaa(lisa, haku);
+  } else {
+    nimi.hidden = false;
+    lisa.style.flex = "";
+    let teksti = lehti ? lehti.nimi : "";
+    if (harjoitusIstunto) teksti = harjoitusIstunto.maaritys.nimi;
+    else if (aine.palkinOtsikko) teksti = aine.palkinOtsikko(lehti) || teksti;
+    $(".nimi", nimi).textContent = teksti;
+  }
+}
+
+function piirraSisalto() {
+  const lehti = aine.valilehdet.find((v) => v.id === valilehti) || aine.valilehdet[0];
+  const sisalto = lehti.piirra();
+
+  naytto.textContent = "";
+  naytto.appendChild(sisalto);
+
+  if (teoriaKohdistus) {
+    const kohde = document.getElementById((aine.kohdistusEtuliite || "sana-") + teoriaKohdistus);
+    teoriaKohdistus = null;
+    if (kohde) {
+      kohde.scrollIntoView({ behavior: "auto", block: "center" });
+      korostaHetkeksi(kohde);
+    }
+  }
+}
+
+function korostaHetkeksi(solmu) {
+  if (kevytLiike.matches) return;
+  const jousi = new Jousi(0, {
+    vaimennus: 1, vaste: 0.5,
+    onPaivitys: (arvo) => {
+      const voima = Math.sin(Math.min(arvo, 1) * Math.PI);
+      solmu.style.backgroundColor = `color-mix(in srgb, var(--korostus-pehmea) ${voima * 100}%, transparent)`;
+    },
+    onValmis: () => { solmu.style.backgroundColor = ""; },
+  });
+  jousi.kohti(1);
+}
+
+function piirra() {
+  piirraYlapalkki();
+  piirraAlapalkki();
+  piirraSisalto();
+}
+
+function vaihdaValilehti(uusi) {
+  if (uusi === valilehti) {
+    // Jo valitun välilehden painallus kelaa alkuun – pitkässä teoriassa se on
+    // nopein tapa palata sisällysluetteloon.
+    sijainnit[valilehti] = 0;
+    // Pehmeä kelaus kolmea ruutua pidemmältä matkalta kestäisi sekunteja ja
+    // näyttäisi hidastelulta, joten pitkä matka hypätään.
+    const pitka = window.scrollY > window.innerHeight * 3;
+    window.scrollTo({ top: 0, behavior: (pitka || kevytLiike.matches) ? "auto" : "smooth" });
+    return;
+  }
+  sijainnit[valilehti] = window.scrollY;
+  valilehti = uusi;
+  // Kun tullaan tietyn sanan kohdalle, näkymä vierittää sinne itse. Tallennetun
+  // sijainnin palauttaminen kumoaisi sen, joten se ohitetaan.
+  const kohdistetaan = uusi === "teoria" && teoriaKohdistus;
+  piirra();
+  if (!kohdistetaan) window.scrollTo(0, sijainnit[uusi] || 0);
+  naytto.focus({ preventScroll: true });
+}
+/* ==========================================================================
+   Käynnistys
+   ========================================================================== */
+function kaynnista() {
+  aine = AINEET[0];
+  valilehti = aine.oletusValilehti || aine.valilehdet[0].id;
+  $("#asetukset-nappi").addEventListener("click", () => aine.avaaAsetukset());
+
+  fetch(aine.aineisto)
+    .then((vastaus) => {
+      if (!vastaus.ok) throw new Error("HTTP " + vastaus.status);
+      return vastaus.json();
+    })
+    .then((data) => {
+      aine.valmistele(data);
+      piirra();
+    })
+    .catch((virhe) => {
+      naytto.textContent = "";
+      lisaa(naytto, tyhjaNakyma(aine.latausvirhe || "Aineistoa ei saatu ladattua",
+        String(virhe) + ". Sivu pitää avata palvelimen kautta, ei suoraan tiedostona.", null, "!"));
+    });
+}
+
+/* Ainemoduulit ovat ehtineet rekisteröityä, kun tämä laukeaa. */
+document.addEventListener("DOMContentLoaded", kaynnista);
