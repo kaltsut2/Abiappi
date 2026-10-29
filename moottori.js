@@ -11,9 +11,24 @@
 
 const AINEET = [];
 let aine = null;
+const AINE_AVAIN = "abisanakirja.aine";
 
 /* Aine rekisteröi itsensä latautuessaan. Sopimus on kuvattu SUUNNITELMA.md:ssä. */
 function rekisteroiAine(moduuli) { AINEET.push(moduuli); }
+
+function tallennettuAine() {
+  try { return localStorage.getItem(AINE_AVAIN); } catch (virhe) { return null; }
+}
+
+/* Aineen vaihto lataa sivun uudestaan. Moduulit pitävät omaa tilaansa
+   moduulitason muuttujissa – istunnot, haku, avatut luvut – ja niiden
+   siivoaminen käsin jättäisi varmasti jotain väliin. Lataus on sekä
+   yksinkertaisin että ainoa varma tapa aloittaa puhtaalta pöydältä. */
+function vaihdaAine(id) {
+  if (!AINEET.some((a) => a.id === id) || id === aine.id) return;
+  try { localStorage.setItem(AINE_AVAIN, id); } catch (virhe) { /* ei kriittinen */ }
+  location.reload();
+}
 
 /* Harjoitusnäkymä näyttää vastauksen alla aineen oman lisätiedon – ruotsissa
    taivutusmuodot, matematiikassa säännön nimen. */
@@ -505,6 +520,19 @@ function osastonOtsikko(osasto, maara) {
   return rivi;
 }
 
+/* Kuvakkeet ovat jaettuja: sama viivatyyli kaikissa aineissa. */
+const KUVAKKEET = {
+  muodot:     '<path d="M4 7h16M4 12h10M4 17h13"/>',
+  suku:       '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M12 4.5v15"/>',
+  rektio:     '<path d="m9.6 14.4 4.8-4.8"/><path d="m11 7.6 1.8-1.8a3.6 3.6 0 0 1 5.1 5.1L16.1 12.7"/><path d="m13 16.4-1.8 1.8a3.6 3.6 0 0 1-5.1-5.1L7.9 11.3"/>',
+  paikka:     '<path d="M12 21s6.4-5.9 6.4-10.4a6.4 6.4 0 1 0-12.8 0C5.6 15.1 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.3"/>',
+  vastakohta: '<path d="m7.5 8.5-3 3 3 3"/><path d="m16.5 8.5 3 3-3 3"/><path d="M4.5 11.5h15"/>',
+  lause:      '<path d="M20 15.4a2.5 2.5 0 0 1-2.5 2.5H8.4L4.5 21V6.6A2.5 2.5 0 0 1 7 4.1h10.5A2.5 2.5 0 0 1 20 6.6z"/>',
+  kortti:     '<rect x="3" y="6.5" width="14" height="11" rx="2"/><path d="M7.5 4.5h11a2 2 0 0 1 2 2v9"/>',
+  kyna:       '<path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="m14.5 6.5 3 3"/>',
+  ruudukko:   '<rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.6"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.6"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.6"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.6"/>',
+};
+
 function laatta(vari, sisalto, numero) {
   const solmu = el("div", "laatta" + (numero ? " numero" : ""));
   solmu.style.setProperty("--laatanvari", vari || "var(--luokka-neutraali)");
@@ -909,8 +937,9 @@ function naytaTeksti(otsikko, teksti) {
 }
 /* Näkyy asetusvalikon alimmalla rivillä, jotta tietää mikä versio on käytössä.
    1.5 = sanasto ennen yo-listaa, 1.6 = ylioppilaskokeiden 2020–2026 sanasto,
-   1.7 = jako moottoriin ja ainemoduuleihin. */
-const VERSIO = "1.7";
+   1.7 = jako moottoriin ja ainemoduuleihin, 2.0 = matematiikka ruotsin rinnalle.
+   Päänumero vaihtui, koska sovellus ei ole enää yhden aineen sovellus. */
+const VERSIO = "2.0";
 
 /* Sovellus avautuu aina Teoriaan: sanakirja on se, mitä kesken lukemisen
    halutaan auki, eikä edellinen välilehti ole seuraavalla kerralla oikea. */
@@ -1061,12 +1090,28 @@ function vaihdaValilehti(uusi) {
   naytto.focus({ preventScroll: true });
 }
 /* ==========================================================================
+   Asetukset – aineen valinta ja versio ympäröivät aineen omia rivejä
+   ========================================================================== */
+function avaaAsetukset() {
+  avaaLevy("Asetukset", (sisus, sulje) => {
+    if (AINEET.length > 1) {
+      const lohko = osio("Aine", "Jokaisella aineella on oma edistymisensä.");
+      lisaa(lohko, segmenttivalinta(
+        AINEET.map((a) => ({ nimi: a.nimi, arvo: a.id })), aine.id, "Aine", vaihdaAine));
+      lisaa(sisus, lohko);
+    }
+    if (aine.asetukset) aine.asetukset(sisus, sulje);
+    lisaa(sisus, el("p", "t-nano haalein versiorivi", `Abisanakirja versio ${VERSIO}`));
+  });
+}
+
+/* ==========================================================================
    Käynnistys
    ========================================================================== */
 function kaynnista() {
-  aine = AINEET[0];
+  aine = AINEET.find((a) => a.id === tallennettuAine()) || AINEET[0];
   valilehti = aine.oletusValilehti || aine.valilehdet[0].id;
-  $("#asetukset-nappi").addEventListener("click", () => aine.avaaAsetukset());
+  $("#asetukset-nappi").addEventListener("click", avaaAsetukset);
 
   fetch(aine.aineisto)
     .then((vastaus) => {

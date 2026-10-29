@@ -11,9 +11,15 @@ myöhemmin englanti voidaan lisätä ruotsin rinnalle. Jako on kuvattu
 
 | Tiedosto | Sisältö |
 |---|---|
-| `index.html` | HTML-runko, CSS ja kaksi `<script>`-tagia |
+| `index.html` | HTML-runko, CSS ja `<script>`-tagit |
 | `moottori.js` | aineesta riippumaton: tallennus, välitoisto, kuori, harjoitusistunnon runko, liike |
+| `kaavat.js` | LaTeX → MathML, ilman kirjastoa |
+| `piirturi.js` | lausekkeen jäsennys ja kuvaajan piirto SVG:nä |
 | `ruotsi.js` | ruotsin moduuli: sanat, kuusi harjoitustyyppiä, ääntäminen |
+| `matikka.js` | matematiikan moduuli: säännöt, kaavat, viisi tehtävätyyppiä |
+
+Aine valitaan asetuksista. Jokaisella on oma `localStorage`-avaimensa, joten
+edistymiset eivät sekoitu. Testit ajetaan komennolla `sh tyokalut/testaa.sh`.
 
 Tiedostot ovat tavallisia skriptejä eivätkä moduuleja, joten ne jakavat saman
 globaalin näkyvyysalueen. Siksi koodi voitiin siirtää tiedostosta toiseen

@@ -1,0 +1,333 @@
+"use strict";
+
+/* ==========================================================================
+   LaTeX → MathML
+
+   Kaavat kirjoitetaan aineistoon LaTeXina – samalla syntaksilla kuin Abitin
+   matematiikkaruudussa – ja piirretään MathMLnä, jonka selain osaa itse.
+   Ei kirjastoa: tuettuna on se osajoukko, jota lukion pitkä matematiikka
+   tarvitsee, ei enempää.
+
+   Tuntematon komento ei kaadu vaan näkyy sellaisenaan punaisena, jotta
+   puuttuva tuki huomataan aineistoa kirjoittaessa eikä vasta kokeessa.
+   ========================================================================== */
+
+const KREIKKA = {
+  alpha: "α", beta: "β", gamma: "γ", delta: "δ", epsilon: "ε", varepsilon: "ε",
+  zeta: "ζ", eta: "η", theta: "θ", vartheta: "ϑ", iota: "ι", kappa: "κ",
+  lambda: "λ", mu: "μ", nu: "ν", xi: "ξ", rho: "ρ", sigma: "σ", tau: "τ",
+  upsilon: "υ", phi: "φ", varphi: "φ", chi: "χ", psi: "ψ", omega: "ω", pi: "π",
+  Gamma: "Γ", Delta: "Δ", Theta: "Θ", Lambda: "Λ", Xi: "Ξ", Pi: "Π",
+  Sigma: "Σ", Phi: "Φ", Psi: "Ψ", Omega: "Ω",
+};
+
+const OPERAATTORIT = {
+  cdot: "⋅", times: "×", div: "÷", pm: "±", mp: "∓", ast: "∗",
+  leq: "≤", le: "≤", geq: "≥", ge: "≥", neq: "≠", ne: "≠",
+  approx: "≈", equiv: "≡", sim: "∼", propto: "∝",
+  to: "→", rightarrow: "→", leftarrow: "←", Rightarrow: "⇒",
+  Leftrightarrow: "⇔", iff: "⇔", implies: "⇒", mapsto: "↦",
+  in: "∈", notin: "∉", ni: "∋", subset: "⊂", subseteq: "⊆",
+  supset: "⊃", supseteq: "⊇", cup: "∪", cap: "∩", setminus: "∖",
+  emptyset: "∅", varnothing: "∅", infty: "∞", partial: "∂", nabla: "∇",
+  angle: "∠", perp: "⊥", parallel: "∥", triangle: "△",
+  cdots: "⋯", ldots: "…", dots: "…", vdots: "⋮",
+  circ: "∘", degree: "°", forall: "∀", exists: "∃", nexists: "∄",
+  land: "∧", wedge: "∧", lor: "∨", vee: "∨", neg: "¬", lnot: "¬",
+  therefore: "∴", because: "∵", mid: "∣", colon: ":", prime: "′",
+  leqslant: "⩽", geqslant: "⩾", ll: "≪", gg: "≫",
+};
+
+/* Funktionimet ladotaan pystyyn: sin x ei ole s·i·n·x. */
+const FUNKTIOT = ["arcsin", "arccos", "arctan", "sinh", "cosh", "tanh",
+  "sin", "cos", "tan", "cot", "sec", "csc", "log", "ln", "lg", "exp",
+  "max", "min", "det", "dim", "gcd", "deg", "mod"];
+
+const ISOT = { sum: "∑", prod: "∏", int: "∫", iint: "∬", oint: "∮",
+               bigcup: "⋃", bigcap: "⋂", lim: "lim" };
+
+const SULUT = { "(": "(", ")": ")", "[": "[", "]": "]", "|": "|",
+                "\\{": "{", "\\}": "}", "\\langle": "⟨", "\\rangle": "⟩",
+                "\\lvert": "|", "\\rvert": "|", "\\|": "‖", ".": "" };
+
+const VALIT = { ",": "0.17em", ";": "0.28em", ":": "0.22em", " ": "0.25em",
+                quad: "1em", qquad: "2em", "!": "-0.17em" };
+
+function suojaa(teksti) {
+  return String(teksti).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+/* --------------------------------------------------------------------------
+   Lukija – pilkkoo LaTeXin paloiksi, joista jäsennin rakentaa puun.
+   -------------------------------------------------------------------------- */
+class Lukija {
+  constructor(teksti) { this.teksti = teksti; this.kohta = 0; }
+
+  get loppu() { return this.kohta >= this.teksti.length; }
+
+  /* Katsoo seuraavan palan kuluttamatta sitä. */
+  kurkista() {
+    const tila = this.kohta;
+    const pala = this.ota();
+    this.kohta = tila;
+    return pala;
+  }
+
+  ota() {
+    while (!this.loppu && /\s/.test(this.teksti[this.kohta])) this.kohta++;
+    if (this.loppu) return { laji: "loppu" };
+    const merkki = this.teksti[this.kohta];
+
+    if (merkki === "\\") {
+      const loput = this.teksti.slice(this.kohta + 1);
+      const nimi = (loput.match(/^[A-Za-zÄÖäö]+/) || [])[0];
+      if (nimi) { this.kohta += 1 + nimi.length; return { laji: "komento", arvo: nimi }; }
+      // \{ \} \\ \, \; \! ja muut yksimerkkiset
+      this.kohta += 2;
+      return { laji: "komento", arvo: loput[0], yksimerkkinen: true };
+    }
+    if (merkki === "{") { this.kohta++; return { laji: "alku" }; }
+    if (merkki === "}") { this.kohta++; return { laji: "loppumerkki" }; }
+    if (merkki === "^") { this.kohta++; return { laji: "yla" }; }
+    if (merkki === "_") { this.kohta++; return { laji: "ala" }; }
+    if (merkki === "&") { this.kohta++; return { laji: "sarake" }; }
+
+    const luku = this.teksti.slice(this.kohta).match(/^\d+(?:[.,]\d+)?/);
+    if (luku) { this.kohta += luku[0].length; return { laji: "luku", arvo: luku[0] }; }
+
+    if (/[A-Za-zÄÖäö]/.test(merkki)) { this.kohta++; return { laji: "kirjain", arvo: merkki }; }
+    this.kohta++;
+    return { laji: "merkki", arvo: merkki };
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Jäsennin
+   -------------------------------------------------------------------------- */
+function kaavaMathML(latex, asetukset) {
+  const lohko = Boolean(asetukset && asetukset.lohko);
+  let sisus;
+  try {
+    const lukija = new Lukija(String(latex == null ? "" : latex));
+    sisus = kaari(jasennaJono(lukija));
+  } catch (virhe) {
+    sisus = `<mtext class="kaavavirhe">${suojaa(String(latex))}</mtext>`;
+  }
+  return `<math xmlns="http://www.w3.org/1998/Math/MathML"`
+       + ` display="${lohko ? "block" : "inline"}">${sisus}</math>`;
+}
+
+function kaari(osat) {
+  return osat.length === 1 ? osat[0] : `<mrow>${osat.join("")}</mrow>`;
+}
+
+/* Lukee paloja, kunnes tulee } tai teksti loppuu. */
+function jasennaJono(lukija, lopettajat) {
+  const osat = [];
+  for (;;) {
+    const pala = lukija.kurkista();
+    if (pala.laji === "loppu") break;
+    if (pala.laji === "loppumerkki") { lukija.ota(); break; }
+    if (lopettajat && pala.laji === "komento" && lopettajat.includes(pala.arvo)) break;
+    if (pala.laji === "sarake" || (pala.laji === "komento" && pala.arvo === "\\")) break;
+    osat.push(jasennaKorotettu(lukija));
+  }
+  return osat.length ? osat : ["<mrow></mrow>"];
+}
+
+/* Atomi ja sen mahdolliset ylä- ja alaindeksit. */
+function jasennaKorotettu(lukija) {
+  const pohja = jasennaAtomi(lukija);
+  let ala = null, yla = null;
+  for (;;) {
+    const pala = lukija.kurkista();
+    if (pala.laji === "ala" && ala === null) { lukija.ota(); ala = jasennaAtomi(lukija); }
+    else if (pala.laji === "yla" && yla === null) { lukija.ota(); yla = jasennaAtomi(lukija); }
+    else break;
+  }
+  if (ala !== null && yla !== null) return `<msubsup>${pohja}${ala}${yla}</msubsup>`;
+  if (ala !== null) return `<msub>${pohja}${ala}</msub>`;
+  if (yla !== null) return `<msup>${pohja}${yla}</msup>`;
+  return pohja;
+}
+
+/* Yksi ryhmä {...} tai yksi atomi – jäljempänä indeksien sisällöksi. */
+function jasennaRyhma(lukija) {
+  const pala = lukija.kurkista();
+  if (pala.laji === "alku") { lukija.ota(); return kaari(jasennaJono(lukija)); }
+  return jasennaAtomi(lukija);
+}
+
+/* Raaka teksti aaltosulkeiden sisältä – \text ja \begin tarvitsevat sen. */
+function otaRaakaRyhma(lukija) {
+  while (!lukija.loppu && /\s/.test(lukija.teksti[lukija.kohta])) lukija.kohta++;
+  if (lukija.teksti[lukija.kohta] !== "{") return "";
+  let syvyys = 0, alku = ++lukija.kohta;
+  while (!lukija.loppu) {
+    const merkki = lukija.teksti[lukija.kohta];
+    if (merkki === "\\") { lukija.kohta += 2; continue; }
+    if (merkki === "{") syvyys++;
+    if (merkki === "}") { if (!syvyys) break; syvyys--; }
+    lukija.kohta++;
+  }
+  const sisus = lukija.teksti.slice(alku, lukija.kohta);
+  lukija.kohta++;
+  return sisus;
+}
+
+function jasennaAtomi(lukija) {
+  const pala = lukija.ota();
+  switch (pala.laji) {
+    case "loppu": return "<mrow></mrow>";
+    case "alku": return kaari(jasennaJono(lukija));
+    case "luku": return `<mn>${pala.arvo.replace(".", ",")}</mn>`;
+    case "kirjain": return `<mi>${pala.arvo}</mi>`;
+    case "merkki": return merkkiAtomi(pala.arvo);
+    case "komento": return komentoAtomi(lukija, pala.arvo);
+    default: return "<mrow></mrow>";
+  }
+}
+
+function merkkiAtomi(merkki) {
+  if (merkki === "-") return "<mo>−</mo>";
+  if (merkki === "*") return "<mo>⋅</mo>";
+  if (merkki === "'") return "<mo>′</mo>";
+  if (merkki === "(" || merkki === "[") return `<mo stretchy="false">${merkki}</mo>`;
+  if (merkki === ")" || merkki === "]") return `<mo stretchy="false">${merkki}</mo>`;
+  return `<mo>${suojaa(merkki)}</mo>`;
+}
+
+function komentoAtomi(lukija, nimi) {
+  if (nimi === "frac" || nimi === "dfrac" || nimi === "tfrac") {
+    return `<mfrac>${jasennaRyhma(lukija)}${jasennaRyhma(lukija)}</mfrac>`;
+  }
+  if (nimi === "binom") {
+    return `<mrow><mo>(</mo><mfrac linethickness="0">`
+         + `${jasennaRyhma(lukija)}${jasennaRyhma(lukija)}</mfrac><mo>)</mo></mrow>`;
+  }
+  if (nimi === "sqrt") {
+    // \sqrt[3]{x} – juuren aste on hakasuluissa
+    while (!lukija.loppu && /\s/.test(lukija.teksti[lukija.kohta])) lukija.kohta++;
+    if (lukija.teksti[lukija.kohta] === "[") {
+      const loppu = lukija.teksti.indexOf("]", lukija.kohta);
+      const aste = lukija.teksti.slice(lukija.kohta + 1, loppu);
+      lukija.kohta = loppu + 1;
+      return `<mroot>${jasennaRyhma(lukija)}${kaavaSisus(aste)}</mroot>`;
+    }
+    return `<msqrt>${jasennaRyhma(lukija)}</msqrt>`;
+  }
+  if (nimi === "text" || nimi === "textrm" || nimi === "mathrm" || nimi === "operatorname") {
+    return `<mtext>${suojaa(otaRaakaRyhma(lukija))}</mtext>`;
+  }
+  if (nimi === "mathbb") {
+    const kirjain = otaRaakaRyhma(lukija).trim();
+    const taulu = { R: "ℝ", N: "ℕ", Z: "ℤ", Q: "ℚ", C: "ℂ" };
+    return `<mi>${taulu[kirjain] || suojaa(kirjain)}</mi>`;
+  }
+  if (nimi === "overline" || nimi === "bar") {
+    return `<mover accent="true">${jasennaRyhma(lukija)}<mo>‾</mo></mover>`;
+  }
+  if (nimi === "underline") {
+    return `<munder accentunder="true">${jasennaRyhma(lukija)}<mo>_</mo></munder>`;
+  }
+  if (nimi === "vec") return `<mover accent="true">${jasennaRyhma(lukija)}<mo>→</mo></mover>`;
+  if (nimi === "hat") return `<mover accent="true">${jasennaRyhma(lukija)}<mo>^</mo></mover>`;
+  if (nimi === "abs") return `<mrow><mo>|</mo>${jasennaRyhma(lukija)}<mo>|</mo></mrow>`;
+
+  if (nimi === "left" || nimi === "right") return suluton(lukija, nimi);
+  if (nimi === "begin") return ymparisto(lukija, otaRaakaRyhma(lukija));
+  if (nimi === "end") { otaRaakaRyhma(lukija); return ""; }
+
+  if (Object.prototype.hasOwnProperty.call(ISOT, nimi)) {
+    const merkki = nimi === "lim"
+      ? `<mo movablelimits="false">lim</mo>`
+      : `<mo largeop="true">${ISOT[nimi]}</mo>`;
+    // Summalla ja tulolla rajat ylle ja alle, integraalilla sivuun.
+    const alleYlle = nimi !== "int" && nimi !== "iint" && nimi !== "oint";
+    let ala = null, yla = null;
+    for (;;) {
+      const seuraava = lukija.kurkista();
+      if (seuraava.laji === "ala" && ala === null) { lukija.ota(); ala = jasennaRyhma(lukija); }
+      else if (seuraava.laji === "yla" && yla === null) { lukija.ota(); yla = jasennaRyhma(lukija); }
+      else break;
+    }
+    if (ala !== null && yla !== null) {
+      return alleYlle ? `<munderover>${merkki}${ala}${yla}</munderover>`
+                      : `<msubsup>${merkki}${ala}${yla}</msubsup>`;
+    }
+    if (ala !== null) return alleYlle ? `<munder>${merkki}${ala}</munder>`
+                                      : `<msub>${merkki}${ala}</msub>`;
+    if (yla !== null) return alleYlle ? `<mover>${merkki}${yla}</mover>`
+                                      : `<msup>${merkki}${yla}</msup>`;
+    return merkki;
+  }
+
+  if (FUNKTIOT.includes(nimi)) return `<mi>${nimi}</mi>`;
+  if (Object.prototype.hasOwnProperty.call(KREIKKA, nimi)) return `<mi>${KREIKKA[nimi]}</mi>`;
+  if (Object.prototype.hasOwnProperty.call(OPERAATTORIT, nimi)) return `<mo>${OPERAATTORIT[nimi]}</mo>`;
+  if (Object.prototype.hasOwnProperty.call(VALIT, nimi)) return `<mspace width="${VALIT[nimi]}"/>`;
+  if (nimi === "{" || nimi === "}") return `<mo stretchy="false">${nimi}</mo>`;
+  if (nimi === "%" || nimi === "$" || nimi === "#" || nimi === "&") return `<mo>${suojaa(nimi)}</mo>`;
+
+  /* Tuntematon komento näkyy, jotta sen huomaa aineistoa kirjoittaessa. */
+  return `<mtext class="kaavavirhe">\\${suojaa(nimi)}</mtext>`;
+}
+
+/* \left( ... \right) – sulut venyvät sisältönsä mukaan. */
+function suluton(lukija, nimi) {
+  while (!lukija.loppu && /\s/.test(lukija.teksti[lukija.kohta])) lukija.kohta++;
+  let merkki = lukija.teksti[lukija.kohta];
+  if (merkki === "\\") {
+    const sana = lukija.teksti.slice(lukija.kohta).match(/^\\[A-Za-z]+|^\\./)[0];
+    lukija.kohta += sana.length;
+    merkki = SULUT[sana] != null ? SULUT[sana] : "";
+  } else {
+    lukija.kohta++;
+    merkki = SULUT[merkki] != null ? SULUT[merkki] : merkki;
+  }
+  if (!merkki) return "";
+  return `<mo${nimi === "left" ? ' fence="true"' : ' fence="true"'}>${suojaa(merkki)}</mo>`;
+}
+
+/* \begin{cases} ... \\ ... \end{cases} – määrittelyehdot ja paloittain
+   määritellyt funktiot ovat se kohta, jossa tätä oikeasti tarvitaan. */
+function ymparisto(lukija, nimi) {
+  const rivit = [[]];
+  for (;;) {
+    const osat = jasennaJono(lukija, ["end"]);
+    rivit[rivit.length - 1].push(kaari(osat));
+    const pala = lukija.kurkista();
+    if (pala.laji === "sarake") { lukija.ota(); continue; }
+    if (pala.laji === "komento" && pala.arvo === "\\") { lukija.ota(); rivit.push([]); continue; }
+    if (pala.laji === "komento" && pala.arvo === "end") { lukija.ota(); otaRaakaRyhma(lukija); break; }
+    if (pala.laji === "loppu") break;
+    lukija.ota();
+  }
+  const taulu = rivit.filter((r) => r.length)
+    .map((solut) => `<mtr>${solut.map((s) => `<mtd>${s}</mtd>`).join("")}</mtr>`).join("");
+  if (nimi === "cases") {
+    return `<mrow><mo>{</mo><mtable columnalign="left">${taulu}</mtable></mrow>`;
+  }
+  return `<mtable columnalign="center">${taulu}</mtable>`;
+}
+
+/* Apuri: pieni kaava ilman <math>-kuorta (juuren aste). */
+function kaavaSisus(latex) {
+  return kaari(jasennaJono(new Lukija(String(latex))));
+}
+
+/* --------------------------------------------------------------------------
+   Selainpuoli
+   -------------------------------------------------------------------------- */
+function kaava(latex, asetukset) {
+  const kuori = document.createElement("span");
+  kuori.className = "kaava" + (asetukset && asetukset.lohko ? " lohko" : "");
+  kuori.innerHTML = kaavaMathML(latex, asetukset);
+  /* Ruudunlukijalle ja hakutoiminnolle alkuperäinen merkintä. */
+  kuori.dataset.latex = String(latex == null ? "" : latex);
+  return kuori;
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { kaavaMathML, Lukija };
+}

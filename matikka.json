@@ -1,0 +1,174 @@
+{
+  "nimi": "Pitkä matematiikka",
+  "huomautus": "MALLIAINEISTO. Näyttää kaikki tuetut sisältö- ja tehtävätyypit. Korvataan oikealla kurssiaineistolla.",
+  "luvut": [
+    {
+      "otsikko": "MAA2 Polynomifunktiot ja -yhtälöt",
+      "alaluvut": [
+        {
+          "otsikko": "2.1 Potenssien laskusäännöt",
+          "sisalto": [
+            { "tyyppi": "kappale",
+              "teksti": "Potenssien laskusäännöt pätevät, kun kantaluku on sama. Eri kantaluvuilla sääntöjä ei voi käyttää, ellei lauseketta ensin kirjoiteta samaan kantaan." },
+            { "tyyppi": "saanto", "id": "potenssi-tulo", "nimi": "Potenssien tulo",
+              "kaava": "a^m \\cdot a^n = a^{m+n}",
+              "selitys": "Sama kantaluku: eksponentit lasketaan yhteen." },
+            { "tyyppi": "saanto", "id": "potenssi-osamaara", "nimi": "Potenssien osamäärä",
+              "kaava": "\\frac{a^m}{a^n} = a^{m-n}", "ehto": "a \\neq 0",
+              "selitys": "Eksponentit vähennetään. Nimittäjän kantaluku ei saa olla nolla." },
+            { "tyyppi": "saanto", "id": "potenssi-potenssi", "nimi": "Potenssin potenssi",
+              "kaava": "\\left( a^m \\right)^n = a^{mn}",
+              "selitys": "Eksponentit kerrotaan. Tämä sekoittuu helposti tulon sääntöön." },
+            { "tyyppi": "saanto", "id": "potenssi-negatiivinen", "nimi": "Negatiivinen eksponentti",
+              "kaava": "a^{-n} = \\frac{1}{a^n}", "ehto": "a \\neq 0" },
+            { "tyyppi": "esimerkki", "kaava": "2^3 \\cdot 2^4 = 2^{7} = 128",
+              "selitys": "Sama kantaluku 2, joten eksponentit yhteen." },
+            { "tyyppi": "huomio",
+              "teksti": "Yleisin virhe: $2^3 \\cdot 2^4 = 4^7$. Kantaluku ei muutu missään vaiheessa." }
+          ]
+        },
+        {
+          "otsikko": "2.2 Polynomin tekijöihinjako",
+          "sisalto": [
+            { "tyyppi": "kappale",
+              "teksti": "Tekijöihinjaossa etsitään ensin yhteinen tekijä ja vasta sitten kaavoja." },
+            { "tyyppi": "valiotsikko", "teksti": "Muistettavat kaavat" },
+            { "tyyppi": "saanto", "id": "summan-nelio", "nimi": "Summan neliö",
+              "kaava": "(a+b)^2 = a^2 + 2ab + b^2",
+              "selitys": "Keskimmäinen termi $2ab$ unohtuu useammin kuin mikään muu." },
+            { "tyyppi": "saanto", "id": "erotuksen-nelio", "nimi": "Erotuksen neliö",
+              "kaava": "(a-b)^2 = a^2 - 2ab + b^2" },
+            { "tyyppi": "saanto", "id": "neliöiden-erotus", "nimi": "Neliöiden erotus",
+              "kaava": "a^2 - b^2 = (a+b)(a-b)",
+              "selitys": "Toimii vain erotukselle. Summalle $a^2+b^2$ ei ole vastaavaa jakoa reaaliluvuilla." },
+            { "tyyppi": "lista", "rivit": [
+              "Etsi yhteinen tekijä: $6x^2 + 9x = 3x(2x+3)$",
+              "Tunnista kaava: $x^2-9 = (x+3)(x-3)$",
+              "Toisen asteen trinomi: etsi nollakohdat ja kirjoita $a(x-x_1)(x-x_2)$" ] }
+          ]
+        }
+      ]
+    },
+    {
+      "otsikko": "MAA6 Derivaatta",
+      "alaluvut": [
+        {
+          "otsikko": "6.1 Määrittelyehdot",
+          "sisalto": [
+            { "tyyppi": "kappale",
+              "teksti": "Määrittelyehto kysyy, millä muuttujan arvoilla lauseke on olemassa. Kolme rajoittajaa: nimittäjä, parillinen juuri ja logaritmi." },
+            { "tyyppi": "saanto", "id": "ehto-nimittaja", "nimi": "Nimittäjä",
+              "kaava": "\\frac{1}{g(x)}", "ehto": "g(x) \\neq 0",
+              "selitys": "Nollalla ei jaeta. Negatiiviset arvot kelpaavat." },
+            { "tyyppi": "saanto", "id": "ehto-juuri", "nimi": "Parillinen juuri",
+              "kaava": "\\sqrt{g(x)}", "ehto": "g(x) \\geq 0",
+              "selitys": "Nolla kelpaa, koska $\\sqrt{0}=0$." },
+            { "tyyppi": "saanto", "id": "ehto-logaritmi", "nimi": "Logaritmi",
+              "kaava": "\\ln g(x)", "ehto": "g(x) > 0",
+              "selitys": "Nolla ei kelpaa, toisin kuin juuressa." }
+          ]
+        },
+        {
+          "otsikko": "6.2 Derivoinnin perussäännöt",
+          "sisalto": [
+            { "tyyppi": "saanto", "id": "derivaatta-potenssi", "nimi": "Potenssifunktio",
+              "kaava": "D\\left( x^n \\right) = n x^{n-1}" },
+            { "tyyppi": "saanto", "id": "derivaatta-tulo", "nimi": "Tulon derivaatta",
+              "kaava": "D(fg) = f'g + fg'" },
+            { "tyyppi": "saanto", "id": "derivaatta-ketju", "nimi": "Ketjusääntö",
+              "kaava": "D\\left( f(g(x)) \\right) = f'(g(x)) \\cdot g'(x)",
+              "selitys": "Ulkofunktion derivaatta kertaa sisäfunktion derivaatta." },
+            { "tyyppi": "esimerkki", "kaava": "D\\left( (2x+1)^3 \\right) = 3(2x+1)^2 \\cdot 2 = 6(2x+1)^2",
+              "selitys": "Sisäfunktion derivaatta 2 jää kertoimeksi." }
+          ]
+        }
+      ]
+    }
+  ],
+  "tehtavat": [
+    { "id": "m-ehto-1", "tyyppi": "maarittelyehto", "alaluku": "6.1 Määrittelyehdot",
+      "kaava": "\\frac{1}{x-3}", "saanto": "ehto-nimittaja",
+      "perustelu": "Nimittäjä ei saa olla nolla, joten $x-3 \\neq 0$.",
+      "vaihtoehdot": [
+        { "kaava": "x \\neq 3", "oikein": true },
+        { "kaava": "x > 3", "miksi": "Negatiiviset ja nollaa pienemmät arvot kelpaavat hyvin. Vain nimittäjän nollakohta on kielletty." },
+        { "kaava": "x \\geq 3", "miksi": "Tämä sulkisi pois liikaa ja päästäisi silti nollakohdan mukaan." },
+        { "kaava": "x \\neq -3", "miksi": "Merkkivirhe: $x-3=0$ ratkeaa arvoon $x=3$, ei $-3$." } ] },
+
+    { "id": "m-ehto-2", "tyyppi": "maarittelyehto", "alaluku": "6.1 Määrittelyehdot",
+      "kaava": "\\sqrt{x-2}", "saanto": "ehto-juuri",
+      "perustelu": "Parillisen juuren alla oleva lauseke ei saa olla negatiivinen.",
+      "vaihtoehdot": [
+        { "kaava": "x \\geq 2", "oikein": true },
+        { "kaava": "x > 2", "miksi": "Nolla kelpaa juuren alle: $\\sqrt{0}=0$. Tämä ehto on logaritmin, ei juuren." },
+        { "kaava": "x \\neq 2", "miksi": "Juuri ei ole nimittäjä – negatiivinen sisus on ongelma, ei nolla." },
+        { "kaava": "x \\leq 2", "miksi": "Epäyhtälö on väärinpäin: $x-2 \\geq 0$ antaa $x \\geq 2$." } ] },
+
+    { "id": "m-saanto-1", "tyyppi": "laskusaanto", "alaluku": "2.1 Potenssien laskusäännöt",
+      "kysymys": "Mikä sääntö sieventää tämän?", "kaava": "a^5 \\cdot a^2", "saanto": "potenssi-tulo",
+      "perustelu": "Sama kantaluku ja kertolasku: eksponentit lasketaan yhteen.",
+      "vaihtoehdot": [
+        { "kaava": "a^{m+n}", "oikein": true },
+        { "kaava": "a^{mn}", "miksi": "Eksponentit kerrotaan vain potenssin potenssissa $\\left(a^m\\right)^n$." },
+        { "kaava": "a^{m-n}", "miksi": "Vähennyslasku kuuluu osamäärälle, ei tulolle." },
+        { "kaava": "(2a)^{m+n}", "miksi": "Kantaluku ei muutu missään potenssisäännössä." } ] },
+
+    { "id": "m-saanto-2", "tyyppi": "laskusaanto", "alaluku": "2.2 Polynomin tekijöihinjako",
+      "kysymys": "Millä kaavalla tämä jaetaan tekijöihin?", "kaava": "x^2 - 25",
+      "saanto": "neliöiden-erotus",
+      "perustelu": "Kahden neliön erotus: $x^2-5^2 = (x+5)(x-5)$.",
+      "vaihtoehdot": [
+        { "kaava": "a^2 - b^2 = (a+b)(a-b)", "oikein": true },
+        { "kaava": "(a-b)^2 = a^2 - 2ab + b^2", "miksi": "Tässä ei ole keskimmäistä termiä $-2ab$, joten kyse ei ole erotuksen neliöstä." },
+        { "kaava": "a^2 + b^2 = (a+b)^2", "miksi": "Tämä ei pidä paikkaansa: $(a+b)^2$ sisältää myös termin $2ab$." },
+        { "teksti": "Yhteinen tekijä", "miksi": "Termeillä $x^2$ ja $25$ ei ole yhteistä tekijää." } ] },
+
+    { "id": "m-perustelu-1", "tyyppi": "perustelu", "alaluku": "2.2 Polynomin tekijöihinjako",
+      "kysymys": "Millä perustellaan, ettei yhtälöllä ole reaalijuuria?",
+      "kaava": "x^2 + 2x + 5 = 0",
+      "perustelu": "Diskriminantti $D = 2^2 - 4 \\cdot 1 \\cdot 5 = -16 < 0$, joten reaalijuuria ei ole.",
+      "vaihtoehdot": [
+        { "teksti": "Diskriminantti on negatiivinen: $D = b^2 - 4ac < 0$.", "oikein": true },
+        { "teksti": "Kerroin $a$ on positiivinen.", "miksi": "Kertoimen merkki kertoo paraabelin aukeamissuunnan, ei juurten olemassaoloa." },
+        { "teksti": "Kuvaaja ei leikkaa $y$-akselia.", "miksi": "Juuret ovat $x$-akselin leikkauskohtia. Paraabeli leikkaa $y$-akselin aina." },
+        { "teksti": "Vakiotermi on positiivinen.", "miksi": "Esimerkiksi $x^2-2x+1=0$ on vakiotermiltään positiivinen ja silti sillä on juuri." } ] },
+
+    { "id": "m-valivaihe-1", "tyyppi": "valivaihe", "alaluku": "2.2 Polynomin tekijöihinjako",
+      "kysymys": "Mikä on seuraava välivaihe?", "kaava": "x^2 - 5x + 6 = 0",
+      "perustelu": "Tulon nollasääntöä varten toisen puolen on oltava nolla ja toisen tulomuodossa.",
+      "vaihtoehdot": [
+        { "kaava": "(x-2)(x-3) = 0", "oikein": true },
+        { "kaava": "x(x-5) = -6", "miksi": "Tulon nollasääntöä ei voi käyttää, kun toisella puolella ei ole nollaa." },
+        { "kaava": "x^2 = 5x - 6", "miksi": "Tämä on sama yhtälö toisin kirjoitettuna – ratkaisu ei etene." },
+        { "kaava": "x = 5 \\pm \\sqrt{6}", "miksi": "Ratkaisukaavaa sovellettu väärin: diskriminanttia ei ole laskettu." } ] },
+
+    { "id": "m-valivaihe-2", "tyyppi": "valivaihe", "alaluku": "2.2 Polynomin tekijöihinjako",
+      "kysymys": "Mihin tämä sievenee?", "kaava": "(x+3)^2", "saanto": "summan-nelio",
+      "perustelu": "$(a+b)^2 = a^2 + 2ab + b^2$, jossa $a=x$ ja $b=3$.",
+      "vaihtoehdot": [
+        { "kaava": "x^2 + 6x + 9", "oikein": true },
+        { "kaava": "x^2 + 9", "miksi": "Keskimmäinen termi $2 \\cdot x \\cdot 3 = 6x$ jäi pois. Tämä on kokeiden yleisin yksittäinen virhe." },
+        { "kaava": "x^2 + 3x + 9", "miksi": "Keskimmäinen termi on $2ab$, ei $ab$." },
+        { "kaava": "x^2 - 6x + 9", "miksi": "Merkki kuuluu erotuksen neliölle $(x-3)^2$." } ] },
+
+    { "id": "m-kuvaaja-1", "tyyppi": "kuvaaja", "alaluku": "2.1 Potenssien laskusäännöt",
+      "kysymys": "Mikä kuvaaja vastaa yhtälöä?", "kaava": "y = x^2 - 2",
+      "perustelu": "Paraabeli aukeaa ylöspäin ja huippu on kohdassa $(0,-2)$.",
+      "ikkuna": { "x0": -4, "x1": 4, "y0": -4, "y1": 6 },
+      "vaihtoehdot": [
+        { "lauseke": "x^2-2", "oikein": true },
+        { "lauseke": "x^2+2", "miksi": "Vakiotermi siirtää huippua pystysuunnassa: $+2$ nostaa, $-2$ laskee." },
+        { "lauseke": "2-x^2", "miksi": "Miinusmerkki $x^2$:n edessä kääntäisi paraabelin aukeamaan alaspäin." },
+        { "lauseke": "(x-2)^2", "miksi": "Tämä siirtäisi huippua vaakasuunnassa, ei pystysuunnassa." } ] },
+
+    { "id": "m-kuvaaja-2", "tyyppi": "kuvaaja", "alaluku": "6.1 Määrittelyehdot",
+      "kysymys": "Mikä kuvaaja vastaa yhtälöä?", "kaava": "y = \\frac{1}{x}",
+      "perustelu": "Hyperbeli, joka ei ole määritelty kohdassa $x=0$.",
+      "ikkuna": { "x0": -5, "x1": 5, "y0": -5, "y1": 5 },
+      "vaihtoehdot": [
+        { "lauseke": "1/x", "oikein": true },
+        { "lauseke": "-1/x", "miksi": "Miinusmerkki peilaa käyrän toisiin neljänneksiin." },
+        { "lauseke": "1/(x^2)", "miksi": "Neliö nimittäjässä tekee arvoista aina positiivisia." },
+        { "lauseke": "x", "miksi": "Suora on määritelty kaikkialla – hyperbelillä on katkos nollassa." } ] }
+  ]
+}

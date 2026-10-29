@@ -1069,17 +1069,6 @@ function sukuTehtavat() {
     }));
 }
 
-const KUVAKKEET = {
-  muodot:     '<path d="M4 7h16M4 12h10M4 17h13"/>',
-  suku:       '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M12 4.5v15"/>',
-  rektio:     '<path d="m9.6 14.4 4.8-4.8"/><path d="m11 7.6 1.8-1.8a3.6 3.6 0 0 1 5.1 5.1L16.1 12.7"/><path d="m13 16.4-1.8 1.8a3.6 3.6 0 0 1-5.1-5.1L7.9 11.3"/>',
-  paikka:     '<path d="M12 21s6.4-5.9 6.4-10.4a6.4 6.4 0 1 0-12.8 0C5.6 15.1 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.3"/>',
-  vastakohta: '<path d="m7.5 8.5-3 3 3 3"/><path d="m16.5 8.5 3 3-3 3"/><path d="M4.5 11.5h15"/>',
-  lause:      '<path d="M20 15.4a2.5 2.5 0 0 1-2.5 2.5H8.4L4.5 21V6.6A2.5 2.5 0 0 1 7 4.1h10.5A2.5 2.5 0 0 1 20 6.6z"/>',
-  kortti:     '<rect x="3" y="6.5" width="14" height="11" rx="2"/><path d="M7.5 4.5h11a2 2 0 0 1 2 2v9"/>',
-  kyna:       '<path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="m14.5 6.5 3 3"/>',
-  ruudukko:   '<rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.6"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.6"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.6"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.6"/>',
-};
 
 const HARJOITUKSET = [
   { id: "taivutus",   osasto: "Muodot",      vari: "var(--korostus-kirkas)",     kuvake: KUVAKKEET.muodot,
@@ -1530,170 +1519,169 @@ function suodattimenNimi() {
   return suodatin.tyyppi === "yo" ? "★ yo-sanat" : suodatin.arvo;
 }
 
-function avaaAsetukset() {
-  avaaLevy("Asetukset", (sisus, sulje) => {
-    /* Rajaus */
-    const rajaus = el("div", "pino-tiivis");
-    lisaa(rajaus, el("p", "t-nano haalein", "RAJAA HARJOITTELU"));
-    const valikko = el("select", "kentta");
-    const lisaaValinta = (teksti, arvo, valittu) => {
-      const kohta = el("option", null, teksti);
-      kohta.value = arvo;
-      if (valittu) kohta.selected = true;
-      lisaa(valikko, kohta);
-    };
-    const nyt = edistyminen.asetukset.suodatin;
-    lisaaValinta("Koko sanasto", "", !nyt);
-    const yoMaara = kaikkiSanat.filter((s) => s.yo && kelpaaKortiksi(s)).length;
-    if (yoMaara) lisaaValinta(`★ Vain yo-sanat (${yoMaara})`, "yo:", nyt?.tyyppi === "yo");
-    for (const luku of sanasto.luvut) {
-      const maara = luku.alaluvut.reduce(
-        (s, a) => s + a.sisalto.filter((k) => k.tyyppi === "sana" && kelpaaKortiksi(k)).length, 0);
-      if (maara) lisaaValinta(`${luku.otsikko} (${maara})`, "luku:" + luku.otsikko,
-                              nyt?.tyyppi === "luku" && nyt.arvo === luku.otsikko);
-    }
-    const MONIKOT = { verbi: "verbit", substantiivi: "substantiivit",
-                      adjektiivi: "adjektiivit", adverbi: "adverbit",
-                      ilmaus: "ilmaukset" };
-    for (const sanaluokka of Object.keys(MONIKOT)) {
-      const maara = kaikkiSanat.filter((s) => s.sanaluokka === sanaluokka && kelpaaKortiksi(s)).length;
-      if (maara) lisaaValinta(`Vain ${MONIKOT[sanaluokka]} (${maara})`, "sanaluokka:" + sanaluokka,
-                              nyt?.tyyppi === "sanaluokka" && nyt.arvo === sanaluokka);
-    }
-    valikko.addEventListener("change", () => {
-      const arvo = valikko.value;
-      edistyminen.asetukset.suodatin = arvo
-        ? { tyyppi: arvo.slice(0, arvo.indexOf(":")), arvo: arvo.slice(arvo.indexOf(":") + 1) }
-        : null;
-      oppiIstunto = kertausIstunto = harjoitusIstunto = null;
-      tallenna();
-      piirra();
-    });
-    lisaa(rajaus, valikko);
-    lisaa(sisus, rajaus);
-
-    /* Vaikeustaso */
-    lisaa(sisus, kytkinrivi(
-      "Näytä taivutusluokka",
-      "Taivutustreenissä luokka (I, IIb, 3, 5…) kertoo kaavan. Piilota se, kun " +
-      "haluat hakea muodot muistista.",
-      edistyminen.asetukset.naytaLuokka,
-      (arvo) => { edistyminen.asetukset.naytaLuokka = arvo; tallenna(); piirra(); }));
-
-    /* Ääni */
-    if (window.speechSynthesis) {
-      lisaa(sisus, kytkinrivi(
-        "Ääntämisnappi sanojen vieressä", null,
-        edistyminen.asetukset.aani,
-        (arvo) => { edistyminen.asetukset.aani = arvo; tallenna(); piirra(); }));
-      const aanet = ruotsinAanet();
-      if (aanet.length) {
-        const valinta = el("div", "pino-tiivis");
-        lisaa(valinta, el("p", "t-nano haalein", "RUOTSIN ÄÄNI"));
-        const valikko = el("select", "kentta");
-        for (const aani of aanet) {
-          const kohta = el("option", null, aani.name + " (" + aani.lang + ")");
-          kohta.value = aani.name;
-          if (ruotsinAani && aani.name === ruotsinAani.name) kohta.selected = true;
-          lisaa(valikko, kohta);
-        }
-        valikko.addEventListener("change", () => {
-          edistyminen.asetukset.aaninimi = valikko.value;
-          paivitaAanet();
-          tallenna();
-          puhu("Jag talar svenska");
-        });
-        lisaa(valinta, valikko);
-        lisaa(valinta, nappi("Kokeile ääntä", "leve", () => puhu("Jag undviker att svara")));
-        lisaa(valinta, el("p", "t-pieni haalea",
-          aanet.length > 1
-            ? "Useampi ruotsin ääni asennettuna. Valitse se, joka kuulostaa parhaalta."
-            : "Vain yksi ruotsin ääni asennettuna. Parempilaatuisia saa macOS:n " +
-              "Järjestelmäasetukset → Käyttöapu → Puhuttu sisältö → Järjestelmän ääni → " +
-              "Hallitse ääniä → Ruotsi."));
-        lisaa(sisus, valinta);
-      } else {
-        lisaa(sisus, el("p", "t-pieni haalea",
-          "Ruotsin ääntä ei ole asennettuna, joten lausuminen menee suomalaisittain. " +
-          "macOS: Järjestelmäasetukset → Käyttöapu → Puhuttu sisältö → Järjestelmän ääni → " +
-          "Hallitse ääniä → Ruotsi. iOS: Asetukset → Käyttöapu → Puhuttu sisältö → Äänet → Ruotsi."));
-      }
-    }
-
-    /* Varmuuskopiot omana näkymänään */
-    const omia = (edistyminen.omatSanat || []).length;
-    const kopiorivi = el("button", "rivi");
-    kopiorivi.type = "button";
-    const kopiokasvaa = el("div", "kasvaa");
-    lisaa(kopiokasvaa, el("div", "t-vali", "Varmuuskopiot ja omat sanat"));
-    lisaa(kopiokasvaa, el("div", "t-pieni haalea",
-      omia ? `Vie, palauta ja lisää sanoja – ${omia} omaa sanaa` : "Vie, palauta ja lisää sanoja"));
-    const kopionuoli = ikoni('<path d="m9 6 6 6-6 6"/>', 18);
-    kopionuoli.classList.add("nuoli");
-    lisaa(kopiorivi, kopiokasvaa, kopionuoli);
-    kopiorivi.addEventListener("click", () => { sulje(); avaaVarmuuskopiot(); });
-    lisaa(sisus, kopiorivi);
-
-    /* Vaikeat sanat */
-    const vaikeat = kortit.filter(onLeech);
-    if (vaikeat.length) {
-      const lohko = el("div", "pino-tiivis");
-      lisaa(lohko, el("p", "t-nano haalein", `VAIKEAT SANAT (${vaikeat.length})`));
-      lisaa(lohko, el("p", "t-pieni haalea",
-        "Nämä ovat menneet väärin vähintään viisi kertaa. Toistaminen ei yleensä auta – " +
-        "kokeile opetella ne esimerkkilauseen tai muistisäännön kautta."));
-      const nahdyt = new Set();
-      for (const kortti of vaikeat.slice(0, 12)) {
-        if (nahdyt.has(kortti.sana.id)) continue;
-        nahdyt.add(kortti.sana.id);
-        const rivi = el("button", "rivi");
-        rivi.type = "button";
-        const kasvaa = el("div", "kasvaa");
-        lisaa(kasvaa, el("div", "t-vali", kortti.sana.ruotsi));
-        lisaa(kasvaa, el("div", "t-pieni haalea", kortti.sana.suomi.join(", ")));
-        lisaa(rivi, kasvaa, el("span", "maara t-pieni", (tila(kortti)?.virheita || 0) + " virhettä"));
-        rivi.addEventListener("click", () => { sulje(); naytaTeoriassa(kortti.sana); });
-        lisaa(lohko, rivi);
-      }
-      lisaa(sisus, lohko);
-    }
-
-    /* Virheloki */
-    if (edistyminen.virheloki.length) {
-      const lohko = el("div", "pino-tiivis");
-      lisaa(lohko, el("p", "t-nano haalein", "VIIMEISIMMÄT VIRHEET"));
-      for (const virhe of edistyminen.virheloki.slice(0, 12)) {
-        const rivi = el("div", "sana-rivi");
-        const sisus2 = el("div", "sisus");
-        const yla = el("div", "t-pieni");
-        lisaa(yla, el("del", null, virhe.kirjoitettu || "(tyhjä)"));
-        lisaa(yla, el("span", null, "  →  "));
-        lisaa(yla, el("b", null, virhe.oikea));
-        lisaa(sisus2, yla);
-        lisaa(sisus2, el("div", "t-nano haalein", virhe.sana + " · " + virhe.suunta));
-        lisaa(rivi, sisus2);
-        lisaa(lohko, rivi);
-      }
-      lisaa(sisus, lohko);
-    }
-
-    /* Nollaus */
-    const nollaus = nappi("Nollaa kaikki edistyminen", "", () => {
-      if (!confirm("Tämä poistaa kaikki laatikot, virhelokin ja välitoiston tiedot. Ei voi perua.")) return;
-      edistyminen = oletusEdistyminen();
-      oppiIstunto = kertausIstunto = harjoitusIstunto = null;
-      tallenna(); sulje(); piirra();
-    });
-    nollaus.style.color = "var(--vaarin)";
-    lisaa(sisus, nollaus);
-
-    /* Tilastot */
-    const valmiit = kortit.filter(onValmistunut).length;
-    const aloitetut = kortit.filter((k) => tila(k)).length;
-    lisaa(sisus, el("p", "t-nano haalein",
-      `${kortit.length} KORTTIA · ${aloitetut} ALOITETTU · ${valmiit} VÄLITOISTOSSA`));
-    lisaa(sisus, el("p", "t-nano haalein versiorivi", `Abisanakirja versio ${VERSIO}`));
+/* Ruotsin omat asetusrivit. Moottori piirtää aineen valinnan ja
+   versionumeron tämän ympärille. */
+function ruotsinAsetukset(sisus, sulje) {
+  /* Rajaus */
+  const rajaus = el("div", "pino-tiivis");
+  lisaa(rajaus, el("p", "t-nano haalein", "RAJAA HARJOITTELU"));
+  const valikko = el("select", "kentta");
+  const lisaaValinta = (teksti, arvo, valittu) => {
+    const kohta = el("option", null, teksti);
+    kohta.value = arvo;
+    if (valittu) kohta.selected = true;
+    lisaa(valikko, kohta);
+  };
+  const nyt = edistyminen.asetukset.suodatin;
+  lisaaValinta("Koko sanasto", "", !nyt);
+  const yoMaara = kaikkiSanat.filter((s) => s.yo && kelpaaKortiksi(s)).length;
+  if (yoMaara) lisaaValinta(`★ Vain yo-sanat (${yoMaara})`, "yo:", nyt?.tyyppi === "yo");
+  for (const luku of sanasto.luvut) {
+    const maara = luku.alaluvut.reduce(
+      (s, a) => s + a.sisalto.filter((k) => k.tyyppi === "sana" && kelpaaKortiksi(k)).length, 0);
+    if (maara) lisaaValinta(`${luku.otsikko} (${maara})`, "luku:" + luku.otsikko,
+                            nyt?.tyyppi === "luku" && nyt.arvo === luku.otsikko);
+  }
+  const MONIKOT = { verbi: "verbit", substantiivi: "substantiivit",
+                    adjektiivi: "adjektiivit", adverbi: "adverbit",
+                    ilmaus: "ilmaukset" };
+  for (const sanaluokka of Object.keys(MONIKOT)) {
+    const maara = kaikkiSanat.filter((s) => s.sanaluokka === sanaluokka && kelpaaKortiksi(s)).length;
+    if (maara) lisaaValinta(`Vain ${MONIKOT[sanaluokka]} (${maara})`, "sanaluokka:" + sanaluokka,
+                            nyt?.tyyppi === "sanaluokka" && nyt.arvo === sanaluokka);
+  }
+  valikko.addEventListener("change", () => {
+    const arvo = valikko.value;
+    edistyminen.asetukset.suodatin = arvo
+      ? { tyyppi: arvo.slice(0, arvo.indexOf(":")), arvo: arvo.slice(arvo.indexOf(":") + 1) }
+      : null;
+    oppiIstunto = kertausIstunto = harjoitusIstunto = null;
+    tallenna();
+    piirra();
   });
+  lisaa(rajaus, valikko);
+  lisaa(sisus, rajaus);
+
+  /* Vaikeustaso */
+  lisaa(sisus, kytkinrivi(
+    "Näytä taivutusluokka",
+    "Taivutustreenissä luokka (I, IIb, 3, 5…) kertoo kaavan. Piilota se, kun " +
+    "haluat hakea muodot muistista.",
+    edistyminen.asetukset.naytaLuokka,
+    (arvo) => { edistyminen.asetukset.naytaLuokka = arvo; tallenna(); piirra(); }));
+
+  /* Ääni */
+  if (window.speechSynthesis) {
+    lisaa(sisus, kytkinrivi(
+      "Ääntämisnappi sanojen vieressä", null,
+      edistyminen.asetukset.aani,
+      (arvo) => { edistyminen.asetukset.aani = arvo; tallenna(); piirra(); }));
+    const aanet = ruotsinAanet();
+    if (aanet.length) {
+      const valinta = el("div", "pino-tiivis");
+      lisaa(valinta, el("p", "t-nano haalein", "RUOTSIN ÄÄNI"));
+      const valikko = el("select", "kentta");
+      for (const aani of aanet) {
+        const kohta = el("option", null, aani.name + " (" + aani.lang + ")");
+        kohta.value = aani.name;
+        if (ruotsinAani && aani.name === ruotsinAani.name) kohta.selected = true;
+        lisaa(valikko, kohta);
+      }
+      valikko.addEventListener("change", () => {
+        edistyminen.asetukset.aaninimi = valikko.value;
+        paivitaAanet();
+        tallenna();
+        puhu("Jag talar svenska");
+      });
+      lisaa(valinta, valikko);
+      lisaa(valinta, nappi("Kokeile ääntä", "leve", () => puhu("Jag undviker att svara")));
+      lisaa(valinta, el("p", "t-pieni haalea",
+        aanet.length > 1
+          ? "Useampi ruotsin ääni asennettuna. Valitse se, joka kuulostaa parhaalta."
+          : "Vain yksi ruotsin ääni asennettuna. Parempilaatuisia saa macOS:n " +
+            "Järjestelmäasetukset → Käyttöapu → Puhuttu sisältö → Järjestelmän ääni → " +
+            "Hallitse ääniä → Ruotsi."));
+      lisaa(sisus, valinta);
+    } else {
+      lisaa(sisus, el("p", "t-pieni haalea",
+        "Ruotsin ääntä ei ole asennettuna, joten lausuminen menee suomalaisittain. " +
+        "macOS: Järjestelmäasetukset → Käyttöapu → Puhuttu sisältö → Järjestelmän ääni → " +
+        "Hallitse ääniä → Ruotsi. iOS: Asetukset → Käyttöapu → Puhuttu sisältö → Äänet → Ruotsi."));
+    }
+  }
+
+  /* Varmuuskopiot omana näkymänään */
+  const omia = (edistyminen.omatSanat || []).length;
+  const kopiorivi = el("button", "rivi");
+  kopiorivi.type = "button";
+  const kopiokasvaa = el("div", "kasvaa");
+  lisaa(kopiokasvaa, el("div", "t-vali", "Varmuuskopiot ja omat sanat"));
+  lisaa(kopiokasvaa, el("div", "t-pieni haalea",
+    omia ? `Vie, palauta ja lisää sanoja – ${omia} omaa sanaa` : "Vie, palauta ja lisää sanoja"));
+  const kopionuoli = ikoni('<path d="m9 6 6 6-6 6"/>', 18);
+  kopionuoli.classList.add("nuoli");
+  lisaa(kopiorivi, kopiokasvaa, kopionuoli);
+  kopiorivi.addEventListener("click", () => { sulje(); avaaVarmuuskopiot(); });
+  lisaa(sisus, kopiorivi);
+
+  /* Vaikeat sanat */
+  const vaikeat = kortit.filter(onLeech);
+  if (vaikeat.length) {
+    const lohko = el("div", "pino-tiivis");
+    lisaa(lohko, el("p", "t-nano haalein", `VAIKEAT SANAT (${vaikeat.length})`));
+    lisaa(lohko, el("p", "t-pieni haalea",
+      "Nämä ovat menneet väärin vähintään viisi kertaa. Toistaminen ei yleensä auta – " +
+      "kokeile opetella ne esimerkkilauseen tai muistisäännön kautta."));
+    const nahdyt = new Set();
+    for (const kortti of vaikeat.slice(0, 12)) {
+      if (nahdyt.has(kortti.sana.id)) continue;
+      nahdyt.add(kortti.sana.id);
+      const rivi = el("button", "rivi");
+      rivi.type = "button";
+      const kasvaa = el("div", "kasvaa");
+      lisaa(kasvaa, el("div", "t-vali", kortti.sana.ruotsi));
+      lisaa(kasvaa, el("div", "t-pieni haalea", kortti.sana.suomi.join(", ")));
+      lisaa(rivi, kasvaa, el("span", "maara t-pieni", (tila(kortti)?.virheita || 0) + " virhettä"));
+      rivi.addEventListener("click", () => { sulje(); naytaTeoriassa(kortti.sana); });
+      lisaa(lohko, rivi);
+    }
+    lisaa(sisus, lohko);
+  }
+
+  /* Virheloki */
+  if (edistyminen.virheloki.length) {
+    const lohko = el("div", "pino-tiivis");
+    lisaa(lohko, el("p", "t-nano haalein", "VIIMEISIMMÄT VIRHEET"));
+    for (const virhe of edistyminen.virheloki.slice(0, 12)) {
+      const rivi = el("div", "sana-rivi");
+      const sisus2 = el("div", "sisus");
+      const yla = el("div", "t-pieni");
+      lisaa(yla, el("del", null, virhe.kirjoitettu || "(tyhjä)"));
+      lisaa(yla, el("span", null, "  →  "));
+      lisaa(yla, el("b", null, virhe.oikea));
+      lisaa(sisus2, yla);
+      lisaa(sisus2, el("div", "t-nano haalein", virhe.sana + " · " + virhe.suunta));
+      lisaa(rivi, sisus2);
+      lisaa(lohko, rivi);
+    }
+    lisaa(sisus, lohko);
+  }
+
+  /* Nollaus */
+  const nollaus = nappi("Nollaa kaikki edistyminen", "", () => {
+    if (!confirm("Tämä poistaa kaikki laatikot, virhelokin ja välitoiston tiedot. Ei voi perua.")) return;
+    edistyminen = oletusEdistyminen();
+    oppiIstunto = kertausIstunto = harjoitusIstunto = null;
+    tallenna(); sulje(); piirra();
+  });
+  nollaus.style.color = "var(--vaarin)";
+  lisaa(sisus, nollaus);
+
+  /* Tilastot */
+  const valmiit = kortit.filter(onValmistunut).length;
+  const aloitetut = kortit.filter((k) => tila(k)).length;
+  lisaa(sisus, el("p", "t-nano haalein",
+    `${kortit.length} KORTTIA · ${aloitetut} ALOITETTU · ${valmiit} VÄLITOISTOSSA`));
 }
 
 function avaaVarmuuskopiot() {
@@ -1906,7 +1894,7 @@ rekisteroiAine({
 
   rakenne: () => sanasto,
   paluuToiminto: ruotsinPaluu,
-  avaaAsetukset,
+  asetukset: ruotsinAsetukset,
 
   palkinOtsikko(lehti) {
     if (harjoitusValinta) return harjoitusValinta.otsikko;

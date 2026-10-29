@@ -1,0 +1,71 @@
+"use strict";
+/* Kaavamuuntimen testit:  node tyokalut/testaa_kaavat.js
+   Tarkistaa rakenteen, ei koko merkkijonoa – muuten testit hajoaisivat
+   jokaisesta kosmeettisesta muutoksesta. */
+const { kaavaMathML } = require("../kaavat.js");
+
+const TESTIT = [
+  ["x^2",                     ["<msup><mi>x</mi><mn>2</mn></msup>"]],
+  ["a_1",                     ["<msub><mi>a</mi><mn>1</mn></msub>"]],
+  ["x_1^2",                   ["<msubsup><mi>x</mi><mn>1</mn><mn>2</mn></msubsup>"]],
+  ["x^{n+1}",                 ["<msup><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup>"]],
+  ["\\frac{a}{b}",            ["<mfrac><mi>a</mi><mi>b</mi></mfrac>"]],
+  ["\\frac{1}{2}x",           ["<mfrac><mn>1</mn><mn>2</mn></mfrac>", "<mi>x</mi>"]],
+  ["\\sqrt{x}",               ["<msqrt><mi>x</mi></msqrt>"]],
+  ["\\sqrt[3]{8}",            ["<mroot><mn>8</mn><mn>3</mn></mroot>"]],
+  ["a \\cdot b",              ["<mo>⋅</mo>"]],
+  ["3 - x",                   ["<mo>−</mo>"]],
+  ["2,5",                     ["<mn>2,5</mn>"]],
+  ["2.5",                     ["<mn>2,5</mn>"]],
+  ["\\pi r^2",                ["<mi>π</mi>", "<msup><mi>r</mi><mn>2</mn></msup>"]],
+  ["\\alpha + \\beta",        ["<mi>α</mi>", "<mi>β</mi>"]],
+  ["x \\neq 0",               ["<mo>≠</mo>"]],
+  ["x \\geq 2",               ["<mo>≥</mo>"]],
+  ["x \\in \\mathbb{R}",      ["<mo>∈</mo>", "<mi>ℝ</mi>"]],
+  ["\\sin x",                 ["<mi>sin</mi>"]],
+  ["\\log_{10} x",            ["<msub><mi>log</mi><mn>10</mn></msub>"]],
+  ["\\lim_{x \\to 0}",        ["<munder>", "lim", "<mo>→</mo>"]],
+  ["\\sum_{i=1}^{n} i",       ["<munderover>", "∑"]],
+  ["\\int_0^1 x \\, dx",      ["<msubsup>", "∫", "<mspace"]],
+  ["\\left( \\frac{a}{b} \\right)", ["fence=\"true\"", "<mfrac>"]],
+  ["\\overline{AB}",          ["<mover accent=\"true\">", "<mo>‾</mo>"]],
+  ["\\vec{v}",                ["<mo>→</mo>", "<mover"]],
+  ["\\text{kun } x > 0",      ["<mtext>kun </mtext>", "<mo>&gt;</mo>"]],
+  ["f(x) = ax^2 + bx + c",    ["<mi>f</mi>", "<mo stretchy=\"false\">(</mo>", "<msup>"]],
+  ["\\begin{cases} x \\\\ y \\end{cases}", ["<mtable", "<mtr>", "<mo>{</mo>"]],
+  ["D = b^2 - 4ac",           ["<msup><mi>b</mi><mn>2</mn></msup>"]],
+  ["\\frac{-b \\pm \\sqrt{b^2-4ac}}{2a}", ["<mfrac>", "<mo>±</mo>", "<msqrt>"]],
+  ["a^m \\cdot a^n = a^{m+n}", ["<msup><mi>a</mi><mi>m</mi></msup>", "<mo>⋅</mo>"]],
+  ["\\infty",                 ["<mo>∞</mo>"]],
+  ["a < b",                   ["<mo>&lt;</mo>"]],
+  ["\\tuntematon",            ["kaavavirhe"]],
+  ["",                        ["<math"]],
+];
+
+let virheita = 0;
+for (const [latex, odotetut] of TESTIT) {
+  const tulos = kaavaMathML(latex);
+  const puuttuu = odotetut.filter((o) => !tulos.includes(o));
+  if (puuttuu.length) {
+    virheita++;
+    console.log(`✗ ${latex}`);
+    for (const p of puuttuu) console.log(`    puuttuu: ${p}`);
+    console.log(`    tulos:   ${tulos}`);
+  }
+}
+
+/* Kaikki tulokset ovat tasapainoista XMLää – rikkinäinen MathML ei näkyisi. */
+for (const [latex] of TESTIT) {
+  const tulos = kaavaMathML(latex);
+  const auki = (tulos.match(/<(?!\/)[a-z]+(?![^>]*\/>)/g) || []).length;
+  const kiinni = (tulos.match(/<\/[a-z]+>/g) || []).length;
+  if (auki !== kiinni) {
+    virheita++;
+    console.log(`✗ epätasapaino (${auki} auki, ${kiinni} kiinni): ${latex}\n    ${tulos}`);
+  }
+}
+
+console.log(virheita
+  ? `\n${virheita} virhettä / ${TESTIT.length} testiä`
+  : `kaikki ${TESTIT.length} kaavatestiä läpi`);
+process.exit(virheita ? 1 : 0);

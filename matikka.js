@@ -1,0 +1,616 @@
+"use strict";
+
+/* ==========================================================================
+   Matematiikan moduuli – pitkä matematiikka (MAA)
+
+   Tavoite ei ole laskea monivaiheisia tehtäviä vaihe vaiheelta vaan tunnistaa
+   tilanne ja valita oikea työkalu: mikä laskusääntö, mikä määrittelyehto,
+   millä tämä perustellaan. Laskurutiini tulee kertauskurssilta.
+
+   Siksi täällä ei ole Opia eikä Kertausta. Pääreitti on teorialista, josta
+   avataan yksittäisen alaluvun harjoitus – sama tapa, jolla ruotsia
+   käytännössä opiskeltiin.
+   ========================================================================== */
+
+let matikka = null;                 // aineisto sellaisenaan
+let matikanTehtavat = [];           // kaikki tehtävät luettelojärjestyksessä
+let tehtavatAlaluvuittain = new Map();
+let matikanValinta = null;          // { otsikko, tehtavat }
+let matikanIstunto = null;
+
+const MATIKAN_AVAIN = "matikka.edistyminen.v1";
+
+const TEHTAVALAJIT = [
+  { id: "maarittelyehto", nimi: "Määrittelyehdot", kehote: "Millä ehdolla määritelty?",
+    kuvaus: "Milloin nimittäjä, juuri tai logaritmi rajoittaa",
+    vari: "var(--luokka-prepositio)" },
+  { id: "laskusaanto", nimi: "Laskusäännöt", kehote: "Mikä sääntö sopii?",
+    kuvaus: "Valitse sieventämiseen oikea sääntö",
+    vari: "var(--korostus-kirkas)" },
+  { id: "perustelu", nimi: "Perustelut", kehote: "Millä tämä perustellaan?",
+    kuvaus: "Kokeessa ulkoa osattavat perustelut",
+    vari: "var(--luokka-verbi)" },
+  { id: "valivaihe", nimi: "Seuraava välivaihe", kehote: "Mikä askel seuraa?",
+    kuvaus: "Tunnista mitä tehdään seuraavaksi ja miksi",
+    vari: "var(--luokka-adjektiivi)" },
+  { id: "kuvaaja", nimi: "Yhtälö ja kuvaaja", kehote: "Mikä kuvaaja vastaa yhtälöä?",
+    kuvaus: "Tavallisimmat käyrät tunnistettuna",
+    vari: "var(--huomio)" },
+];
+
+const lajinTiedot = (id) => TEHTAVALAJIT.find((l) => l.id === id) || TEHTAVALAJIT[0];
+
+/* --------------------------------------------------------------------------
+   Aineiston valmistelu
+   -------------------------------------------------------------------------- */
+function valmisteleMatikka(data) {
+  matikka = data;
+  lataaEdistyminen();
+  matikanTehtavat = [];
+  tehtavatAlaluvuittain = new Map();
+  for (const tehtava of data.tehtavat || []) {
+    matikanTehtavat.push(tehtava);
+    const avain = tehtava.alaluku || "";
+    if (!tehtavatAlaluvuittain.has(avain)) tehtavatAlaluvuittain.set(avain, []);
+    tehtavatAlaluvuittain.get(avain).push(tehtava);
+  }
+}
+
+function alaluvunTehtavat(otsikko) { return tehtavatAlaluvuittain.get(otsikko) || []; }
+
+function luvunTehtavat(luku) {
+  const ulos = [];
+  for (const alaluku of luku.alaluvut) ulos.push(...alaluvunTehtavat(alaluku.otsikko));
+  return ulos;
+}
+
+/* Tehtävän tilastot talletetaan samaan rakenteeseen kuin ruotsin korttitilat,
+   jolloin varmuuskopiot ja nollaus toimivat ilman omaa koodia. */
+function tehtavanTila(tehtava) { return edistyminen.kortit[tehtava.id] || null; }
+
+function kirjaaMatikanVastaus(tehtava, osui) {
+  let t = edistyminen.kortit[tehtava.id];
+  if (!t) { t = { kortinId: tehtava.id, oikein: 0, virheita: 0, nahty: 0 }; edistyminen.kortit[tehtava.id] = t; }
+  t.nahty = (t.nahty || 0) + 1;
+  if (osui) t.oikein = (t.oikein || 0) + 1;
+  else t.virheita = (t.virheita || 0) + 1;
+  tallenna();
+}
+
+/* Vihreä kun viimeksi meni oikein eikä virheitä ole kertynyt, keltainen kun
+   on sekä osumia että virheitä, punainen kun pelkkiä virheitä. */
+function tehtavanOsaaminen(tehtava) {
+  const t = tehtavanTila(tehtava);
+  if (!t || !t.nahty) return null;
+  if (!t.virheita) return "valmis";
+  if (!t.oikein) return "vaikea";
+  return "opittava";
+}
+
+/* --------------------------------------------------------------------------
+   Kaavat näkyviin
+   -------------------------------------------------------------------------- */
+function kaavalohko(latex, luokka) {
+  const solmu = kaava(latex, { lohko: true });
+  if (luokka) solmu.classList.add(luokka);
+  return solmu;
+}
+
+/* Teksti, jonka seassa voi olla kaavoja $...$ välissä. Aineisto on omaa, joten
+   dollarimerkki riittää erottimeksi – samaa tapaa käytetään LaTeXissa. */
+function tekstiKaavoilla(teksti) {
+  const kuori = el("span");
+  const osat = String(teksti == null ? "" : teksti).split("$");
+  osat.forEach((osa, i) => {
+    if (i % 2) lisaa(kuori, kaava(osa));
+    else if (osa) lisaa(kuori, document.createTextNode(osa));
+  });
+  return kuori;
+}
+
+/* --------------------------------------------------------------------------
+   Teoria
+   -------------------------------------------------------------------------- */
+function matikanKohta(kohta) {
+  if (kohta.tyyppi === "kappale") {
+    const p = el("p", "teoriakappale");
+    lisaa(p, tekstiKaavoilla(kohta.teksti));
+    return p;
+  }
+  if (kohta.tyyppi === "valiotsikko") return el("h4", "valiotsikko t-vali", kohta.teksti);
+  if (kohta.tyyppi === "saanto") {
+    const laatikko = el("div", "saanto");
+    if (kohta.id) laatikko.id = "saanto-" + kohta.id;
+    const ylarivi = el("div", "saanto-ylarivi");
+    lisaa(ylarivi, el("span", "saanto-nimi t-vali", kohta.nimi || "Sääntö"));
+    if (kohta.osa) lisaa(ylarivi, el("span", "lippu osa", kohta.osa));
+    lisaa(laatikko, ylarivi);
+    if (kohta.kaava) lisaa(laatikko, kaavalohko(kohta.kaava));
+    if (kohta.ehto) {
+      const ehto = el("p", "saanto-ehto t-pieni");
+      lisaa(ehto, document.createTextNode("kun "), kaava(kohta.ehto));
+      lisaa(laatikko, ehto);
+    }
+    if (kohta.selitys) {
+      const s = el("p", "saanto-selitys t-pieni haalea");
+      lisaa(s, tekstiKaavoilla(kohta.selitys));
+      lisaa(laatikko, s);
+    }
+    return laatikko;
+  }
+  if (kohta.tyyppi === "esimerkki") {
+    const laatikko = el("div", "esimerkkilaatikko");
+    lisaa(laatikko, el("p", "t-nano haalein", "ESIMERKKI"));
+    if (kohta.kaava) lisaa(laatikko, kaavalohko(kohta.kaava));
+    if (kohta.selitys) {
+      const s = el("p", "t-pieni haalea");
+      lisaa(s, tekstiKaavoilla(kohta.selitys));
+      lisaa(laatikko, s);
+    }
+    return laatikko;
+  }
+  if (kohta.tyyppi === "huomio") {
+    const laatikko = el("div", "huomiolaatikko");
+    lisaa(laatikko, tekstiKaavoilla(kohta.teksti));
+    return laatikko;
+  }
+  if (kohta.tyyppi === "lista") {
+    const lista = el("ul", "teorialista");
+    for (const rivi of kohta.rivit || []) {
+      const li = el("li");
+      lisaa(li, tekstiKaavoilla(rivi));
+      lisaa(lista, li);
+    }
+    return lista;
+  }
+  return null;
+}
+
+function osuukoMatikanHakuun(kohta, matala) {
+  const kentat = [kohta.nimi, kohta.teksti, kohta.selitys, kohta.kaava, kohta.ehto];
+  return kentat.some((k) => k && String(k).toLowerCase().includes(matala));
+}
+
+function matikanHarjoitteleNappi(otsikko, tehtavat) {
+  if (!tehtavat.length) return null;
+  const b = el("button", "harjoita", "Harjoittele");
+  b.type = "button";
+  b.setAttribute("aria-label", "Harjoittele: " + otsikko);
+  b.addEventListener("click", (tapahtuma) => {
+    tapahtuma.stopPropagation();
+    avaaMatikanValinta(otsikko, tehtavat);
+  });
+  return b;
+}
+
+function matikanTeoria() {
+  const juuri = document.createDocumentFragment();
+  if (!matikka || !matikka.luvut.length) {
+    lisaa(juuri, tyhjaNakyma("Aineisto puuttuu",
+      "matikka.json on vielä tyhjä. Lisää kurssin sisältö, niin se ilmestyy tähän.",
+      null, "∑"));
+    return juuri;
+  }
+
+  const haku = teoriaHaku.trim();
+  if (haku.length >= 2) {
+    const matala = haku.toLowerCase();
+    let osumia = 0;
+    for (const luku of matikka.luvut) {
+      for (const alaluku of luku.alaluvut) {
+        const osuvat = (alaluku.sisalto || []).filter((k) => osuukoMatikanHakuun(k, matala));
+        if (!osuvat.length) continue;
+        osumia += osuvat.length;
+        lisaa(juuri, el("h3", "alaluku t-vali", alaluku.otsikko || luku.otsikko));
+        for (const kohta of osuvat) {
+          const solmu = matikanKohta(kohta);
+          if (solmu) lisaa(juuri, solmu);
+        }
+      }
+    }
+    if (!osumia) {
+      lisaa(juuri, tyhjaNakyma("Ei osumia", `Haulla “${haku}” ei löytynyt mitään.`, null, "○"));
+    } else {
+      juuri.insertBefore(el("p", "t-nano haalein", osumia + " OSUMAA"), juuri.firstChild);
+    }
+    return juuri;
+  }
+
+  /* Sisällysluettelo: kurssit auki klikkaamalla, alaluvusta suoraan perille. */
+  const saantoja = matikka.luvut.reduce((summa, luku) => summa + luku.alaluvut.reduce(
+    (a, al) => a + (al.sisalto || []).filter((k) => k.tyyppi === "saanto").length, 0), 0);
+  lisaa(juuri, osastonOtsikko(
+    { nimi: "Kurssit", vari: "var(--korostus-kirkas)", kuvake: KUVAKKEET.muodot }, saantoja));
+
+  const sisallys = el("div", "rivilista");
+  for (const luku of matikka.luvut) {
+    const auki = teoriaAuki.has(luku.otsikko);
+    const maara = luku.alaluvut.reduce(
+      (a, al) => a + (al.sisalto || []).filter((k) => k.tyyppi === "saanto").length, 0);
+    const rivi = el("button", "rivi");
+    rivi.type = "button";
+    const tunnus = (luku.otsikko.match(/^([A-ZÅÄÖ]*\d+)\s/) || [])[1];
+    const merkki = laatta(lukuVari(luku.otsikko), tunnus || "·", true);
+    if ((tunnus || "").length > 3) merkki.classList.add("pitka");
+    lisaa(rivi, merkki);
+    const kasvaa = el("div", "kasvaa");
+    lisaa(kasvaa, el("div", "t-vali", tunnus ? luku.otsikko.slice(tunnus.length + 1) : luku.otsikko));
+    lisaa(rivi, kasvaa, el("span", "maara t-pieni", String(maara)));
+    const nuoli = ikoni('<path d="m9 6 6 6-6 6"/>', 18);
+    nuoli.classList.add("sisallysnuoli");
+    nuoli.dataset.auki = auki ? "kylla" : "ei";
+    lisaa(rivi, nuoli);
+    rivi.setAttribute("aria-expanded", String(auki));
+    rivi.addEventListener("click", () => {
+      if (auki) teoriaAuki.delete(luku.otsikko); else teoriaAuki.add(luku.otsikko);
+      piirraSisalto();
+    });
+    lisaa(sisallys, rivi);
+
+    if (auki) {
+      const lista = el("div", "sisallys-alaluvut");
+      for (const alaluku of luku.alaluvut) {
+        const alarivi = el("button", "alalukurivi");
+        alarivi.type = "button";
+        lisaa(alarivi, el("span", null, alaluku.otsikko));
+        const tehtavia = alaluvunTehtavat(alaluku.otsikko).length;
+        if (tehtavia) lisaa(alarivi, el("span", "maara t-pieni", String(tehtavia)));
+        alarivi.addEventListener("click", () => {
+          /* Suljetaan ennen vieritystä: sisällys kutistuu ja kohteen paikka muuttuu. */
+          teoriaAuki.delete(luku.otsikko);
+          piirraSisalto();
+          vieriKohtaan(lukuTunniste(alaluku.otsikko));
+        });
+        lisaa(lista, alarivi);
+      }
+      lisaa(sisallys, lista);
+    }
+  }
+  lisaa(juuri, sisallys);
+
+  for (const luku of matikka.luvut) {
+    const vari = lukuVari(luku.otsikko);
+    const otsikko = el("h2", "luku t-otsikko");
+    otsikko.id = lukuTunniste(luku.otsikko);
+    if (vari) otsikko.style.setProperty("--luokkavari", vari);
+    lisaa(otsikko, varineliö(vari), el("span", "kasvaa", luku.otsikko));
+    const lukunappi = matikanHarjoitteleNappi(luku.otsikko, luvunTehtavat(luku));
+    if (lukunappi) lisaa(otsikko, lukunappi);
+    lisaa(juuri, otsikko);
+
+    for (const alaluku of luku.alaluvut) {
+      const rivi = el("h3", "alaluku t-vali");
+      rivi.id = lukuTunniste(alaluku.otsikko);
+      lisaa(rivi, varineliö(vari), el("span", null, alaluku.otsikko));
+      const nappi2 = matikanHarjoitteleNappi(alaluku.otsikko, alaluvunTehtavat(alaluku.otsikko));
+      if (nappi2) lisaa(rivi, nappi2);
+      lisaa(juuri, rivi);
+      for (const kohta of alaluku.sisalto || []) {
+        const solmu = matikanKohta(kohta);
+        if (solmu) lisaa(juuri, solmu);
+      }
+    }
+  }
+  return juuri;
+}
+
+/* --------------------------------------------------------------------------
+   Harjoitukset-välilehti: tehtävälajit ja kurssit
+   -------------------------------------------------------------------------- */
+function matikanHarjoitukset() {
+  if (matikanIstunto) return matikanIstuntoNakyma();
+  if (matikanValinta) return matikanValintaNakyma();
+
+  const juuri = el("div", "pino");
+  if (!matikanTehtavat.length) {
+    lisaa(juuri, tyhjaNakyma("Ei tehtäviä",
+      "Tehtävät tulevat samasta aineistosta kuin teoria. Lisää ne matikka.json:iin.",
+      null, "∑"));
+    return juuri;
+  }
+  lisaa(juuri, el("p", "t-pieni haalea",
+    "Valitse tehtävälaji tai avaa yksittäinen aihe Teoriasta Harjoittele-napista."));
+
+  const lista = el("div", "rivilista");
+  for (const laji of TEHTAVALAJIT) {
+    const tehtavat = matikanTehtavat.filter((t) => t.tyyppi === laji.id);
+    if (!tehtavat.length) continue;
+    const rivi = el("button", "rivi");
+    rivi.type = "button";
+    lisaa(rivi, laatta(laji.vari, KUVAKKEET.muodot));
+    const kasvaa = el("div", "kasvaa");
+    lisaa(kasvaa, el("div", "t-vali", laji.nimi));
+    lisaa(kasvaa, el("div", "t-pieni haalea", laji.kuvaus));
+    lisaa(rivi, kasvaa, el("span", "maara t-pieni", String(tehtavat.length)));
+    rivi.addEventListener("click", () => avaaMatikanValinta(laji.nimi, tehtavat));
+    lisaa(lista, rivi);
+  }
+  lisaa(juuri, lista);
+
+  const kurssit = el("div", "rivilista");
+  lisaa(juuri, osastonOtsikko(
+    { nimi: "Kurssit", vari: "var(--luokka-substantiivi)", kuvake: KUVAKKEET.muodot },
+    matikanTehtavat.length));
+  for (const luku of matikka.luvut) {
+    const tehtavat = luvunTehtavat(luku);
+    if (!tehtavat.length) continue;
+    const rivi = el("button", "rivi");
+    rivi.type = "button";
+    const kasvaa = el("div", "kasvaa");
+    lisaa(kasvaa, el("div", "t-vali", luku.otsikko));
+    lisaa(rivi, kasvaa, el("span", "maara t-pieni", String(tehtavat.length)));
+    rivi.addEventListener("click", () => avaaMatikanValinta(luku.otsikko, tehtavat));
+    lisaa(kurssit, rivi);
+  }
+  lisaa(juuri, kurssit);
+  return juuri;
+}
+
+/* --------------------------------------------------------------------------
+   Harjoituksen valinta – sama kaava kuin ruotsissa: montako ja mitä
+   -------------------------------------------------------------------------- */
+function avaaMatikanValinta(otsikko, tehtavat) {
+  matikanValinta = { otsikko, tehtavat };
+  matikanIstunto = null;
+  if (valilehti === "harjoitukset") piirra();
+  else vaihdaValilehti("harjoitukset");
+}
+
+function matikanValintaNakyma() {
+  const { otsikko, tehtavat } = matikanValinta;
+  const juuri = el("div", "pino");
+  const kortti = el("div", "kortti pino");
+  lisaa(kortti, el("p", "t-nano haalein", "HARJOITTELE"));
+  lisaa(kortti, el("p", "t-otsikko", otsikko));
+
+  const valittuMaara = valittuMaaraLuku(tehtavat.length);
+  lisaa(kortti, el("p", "t-pieni haalea",
+    `${Math.min(valittuMaara, tehtavat.length)} / ${tehtavat.length} tehtävää · valitse laji`));
+
+  const maarat = el("div", "pino-tiivis");
+  lisaa(maarat, el("p", "t-nano haalein", "MÄÄRÄ"));
+  lisaa(maarat, segmenttivalinta(maaraVaihtoehdot(tehtavat.length),
+    valittuMaaraTunnus(tehtavat.length), "Tehtävien määrä", (arvo) => {
+      edistyminen.asetukset.maara = arvo;
+      tallenna();
+      piirraSisalto();
+    }));
+  lisaa(kortti, maarat);
+
+  const lajit = [...new Set(tehtavat.map((t) => t.tyyppi))];
+  const napit = el("div", "pino-tiivis");
+  lisaa(napit, el("p", "t-nano haalein", "LAJI"));
+  if (lajit.length > 1) {
+    const kaikki = nappi(`Kaikki lajit (${tehtavat.length})`, "ensisijainen leve",
+      () => aloitaMatikanIstunto(otsikko, tehtavat));
+    lisaa(napit, kaikki);
+  }
+  for (const lajiId of lajit) {
+    const laji = lajinTiedot(lajiId);
+    const omat = tehtavat.filter((t) => t.tyyppi === lajiId);
+    lisaa(napit, nappi(`${laji.nimi} (${omat.length})`,
+      lajit.length > 1 ? "leve" : "ensisijainen leve",
+      () => aloitaMatikanIstunto(`${otsikko} · ${laji.nimi}`, omat)));
+  }
+  lisaa(kortti, napit);
+  lisaa(juuri, kortti);
+  return juuri;
+}
+
+/* --------------------------------------------------------------------------
+   Istunto
+   -------------------------------------------------------------------------- */
+function aloitaMatikanIstunto(otsikko, tehtavat, asetukset) {
+  const maara = valittuMaaraLuku(tehtavat.length);
+  const jono = (asetukset && asetukset.jarjestyksessa)
+    ? tehtavat.slice(0, maara)
+    : sekoita(tehtavat).slice(0, maara);
+  matikanIstunto = {
+    otsikko, jono, indeksi: 0, oikein: 0, vaarat: [], vastattu: false,
+    lahde: matikanValinta,
+  };
+  matikanValinta = null;
+  piirra();
+}
+
+function matikanIstuntoNakyma() {
+  const istunto = matikanIstunto;
+  if (istunto.indeksi >= istunto.jono.length) return matikanYhteenveto();
+
+  const tehtava = istunto.jono[istunto.indeksi];
+  const laji = lajinTiedot(tehtava.tyyppi);
+  const juuri = el("div", "pino");
+  lisaa(juuri, edistyspalkki("matikka", istunto.indeksi / istunto.jono.length));
+
+  const yla = el("div", "rivi-vali t-nano haalein");
+  lisaa(yla, el("span", null, laji.nimi.toUpperCase()));
+  lisaa(yla, el("span", null, `${istunto.indeksi + 1} / ${istunto.jono.length}`));
+  lisaa(juuri, yla);
+
+  const kortti = el("div", "kortti");
+  const kysymys = el("div", "kysymys");
+  lisaa(kysymys, el("p", "kehote t-nano haalein", (tehtava.kysymys || laji.kehote).toUpperCase()));
+  if (tehtava.kaava) lisaa(kysymys, kaavalohko(tehtava.kaava, "iso"));
+  if (tehtava.teksti) {
+    const p = el("p", "vihje t-pieni haalea");
+    lisaa(p, tekstiKaavoilla(tehtava.teksti));
+    lisaa(kysymys, p);
+  }
+  lisaa(kortti, kysymys);
+
+  /* Vaihtoehdot sekoitetaan kerran tehtävää kohti, ei joka piirrolla – muuten
+     ne hyppisivät vastauksen jälkeen. */
+  if (!istunto.vaihtoehdot) {
+    istunto.vaihtoehdot = sekoita((tehtava.vaihtoehdot || []).map((v, i) => ({ ...v, indeksi: i })));
+  }
+
+  const palkki = el("div", tehtava.tyyppi === "kuvaaja" ? "kuvaajaruudukko" : "vaihtoehdot pino-tiivis");
+  for (const vaihtoehto of istunto.vaihtoehdot) {
+    const b = el("button", tehtava.tyyppi === "kuvaaja" ? "vaihtoehto kuvaajavaihtoehto" : "vaihtoehto");
+    b.type = "button";
+    lisaa(b, vaihtoehdonSisus(vaihtoehto, tehtava));
+    /* Merkinnät piirretään tilasta eikä muuteta klikatessa: näkymä piirtyy
+       vastauksen jälkeen uudestaan, jolloin suoraan DOMiin lisätyt värit
+       katoaisivat. Oikea näkyy aina, jotta senkin näkee joka meni ohi. */
+    if (istunto.vastattu) {
+      b.disabled = true;
+      if (vaihtoehto.oikein) b.classList.add("oikein");
+      else if (vaihtoehto === istunto.valittu) b.classList.add("vaarin");
+    } else {
+      b.addEventListener("click", () => vastaaMatikassa(vaihtoehto));
+    }
+    lisaa(palkki, b);
+  }
+  lisaa(kortti, palkki);
+  lisaa(juuri, kortti);
+
+  if (istunto.vastattu) lisaa(juuri, matikanPalaute(tehtava));
+  return juuri;
+}
+
+function vaihtoehdonSisus(vaihtoehto, tehtava) {
+  if (tehtava.tyyppi === "kuvaaja" && vaihtoehto.lauseke) {
+    return piirraKuvaaja(vaihtoehto.lauseke, Object.assign(
+      { kuvaus: "Vaihtoehtoinen kuvaaja" }, tehtava.ikkuna || {}));
+  }
+  if (vaihtoehto.kaava) return kaava(vaihtoehto.kaava);
+  return tekstiKaavoilla(vaihtoehto.teksti || "");
+}
+
+function vastaaMatikassa(valittu) {
+  const istunto = matikanIstunto;
+  if (istunto.vastattu) return;
+  istunto.vastattu = true;
+  istunto.valittu = valittu;
+  const tehtava = istunto.jono[istunto.indeksi];
+  const osui = Boolean(valittu.oikein);
+  if (osui) istunto.oikein++;
+  else istunto.vaarat.push(tehtava);
+  kirjaaMatikanVastaus(tehtava, osui);
+  piirraSisalto();
+}
+
+function matikanPalaute(tehtava) {
+  const istunto = matikanIstunto;
+  const valittu = istunto.valittu;
+  const osui = Boolean(valittu && valittu.oikein);
+  const lohko = el("div", "palaute saapuu " + (osui ? "oikein" : "vaarin"));
+
+  lisaa(lohko, el("p", "t-vali", osui ? "Oikein" : "Väärin"));
+  /* Väärän vaihtoehdon oma perustelu on tärkein osa: se kertoo mikä
+     ajatusvirhe siihen johtaa. */
+  if (!osui && valittu && valittu.miksi) {
+    const p = el("p", "t-pieni");
+    lisaa(p, tekstiKaavoilla(valittu.miksi));
+    lisaa(lohko, p);
+  }
+  if (tehtava.perustelu) {
+    const p = el("p", "t-pieni haalea");
+    lisaa(p, tekstiKaavoilla(tehtava.perustelu));
+    lisaa(lohko, p);
+  }
+  if (tehtava.saanto) {
+    lisaa(lohko, nappi("Näytä sääntö teoriassa", "hiljainen leve", () => {
+      teoriaHaku = "";
+      teoriaKohdistus = tehtava.saanto;
+      vaihdaValilehti("teoria");
+    }));
+  }
+
+  const jatka = nappi(istunto.indeksi + 1 >= istunto.jono.length ? "Valmis" : "Jatka",
+    "ensisijainen leve", () => {
+      istunto.indeksi++;
+      istunto.vastattu = false;
+      istunto.vaihtoehdot = null;
+      istunto.valittu = null;
+      piirra();
+    });
+  lisaa(lohko, jatka);
+  queueMicrotask(() => jatka.focus());
+  return lohko;
+}
+
+function matikanYhteenveto() {
+  const istunto = matikanIstunto;
+  const juuri = el("div", "pino");
+  const kortti = el("div", "kortti pino");
+  lisaa(kortti, valmisMerkki());
+  lisaa(kortti, el("p", "t-nano haalein", "VALMIS"));
+  lisaa(kortti, el("p", "t-nayttava", `${istunto.oikein} / ${istunto.jono.length}`));
+  lisaa(kortti, el("p", "t-pieni haalea", istunto.otsikko));
+
+  if (istunto.vaarat.length) {
+    lisaa(kortti, nappi(`Harjoittele väärin menneet (${istunto.vaarat.length})`,
+      "ensisijainen leve",
+      () => aloitaMatikanIstunto(istunto.otsikko, istunto.vaarat, { jarjestyksessa: true })));
+  }
+  lisaa(kortti, nappi("Harjoittele kaikki uudelleen", istunto.vaarat.length ? "leve" : "ensisijainen leve",
+    () => aloitaMatikanIstunto(istunto.otsikko, istunto.jono, { jarjestyksessa: true })));
+  lisaa(kortti, nappi("Takaisin", "leve", () => { matikanIstunto = null; piirra(); }));
+  lisaa(juuri, kortti);
+  return juuri;
+}
+
+/* --------------------------------------------------------------------------
+   Asetukset ja rekisteröinti
+   -------------------------------------------------------------------------- */
+function matikanAsetukset(sisus, sulje) {
+  const tehty = matikanTehtavat.filter((t) => tehtavanTila(t)).length;
+  const osatut = matikanTehtavat.filter((t) => tehtavanOsaaminen(t) === "valmis").length;
+
+  const nollaus = nappi("Nollaa matematiikan edistyminen", "", () => {
+    if (!confirm("Tämä poistaa matematiikan tehtävätilastot. Ei voi perua.")) return;
+    edistyminen = oletusEdistyminen();
+    matikanIstunto = null;
+    matikanValinta = null;
+    tallenna(); sulje(); piirra();
+  });
+  nollaus.style.color = "var(--vaarin)";
+  lisaa(sisus, nollaus);
+  lisaa(sisus, el("p", "t-nano haalein",
+    `${matikanTehtavat.length} TEHTÄVÄÄ · ${tehty} KOKEILTU · ${osatut} OSATTU`));
+}
+
+rekisteroiAine({
+  id: "matikka",
+  nimi: "Matikka",
+  tallennusavain: MATIKAN_AVAIN,
+  aineisto: "matikka.json",
+  latausvirhe: "Matematiikan aineistoa ei saatu ladattua",
+  oletusValilehti: "teoria",
+  kohdistusEtuliite: "saanto-",
+
+  valilehdet: [
+    { id: "teoria", nimi: "Teoria", piirra: matikanTeoria,
+      haku: true, hakuVihje: "Hae säännöistä ja kaavoista",
+      kuvake: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M8 8.5h7M8 12h7M8 15.5h4"/>' },
+    { id: "harjoitukset", nimi: "Harjoitukset", piirra: matikanHarjoitukset,
+      kuvake: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/>' },
+  ],
+
+  valmistele: valmisteleMatikka,
+  rakenne: () => matikka,
+  asetukset: matikanAsetukset,
+
+  paluuToiminto() {
+    if (valilehti !== "harjoitukset") return null;
+    if (matikanIstunto) {
+      const lahde = matikanIstunto.lahde;
+      return () => {
+        matikanIstunto = null;
+        matikanValinta = lahde;
+        piirra();
+      };
+    }
+    if (matikanValinta) return () => { matikanValinta = null; vaihdaValilehti("teoria"); };
+    return null;
+  },
+
+  palkinOtsikko() {
+    if (matikanIstunto) return matikanIstunto.otsikko;
+    if (matikanValinta) return matikanValinta.otsikko;
+    return null;
+  },
+
+  nollaaIstunnot() { matikanIstunto = null; matikanValinta = null; },
+});

@@ -371,6 +371,9 @@ textarea.laatikko {
               0 6px 16px -10px var(--laatanvari);
 }
 .laatta.numero { font-weight: 700; font-size: 0.95rem; letter-spacing: -0.02em; }
+/* Kurssitunnus MAA12 on viisi merkkiä yhden sijaan. Kavennetaan vain se,
+   jottei yksinumeroinen luvun numero kutistu turhaan. */
+.laatta.pitka { font-size: 0.66rem; letter-spacing: -0.03em; }
 .rivi:has(.laatta) { padding: 0.7rem 0.9rem; }
 
 /* Osaston otsikko: tunnusväri, nimi ja lukumäärä pillerissä. */
@@ -608,6 +611,68 @@ mark {
 }
 .kentta:focus-visible { outline: none; }
 
+/* ==========================================================================
+   Matematiikka – kaavat, säännöt ja kuvaajat
+   ========================================================================== */
+/* MathML on selaimen omaa ladontaa: koko ja väri peritään, muuta ei tarvita. */
+.kaava           { display: inline-block; vertical-align: middle; }
+.kaava math      { font-size: 1.05em; }
+.kaava.lohko     { display: block; text-align: center; margin: 0.55rem 0; }
+.kaava.lohko math{ font-size: 1.25em; }
+.kaava.iso math  { font-size: 1.6em; }
+/* Tuntematon komento näkyy punaisena, jotta puuttuva tuki huomataan
+   aineistoa kirjoittaessa eikä vasta kokeessa. */
+.kaavavirhe      { color: var(--vaarin); font-family: ui-monospace, monospace; }
+
+.teoriakappale   { margin: 0.5rem 0; }
+.valiotsikko     { margin: 1rem 0 0.3rem; color: var(--muste-2); }
+.teorialista     { margin: 0.4rem 0 0.4rem 1.1rem; padding: 0; }
+.teorialista li  { margin: 0.2rem 0; }
+
+/* Sääntö on se, mitä kokeessa pitää muistaa – siksi se on laatikko eikä
+   kappale, ja kaava on laatikon isoin asia. */
+.saanto {
+  background: var(--pinta-2); border-radius: 14px;
+  border-left: 3px solid var(--korostus-kirkas);
+  padding: 0.7rem 0.85rem; margin: 0.6rem 0;
+}
+.saanto-ylarivi  { display: flex; align-items: center; gap: 0.4rem; }
+.saanto-nimi     { color: var(--korostus-kirkas); }
+.saanto-ehto     { margin: 0.1rem 0 0; color: var(--muste-2); text-align: center; }
+.saanto-selitys  { margin: 0.35rem 0 0; }
+.lippu.osa {
+  border-color: color-mix(in srgb, var(--huomio) 70%, transparent);
+  background: color-mix(in srgb, var(--huomio) 18%, transparent);
+  color: var(--huomio-teksti);
+}
+
+.esimerkkilaatikko {
+  border: 1px solid var(--viiva); border-radius: 12px;
+  padding: 0.55rem 0.8rem; margin: 0.5rem 0;
+}
+.esimerkkilaatikko > p:first-child { margin: 0 0 0.2rem; }
+.huomiolaatikko {
+  background: color-mix(in srgb, var(--huomio) 12%, transparent);
+  border-radius: 12px; padding: 0.55rem 0.8rem; margin: 0.5rem 0;
+  font-size: 0.95rem;
+}
+
+/* Kuvaajavaihtoehdot 2×2: neljä käyrää mahtuu ruudulle kerralla, ja
+   vertailu on silmän työtä – siksi ne ovat vierekkäin eivätkä listassa. */
+.kuvaajaruudukko {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.6rem;
+}
+.kuvaajavaihtoehto { padding: 0.3rem; }
+.kuvaaja { width: 100%; height: auto; display: block; }
+.kuvaaja .ruudukko line { stroke: var(--viiva); stroke-width: 0.5; }
+.kuvaaja .akselit line  { stroke: var(--muste-3); stroke-width: 1; }
+.kuvaaja .kayra {
+  fill: none; stroke: var(--korostus-kirkas); stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.vaihtoehto.oikein .kuvaaja .kayra { stroke: var(--oikein); }
+.vaihtoehto.vaarin .kuvaaja .kayra { stroke: var(--vaarin); }
+
 .vain-ruudunlukijalle {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
@@ -636,6 +701,9 @@ mark {
 <div id="ilmoitus" class="vain-ruudunlukijalle" role="status" aria-live="polite"></div>
 
 <script src="moottori.js"></script>
+<script src="kaavat.js"></script>
+<script src="piirturi.js"></script>
 <script src="ruotsi.js"></script>
+<script src="matikka.js"></script>
 </body>
 </html>

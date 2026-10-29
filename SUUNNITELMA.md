@@ -29,11 +29,15 @@ Reunaehdot, jotka eivät jousta:
 ```
 index.html      HTML-runko, CSS, <script>-tagit
 moottori.js     aineesta riippumaton: tallennus, kuori, istunnot, liike
+kaavat.js       LaTeX -> MathML
+piirturi.js     lausekkeen jäsennys ja kuvaajan piirto SVG:nä
 ruotsi.js       ruotsin moduuli  – sanat, 6 harjoitusta, ääntäminen
 matikka.js      matikan moduuli  – säännöt, kaavat, tunnistustehtävät
-matikka/*.json  matikan aineisto kursseittain
-sanasto.json    ruotsin aineisto
+sanasto.json    ruotsin aineisto (generoitu lahde/sanasto.txt:stä)
+matikka.json    matikan aineisto (kirjoitetaan suoraan)
 ```
+
+Lataus tässä järjestyksessä: moottori, apurit, ainemoduulit.
 
 Tiedostot ladataan tavallisina skripteinä tässä järjestyksessä. Ne jakavat
 saman globaalin näkyvyysalueen, joten koodin siirtäminen tiedostosta toiseen
@@ -132,14 +136,45 @@ valintaa. Kaavat noudattavat MAOLia; vapaasti tarkistettavissa
 
 ## Rakennusjärjestys
 
-| Vaihe | Sisältö | Versio |
+| Vaihe | Sisältö | Tila |
 |---|---|---|
-| 1 | **Jako kolmeen tiedostoon ilman toiminnan muutosta.** Sama regressio läpi: Opi, Kertaa, kaikki 6 harjoitusta, Teoria, ★-suodatin, hakutulos → teoria. | 1.7 |
-| 2 | Aineen valinta asetuksiin, `abisanakirja.aine`, tyhjä matikkamoduuli | 1.8 |
-| 3 | LaTeX → MathML -muunnin ja sen testit | 1.9 |
-| 4 | Matikan teorianäkymä ja ensimmäisen kurssin aineisto | 1.10 |
-| 5 | Tehtävätyypit yksi kerrallaan, alkaen määrittelyehdoista | 1.11– |
-| 6 | SVG-piirturi ja yhtälö ↔ kuvaaja | |
-| 7 | Englannin moduuli – rakenteeltaan ruotsin kaltainen | |
+| 1 | Jako moottoriin ja ainemoduuleihin ilman toiminnan muutosta | ✅ 1.7 |
+| 2 | Aineen valinta asetuksiin, `abisanakirja.aine`, matikkamoduuli | ✅ 2.0 |
+| 3 | LaTeX → MathML -muunnin ja sen testit | ✅ 2.0 |
+| 4 | Matikan teorianäkymä ja aineiston muoto | ✅ 2.0 |
+| 5 | Viisi tehtävätyyppiä | ✅ 2.0 |
+| 6 | SVG-piirturi ja yhtälö ↔ kuvaaja | ✅ 2.0 |
+| 7 | Englannin moduuli – rakenteeltaan ruotsin kaltainen | kesken |
 
 Jokainen vaihe päättyy regressioon ja committiin. Pushataan vasta luvalla.
+Testit: `sh tyokalut/testaa.sh`.
+
+## Matikan aineiston muoto
+
+`matikka.json` kirjoitetaan käsin. Kaavat ovat LaTeXia; tekstin seassa ne
+merkitään dollarimerkein (`$x^2$`).
+
+Luvun sisältökohdat: `kappale`, `valiotsikko`, `saanto`, `esimerkki`,
+`huomio`, `lista`. Säännöllä on `id`, jotta tehtävä voi linkittää siihen.
+
+```json
+{ "tyyppi": "saanto", "id": "potenssi-tulo", "nimi": "Potenssien tulo",
+  "kaava": "a^m \\cdot a^n = a^{m+n}", "ehto": "a \\neq 0",
+  "selitys": "Sama kantaluku: eksponentit lasketaan yhteen." }
+```
+
+Tehtävä on aina monivalinta. `alaluku` sitoo sen teoriaan, `saanto`
+tarjoaa linkin sääntöön, ja jokaisella väärällä vaihtoehdolla on `miksi`:
+
+```json
+{ "id": "m-ehto-1", "tyyppi": "maarittelyehto", "alaluku": "6.1 Määrittelyehdot",
+  "kaava": "\\frac{1}{x-3}", "saanto": "ehto-nimittaja",
+  "perustelu": "Nimittäjä ei saa olla nolla.",
+  "vaihtoehdot": [
+    { "kaava": "x \\neq 3", "oikein": true },
+    { "kaava": "x > 3", "miksi": "Negatiiviset arvot kelpaavat hyvin." } ] }
+```
+
+Tehtävätyypit: `maarittelyehto`, `laskusaanto`, `perustelu`, `valivaihe`,
+`kuvaaja`. Kuvaajatehtävässä vaihtoehdolla on `kaava`n sijaan `lauseke`
+(esim. `"x^2-2"`) ja tehtävällä vapaaehtoinen `ikkuna`.
