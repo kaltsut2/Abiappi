@@ -107,7 +107,9 @@
   --lava-muste:     #1b1813;
   --lava-muste-2:   #5d564b;
   --lava-muste-3:   #8d8578;
-  --tunnus-matikka: #36423b;
+  /* Raikas liitutaulu, ei harmaa seinä: selvästi vihreä mutta yhä niin tumma,
+     että valkoinen merkki kantaa päällä. */
+  --tunnus-matikka: #2f6b52;
 
   --pyoristys:    22px;
   --pyoristys-s:  14px;
@@ -478,6 +480,16 @@ textarea.laatikko {
 /* Kurssitunnus MAA12 on viisi merkkiä yhden sijaan. Kavennetaan vain se,
    jottei yksinumeroinen luvun numero kutistu turhaan. */
 .laatta.pitka { font-size: 0.66rem; letter-spacing: -0.03em; }
+
+/* Matematiikan sisällysluettelossa tunnus on tekstiä eikä laattaa: MAA10 ei
+   mahdu laattaan kutistumatta. Sävy tummennetaan musteeseen päin, koska
+   laatan pehmeä pohja ei ole enää kantamassa kontrastia. */
+.kurssitunnus {
+  flex: none; min-width: 3.5rem;
+  font-size: 0.82rem; font-weight: 600; letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--laatanvari) 72%, var(--muste));
+}
 .rivi:has(.laatta) { padding: 0.7rem 0.3rem; }
 
 /* Osaston otsikko: tunnusväri, nimi ja – jos osasto kerää jotain – lukumäärä. */
