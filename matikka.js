@@ -786,6 +786,8 @@ rekisteroiAine({
   nimi: "Matikka",
   kuvaus: "Pitkän matematiikan teoriapankki, MAY1–MAA12",
   vari: "var(--luokka-ilmaus)",
+  /* Etusivulla aineen tunnus on täytetty laatta, koska naapureina on liput. */
+  tunnusvari: "var(--tunnus-matikka)",
   kuvake: '<path d="M5 7h6M8 4v6M13.5 8.5h5.5M13.5 15h5.5M13.5 18h5.5M5 14.5l5 5M10 14.5l-5 5"/>',
   tallennusavain: MATIKAN_AVAIN,
   aineisto: "matikka.json",

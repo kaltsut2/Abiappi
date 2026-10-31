@@ -1878,6 +1878,9 @@ rekisteroiAine({
   nimi: "Ruotsi",
   kuvaus: "Sanasto, kielioppi ja kuusi harjoitustyyppiä",
   vari: "var(--luokka-verbi)",
+  /* Etusivulla aine tunnistetaan lipusta; kuvake jää varalle, jos lippu
+     joskus osoittautuu vääräksi tavaksi merkitä kieltä. */
+  lippu: "ruotsi",
   kuvake: '<path d="M20.5 13.4a2.5 2.5 0 0 1-2.5 2.5H9.2L4.5 19.5V6.5A2.5 2.5 0 0 1 7 4h11a2.5 2.5 0 0 1 2.5 2.5z"/>'
         + '<path d="M8.8 8.5h7.4"/><path d="M8.8 11.6h4.4"/>',
   tallennusavain: AVAIN,

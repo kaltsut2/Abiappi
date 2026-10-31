@@ -107,6 +107,7 @@
   --lava-muste:     #1b1813;
   --lava-muste-2:   #5d564b;
   --lava-muste-3:   #8d8578;
+  --tunnus-matikka: #36423b;
 
   --pyoristys:    22px;
   --pyoristys-s:  14px;
@@ -918,7 +919,7 @@ body.etusivulla { background: var(--etusivu-tausta); color: var(--etusivu-muste)
 .ainevalinta { display: flex; flex-direction: column; gap: 0.7rem; }
 .ainekortti {
   display: flex; align-items: center; gap: 0.9rem; width: 100%; text-align: left;
-  padding: 0.95rem 1.1rem; border: 0; border-radius: var(--pyoristys); cursor: pointer;
+  padding: 0.8rem 1.1rem; border: 0; border-radius: var(--pyoristys); cursor: pointer;
   background: var(--etusivu-lava); color: var(--lava-muste);
   transition: transform 140ms var(--liike-painallus);
 }
@@ -930,7 +931,45 @@ body.etusivulla { background: var(--etusivu-tausta); color: var(--etusivu-muste)
 .ainekortti .haalein,
 .ainekortti svg:last-child { color: var(--lava-muste-3); }
 .ainekortti .laatta { color: color-mix(in srgb, var(--laatanvari) 74%, var(--lava-muste)); }
+/* Lippulaatassa väri tulee lipusta, ei sävytetystä pohjasta. Hiusviiva pitää
+   valkoiset kentät erillään vaaleasta kortista. */
+.laatta.maalippu {
+  background: none; overflow: hidden; padding: 0;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14);
+}
+.laatta.maalippu svg { width: 100%; height: 100%; display: block; }
+
+/* Lipun rinnalla sävytetty laatta näyttää haalistuneelta, joten muillakin
+   aineilla on etusivulla täytetty tunnus: sama koko, sama reuna, sama paino.
+   Matematiikan sävy on liitutaulun tummanvihreä – se ei ole minkään maan
+   lippu eikä kilpaile sinisten kanssa. */
+/* Tarkkuus on oltava sama kuin .ainekortti .laatta -säännöllä, joka sävyttäisi
+   tunnuksen muuten valkoiseen 48-prosenttisesti. */
+.ainekortti .laatta.tayte {
+  background: var(--laatanvari); color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14);
+}
+/* Ohut viiva katoaa tummalta pohjalta, jolloin tunnus jää lippujen alle. */
+.ainekortti .laatta.tayte svg { stroke-width: 2.1; }
+
+/* Tuleva aine: sama rakenne, hiljaisempi pinta. Kortti ei ole painettava,
+   joten se ei myöskään saa näyttää siltä – ei nuolta, ei painallusta. */
+.ainekortti.tulossa {
+  background: color-mix(in srgb, var(--etusivu-lava) 55%, transparent);
+  cursor: default;
+}
+.ainekortti.tulossa .laatta.maalippu { opacity: 0.8; }
+.ainekortti.tulossa .ainekortin-nimi { color: var(--lava-muste-2); }
+/* Merkki on kortin ainoa lisätieto, joten se saa olla luettava eikä kuiskaus. */
+.tulossa-merkki {
+  flex: none; color: var(--lava-muste-2); font-weight: 500;
+  border: 1px solid color-mix(in srgb, var(--lava-muste-3) 45%, transparent);
+  border-radius: var(--pyoristys-pilleri); padding: 0.14rem 0.55rem;
+}
 .ainekortti:active { transform: scale(0.975); }
+/* .kasvaa on muualla rivin sisäinen apuluokka; etusivun kortti ei ole rivi,
+   joten venytys on määriteltävä tässä. Ilman sitä nuoli kiilaa nimen viereen. */
+.ainekortti .kasvaa { flex: 1; min-width: 0; }
 .ainekortin-nimi {
   font-family: var(--kirjasin-otsikko);
   font-size: 1.4rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.016em;

@@ -1133,6 +1133,58 @@ function vaihdaValilehti(uusi) {
    pelkkä tunnus – teksti kirjoitetaan tähän, ei koodiin eri paikkoihin. */
 const TUNNUSLAUSE = "";
 
+/* Kielten laatta on lippu eikä viivakuvake: kieli tunnistetaan lipusta
+   nopeammin kuin puhekuplasta, ja matematiikka pitää oman merkkinsä. Liput
+   piirretään täytettyinä muotoina, joten ne eivät kulje KUVAKKEET-taulussa
+   muiden kanssa – se on viivakuvakkeiden taulu. */
+const LIPUT = {
+  ruotsi: '<rect width="16" height="10" fill="#005293"/>'
+        + '<rect y="4" width="16" height="2" fill="#fecc02"/>'
+        + '<rect x="5" width="2" height="10" fill="#fecc02"/>',
+  /* Union Jack rakentuu neljästä kerroksesta: sininen pohja, valkoinen vino
+     risti, punainen vino risti vuorotellen leikattuna, ja päälle pystyristi
+     valkoisena ja punaisena. Leikkauspolku tekee vinoristin vuorottelun. */
+  uk: '<clipPath id="lippu-uk-leikkaus">'
+    + '<path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath>'
+    + '<rect width="60" height="30" fill="#012169"/>'
+    + '<path d="M0,0 60,30 M60,0 0,30" stroke="#fff" stroke-width="6"/>'
+    + '<path d="M0,0 60,30 M60,0 0,30" clip-path="url(#lippu-uk-leikkaus)"'
+    + ' stroke="#c8102a" stroke-width="4"/>'
+    + '<path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/>'
+    + '<path d="M30,0 v30 M0,15 h60" stroke="#c8102a" stroke-width="6"/>',
+};
+const LIPUN_RAJAUS = { ruotsi: "0 0 16 10", uk: "0 0 60 30" };
+
+/* Aineet, joita ei vielä ole. Etusivu näyttää ne harmaina, jotta näkee mitä
+   on tulossa – ja jottei puuttuva aine näytä unohdukselta. */
+const TULEVAT = [
+  { nimi: "Englanti", lippu: "uk" },
+];
+
+/* Etusivun tunnus aineelle, jolla ei ole lippua: täytetty laatta valkoisella
+   kuvakkeella. Sävy tulee moduulin tunnusvarista, ei sanaluokkaväristä –
+   jälkimmäinen on sävytettäväksi tarkoitettu ja jäisi lippujen alle. */
+function tunnuslaatta(moduuli) {
+  const solmu = laatta(moduuli.tunnusvari || moduuli.vari || "var(--korostus-kirkas)",
+                       moduuli.kuvake || KUVAKKEET.muodot);
+  if (moduuli.tunnusvari) solmu.classList.add("tayte");
+  return solmu;
+}
+
+function lippulaatta(tunnus) {
+  /* Luokka on maalippu eikä lippu: .lippu on jo varattu teorian
+     merkkipillereille, ja se toisi mukanaan pillerin pyöristyksen. */
+  const solmu = el("div", "laatta maalippu");
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", LIPUN_RAJAUS[tunnus]);
+  /* slice täyttää neliön ja rajaa sivuilta: risti pysyy keskellä kummassakin. */
+  svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
+  svg.setAttribute("aria-hidden", "true");
+  svg.innerHTML = LIPUT[tunnus];
+  lisaa(solmu, svg);
+  return solmu;
+}
+
 function piirraEtusivu() {
   document.body.classList.add("etusivulla");
   $("#asetukset-nappi").hidden = true;
@@ -1157,16 +1209,23 @@ function piirraEtusivu() {
     const kortti = el("button", "ainekortti");
     kortti.type = "button";
     kortti.style.setProperty("--laatanvari", moduuli.vari || "var(--korostus-kirkas)");
-    lisaa(kortti, laatta(moduuli.vari || "var(--korostus-kirkas)",
-                         moduuli.kuvake || KUVAKKEET.muodot));
-    const kasvaa = el("div", "kasvaa");
-    lisaa(kasvaa, el("div", "ainekortin-nimi", moduuli.nimi));
-    lisaa(kasvaa, el("div", "t-pieni haalea", moduuli.kuvaus || ""));
-    const aloitettu = aineenEdistyminen(moduuli);
-    lisaa(kasvaa, el("div", "t-nano haalein",
-      aloitettu ? `${aloitettu} aloitettua` : "Ei vielä aloitettu"));
-    lisaa(kortti, kasvaa, ikoni('<path d="m9 6 6 6-6 6"/>', 20));
+    lisaa(kortti, moduuli.lippu
+      ? lippulaatta(moduuli.lippu)
+      : tunnuslaatta(moduuli));
+    /* Etusivulla riittää nimi: kuvaus ja edistyminen toistuvat aineen omassa
+       näkymässä, jossa ne ovat myös ajan tasalla. */
+    lisaa(kortti, el("div", "kasvaa ainekortin-nimi", moduuli.nimi));
+    lisaa(kortti, ikoni('<path d="m9 6 6 6-6 6"/>', 20));
     kortti.addEventListener("click", () => vaihdaAine(moduuli.id));
+    lisaa(lista, kortti);
+  }
+  /* Tuleva aine ei ole nappi: siinä ei ole mitään painettavaa, joten se ei
+     myöskään ota näppäinkohdistusta eikä lupaa avautuvansa. */
+  for (const tuleva of TULEVAT) {
+    const kortti = el("div", "ainekortti tulossa");
+    lisaa(kortti, lippulaatta(tuleva.lippu));
+    lisaa(kortti, el("div", "kasvaa ainekortin-nimi", tuleva.nimi));
+    lisaa(kortti, el("span", "tulossa-merkki t-nano", "Tulossa"));
     lisaa(lista, kortti);
   }
   lisaa(sisus, lista);
