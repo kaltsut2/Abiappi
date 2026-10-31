@@ -1,6 +1,6 @@
 {
-  "name": "Abisanakirja",
-  "short_name": "Abisanakirja",
+  "name": "Abiappi",
+  "short_name": "Abiappi",
   "description": "Ruotsin ja pitkän matematiikan teoriapankki ylioppilaskoetta varten",
   "start_url": "./",
   "scope": "./",

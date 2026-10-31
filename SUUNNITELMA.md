@@ -1,4 +1,4 @@
-# Abisanakirja – monen aineen rakenne
+# Abiappi – monen aineen rakenne
 
 Sovellus laajenee ruotsista kolmeen aineeseen: **ruotsi**, **matematiikka** ja
 myöhemmin **englanti**. Tämä tiedosto kuvaa rakenteen ja rakennusjärjestyksen.

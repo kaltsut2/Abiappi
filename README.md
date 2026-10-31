@@ -1,4 +1,4 @@
-# Abisanakirja
+# Abiappi
 
 Sanaston opiskelusovellus keskipitkän ruotsin ylioppilaskoetta varten.
 Rakennetaan `SPEC.md`:n mukaan. Ei palvelinta, ei tunnuksia, ei build-vaihetta.

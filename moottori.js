@@ -11,6 +11,7 @@
 
 const AINEET = [];
 let aine = null;
+/* Vanha nimi jää avaimeen: nimen vaihto ei saa unohtaa valittua ainetta. */
 const AINE_AVAIN = "abisanakirja.aine";
 
 /* Aine rekisteröi itsensä latautuessaan. Sopimus on kuvattu SUUNNITELMA.md:ssä. */
@@ -1136,7 +1137,7 @@ function piirraEtusivu() {
 
   const juuri = el("div", "etusivu");
   lisaa(juuri, el("p", "tervehdys t-nano haalein", "TERVETULOA"));
-  lisaa(juuri, el("h1", "etusivu-otsikko", "Abisanakirja"));
+  lisaa(juuri, el("h1", "etusivu-otsikko", "Abiappi"));
   lisaa(juuri, el("p", "etusivu-selite t-pieni haalea",
     "Oma tiivistelmä ylioppilaskokeeseen. Valitse aine, niin jatketaan siitä "
     + "mihin jäit – kummallakin on oma edistymisensä."));
@@ -1159,7 +1160,7 @@ function piirraEtusivu() {
     lisaa(lista, kortti);
   }
   lisaa(juuri, lista);
-  lisaa(juuri, el("p", "t-nano haalein versiorivi", `Abisanakirja versio ${VERSIO}`));
+  lisaa(juuri, el("p", "t-nano haalein versiorivi", `Abiappi versio ${VERSIO}`));
 
   naytto.textContent = "";
   naytto.appendChild(juuri);
@@ -1180,7 +1181,7 @@ function avaaAsetukset() {
       lisaa(sisus, nappi("Palaa etusivulle", "hiljainen leve", avaaEtusivu));
     }
     if (aine.asetukset) aine.asetukset(sisus, sulje);
-    lisaa(sisus, el("p", "t-nano haalein versiorivi", `Abisanakirja versio ${VERSIO}`));
+    lisaa(sisus, el("p", "t-nano haalein versiorivi", `Abiappi versio ${VERSIO}`));
   });
 }
 
