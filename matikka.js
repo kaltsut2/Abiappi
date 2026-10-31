@@ -790,7 +790,13 @@ rekisteroiAine({
   vari: "var(--luokka-ilmaus)",
   /* Etusivulla aineen tunnus on täytetty laatta, koska naapureina on liput. */
   tunnusvari: "var(--tunnus-matikka)",
-  kuvake: '<path d="M5 7h6M8 4v6M13.5 8.5h5.5M13.5 15h5.5M13.5 18h5.5M5 14.5l5 5M10 14.5l-5 5"/>',
+  /* Neljä merkkiä neljään nurkkaan. Merkit on levitetty kauas toisistaan ja
+     kasvatettu, joten viivanpäiden pyöristys ja merkkien väliin jäävä tila on
+     laskettu yhteen: viivan paksuus 2,3 kasvattaa jokaista päätä 1,15:llä. */
+  kuvake: '<path d="M2.6 6.2h7.2M6.2 2.6v7.2'
+        + 'M14.2 6.2h7.2'
+        + 'M3.6 15.2l5.2 5.2M8.8 15.2l-5.2 5.2'
+        + 'M14.2 15.6h7.2M14.2 20h7.2"/>',
   tallennusavain: MATIKAN_AVAIN,
   aineisto: "matikka.json",
   latausvirhe: "Matematiikan aineistoa ei saatu ladattua",
