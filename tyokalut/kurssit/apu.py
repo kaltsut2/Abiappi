@@ -5,23 +5,37 @@ Kaavat kirjoitetaan LaTeXina siinä muodossa kuin ne ovat mafytaulukot.fi:ssä.
 Tekstin seassa kaava merkitään dollarimerkein.
 """
 
-def S(id, nimi, kaava=None, ehto=None, selitys=None, viittaa=None):
+def S(id, nimi, kaava=None, ehto=None, selitys=None, milloin=None, viittaa=None):
     """Sääntö – se, mikä kokeessa pitää muistaa.
 
+    selitys: mitä sääntö sanoo ja mistä se tulee.
+    milloin: missä tilanteessa juuri tähän sääntöön tartutaan.
     viittaa: muiden sääntöjen tunnuksia, usein toiselta kurssilta."""
-    return {k: v for k, v in (("tyyppi", "saanto"), ("id", id), ("nimi", nimi),
+    return {k: x for k, x in (("tyyppi", "saanto"), ("id", id), ("nimi", nimi),
                               ("kaava", kaava), ("ehto", ehto), ("selitys", selitys),
-                              ("viittaa", viittaa))
-            if v is not None}
+                              ("milloin", milloin), ("viittaa", viittaa))
+            if x is not None}
 
 def K(teksti):      return {"tyyppi": "kappale", "teksti": teksti}
 def V(teksti):      return {"tyyppi": "valiotsikko", "teksti": teksti}
 def H(teksti):      return {"tyyppi": "huomio", "teksti": teksti}
 def L(*rivit):      return {"tyyppi": "lista", "rivit": list(rivit)}
 
-def E(kaava=None, selitys=None):
-    return {k: v for k, v in (("tyyppi", "esimerkki"), ("kaava", kaava),
-                              ("selitys", selitys)) if v is not None}
+def E(kaava=None, selitys=None, tehtava=None, vaiheet=None, otsikko=None):
+    """Esimerkki. vaiheet: [{"kaava": ..., "teksti": miksi näin}, ...]"""
+    return {k: v for k, v in (("tyyppi", "esimerkki"), ("otsikko", otsikko),
+                              ("tehtava", tehtava), ("kaava", kaava),
+                              ("vaiheet", vaiheet), ("selitys", selitys))
+            if v is not None}
+
+def v(teksti, kaava=None):
+    """Yksi ratkaisun vaihe: mitä tehdään ja miksi."""
+    return {k: x for k, x in (("kaava", kaava), ("teksti", teksti)) if x is not None}
+
+def MIKSI(teksti, kaava=None, otsikko=None):
+    """Perustelu sille, miksi sääntö on sellainen kuin on."""
+    return {k: x for k, x in (("tyyppi", "miksi"), ("otsikko", otsikko),
+                              ("teksti", teksti), ("kaava", kaava)) if x is not None}
 
 def T(id, tyyppi, alaluku, perustelu, vaihtoehdot, kysymys=None, kaava=None,
       teksti=None, saanto=None, ikkuna=None):

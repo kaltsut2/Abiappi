@@ -105,6 +105,25 @@ ja Chrome piirtävät natiivisti. Ei kirjastoja. Muunnin tukee vain sitä
 osajoukkoa, jota aineisto käyttää: murtoluvut, potenssit, juuret, indeksit,
 summat, integraalit, raja-arvot, kreikkalaiset kirjaimet ja vertailumerkit.
 
+### Teoria on oppikirja, ei kaavakokoelma
+
+Pelkkä kaava ei opeta. Jokaisen alaluvun on **selitettävä asia sanallisesti
+alusta loppuun** ja kerrottava, miksi sääntö on sellainen kuin on – muuten
+kaava jää ulkoluvuksi, joka unohtuu heti kokeen jälkeen.
+
+Alaluvun rakenne:
+
+| Osa | Tehtävä |
+|---|---|
+| `K` kappale | Leipäteksti: mistä on kyse, mihin tätä tarvitaan |
+| `S` sääntö | Kaava, `selitys` mitä se sanoo ja `milloin` missä tilanteessa siihen tartutaan |
+| `MIKSI` | Perustelu: miksi sääntö on juuri tällainen |
+| `E` esimerkki | `tehtava` ja `vaiheet`, joissa jokaisessa näkyy sekä lasku että sen syy |
+| `H` huomio | Tyypillinen virhe ja miten sen välttää |
+
+Mittari: jos alaluvun lukee ymmärtämättä entuudestaan aihetta, pitääkö se
+sisällään kaiken tarvittavan? Jos ei, teksti on kesken.
+
 ### Mikä tämä on ja mikä ei
 
 **Tämä on teoriapankki.** Tavoite on kattaa kaikki tiedot ja taidot, joita

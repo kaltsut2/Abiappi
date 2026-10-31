@@ -675,6 +675,28 @@ mark {
 .viittaus:hover { background: color-mix(in srgb, var(--korostus-kirkas) 14%, transparent); }
 .viittaus .luku { color: var(--muste-3); font-weight: 500; }
 
+/* Leipäteksti on tässä pääasia, ei koriste: teoria luetaan, ei vain silmäillä. */
+.teoriakappale { margin: 0.6rem 0; font-size: 1rem; line-height: 1.6; }
+.teoriakappale + .teoriakappale { margin-top: 0.75rem; }
+
+/* Miksi-laatikko erottuu säännöstä: se kertoo perustelun, ei merkintää. */
+.miksilaatikko {
+  background: color-mix(in srgb, var(--luokka-verbi) 10%, transparent);
+  border-radius: 14px; border-left: 3px solid var(--luokka-verbi);
+  padding: 0.7rem 0.9rem; margin: 0.6rem 0; line-height: 1.55;
+}
+.miksilaatikko > p:first-child { margin: 0 0 0.25rem; color: var(--luokka-verbi); }
+.miksilaatikko > p { margin: 0; }
+
+.saanto-milloin { margin: 0.35rem 0 0; color: var(--muste-2); }
+.milloin-nimio  { color: var(--muste-3); font-weight: 600; }
+
+.esimerkki-tehtava { margin: 0 0 0.4rem; font-weight: 550; }
+/* Vaihe näyttää sekä laskun että sen perustelun – kaava yksin ei opeta. */
+.vaihe { margin: 0.45rem 0; padding-left: 0.7rem; border-left: 2px solid var(--viiva); }
+.vaihe .kaava.lohko { margin: 0.1rem 0; text-align: left; }
+.vaihe p { margin: 0.1rem 0 0; }
+
 .esimerkkilaatikko {
   border: 1px solid var(--viiva); border-radius: 12px;
   padding: 0.55rem 0.8rem; margin: 0.5rem 0;

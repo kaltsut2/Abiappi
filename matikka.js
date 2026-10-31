@@ -180,14 +180,47 @@ function matikanKohta(kohta) {
       lisaa(s, tekstiKaavoilla(kohta.selitys));
       lisaa(laatikko, s);
     }
+    if (kohta.milloin) {
+      const rivi = el("p", "saanto-milloin t-pieni");
+      lisaa(rivi, el("span", "milloin-nimio", "Milloin: "));
+      lisaa(rivi, tekstiKaavoilla(kohta.milloin));
+      lisaa(laatikko, rivi);
+    }
     const viittaukset = viittauslohko(kohta);
     if (viittaukset) lisaa(laatikko, viittaukset);
     return laatikko;
   }
+  if (kohta.tyyppi === "miksi") {
+    /* Perustelu sille, miksi sääntö on sellainen kuin on. Ilman tätä kaava
+       jää ulkoluvuksi, joka unohtuu heti kokeen jälkeen. */
+    const laatikko = el("div", "miksilaatikko");
+    lisaa(laatikko, el("p", "t-nano haalein", (kohta.otsikko || "Miksi näin?").toUpperCase()));
+    const teksti = el("p");
+    lisaa(teksti, tekstiKaavoilla(kohta.teksti));
+    lisaa(laatikko, teksti);
+    if (kohta.kaava) lisaa(laatikko, kaavalohko(kohta.kaava));
+    return laatikko;
+  }
   if (kohta.tyyppi === "esimerkki") {
     const laatikko = el("div", "esimerkkilaatikko");
-    lisaa(laatikko, el("p", "t-nano haalein", "ESIMERKKI"));
+    lisaa(laatikko, el("p", "t-nano haalein", (kohta.otsikko || "Esimerkki").toUpperCase()));
+    if (kohta.tehtava) {
+      const t = el("p", "esimerkki-tehtava");
+      lisaa(t, tekstiKaavoilla(kohta.tehtava));
+      lisaa(laatikko, t);
+    }
     if (kohta.kaava) lisaa(laatikko, kaavalohko(kohta.kaava));
+    /* Vaiheet: jokaisessa näkyy sekä mitä tehdään että miksi. */
+    for (const vaihe of kohta.vaiheet || []) {
+      const rivi = el("div", "vaihe");
+      if (vaihe.kaava) lisaa(rivi, kaavalohko(vaihe.kaava));
+      if (vaihe.teksti) {
+        const p = el("p", "t-pieni haalea");
+        lisaa(p, tekstiKaavoilla(vaihe.teksti));
+        lisaa(rivi, p);
+      }
+      lisaa(laatikko, rivi);
+    }
     if (kohta.selitys) {
       const s = el("p", "t-pieni haalea");
       lisaa(s, tekstiKaavoilla(kohta.selitys));
