@@ -39,10 +39,27 @@ osoite, `localStorage`-avain, paluunuolen kohde ja yläpalkin otsikko.
 | `lahde/Ruotsin_sanasto.docx` | Sama sisältö Word-muodossa, luettavaksi |
 | `tyokalut/rakenna_sanasto.py` | Muuntaa lähteen JSONiksi |
 | `tyokalut/tee_ikonit.sh` | Tekee kotinäytön ikonit `ikoni-lahde.png`:stä |
-| `fontit/STIXTwoMath-Regular.woff2` | Matematiikkafontti. Selain tarvitsee sen MathMLn ladontaan: ilman sitä esimerkiksi integraalin rajat latoutuvat merkin päälle. Lisenssi `fontit/OFL.txt` |
+| `fontit/SchibstedGrotesk-vaihteleva.woff2` | Käyttöliittymän groteski, 46 kt. Yksi muuttuva tiedosto kattaa lihavuudet 400–800 |
+| `fontit/Literata-vaihteleva.woff2` | Luettavan tekstin antiikva, 51 kt. Piirretty näytöltä lukemiseen, joten se kantaa teorian kappaleet |
+| `fontit/STIXTwoMath-Regular.woff2` | Matematiikkafontti, 394 kt. Selain tarvitsee sen MathMLn ladontaan: ilman sitä esimerkiksi integraalin rajat latoutuvat merkin päälle |
+| `fontit/OFL-*.txt` | Fonttien lisenssit (SIL Open Font License 1.1) |
 | `manifest.webmanifest` | Kotinäyttöasennuksen tiedot |
 | `ikoni.svg` | Ikoni vektorina (selaimen välilehti) |
 | `ikoni-*-v1.png` | Kotinäytön ikonit, **generoituja** |
+
+## Latauskoko
+
+Sivusto on GitHub Pagesissa, joka pakkaa tekstitiedostot. Siirrossa:
+
+| Mitä avataan | Siirtyy |
+|---|---|
+| Etusivu ja sovelluksen runko | 165 kt |
+| Ruotsi (`sanasto.json` mukaan) | 254 kt |
+| Matematiikka (`matikka.json` ja matematiikkafontti) | 618 kt |
+
+Fontit ja aineistot jäävät selaimen välimuistiin, joten hinta on kertaluonteinen.
+Raskain yksittäinen tiedosto on matematiikkafontti; se ladataan vasta kun
+ensimmäinen kaava piirtyy, eli ruotsin puolella ei lainkaan.
 
 ## Sanaston päivittäminen
 

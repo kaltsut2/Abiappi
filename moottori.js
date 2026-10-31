@@ -289,7 +289,7 @@ const naytto = $("#naytto");
 
 function kysymysLohko(kehote, teksti, vihje, puhuttava, sana) {
   const lohko = el("div", "kysymys");
-  const kehoterivi = el("p", "kehote t-nano haalein", kehote.toUpperCase());
+  const kehoterivi = el("p", "kehote t-nano haalein", kehote);
   const merkki = sana && aine.sanaMerkki ? aine.sanaMerkki(sana) : null;
   if (merkki) lisaa(kehoterivi, merkki);
   lisaa(lohko, kehoterivi);
@@ -327,7 +327,7 @@ function vastauslomake({ paikanpitaja, kentat, onTarkista, onJatka }) {
   if (kentat) {
     for (const maaritys of kentat) {
       const rivi = el("label", "kenttarivi");
-      lisaa(rivi, el("span", "t-nano haalein", maaritys.otsikko.toUpperCase()));
+      lisaa(rivi, el("span", "t-nano haalein", maaritys.otsikko));
       const kentta = tekstikentta();
       lisaa(rivi, kentta);
       lisaa(syotelohko, rivi);
@@ -452,7 +452,7 @@ function palautelohko(tulos, oikea, lisatieto, kirjoitettu, taivutus) {
   }
   if (taivutus) {
     const rivi = el("div", "taivutus");
-    lisaa(rivi, el("span", "t-nano haalein", "TAIVUTUS "));
+    lisaa(rivi, el("span", "t-nano haalein", "Taivutus "));
     lisaa(rivi, el("span", null, taivutus));
     lisaa(lohko, rivi);
   }
@@ -590,7 +590,7 @@ function harjoitusNakyma(tehtava, indeksi, kokonais, otsikko, onJatka, onTulos) 
   lisaa(lohko, edistyspalkki("harjoitus", indeksi / kokonais));
 
   const yla = el("div", "rivi-vali t-nano haalein");
-  lisaa(yla, el("span", null, otsikko.toUpperCase()));
+  lisaa(yla, el("span", null, otsikko));
   lisaa(yla, el("span", null, `${indeksi + 1} / ${kokonais}`));
   lisaa(lohko, yla);
 
@@ -944,7 +944,7 @@ function tekstilaatikko(arvo, vainLuku, rivit = 5) {
 
 function osio(otsikko, selite) {
   const lohko = el("div", "pino-tiivis osio");
-  lisaa(lohko, el("p", "t-nano haalein", otsikko.toUpperCase()));
+  lisaa(lohko, el("p", "t-nano haalein", otsikko));
   if (selite) lisaa(lohko, el("p", "t-pieni haalea", selite));
   return lohko;
 }
@@ -1129,6 +1129,10 @@ function vaihdaValilehti(uusi) {
    jälkeen koko sovellus näyttää erilaiselta. Aineistoa ei ladata vielä,
    joten etusivu avautuu heti.
    ========================================================================== */
+/* Etusivun tunnuslause. Tyhjänä sitä ei piirretä lainkaan, jolloin lavalla on
+   pelkkä tunnus – teksti kirjoitetaan tähän, ei koodiin eri paikkoihin. */
+const TUNNUSLAUSE = "";
+
 function piirraEtusivu() {
   document.body.classList.add("etusivulla");
   $("#asetukset-nappi").hidden = true;
@@ -1136,12 +1140,18 @@ function piirraEtusivu() {
   $("#alapalkki").textContent = "";
 
   const juuri = el("div", "etusivu");
-  lisaa(juuri, el("p", "tervehdys t-nano haalein", "TERVETULOA"));
-  lisaa(juuri, el("h1", "etusivu-otsikko", "Abiappi"));
-  lisaa(juuri, el("p", "etusivu-selite t-pieni haalea",
-    "Oma tiivistelmä ylioppilaskokeeseen. Valitse aine, niin jatketaan siitä "
-    + "mihin jäit – kummallakin on oma edistymisensä."));
 
+  /* Valkoinen lava alkaa ruudun ylälaidasta: sen päällä tilapalkin teksti
+     näkyy samoin kuin muuallakin sovelluksessa. Sininen alkaa vasta kaaresta. */
+  const lava = el("div", "lava");
+  /* Tunnus ladotaan kirjan omalla antiikvalla eikä erillisellä logokirjasimella:
+     kansi ja sisältö ovat samaa teosta. Selite jää pois – kaksi korttia nimineen
+     ja edistymisineen kertoo saman ilman saatetekstiä. */
+  lisaa(lava, el("h1", "tunnus", "Abiappi"));
+  if (TUNNUSLAUSE) lisaa(lava, el("p", "tunnuslause", TUNNUSLAUSE));
+  lisaa(juuri, lava);
+
+  const sisus = el("div", "etusivu-sisus");
   const lista = el("div", "ainevalinta");
   for (const moduuli of AINEET) {
     const kortti = el("button", "ainekortti");
@@ -1150,17 +1160,18 @@ function piirraEtusivu() {
     lisaa(kortti, laatta(moduuli.vari || "var(--korostus-kirkas)",
                          moduuli.kuvake || KUVAKKEET.muodot));
     const kasvaa = el("div", "kasvaa");
-    lisaa(kasvaa, el("div", "t-otsikko", moduuli.nimi));
+    lisaa(kasvaa, el("div", "ainekortin-nimi", moduuli.nimi));
     lisaa(kasvaa, el("div", "t-pieni haalea", moduuli.kuvaus || ""));
     const aloitettu = aineenEdistyminen(moduuli);
     lisaa(kasvaa, el("div", "t-nano haalein",
-      aloitettu ? `${aloitettu} ALOITETTU` : "EI VIELÄ ALOITETTU"));
+      aloitettu ? `${aloitettu} aloitettua` : "Ei vielä aloitettu"));
     lisaa(kortti, kasvaa, ikoni('<path d="m9 6 6 6-6 6"/>', 20));
     kortti.addEventListener("click", () => vaihdaAine(moduuli.id));
     lisaa(lista, kortti);
   }
-  lisaa(juuri, lista);
-  lisaa(juuri, el("p", "t-nano haalein versiorivi", `Abiappi versio ${VERSIO}`));
+  lisaa(sisus, lista);
+  lisaa(sisus, el("p", "t-nano versiorivi", `Abiappi versio ${VERSIO}`));
+  lisaa(juuri, sisus);
 
   naytto.textContent = "";
   naytto.appendChild(juuri);

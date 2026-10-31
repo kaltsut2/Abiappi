@@ -7,6 +7,9 @@
 <meta name="theme-color" content="#1a1713" media="(prefers-color-scheme: dark)">
 <title>Abiappi</title>
 <link rel="manifest" href="manifest.webmanifest">
+<!-- Vain käyttöliittymäfontti esiladataan: se on näytöllä heti. Lukufontti ja
+     matematiikkafontti saavat tulla kun niitä tarvitaan. -->
+<link rel="preload" href="fontit/SchibstedGrotesk-vaihteleva.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="ikoni-64-v1.png" sizes="64x64" type="image/png">
 <link rel="icon" href="ikoni-192-v1.png" sizes="192x192" type="image/png">
 <!-- Safari välimuistittaa kotinäytön ikonin tiedostonimen mukaan eikä huomaa
@@ -65,23 +68,45 @@
   --liike-ulos:      cubic-bezier(0.23, 1, 0.32, 1);   /* saapuminen ja poistuminen */
   --liike-painallus: cubic-bezier(0.2, 0, 0.2, 1);      /* painalluspalaute */
 
-  --luokka-verbi:        #82e1df;
-  --luokka-substantiivi: #a486d5;
-  --luokka-adjektiivi:   #fa442a;
-  --luokka-adverbi:      #6fcf5f;
-  --luokka-prepositio:   #ff65b3;
-  --luokka-ilmaus:       #ffc600;
-  --luokka-neutraali:    #9aa0a6;
+  /* Sanaluokkien värit ovat aineistoa, eivät koristetta, joten niitä on kuusi.
+     Sävyt on sen sijaan viritetty samaan vaaleuteen ja kylläisyyteen: aiempi
+     sarja (kirkas keltainen, neonpinkki, oranssinpunainen) huusi eri äänillä
+     ja vei huomion sanoilta. Nyt ne erottuvat toisistaan mutta lukevat sarjana. */
+  --luokka-verbi:        #4c9d99;
+  --luokka-substantiivi: #8a7bc0;
+  --luokka-adjektiivi:   #c9584a;
+  --luokka-adverbi:      #6a9f58;
+  --luokka-prepositio:   #c2698f;
+  --luokka-ilmaus:       #c0912f;
+  --luokka-neutraali:    #8d8578;
 
   /* Ensisijainen painike on lähes musta pilleri – sama ratkaisu kuin
      esikuvissa. Väri jää korostuksille, ei painikkeille. */
   --nappi-tayte:  #1b1813;
   --nappi-teksti: #ffffff;
 
-  /* Otsikot antiikvalla: laitteen oma kirjakirjasin erottaa luettavan
-     sisällön käyttöliittymän tarroista ja napeista. */
-  --kirjasin-otsikko: ui-serif, "Iowan Old Style", "Palatino Linotype",
-                      Palatino, "Hoefler Text", Georgia, serif;
+  /* Kaksi kirjasinta, kumpikin valittu tehtävänsä mukaan eikä tyylin vuoksi.
+     Literata on piirretty näytöltä lukemiseen (Google Play Books), joten se
+     kantaa teorian pitkät kappaleet. Schibsted Grotesk on pohjoismaisen
+     lehtitalon groteski: se kestää pienen koon tarroissa ja napeissa, ja sen
+     ä ja ö pysyvät erillisinä myös 12 pikselissä. Kumpikin on yksi muuttuva
+     tiedosto, joten kaikki lihavuudet tulevat samasta 50 kilotavusta. */
+  --kirjasin: "Schibsted Grotesk", -apple-system, BlinkMacSystemFont,
+              "Segoe UI", Roboto, sans-serif;
+  --kirjasin-otsikko: "Literata", ui-serif, "Iowan Old Style",
+                      Palatino, Georgia, serif;
+
+  /* Etusivun sininen on sama sävy kuin korostus, vain syvempi: kansi ja
+     sisältö ovat samaa kirjaa, eivät kahta eri sovellusta. */
+  --etusivu-tausta: #20507f;
+  --etusivu-muste:  #ffffff;
+  --etusivu-haalea: rgba(255, 255, 255, 0.76);
+  --etusivu-lava:   #ffffff;
+  /* Lava ja kortit ovat vaaleat myös tummassa tilassa, joten niiden muste ei
+     käänny teeman mukana. Ilman omia muuttujia teksti katoaa korttiin. */
+  --lava-muste:     #1b1813;
+  --lava-muste-2:   #5d564b;
+  --lava-muste-3:   #8d8578;
 
   --pyoristys:    22px;
   --pyoristys-s:  14px;
@@ -130,6 +155,11 @@
     --melkein:    #f0b866;
     --melkein-pehmea: rgba(240, 184, 102, 0.14);
 
+    /* Sama sininen hehkuisi pimeässä huoneessa, joten se syvenee. Lava ei
+       mene valkoisesta – kaari on etusivun tunnistettavin muoto. */
+    --etusivu-tausta: #17395c;
+    --etusivu-lava:   #f3f1ec;
+
     --varjo:      0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -12px rgba(0, 0, 0, 0.7);
     --varjo-nostettu: 0 2px 6px rgba(0, 0, 0, 0.5), 0 20px 48px -16px rgba(0, 0, 0, 0.8);
   }
@@ -137,26 +167,45 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("fontit/SchibstedGrotesk-vaihteleva.woff2") format("woff2-variations");
+  font-weight: 400 800; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Literata";
+  src: url("fontit/Literata-vaihteleva.woff2") format("woff2-variations");
+  font-weight: 400 700; font-style: normal; font-display: swap;
+}
+
 body {
   margin: 0;
   background: var(--tausta);
   color: var(--muste);
-  font: 1rem/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font: 1rem/1.55 var(--kirjasin);
   overscroll-behavior-y: none;
+  /* Groteski on piirretty tarkoiksi muodoiksi; ilman tätä macOS lihottaa sen
+     niin, ettei 500 ja 600 enää eroa toisistaan. */
+  -webkit-font-smoothing: antialiased;
+  font-synthesis-weight: none;
 }
 
-/* Typografia: kirjainväli ja riviväli seuraavat kokoa, eivät ole vakioita. */
+/* Typografia: kolme kokoa sisällölle, kaksi tarroille. Lihavuuksia on neljä
+   (400, 500, 600, 700) eikä enempää – asteikko erottaa tasot, ei paino. */
 .t-nayttava {
   font-family: var(--kirjasin-otsikko);
-  font-size: clamp(2.1rem, 9vw, 3.1rem); line-height: 1.06; letter-spacing: -0.015em; font-weight: 600;
+  font-size: clamp(2rem, 8.5vw, 2.9rem); line-height: 1.08;
+  letter-spacing: -0.021em; font-weight: 600;
 }
 .t-otsikko {
   font-family: var(--kirjasin-otsikko);
-  font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.008em; font-weight: 600;
+  font-size: 1.44rem; line-height: 1.24; letter-spacing: -0.014em; font-weight: 600;
 }
-.t-vali     { font-size: 1.06rem; line-height: 1.32; letter-spacing: -0.012em; font-weight: 650; }
-.t-pieni    { font-size: 0.875rem; line-height: 1.45; letter-spacing: 0.004em; }
-.t-nano     { font-size: 0.75rem; line-height: 1.35; letter-spacing: 0.02em; font-weight: 550; }
+.t-vali     { font-size: 1.04rem; line-height: 1.36; letter-spacing: -0.004em; font-weight: 600; }
+.t-pieni    { font-size: 0.875rem; line-height: 1.5; letter-spacing: 0; }
+/* Tarra, ei otsikko: pieni ja hillitty, ei versaaleja. Versaalit on varattu
+   yhteen paikkaan – pitkien listojen osastoriveihin. */
+.t-nano     { font-size: 0.78rem; line-height: 1.4; letter-spacing: 0.002em; font-weight: 500; }
 /* Asetusvalikon alin rivi: versio kuuluu taustatietoihin, ei sisältöön. */
 .versiorivi { margin-top: 2px; }
 .haalea  { color: var(--muste-2); }
@@ -221,7 +270,7 @@ body {
   position: absolute; transform: translate(0.85rem, -0.7rem);
   min-width: 1.1rem; height: 1.1rem; padding: 0 0.25rem;
   border-radius: 999px; background: var(--huomio); color: #3d2f00;
-  font-size: 0.65rem; font-weight: 650; line-height: 1.1rem; text-align: center;
+  font-size: 0.65rem; font-weight: 600; line-height: 1.1rem; text-align: center;
 }
 
 /* Välilehteä vaihdettaessa main saa ohjelmallisen kohdistuksen, jotta
@@ -358,7 +407,7 @@ textarea.laatikko {
   background: color-mix(in srgb, var(--huomio) 22%, transparent);
   color: var(--huomio-teksti);
 }
-.palaute .otsake { font-weight: 650; }
+.palaute .otsake { font-weight: 600; }
 .palaute .oikea-vastaus { color: var(--muste); font-size: 1.1rem; font-weight: 600; margin-top: 0.2rem; }
 .palaute .lisa { color: var(--muste-2); margin-top: 0.35rem; }
 .palaute .taivutus {
@@ -404,7 +453,9 @@ textarea.laatikko {
 .pino > .rivi { background: var(--pinta-2); border-radius: var(--pyoristys-s); padding: 0.9rem 1rem; }
 .pino > .rivi:active { background: var(--viiva); }
 .rivi .kasvaa { flex: 1; min-width: 0; }
-.rivi .maara { color: var(--huomio-teksti); font-variant-numeric: tabular-nums; font-weight: 600; }
+/* Luku on tieto, ei korostus: se latoutuu taulukkonumeroin, jotta pylväs
+   pysyy suorassa, mutta ei kilpaile luvun nimen kanssa väristä. */
+.rivi .maara { color: var(--muste-2); font-variant-numeric: tabular-nums; font-weight: 500; }
 .rivi .nuoli { color: var(--muste-3); flex: none; }
 
 /* Värillinen laatta rivin alussa. Väri kertoo mitä sanaluokkaa tai aihetta
@@ -438,11 +489,12 @@ textarea.laatikko {
 }
 /* Viiva jatkaa tarrasta rivin loppuun: osaston alku näkyy silmäillen. */
 .osasto::after { content: ""; flex: 1; height: 1px; background: var(--viiva); }
+/* Osaston kokonaismäärä on alaviite otsikolle, ei merkki. Pillerin tausta ja
+   lihavointi tekivät siitä tarran, joita sovelluksessa oli jo liikaa. */
 .pilleri {
-  font-size: 0.72rem; font-weight: 700; line-height: 1;
-  padding: 0.28rem 0.5rem; border-radius: 999px;
-  background: color-mix(in srgb, var(--huomio) 24%, transparent);
-  color: var(--huomio-teksti);
+  font-size: 0.78rem; font-weight: 500; line-height: 1;
+  color: var(--muste-3); font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
 }
 
 h2.luku {
@@ -466,7 +518,7 @@ h3.alaluku .harjoita {
   -webkit-tap-highlight-color: transparent;
 }
 h3.alaluku .harjoita:active { background: var(--korostus-pehmea); }
-h4.valiotsikko { margin: 1rem 0 0.3rem; color: var(--muste-2); font-size: 0.85rem; font-weight: 650; letter-spacing: 0.02em; }
+h4.valiotsikko { margin: 1rem 0 0.3rem; color: var(--muste-2); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.02em; }
 p.teksti { margin: 0.4rem 0 0.9rem; color: var(--muste-2); font-size: 0.92rem; }
 
 .sana-rivi { display: flex; gap: 0.55rem; padding: 0.45rem 0; border-bottom: 1px solid var(--viiva); }
@@ -498,7 +550,7 @@ p.teksti { margin: 0.4rem 0 0.9rem; color: var(--muste-2); font-size: 0.92rem; }
   .sana-rivi.osuma:active { transform: none; }
 }
 .lippu {
-  font-size: 0.7rem; font-weight: 650; white-space: nowrap;
+  font-size: 0.7rem; font-weight: 600; white-space: nowrap;
   border: 1px solid var(--viiva-vahva); color: var(--muste-3);
   border-radius: var(--pyoristys-pilleri); padding: 0.1rem 0.5rem; margin-left: 0.35rem;
 }
@@ -536,11 +588,11 @@ h3.alaluku .luvunvari { width: 0.45rem; height: 0.45rem; border-radius: 999px; }
 .suuntavalinta button {
   flex: 1; min-height: 2.5rem; border: 0; border-radius: var(--pyoristys-pilleri);
   background: none; color: var(--muste-2); font: inherit; font-size: 0.82rem;
-  font-weight: 550; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  font-weight: 500; cursor: pointer; -webkit-tap-highlight-color: transparent;
   transition: background-color 140ms linear, color 140ms linear;
 }
 .suuntavalinta button[aria-pressed="true"] {
-  background: var(--pinta); color: var(--korostus); font-weight: 650;
+  background: var(--pinta); color: var(--korostus); font-weight: 600;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
 }
 
@@ -656,8 +708,11 @@ mark {
   /* Pehmeät pinnat tunnistaa normaalisti varjosta ja sävyerosta. Kun kontrastia
      pyydetään lisää, ne saavat näkyvän reunan – listoissa vahvemman erotinviivan. */
   .kortti, .vaihtoehto { border: 1.5px solid var(--viiva); }
-  .rivilista, .ainevalinta { border-top-color: var(--viiva-vahva); }
-  .rivilista > .rivi, .ainekortti { box-shadow: inset 0 -1.5px 0 var(--viiva-vahva); }
+  .rivilista { border-top-color: var(--viiva-vahva); }
+  .rivilista > .rivi { box-shadow: inset 0 -1.5px 0 var(--viiva-vahva); }
+  /* Etusivun kortit erottuvat jo sinisestä taustasta, joten ne eivät tarvitse
+     reunaa – lava sen sijaan tarvitsee, kun sen sävy on lähellä kortin sävyä. */
+  .lava { box-shadow: 0 0 0 1.5px var(--viiva-vahva); }
 }
 @media (prefers-reduced-motion: reduce) {
   .nappi:active, .kuvakenappi:active, .vaihtoehto:active, .rivi:active { transform: none; }
@@ -697,7 +752,13 @@ mark {
    joten lohkokaava vierii sivusuunnassa. Keskitys tehdään automaattimarginaalilla
    eikä text-alignilla: ylivuotaessa auto-marginaali nollautuu, jolloin kaava
    alkaa vasemmasta reunasta eikä sen alku jää vierityksen ulottumattomiin. */
-.kaava.lohko     { display: flex; overflow-x: auto; margin: 0.55rem 0; }
+.kaava.lohko     { display: flex; overflow-x: auto; margin: 0.25rem 0; padding: 0.6rem 0; }
+/* MathMLn sisäiset laatikot vuotavat muutaman pikselin kaavan oman laatikon yli,
+   jolloin vaakavieritys toisi mukanaan myös pystyvierityspalkin. Yllä oleva
+   pystytäyte antaa niille tilan, ja tämä piilottaa palkin: vieritys jää
+   sormelle ja hiiren rullalle. */
+.kaava.lohko::-webkit-scrollbar { display: none; }
+.kaava.lohko     { scrollbar-width: none; }
 .kaava.lohko math{ margin: auto; font-size: 1.25em; }
 .kaava.iso math  { font-size: 1.6em; }
 /* Tuntematon komento näkyy punaisena, jotta puuttuva tuki huomataan
@@ -743,10 +804,12 @@ mark {
 
 /* Ristiviittaus: sama sääntö tarvitaan usein toisella kurssilla. */
 .viittaukset { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.45rem; }
+/* Viittaus on lähde, ei merkki: painettava alue säilyy, mutta reuna ja
+   lihavointi eivät enää kilpaile säännön nimen kanssa. */
 .viittaus {
-  font-size: 0.78rem; font-weight: 600; cursor: pointer;
-  border: 1px solid var(--viiva-vahva); border-radius: 999px;
-  padding: 0.12rem 0.5rem; background: none; color: var(--korostus-kirkas);
+  font-size: 0.8rem; font-weight: 500; cursor: pointer;
+  border: 1px solid var(--viiva); border-radius: 999px;
+  padding: 0.16rem 0.55rem; background: none; color: var(--korostus-kirkas);
 }
 .viittaus:hover { background: color-mix(in srgb, var(--korostus-kirkas) 14%, transparent); }
 .viittaus .luku { color: var(--muste-3); font-weight: 500; }
@@ -767,7 +830,7 @@ mark {
 .saanto-milloin { margin: 0.35rem 0 0; color: var(--muste-2); }
 .milloin-nimio  { color: var(--muste-3); font-weight: 600; }
 
-.esimerkki-tehtava { margin: 0 0 0.4rem; font-weight: 550; }
+.esimerkki-tehtava { margin: 0 0 0.4rem; font-weight: 500; }
 /* Vaihe näyttää sekä laskun että sen perustelun – kaava yksin ei opeta. */
 .vaihe {
   margin: 0.5rem 0; padding: 0.5rem 0.75rem;
@@ -817,38 +880,75 @@ mark {
    piilotus varmistetaan erikseen. */
 [hidden] { display: none !important; }
 
+/* Etusivu on sovelluksen kansilehti eikä sivu muiden joukossa: tasainen
+   sininen, valkoinen lava ja hahmot. Siksi se saa oman värimaailmansa, joka ei
+   vuoda aineisiin – ne alkavat vasta kortin takaa. */
+body.etusivulla { background: var(--etusivu-tausta); color: var(--etusivu-muste); }
 .etusivulla .ylapalkki { background: none; border-bottom: none; backdrop-filter: none; }
-.etusivu { display: flex; flex-direction: column; gap: 0.35rem; padding: 2.5rem 0 1rem; }
-.tervehdys { margin: 0; }
-.etusivu-otsikko {
-  margin: 0.1rem 0 0.5rem; font-family: var(--kirjasin-otsikko);
-  font-size: clamp(2.3rem, 10vw, 3.2rem);
-  font-weight: 600; line-height: 1.04; letter-spacing: -0.012em;
+.etusivulla .ylapalkki::after { display: none; }
+/* Lava alkaa ruudun ylälaidasta, joten päällä ei ole palkin tilavarausta.
+   Alalaidan varaus jää, koska se pitää versiorivin irti kotipalkista. */
+.etusivulla main {
+  padding: 0 0 calc(env(safe-area-inset-bottom) + 2rem);
 }
-.etusivu-selite { margin: 0 0 1.4rem; max-width: 34rem; }
 
-.ainevalinta { display: flex; flex-direction: column; border-top: 1px solid var(--viiva); }
-.ainekortti {
-  display: flex; align-items: center; gap: 1rem; width: 100%; text-align: left;
-  padding: 1.25rem 0.3rem; border: 0; border-radius: 10px; cursor: pointer;
-  background: none; box-shadow: inset 0 -1px 0 var(--viiva);
-  transition: background-color 160ms ease;
+.etusivu { display: flex; flex-direction: column; }
+/* Alareunan kaari tehdään soikealla pyöristyksellä: ympyrä kaartaisi liian
+   jyrkästi leveällä näytöllä ja litistyisi kapealla. */
+.lava {
+  background: var(--etusivu-lava);
+  border-radius: 0 0 50% 50% / 0 0 13% 13%;
+  padding: calc(env(safe-area-inset-top) + 3.4rem) 1.75rem 3.6rem;
+  display: flex; flex-direction: column; align-items: center; gap: 1.1rem;
 }
-.ainekortti:hover { background: var(--pinta-2); }
-.ainekortti:active { background: var(--pinta-2); }
-.ainekortti .t-otsikko { font-size: 1.65rem; }
+.tunnus {
+  margin: 0; text-align: center;
+  font-family: var(--kirjasin-otsikko);
+  font-size: clamp(2.4rem, 11.5vw, 3.2rem); font-weight: 600;
+  line-height: 1; letter-spacing: -0.03em;
+  color: var(--etusivu-tausta);
+}
+.tunnuslause {
+  margin: 0; max-width: 22rem; text-align: center;
+  color: var(--muste-2); font-size: 0.95rem; line-height: 1.5;
+}
+
+.etusivu-sisus { padding: 1.9rem 1.25rem 0; }
+
+.ainevalinta { display: flex; flex-direction: column; gap: 0.7rem; }
+.ainekortti {
+  display: flex; align-items: center; gap: 0.9rem; width: 100%; text-align: left;
+  padding: 0.95rem 1.1rem; border: 0; border-radius: var(--pyoristys); cursor: pointer;
+  background: var(--etusivu-lava); color: var(--lava-muste);
+  transition: transform 140ms var(--liike-painallus);
+}
+/* Vaalean lavan oma mustesarja – yleiset .haalea ja .haalein kääntyisivät
+   tummassa tilassa vaaleiksi ja katoaisivat kortin pintaan. */
+.lava, .lava .tunnuslause { color: var(--lava-muste); }
+.lava .tunnuslause,
+.ainekortti .haalea { color: var(--lava-muste-2); }
+.ainekortti .haalein,
+.ainekortti svg:last-child { color: var(--lava-muste-3); }
+.ainekortti .laatta { color: color-mix(in srgb, var(--laatanvari) 74%, var(--lava-muste)); }
+.ainekortti:active { transform: scale(0.975); }
+.ainekortin-nimi {
+  font-family: var(--kirjasin-otsikko);
+  font-size: 1.4rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.016em;
+}
 /* Etusivulla laattoja on vain kaksi, joten sävy saa olla selvempi kuin
    pitkissä listoissa, joissa sama kylläisyys kävisi levottomaksi. */
 .ainekortti .laatta {
   width: 3.1rem; height: 3.1rem;
-  background: color-mix(in srgb, var(--laatanvari) 48%, var(--pinta));
+  background: color-mix(in srgb, var(--laatanvari) 48%, #fff);
 }
-.ainekortti .nuoli, .ainekortti svg:last-child { color: var(--muste-3); flex: none; }
-.ainekortti .t-otsikko { margin: 0; }
+.ainekortti svg:last-child { flex: none; }
 .ainekortti .t-nano { margin-top: 0.25rem; }
-.etusivu .versiorivi { margin-top: 1.6rem; text-align: center; }
+.etusivu .versiorivi {
+  margin-top: 1.5rem; text-align: center; color: var(--etusivu-haalea);
+}
 @media (prefers-reduced-motion: reduce) {
   .ainekortti { transition: none; }
+  .ainekortti:active { transform: none; }
 }
 
 .vain-ruudunlukijalle {

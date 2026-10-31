@@ -205,7 +205,7 @@ function matikanKohta(kohta) {
     /* Perustelu sille, miksi sääntö on sellainen kuin on. Ilman tätä kaava
        jää ulkoluvuksi, joka unohtuu heti kokeen jälkeen. */
     const laatikko = el("div", "miksilaatikko");
-    lisaa(laatikko, el("p", "t-nano haalein", (kohta.otsikko || "Miksi näin?").toUpperCase()));
+    lisaa(laatikko, el("p", "t-nano haalein", (kohta.otsikko || "Miksi näin?")));
     const teksti = el("p");
     lisaa(teksti, tekstiKaavoilla(kohta.teksti));
     lisaa(laatikko, teksti);
@@ -214,7 +214,7 @@ function matikanKohta(kohta) {
   }
   if (kohta.tyyppi === "esimerkki") {
     const laatikko = el("div", "esimerkkilaatikko");
-    lisaa(laatikko, el("p", "t-nano haalein", (kohta.otsikko || "Esimerkki").toUpperCase()));
+    lisaa(laatikko, el("p", "t-nano haalein", (kohta.otsikko || "Esimerkki")));
     if (kohta.tehtava) {
       const t = el("p", "esimerkki-tehtava");
       lisaa(t, tekstiKaavoilla(kohta.tehtava));
@@ -414,7 +414,7 @@ function matikanTeoria() {
     if (!osumia) {
       lisaa(juuri, tyhjaNakyma("Ei osumia", `Haulla “${haku}” ei löytynyt mitään.`, null, "○"));
     } else {
-      juuri.insertBefore(el("p", "t-nano haalein", osumia + " OSUMAA"), juuri.firstChild);
+      juuri.insertBefore(el("p", "t-nano haalein", osumia + " osumaa"), juuri.firstChild);
     }
     return juuri;
   }
@@ -560,7 +560,7 @@ function matikanValintaNakyma() {
   const { otsikko, tehtavat } = matikanValinta;
   const juuri = el("div", "pino");
   const kortti = el("div", "kortti pino");
-  lisaa(kortti, el("p", "t-nano haalein", "HARJOITTELE"));
+  lisaa(kortti, el("p", "t-nano haalein", "Harjoittele"));
   lisaa(kortti, el("p", "t-otsikko", otsikko));
 
   const valittuMaara = valittuMaaraLuku(tehtavat.length);
@@ -568,7 +568,7 @@ function matikanValintaNakyma() {
     `${Math.min(valittuMaara, tehtavat.length)} / ${tehtavat.length} tehtävää · valitse laji`));
 
   const maarat = el("div", "pino-tiivis");
-  lisaa(maarat, el("p", "t-nano haalein", "MÄÄRÄ"));
+  lisaa(maarat, el("p", "t-nano haalein", "Määrä"));
   lisaa(maarat, segmenttivalinta(maaraVaihtoehdot(tehtavat.length),
     valittuMaaraTunnus(tehtavat.length), "Tehtävien määrä", (arvo) => {
       edistyminen.asetukset.maara = arvo;
@@ -579,7 +579,7 @@ function matikanValintaNakyma() {
 
   const lajit = [...new Set(tehtavat.map((t) => t.tyyppi))];
   const napit = el("div", "pino-tiivis");
-  lisaa(napit, el("p", "t-nano haalein", "LAJI"));
+  lisaa(napit, el("p", "t-nano haalein", "Laji"));
   if (lajit.length > 1) {
     const kaikki = nappi(`Kaikki lajit (${tehtavat.length})`, "ensisijainen leve",
       () => aloitaMatikanIstunto(otsikko, tehtavat));
@@ -623,7 +623,7 @@ function matikanIstuntoNakyma() {
   lisaa(juuri, edistyspalkki("matikka", istunto.indeksi / istunto.jono.length));
 
   const yla = el("div", "rivi-vali t-nano haalein");
-  lisaa(yla, el("span", null, laji.nimi.toUpperCase()));
+  lisaa(yla, el("span", null, laji.nimi));
   lisaa(yla, el("span", null, `${istunto.indeksi + 1} / ${istunto.jono.length}`));
   lisaa(juuri, yla);
 
@@ -632,14 +632,14 @@ function matikanIstuntoNakyma() {
      lohkonsa kysymyksen ylle – ei kehotteen perään pienellä. */
   if (tehtava.tehtavananto) {
     const anto = el("div", "tehtavananto");
-    lisaa(anto, el("p", "t-nano haalein", "TEHTÄVÄ"));
+    lisaa(anto, el("p", "t-nano haalein", "Tehtävä"));
     const teksti = el("p");
     lisaa(teksti, tekstiKaavoilla(tehtava.tehtavananto));
     lisaa(anto, teksti);
     lisaa(kortti, anto);
   }
   const kysymys = el("div", "kysymys");
-  lisaa(kysymys, el("p", "kehote t-nano haalein", (tehtava.kysymys || laji.kehote).toUpperCase()));
+  lisaa(kysymys, el("p", "kehote t-nano haalein", (tehtava.kysymys || laji.kehote)));
   if (tehtava.kaava) lisaa(kysymys, kaavalohko(tehtava.kaava, "iso"));
   if (tehtava.teksti) {
     const p = el("p", "vihje t-pieni haalea");
@@ -745,7 +745,7 @@ function matikanYhteenveto() {
   const juuri = el("div", "pino");
   const kortti = el("div", "kortti pino");
   lisaa(kortti, valmisMerkki());
-  lisaa(kortti, el("p", "t-nano haalein", "VALMIS"));
+  lisaa(kortti, el("p", "t-nano haalein", "Valmis"));
   lisaa(kortti, el("p", "t-nayttava", `${istunto.oikein} / ${istunto.jono.length}`));
   lisaa(kortti, el("p", "t-pieni haalea", istunto.otsikko));
 
@@ -778,7 +778,7 @@ function matikanAsetukset(sisus, sulje) {
   nollaus.style.color = "var(--vaarin)";
   lisaa(sisus, nollaus);
   lisaa(sisus, el("p", "t-nano haalein",
-    `${matikanTehtavat.length} TEHTÄVÄÄ · ${tehty} KOKEILTU · ${osatut} OSATTU`));
+    `${matikanTehtavat.length} tehtävää · ${tehty} kokeiltu · ${osatut} osattu`));
 }
 
 rekisteroiAine({

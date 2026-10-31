@@ -413,7 +413,7 @@ function naytaOpi() {
       return lohko;
     }
     const kortti = el("div", "kortti pino");
-    lisaa(kortti, el("p", "t-nano haalein", "UUSIA SANOJA"));
+    lisaa(kortti, el("p", "t-nano haalein", "Uusia sanoja"));
     lisaa(kortti, el("p", "t-nayttava", String(uudet.length)));
     lisaa(kortti, el("p", "t-pieni haalea",
       "Erässä on seitsemän sanaa – suunnilleen se määrä, jonka työmuisti pitää kerralla hallussaan. " +
@@ -446,7 +446,7 @@ function naytaOpi() {
   const lohko = el("div", "pino");
 
   const yla = el("div", "rivi-vali");
-  lisaa(yla, el("span", "t-nano haalein", VAIHEET[vaihe].nimi.toUpperCase() + " · " + VAIHEET[vaihe].ohje));
+  lisaa(yla, el("span", "t-nano haalein", VAIHEET[vaihe].nimi + " · " + VAIHEET[vaihe].ohje));
   const pisteet = el("div", "pisteet");
   for (const k of oppiIstunto.kohteet) {
     const piste = el("i");
@@ -530,7 +530,7 @@ function naytaOpi() {
    samalle akselille kuin myöhemmät kysymykset – sama paikka, eri sisältö. */
 function esittelyLohko(sana) {
   const lohko = el("div", "kysymys");
-  const kehoterivi = el("p", "kehote t-nano haalein", "UUSI SANA");
+  const kehoterivi = el("p", "kehote t-nano haalein", "Uusi sana");
   if (sana.yo) lisaa(kehoterivi, yoMerkki());
   lisaa(lohko, kehoterivi);
   lisaa(lohko, el("p", "sana t-nayttava", (sana.suku ? sana.suku + " " : "") + sana.ruotsi));
@@ -558,7 +558,7 @@ function esittelyLohko(sana) {
 
 function seuraavatSanatLista(sanat, otsikko = "Tulossa") {
   const lohko = el("div", "pino-tiivis");
-  lisaa(lohko, el("p", "t-nano haalein", otsikko.toUpperCase()));
+  lisaa(lohko, el("p", "t-nano haalein", otsikko));
   for (const sana of sanat) {
     const rivi = el("div", "sana-rivi");
     const sisus = el("div", "sisus");
@@ -675,7 +675,7 @@ function naytaHarjoitusvalinta() {
   const maaraLuku = valittuMaaraLuku(sanat.length);
 
   const ylin = el("div", "kysymys");
-  lisaa(ylin, el("p", "kehote t-nano haalein", "HARJOITTELE"));
+  lisaa(ylin, el("p", "kehote t-nano haalein", "Harjoittele"));
   lisaa(ylin, el("p", "sana t-otsikko", otsikko));
   lisaa(ylin, el("p", "vihje t-pieni haalea",
     (maaraLuku === sanat.length ? sanat.length + " sanaa" : maaraLuku + " / " + sanat.length + " sanaa")
@@ -684,7 +684,7 @@ function naytaHarjoitusvalinta() {
 
   if (maaraVaihtoehdotLista.length > 1) {
     const maaralohko = el("div", "pino-tiivis");
-    lisaa(maaralohko, el("p", "t-nano haalein", "MÄÄRÄ"));
+    lisaa(maaralohko, el("p", "t-nano haalein", "Määrä"));
     lisaa(maaralohko, segmenttivalinta(maaraVaihtoehdotLista, maara,
       "Harjoiteltavien sanojen määrä", (arvo) => {
         edistyminen.asetukset.treeniMaara = arvo;
@@ -697,7 +697,7 @@ function naytaHarjoitusvalinta() {
   const suunta = edistyminen.asetukset.treeniSuunta || "molemmat";
 
   const suuntalohko = el("div", "pino-tiivis");
-  lisaa(suuntalohko, el("p", "t-nano haalein", "SUUNTA"));
+  lisaa(suuntalohko, el("p", "t-nano haalein", "Suunta"));
   lisaa(suuntalohko, segmenttivalinta(SUUNTAVALINNAT, suunta,
     "Harjoittelun suunta", (arvo) => {
       edistyminen.asetukset.treeniSuunta = arvo;
@@ -760,7 +760,7 @@ function naytaKertaa() {
       return lohko;
     }
     const kortti = el("div", "kortti pino");
-    lisaa(kortti, el("p", "t-nano haalein", "ERÄÄNTYNYT"));
+    lisaa(kortti, el("p", "t-nano haalein", "Erääntynyt"));
     lisaa(kortti, el("p", "t-nayttava", String(eraantyvat.length)));
     lisaa(kortti, el("p", "t-pieni haalea",
       eraantyvat.length > ISTUNNON_PITUUS
@@ -811,7 +811,7 @@ function naytaKertaa() {
   lisaa(lohko, edistyspalkki("kertaus", indeksi / jono.length));
 
   const yla = el("div", "rivi-vali t-nano haalein");
-  lisaa(yla, el("span", null, (suunta === SUUNNAT.FISV ? "SUOMI → RUOTSI" : "RUOTSI → SUOMI")));
+  lisaa(yla, el("span", null, (suunta === SUUNNAT.FISV ? "Suomi → ruotsi" : "Ruotsi → suomi")));
   lisaa(yla, el("span", null, `${indeksi + 1} / ${jono.length}`));
   lisaa(lohko, yla);
 
@@ -1369,7 +1369,7 @@ function naytaTeoria() {
     if (!osumia) {
       lisaa(juuri, tyhjaNakyma("Ei osumia", `Haulla “${haku}” ei löytynyt sanoja.`, null, "○"));
     } else {
-      const laskuri = el("p", "t-nano haalein", osumia + " OSUMAA");
+      const laskuri = el("p", "t-nano haalein", osumia + " osumaa");
       juuri.insertBefore(laskuri, juuri.firstChild);
     }
     return juuri;
@@ -1524,7 +1524,7 @@ function suodattimenNimi() {
 function ruotsinAsetukset(sisus, sulje) {
   /* Rajaus */
   const rajaus = el("div", "pino-tiivis");
-  lisaa(rajaus, el("p", "t-nano haalein", "RAJAA HARJOITTELU"));
+  lisaa(rajaus, el("p", "t-nano haalein", "Rajaa harjoittelu"));
   const valikko = el("select", "kentta");
   const lisaaValinta = (teksti, arvo, valittu) => {
     const kohta = el("option", null, teksti);
@@ -1579,7 +1579,7 @@ function ruotsinAsetukset(sisus, sulje) {
     const aanet = ruotsinAanet();
     if (aanet.length) {
       const valinta = el("div", "pino-tiivis");
-      lisaa(valinta, el("p", "t-nano haalein", "RUOTSIN ÄÄNI"));
+      lisaa(valinta, el("p", "t-nano haalein", "Ruotsin ääni"));
       const valikko = el("select", "kentta");
       for (const aani of aanet) {
         const kohta = el("option", null, aani.name + " (" + aani.lang + ")");
@@ -1651,7 +1651,7 @@ function ruotsinAsetukset(sisus, sulje) {
   /* Virheloki */
   if (edistyminen.virheloki.length) {
     const lohko = el("div", "pino-tiivis");
-    lisaa(lohko, el("p", "t-nano haalein", "VIIMEISIMMÄT VIRHEET"));
+    lisaa(lohko, el("p", "t-nano haalein", "Viimeisimmät virheet"));
     for (const virhe of edistyminen.virheloki.slice(0, 12)) {
       const rivi = el("div", "sana-rivi");
       const sisus2 = el("div", "sisus");
@@ -1681,7 +1681,7 @@ function ruotsinAsetukset(sisus, sulje) {
   const valmiit = kortit.filter(onValmistunut).length;
   const aloitetut = kortit.filter((k) => tila(k)).length;
   lisaa(sisus, el("p", "t-nano haalein",
-    `${kortit.length} KORTTIA · ${aloitetut} ALOITETTU · ${valmiit} VÄLITOISTOSSA`));
+    `${kortit.length} korttia · ${aloitetut} aloitettua · ${valmiit} välitoistossa`));
 }
 
 function avaaVarmuuskopiot() {
@@ -1796,7 +1796,7 @@ function avaaVarmuuskopiot() {
       });
       peru.style.color = "var(--vaarin)";
       lisaa(lisays, peru);
-      lisaa(lisays, el("p", "t-nano haalein", "LISÄTTY " + hetki));
+      lisaa(lisays, el("p", "t-nano haalein", "Lisätty " + hetki));
     }
 
     lisaa(sisus, lisays);
