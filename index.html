@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f1f5fb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#04203f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1713" media="(prefers-color-scheme: dark)">
 <title>Abisanakirja</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="ikoni-64-v1.png" sizes="64x64" type="image/png">
@@ -23,16 +23,27 @@
 :root {
   color-scheme: light dark;
 
-  --muste:        #11202f;
-  --muste-2:      #4c5f74;
-  --muste-3:      #7789a0;
-  --tausta:       #f1f5fb;
+  /* Lämmin luonnonvalkoinen kantaa koko käyttöliittymän. Viileä sininen pohja
+     sai sovelluksen näyttämään hallintapaneelilta; tämä on lähempänä kirjaa. */
+  --muste:        #1b1813;
+  --muste-2:      #5d564b;
+  --muste-3:      #8d8578;
+  --tausta:       #f4f1ea;
   --pinta:        #ffffff;
-  --pinta-2:      #e7eef8;
-  --lasi:         rgba(241, 245, 251, 0.74);
-  --lasi-reuna:   rgba(255, 255, 255, 0.7);
-  --viiva:        #d9e2ef;
-  --viiva-vahva:  #c3d0e2;
+  --pinta-2:      #ebe6db;
+  --lasi:         rgba(244, 241, 234, 0.78);
+  --lasi-reuna:   rgba(255, 255, 255, 0.6);
+  --viiva:        #e4dfd3;
+  --viiva-vahva:  #d2cabb;
+
+  /* Pastellit: jokainen lohkotyyppi saa oman sävynsä, jolloin sivun rakenteen
+     näkee vilkaisemalla eikä otsikoita tarvitse lukea. */
+  --pastelli-keltainen: #fce6a4;
+  --pastelli-pinkki:    #f8dade;
+  --pastelli-laventeli: #e2dcf7;
+  --pastelli-vihrea:    #dbe5c9;
+  --pastelli-sininen:   #d3e2f1;
+  --pastelli-beige:     #e8e1d4;
 
   /* Sininen kantaa käyttöliittymän. Syvä sävy kantaa tekstin ja täytöt, koska
      kirkas #1e96fc jää valkoista vasten alle luettavan kontrastin; kirkas sävy
@@ -42,8 +53,8 @@
   --korostus-kirkas: #1e96fc;
   --korostus-syva:   #003f88;
   --korostus-pehmea: rgba(30, 150, 252, 0.12);
-  --huomio:       #ffc600;
-  --huomio-teksti: #6b4f00;   /* kirkas keltainen ei erotu valkoisesta */
+  --huomio:       #ffc94a;
+  --huomio-teksti: #7a5a00;   /* kirkas keltainen ei erotu valkoisesta */
   --oikein:       #1a7f4b;
   --oikein-pehmea: rgba(26, 127, 75, 0.1);
   --vaarin:       #c0362c;
@@ -62,13 +73,16 @@
   --luokka-ilmaus:       #ffc600;
   --luokka-neutraali:    #9aa0a6;
 
-  --nappi-tayte:  #003f88;
+  /* Ensisijainen painike on lähes musta pilleri – sama ratkaisu kuin
+     esikuvissa. Väri jää korostuksille, ei painikkeille. */
+  --nappi-tayte:  #1b1813;
   --nappi-teksti: #ffffff;
 
-  --pyoristys:    16px;
-  --pyoristys-s:  11px;
-  --varjo:        0 1px 2px rgba(28, 27, 25, 0.05), 0 8px 24px -12px rgba(28, 27, 25, 0.18);
-  --varjo-nostettu: 0 2px 6px rgba(28, 27, 25, 0.07), 0 20px 48px -16px rgba(28, 27, 25, 0.3);
+  --pyoristys:    22px;
+  --pyoristys-s:  14px;
+  --pyoristys-pilleri: 999px;
+  --varjo:        0 1px 2px rgba(60, 50, 35, 0.04), 0 10px 28px -14px rgba(60, 50, 35, 0.16);
+  --varjo-nostettu: 0 2px 8px rgba(60, 50, 35, 0.06), 0 24px 56px -20px rgba(60, 50, 35, 0.26);
 
   --ylapalkki:    3.25rem;
   --alapalkki:    3.5rem;
@@ -76,26 +90,34 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --nappi-tayte: #1e96fc;
-    --nappi-teksti: #00294f;
-    --muste:      #eaf1fa;
-    --muste-2:    #a6bdd6;
-    --muste-3:    #8ea8c6;
-    --tausta:     #04203f;
-    --pinta:      #0a2d55;
-    --pinta-2:    #113a68;
-    --lasi:       rgba(4, 32, 63, 0.76);
-    --lasi-reuna: rgba(162, 214, 249, 0.12);
-    --viiva:      #10406f;
-    --viiva-vahva: #1c5490;
+    --nappi-tayte: #f4f1ea;
+    --nappi-teksti: #1b1813;
+    --muste:      #f3efe6;
+    --muste-2:    #bdb4a4;
+    --muste-3:    #9c9284;
+    --tausta:     #1a1713;
+    --pinta:      #241f1a;
+    --pinta-2:    #2e2821;
+    --lasi:       rgba(26, 23, 19, 0.8);
+    --lasi-reuna: rgba(255, 245, 225, 0.1);
+    --viiva:      #332c24;
+    --viiva-vahva: #463d32;
+
+    /* Pastellit tummennetaan niin, että teksti pysyy luettavana päällä. */
+    --pastelli-keltainen: #4a3d18;
+    --pastelli-pinkki:    #4a2e32;
+    --pastelli-laventeli: #332e4d;
+    --pastelli-vihrea:    #333c27;
+    --pastelli-sininen:   #27384a;
+    --pastelli-beige:     #352f26;
 
     --korostus:   #a2d6f9;
     --korostus-2: #a2d6f9;
     --korostus-kirkas: #1e96fc;
     --korostus-syva:   #003f88;
     --korostus-pehmea: rgba(162, 214, 249, 0.16);
-    --huomio:     #ffc600;
-    --huomio-teksti: #ffc600;
+    --huomio:     #ffc94a;
+    --huomio-teksti: #ffd77a;
     --oikein:     #5fd39a;
     --oikein-pehmea: rgba(95, 211, 154, 0.13);
     --vaarin:     #ff8a80;
@@ -119,9 +141,9 @@ body {
 }
 
 /* Typografia: kirjainväli ja riviväli seuraavat kokoa, eivät ole vakioita. */
-.t-nayttava { font-size: clamp(1.75rem, 7vw, 2.5rem); line-height: 1.08; letter-spacing: -0.025em; font-weight: 650; }
-.t-otsikko  { font-size: 1.3rem;  line-height: 1.22; letter-spacing: -0.018em; font-weight: 650; }
-.t-vali     { font-size: 1.05rem; line-height: 1.32; letter-spacing: -0.01em;  font-weight: 600; }
+.t-nayttava { font-size: clamp(2rem, 8.5vw, 3rem); line-height: 1.04; letter-spacing: -0.03em; font-weight: 700; }
+.t-otsikko  { font-size: 1.45rem; line-height: 1.18; letter-spacing: -0.022em; font-weight: 700; }
+.t-vali     { font-size: 1.06rem; line-height: 1.32; letter-spacing: -0.012em; font-weight: 650; }
 .t-pieni    { font-size: 0.875rem; line-height: 1.45; letter-spacing: 0.004em; }
 .t-nano     { font-size: 0.75rem; line-height: 1.35; letter-spacing: 0.02em; font-weight: 550; }
 /* Asetusvalikon alin rivi: versio kuuluu taustatietoihin, ei sisältöön. */
@@ -153,33 +175,37 @@ body {
 .ylapalkki h1 { margin: 0; flex: 1; min-width: 0; }
 .ylapalkki .nimi { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+/* Alapalkki kelluu sisällön päällä omana pilleripalkkinaan: itse nav on
+   pelkkä läpinäkyvä kehys, ja näkyvä palkki on sen sisällä oleva .valilehdet. */
 .alapalkki {
   position: fixed; inset: auto 0 0 0; z-index: 30;
-  display: flex;
-  padding-bottom: env(safe-area-inset-bottom);
-  background: var(--lasi);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  backdrop-filter: blur(20px) saturate(180%);
-  border-top: 1px solid var(--lasi-reuna);
+  display: flex; pointer-events: none;
+  padding: 0 0.7rem calc(env(safe-area-inset-bottom) + 0.6rem);
 }
 .alapalkki::before {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 14px;
-  background: linear-gradient(to top, var(--lasi), transparent);
-  -webkit-mask-image: linear-gradient(to top, #000, transparent);
-  mask-image: linear-gradient(to top, #000, transparent);
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; top: -1.4rem;
+  background: linear-gradient(to top, var(--tausta) 55%, transparent);
   pointer-events: none;
 }
 /* Leveällä ruudulla palkki ei veny yli sisällön leveyden. */
-.alapalkki > .valilehdet { display: flex; width: 100%; max-width: var(--leveys); margin: 0 auto; }
+.alapalkki > .valilehdet {
+  position: relative; display: flex; gap: 0.15rem;
+  width: 100%; max-width: var(--leveys); margin: 0 auto;
+  pointer-events: auto; padding: 0.3rem;
+  background: var(--pinta); border-radius: var(--pyoristys-pilleri);
+  box-shadow: var(--varjo-nostettu);
+}
 .valilehti {
   flex: 1; min-height: var(--alapalkki); border: 0; background: none;
   color: var(--muste-3); font: inherit; cursor: pointer;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.1rem;
-  padding: 0.35rem 0.2rem; -webkit-tap-highlight-color: transparent;
+  border-radius: var(--pyoristys-pilleri);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.12rem;
+  padding: 0.3rem 0.2rem; -webkit-tap-highlight-color: transparent;
+  transition: background-color 160ms linear, color 160ms linear;
 }
 .valilehti .kuvake { width: 22px; height: 22px; display: block; }
-.valilehti .teksti { font-size: 0.68rem; letter-spacing: 0.02em; font-weight: 550; }
-.valilehti[aria-current="page"] { color: var(--korostus-kirkas); }
+.valilehti .teksti { font-size: 0.66rem; letter-spacing: 0.01em; font-weight: 600; }
+.valilehti[aria-current="page"] { color: var(--muste); background: var(--pastelli-keltainen); }
 .valilehti .merkki {
   position: absolute; transform: translate(0.85rem, -0.7rem);
   min-width: 1.1rem; height: 1.1rem; padding: 0 0.25rem;
@@ -194,7 +220,7 @@ main:focus { outline: none; }
 main {
   max-width: var(--leveys); margin: 0 auto;
   padding: calc(var(--ylapalkki) + env(safe-area-inset-top) + 0.75rem) 1rem
-           calc(var(--alapalkki) + env(safe-area-inset-bottom) + 1.5rem);
+           calc(var(--alapalkki) + env(safe-area-inset-bottom) + 2.4rem);
 }
 
 /* ==========================================================================
@@ -202,17 +228,17 @@ main {
    ========================================================================== */
 .nappi {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
-  min-height: 2.9rem; padding: 0.6rem 1.1rem;
-  border: 1px solid var(--viiva-vahva); border-radius: var(--pyoristys-s);
+  min-height: 3rem; padding: 0.6rem 1.35rem;
+  border: 1px solid var(--viiva-vahva); border-radius: var(--pyoristys-pilleri);
   background: var(--pinta); color: var(--muste);
-  font: inherit; font-weight: 550; cursor: pointer;
+  font: inherit; font-weight: 600; cursor: pointer;
   -webkit-tap-highlight-color: transparent; touch-action: manipulation;
   transition: transform 120ms var(--liike-painallus), background-color 120ms linear;
 }
 .nappi:active { transform: scale(0.97); background: var(--pinta-2); }
 .nappi.ensisijainen {
   background: var(--nappi-tayte); border-color: transparent; color: var(--nappi-teksti);
-  box-shadow: 0 1px 2px rgba(0, 41, 79, 0.35);
+  box-shadow: 0 6px 18px -10px rgba(27, 24, 19, 0.6);
 }
 .nappi.ensisijainen:active { filter: brightness(1.08); }
 .nappi.leve { width: 100%; }
@@ -254,9 +280,9 @@ textarea.laatikko {
    4. Kortit ja tehtävänäkymät
    ========================================================================== */
 .kortti {
-  background: var(--pinta); border: 1px solid var(--viiva);
+  background: var(--pinta); border: none;
   border-radius: var(--pyoristys); box-shadow: var(--varjo);
-  padding: 1.4rem 1.25rem;
+  padding: 1.5rem 1.35rem;
 }
 .kysymys { text-align: center; padding: 1.5rem 0.5rem 1.75rem; }
 .kysymys .kehote { margin: 0 0 0.6rem; color: var(--huomio-teksti);
@@ -276,13 +302,13 @@ textarea.laatikko {
   line-height: 1.32; overflow-wrap: anywhere; hyphens: auto;
 }
 .vaihtoehto {
-  width: 100%; min-height: 3.2rem; padding: 0.75rem 1rem; text-align: left;
-  border: 1.5px solid var(--viiva); border-radius: var(--pyoristys-s);
-  background: var(--pinta); color: var(--muste); font: inherit; cursor: pointer;
+  width: 100%; min-height: 3.4rem; padding: 0.85rem 1.05rem; text-align: left;
+  border: 1.5px solid transparent; border-radius: 16px;
+  background: var(--pinta-2); color: var(--muste); font: inherit; cursor: pointer;
   -webkit-tap-highlight-color: transparent; touch-action: manipulation;
   transition: transform 120ms var(--liike-painallus), background-color 120ms linear, border-color 140ms linear;
 }
-.vaihtoehto:active { transform: scale(0.985); background: var(--pinta-2); }
+.vaihtoehto:active { transform: scale(0.985); background: var(--viiva); }
 .vaihtoehto.oikein  { border-color: var(--oikein); background: var(--oikein-pehmea); color: var(--oikein); font-weight: 600; }
 .vaihtoehto.vaarin  { border-color: var(--vaarin); background: var(--vaarin-pehmea); color: var(--vaarin); }
 .vaihtoehto:disabled { cursor: default; }
@@ -347,12 +373,15 @@ textarea.laatikko {
    ========================================================================== */
 .rivilista { display: grid; gap: 0.5rem; }
 .rivi {
-  display: flex; align-items: center; gap: 0.8rem; width: 100%; text-align: left;
-  padding: 0.85rem 1rem; border: 1px solid var(--viiva); border-radius: var(--pyoristys-s);
+  display: flex; align-items: center; gap: 0.85rem; width: 100%; text-align: left;
+  padding: 0.95rem 1.05rem; border: 0; border-radius: 18px;
   background: var(--pinta); color: inherit; font: inherit; cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition: transform 120ms var(--liike-painallus), background-color 120ms linear;
 }
+/* Rivi erottuu taustasta omana vaaleana pintanaan. Levyn ja kortin sisällä
+   tausta on jo sama vaalea, joten siellä rivi ottaa askeleen tummemmalle. */
+.levy .rivi, .kortti .rivi { background: var(--pinta-2); }
 .rivi:active { transform: scale(0.99); background: var(--pinta-2); }
 .rivi .kasvaa { flex: 1; min-width: 0; }
 .rivi .maara { color: var(--huomio-teksti); font-variant-numeric: tabular-nums; font-weight: 600; }
@@ -361,7 +390,7 @@ textarea.laatikko {
 /* Värillinen laatta rivin alussa. Väri kertoo mitä sanaluokkaa tai aihetta
    rivi koskee; hehku on laatan oma, ei koko kortin, jotta lista pysyy rauhallisena. */
 .laatta {
-  flex: none; width: 2.6rem; height: 2.6rem; border-radius: 0.8rem;
+  flex: none; width: 2.9rem; height: 2.9rem; border-radius: 1rem;
   display: grid; place-items: center;
   background: color-mix(in srgb, var(--laatanvari) 20%, var(--pinta));
   /* Kuvake sekoitetaan musteeseen, jotta kirkas keltainen pysyy luettavana
@@ -438,9 +467,9 @@ p.teksti { margin: 0.4rem 0 0.9rem; color: var(--muste-2); font-size: 0.92rem; }
   .sana-rivi.osuma:active { transform: none; }
 }
 .lippu {
-  font-size: 0.7rem; font-weight: 600; white-space: nowrap;
+  font-size: 0.7rem; font-weight: 650; white-space: nowrap;
   border: 1px solid var(--viiva-vahva); color: var(--muste-3);
-  border-radius: 4px; padding: 0.05rem 0.32rem; margin-left: 0.35rem;
+  border-radius: var(--pyoristys-pilleri); padding: 0.1rem 0.5rem; margin-left: 0.35rem;
 }
 .lippu[data-luokkavari] {
   border-color: color-mix(in srgb, var(--luokkavari) 62%, transparent);
@@ -470,11 +499,11 @@ h3.alaluku .luvunvari { width: 0.45rem; height: 0.45rem; border-radius: 999px; }
 
 /* Segmentoitu suuntavalinta: kolme tilaa yhdessä kiskossa. */
 .suuntavalinta {
-  display: flex; gap: 0.2rem; padding: 0.22rem;
-  background: var(--pinta-2); border-radius: 12px;
+  display: flex; gap: 0.2rem; padding: 0.25rem;
+  background: var(--pinta-2); border-radius: var(--pyoristys-pilleri);
 }
 .suuntavalinta button {
-  flex: 1; min-height: 2.3rem; border: 0; border-radius: 10px;
+  flex: 1; min-height: 2.5rem; border: 0; border-radius: var(--pyoristys-pilleri);
   background: none; color: var(--muste-2); font: inherit; font-size: 0.82rem;
   font-weight: 550; cursor: pointer; -webkit-tap-highlight-color: transparent;
   transition: background-color 140ms linear, color 140ms linear;
@@ -587,14 +616,15 @@ mark {
    7. Saavutettavuus – kevyempi vastine, ei pelkkä poisto
    ========================================================================== */
 @media (prefers-reduced-transparency: reduce) {
-  .ylapalkki, .alapalkki { background: var(--tausta); -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .ylapalkki { border-bottom: 1px solid var(--viiva); }
-  .ylapalkki::after, .alapalkki::before { display: none; }
+  .ylapalkki { background: var(--tausta); -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 1px solid var(--viiva); }
+  .ylapalkki::after { display: none; }
   .himmennys { -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 @media (prefers-contrast: more) {
   :root { --viiva: var(--muste-3); --viiva-vahva: var(--muste-2); }
-  .kortti, .rivi, .vaihtoehto { border-width: 1.5px; }
+  /* Pehmeät pinnat tunnistaa normaalisti varjosta ja sävyerosta. Kun kontrastia
+     pyydetään lisää, ne saavat takaisin näkyvän reunaviivan. */
+  .kortti, .rivi, .ainekortti, .vaihtoehto { border: 1.5px solid var(--viiva); }
 }
 @media (prefers-reduced-motion: reduce) {
   .nappi:active, .kuvakenappi:active, .vaihtoehto:active, .rivi:active { transform: none; }
@@ -635,12 +665,11 @@ mark {
 /* Sääntö on se, mitä kokeessa pitää muistaa – siksi se on laatikko eikä
    kappale, ja kaava on laatikon isoin asia. */
 .saanto {
-  background: var(--pinta-2); border-radius: 14px;
-  border-left: 3px solid var(--korostus-kirkas);
-  padding: 0.7rem 0.85rem; margin: 0.6rem 0;
+  background: var(--pastelli-sininen); border-radius: var(--pyoristys-s);
+  padding: 0.95rem 1.05rem; margin: 0.7rem 0;
 }
 .saanto-ylarivi  { display: flex; align-items: center; gap: 0.4rem; }
-.saanto-nimi     { color: var(--korostus-kirkas); }
+.saanto-nimi     { color: var(--muste); }
 .saanto-ehto     { margin: 0.1rem 0 0; color: var(--muste-2); text-align: center; }
 .saanto-selitys  { margin: 0.35rem 0 0; }
 .lippu.osa {
@@ -652,9 +681,8 @@ mark {
 /* Tehtävänanto: kokeen omaa tekstiä, siksi se erottuu lainauksena eikä
    sekoitu sovelluksen omiin kehotteisiin. */
 .tehtavananto {
-  background: var(--pinta-2); border-radius: 14px;
-  border-left: 3px solid var(--huomio);
-  padding: 0.7rem 0.9rem; margin: 0 0 0.2rem; text-align: left;
+  background: var(--pastelli-keltainen); border-radius: var(--pyoristys-s);
+  padding: 0.95rem 1.05rem; margin: 0 0 0.4rem; text-align: left;
 }
 .tehtavananto > p:first-child { margin: 0 0 0.25rem; color: var(--huomio-teksti); }
 .tehtavananto > p:last-child  { margin: 0; font-size: 1.02rem; line-height: 1.45; }
@@ -681,11 +709,11 @@ mark {
 
 /* Miksi-laatikko erottuu säännöstä: se kertoo perustelun, ei merkintää. */
 .miksilaatikko {
-  background: color-mix(in srgb, var(--luokka-verbi) 10%, transparent);
-  border-radius: 14px; border-left: 3px solid var(--luokka-verbi);
-  padding: 0.7rem 0.9rem; margin: 0.6rem 0; line-height: 1.55;
+  background: var(--pastelli-laventeli);
+  border-radius: var(--pyoristys-s);
+  padding: 0.95rem 1.05rem; margin: 0.7rem 0; line-height: 1.55;
 }
-.miksilaatikko > p:first-child { margin: 0 0 0.25rem; color: var(--luokka-verbi); }
+.miksilaatikko > p:first-child { margin: 0 0 0.25rem; color: var(--muste-2); }
 .miksilaatikko > p { margin: 0; }
 
 .saanto-milloin { margin: 0.35rem 0 0; color: var(--muste-2); }
@@ -693,19 +721,24 @@ mark {
 
 .esimerkki-tehtava { margin: 0 0 0.4rem; font-weight: 550; }
 /* Vaihe näyttää sekä laskun että sen perustelun – kaava yksin ei opeta. */
-.vaihe { margin: 0.45rem 0; padding-left: 0.7rem; border-left: 2px solid var(--viiva); }
+.vaihe {
+  margin: 0.5rem 0; padding: 0.5rem 0.75rem;
+  background: color-mix(in srgb, var(--pinta) 62%, transparent);
+  border-radius: 12px;
+}
 .vaihe .kaava.lohko { margin: 0.1rem 0; text-align: left; }
 .vaihe p { margin: 0.1rem 0 0; }
 
 .esimerkkilaatikko {
-  border: 1px solid var(--viiva); border-radius: 12px;
-  padding: 0.55rem 0.8rem; margin: 0.5rem 0;
+  background: var(--pastelli-vihrea); border: none;
+  border-radius: var(--pyoristys-s);
+  padding: 0.95rem 1.05rem; margin: 0.7rem 0;
 }
 .esimerkkilaatikko > p:first-child { margin: 0 0 0.2rem; }
 .huomiolaatikko {
-  background: color-mix(in srgb, var(--huomio) 12%, transparent);
-  border-radius: 12px; padding: 0.55rem 0.8rem; margin: 0.5rem 0;
-  font-size: 0.95rem;
+  background: var(--pastelli-pinkki);
+  border-radius: var(--pyoristys-s); padding: 0.95rem 1.05rem; margin: 0.7rem 0;
+  font-size: 0.95rem; line-height: 1.55;
 }
 
 /* Kuvaajavaihtoehdot 2×2: neljä käyrää mahtuu ruudulle kerralla, ja
@@ -739,20 +772,21 @@ mark {
 .etusivulla .ylapalkki { background: none; border-bottom: none; backdrop-filter: none; }
 .etusivu { display: flex; flex-direction: column; gap: 0.35rem; padding: 2.5rem 0 1rem; }
 .tervehdys { margin: 0; }
-.etusivu-otsikko { margin: 0.1rem 0 0.35rem; font-size: 2rem; letter-spacing: -0.02em; }
+.etusivu-otsikko {
+  margin: 0.1rem 0 0.5rem; font-size: clamp(2.1rem, 9vw, 2.9rem);
+  font-weight: 700; line-height: 1.05; letter-spacing: -0.03em;
+}
 .etusivu-selite { margin: 0 0 1.4rem; max-width: 34rem; }
 
-.ainevalinta { display: flex; flex-direction: column; gap: 0.6rem; }
+.ainevalinta { display: flex; flex-direction: column; gap: 0.75rem; }
 .ainekortti {
-  display: flex; align-items: center; gap: 0.8rem; width: 100%; text-align: left;
-  padding: 1rem; border-radius: 18px; background: var(--pinta);
-  border: 1px solid var(--viiva); cursor: pointer;
-  transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease;
+  display: flex; align-items: center; gap: 0.9rem; width: 100%; text-align: left;
+  padding: 1.25rem 1.15rem; border-radius: var(--pyoristys); border: 0; cursor: pointer;
+  background: color-mix(in srgb, var(--laatanvari) 14%, var(--pinta));
+  box-shadow: var(--varjo);
+  transition: transform 160ms ease, background-color 160ms ease;
 }
-.ainekortti:hover {
-  border-color: color-mix(in srgb, var(--laatanvari) 55%, var(--viiva));
-  background: color-mix(in srgb, var(--laatanvari) 7%, var(--pinta));
-}
+.ainekortti:hover { background: color-mix(in srgb, var(--laatanvari) 24%, var(--pinta)); }
 /* Painallus tuntuu heti, ei vasta irrotuksessa. */
 .ainekortti:active { transform: scale(0.985); }
 .ainekortti .nuoli, .ainekortti svg:last-child { color: var(--muste-3); flex: none; }

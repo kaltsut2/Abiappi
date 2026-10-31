@@ -1,14 +1,14 @@
 {
   "name": "Abisanakirja",
   "short_name": "Abisanakirja",
-  "description": "Ruotsin sanaston opiskelu keskipitkän ruotsin ylioppilaskoetta varten",
+  "description": "Ruotsin ja pitkän matematiikan teoriapankki ylioppilaskoetta varten",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "lang": "fi",
-  "background_color": "#04203f",
-  "theme_color": "#04203f",
+  "background_color": "#f4f1ea",
+  "theme_color": "#f4f1ea",
   "icons": [
     { "src": "ikoni-192-v1.png", "sizes": "192x192", "type": "image/png" },
     { "src": "ikoni-512-v1.png", "sizes": "512x512", "type": "image/png" },

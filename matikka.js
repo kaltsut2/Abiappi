@@ -155,6 +155,17 @@ function tekstiKaavoilla(teksti) {
 /* --------------------------------------------------------------------------
    Teoria
    -------------------------------------------------------------------------- */
+/* Matematiikan kursseilla ei ole luonnollista väriluokkaa kuten ruotsin
+   sanaluokilla, joten sävy kiertää järjestyksessä. Tällöin sisällysluettelon
+   laatat erottuvat toisistaan ja sama kurssi pitää värinsä joka avauksella. */
+const KURSSIVARIT = [
+  "var(--luokka-verbi)", "var(--luokka-prepositio)", "var(--luokka-ilmaus)",
+  "var(--luokka-substantiivi)", "var(--luokka-adverbi)", "var(--luokka-adjektiivi)",
+];
+function kurssiVari(jarjestys) {
+  return KURSSIVARIT[jarjestys % KURSSIVARIT.length];
+}
+
 function matikanKohta(kohta) {
   if (kohta.tyyppi === "kappale") {
     const p = el("p", "teoriakappale");
@@ -415,14 +426,14 @@ function matikanTeoria() {
     { nimi: "Kurssit", vari: "var(--korostus-kirkas)", kuvake: KUVAKKEET.muodot }, saantoja));
 
   const sisallys = el("div", "rivilista");
-  for (const luku of matikka.luvut) {
+  for (const [jarjestys, luku] of matikka.luvut.entries()) {
     const auki = teoriaAuki.has(luku.otsikko);
     const maara = luku.alaluvut.reduce(
       (a, al) => a + (al.sisalto || []).filter((k) => k.tyyppi === "saanto").length, 0);
     const rivi = el("button", "rivi");
     rivi.type = "button";
     const tunnus = (luku.otsikko.match(/^([A-ZÅÄÖ]*\d+)\s/) || [])[1];
-    const merkki = laatta(lukuVari(luku.otsikko), tunnus || "·", true);
+    const merkki = laatta(kurssiVari(jarjestys), tunnus || "·", true);
     if ((tunnus || "").length > 3) merkki.classList.add("pitka");
     lisaa(rivi, merkki);
     const kasvaa = el("div", "kasvaa");
@@ -780,7 +791,7 @@ rekisteroiAine({
   id: "matikka",
   nimi: "Matikka",
   kuvaus: "Pitkän matematiikan teoriapankki, MAY1–MAA12",
-  vari: "var(--korostus-kirkas)",
+  vari: "var(--luokka-ilmaus)",
   kuvake: '<path d="M5 7h6M8 4v6M13.5 8.5h5.5M13.5 15h5.5M13.5 18h5.5M5 14.5l5 5M10 14.5l-5 5"/>',
   tallennusavain: MATIKAN_AVAIN,
   aineisto: "matikka.json",
