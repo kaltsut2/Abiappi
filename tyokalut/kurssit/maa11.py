@@ -9,6 +9,30 @@ from .apu import S, K, V, H, L, E, T, K2, M, MIKSI, h, v, oikea, vaara
 LUKU = {"otsikko": "MAA11 Analyysi ja jatkuva jakauma", "alaluvut": [
 
  {"otsikko": "11.1 Paloittain määritelty funktio", "sisalto": [
+   K("Funktio on kuvaus, joka liittää jokaiseen määrittelyjoukon alkioon "
+     "täsmälleen yhden arvon. Merkintä $f \\colon A \\to B$ kertoo, että funktio "
+     "vie joukon $A$ alkioita joukkoon $B$. Lähtöjoukkoa sanotaan "
+     "määrittelyjoukoksi ja maalijoukkoa $B$ se joukko, johon arvot kuuluvat."),
+   S("maarittelyjoukko", "Määrittelyjoukko", r"M_f",
+     selitys="Ne muuttujan arvot, joilla funktion lauseke on olemassa. Nimittäjä, "
+             "parillinen juuri ja logaritmi ovat ainoat asiat, jotka sitä "
+             "käytännössä rajaavat.",
+     milloin="Ensimmäinen asia, joka selvitetään mistä tahansa lausekkeesta."),
+   S("arvojoukko", "Arvojoukko", r"A_f",
+     selitys="Ne luvut, jotka funktio todella saa arvoikseen. Arvojoukko sisältyy "
+             "maalijoukkoon, mutta ne eivät ole sama asia: maalijoukko voi olla "
+             "laajempi kuin se, mitä funktio oikeasti saavuttaa.",
+     milloin="Kun kysytään, voiko funktio saada tietyn arvon."),
+   L("Nimittäjä: $\\frac{1}{g(x)}$ vaatii $g(x) \\neq 0$",
+     "Parillinen juuri: $\\sqrt{g(x)}$ vaatii $g(x) \\geq 0$",
+     "Logaritmi: $\\ln g(x)$ vaatii $g(x) > 0$"),
+   S("joukot-kuvaajasta", "Joukot kuvaajasta",
+     selitys="Määrittelyjoukko luetaan vaaka-akselilta: ne kohdat, joiden "
+             "yläpuolella tai alapuolella kuvaajaa on. Arvojoukko luetaan "
+             "pystyakselilta samalla tavalla.",
+     milloin="Kun funktio annetaan kuvana eikä lausekkeena. Tämä on kokeen "
+             "tavallisin tapa kysyä joukkoja."),
+   V("Paloittain määritelty funktio"),
    K("Useimmat funktiot annetaan yhdellä lausekkeella: $f(x) = x^2$ tarkoittaa "
      "samaa joka puolella lukusuoraa. Aina tämä ei riitä. Jos puhelinliittymä "
      "maksaa kiinteän kuukausimaksun viiteen gigatavuun asti ja sen jälkeen "
@@ -54,6 +78,12 @@ LUKU = {"otsikko": "MAA11 Analyysi ja jatkuva jakauma", "alaluvut": [
          r"1 + 1 = 2 \quad \text{mutta} \quad 1^2 = 1"),
      ],
      selitys="Hyppy tarkoittaa, ettei funktio ole jatkuva kohdassa $x = 1$."),
+   S("kuvaajasta-lausekkeeksi", "Kuvaajasta lausekkeeksi",
+     selitys="Jokainen suora pala luetaan erikseen: kulmakerroin kahdesta "
+             "pisteestä ja vakiotermi akselin leikkauskohdasta. Lopuksi "
+             "kirjoitetaan kumpikin lauseke oman ehtonsa kanssa.",
+     milloin="Kun kuvaaja on annettu ja funktio pitää ilmaista algebrallisesti.",
+     viittaa=["kulmakerroin", "suora-piste"]),
    H("Paloittain määritellyn funktion arvo lasketaan aina katsomalla ensin, mihin "
      "väliin $x$ kuuluu, ja vasta sitten sijoittamalla sen välin lausekkeeseen. "
      "Yleisin virhe on sijoittaa väärän palan lausekkeeseen."),
@@ -63,24 +93,18 @@ LUKU = {"otsikko": "MAA11 Analyysi ja jatkuva jakauma", "alaluvut": [
    K("Funktio vie luvun toiseksi. Käänteisfunktio tekee saman takaperin: se "
      "palauttaa alkuperäisen luvun. Jos $f$ kertoo kahdella, käänteisfunktio jakaa "
      "kahdella. Jos $f$ on eksponenttifunktio, käänteisfunktio on logaritmi."),
-   V("Määrittely- ja arvojoukko"),
-   K("Käänteisfunktiota ei voi ymmärtää ilman näitä kahta joukkoa, koska juuri ne "
-     "vaihtavat keskenään paikkaa. Alkuperäisen funktion arvojoukosta tulee "
-     "käänteisfunktion määrittelyjoukko ja päinvastoin."),
-   S("maarittelyjoukko", "Määrittelyjoukko", r"M_f",
-     selitys="Ne muuttujan arvot, joilla funktion lauseke on olemassa. Nimittäjä, "
-             "parillinen juuri ja logaritmi ovat ainoat asiat, jotka sitä "
-             "käytännössä rajaavat.",
-     milloin="Ensimmäinen asia, joka selvitetään mistä tahansa lausekkeesta."),
-   S("arvojoukko", "Arvojoukko", r"A_f",
-     selitys="Ne luvut, jotka funktio todella saa arvoikseen, kun muuttuja käy "
-             "läpi koko määrittelyjoukon.",
-     milloin="Kun kysytään, voiko funktio saada tietyn arvon, tai kun "
-             "käänteisfunktion määrittelyjoukkoa etsitään."),
-   L("Nimittäjä: $\\frac{1}{g(x)}$ vaatii $g(x) \\neq 0$",
-     "Parillinen juuri: $\\sqrt{g(x)}$ vaatii $g(x) \\geq 0$",
-     "Logaritmi: $\\ln g(x)$ vaatii $g(x) > 0$"),
    V("Milloin käänteisfunktio on olemassa"),
+   S("kaanteisfunktio-ehto", "Olemassaolon ehto",
+     selitys="Käänteisfunktio on olemassa täsmälleen silloin, kun funktio saa "
+             "jokaisen arvonsa tasan kerran. Aidosti monotoninen funktio täyttää "
+             "tämän aina.",
+     milloin="Kun kysytään, onko käänteisfunktiota olemassa. Perustelu kulkee "
+             "derivaatan merkin kautta: jos $f'(x) > 0$ kaikkialla, funktio on "
+             "aidosti kasvava ja käänteisfunktio on olemassa.",
+     viittaa=["aidosti-monotoninen"]),
+   H("Jaksollisella funktiolla, kuten sinillä, ei ole käänteisfunktiota: se saa "
+     "saman arvon äärettömän monta kertaa. Käänteisfunktio saadaan vasta, kun "
+     "määrittelyjoukko rajataan yhteen monotoniseen jaksoon."),
    S("kaanteisfunktio", "Käänteisfunktio", r"f^{-1}(f(x)) = x",
      selitys="Käänteisfunktio kumoaa alkuperäisen funktion vaikutuksen. Se on "
              "olemassa vain, jos funktio on aidosti monotoninen eli joko aidosti "
@@ -96,7 +120,8 @@ LUKU = {"otsikko": "MAA11 Analyysi ja jatkuva jakauma", "alaluvut": [
          "kasvava ja käänteisfunktio $\\sqrt{x}$ on olemassa."),
    S("kaanteisfunktio-kuvaaja", "Käänteisfunktion kuvaaja",
      selitys="Käänteisfunktion kuvaaja on alkuperäisen peilikuva suoran $y = x$ "
-             "suhteen. Määrittely- ja arvojoukko vaihtavat paikkaa.",
+             "suhteen. Määrittely- ja arvojoukko vaihtavat paikkaa: $M_{f^{-1}} = A_f$ "
+             "ja $A_{f^{-1}} = M_f$.",
      milloin="Kun käänteisfunktio pitää hahmotella tai kun halutaan sen "
              "määrittelyjoukko ilman laskemista."),
    E(tehtava="Määritä funktion $f(x) = 2x + 3$ käänteisfunktio.",
@@ -144,6 +169,23 @@ LUKU = {"otsikko": "MAA11 Analyysi ja jatkuva jakauma", "alaluvut": [
          "lähestyisi, eikä raja-arvoa ole olemassa. Tavallisella funktiolla kuten "
          "$x^2$ molemmat puolet antavat saman luvun, joten erottelua ei tarvita – "
          "siksi se tulee vastaan vasta paloittain määritellyissä funktioissa."),
+   S("raja-arvo-kuvasta", "Raja-arvo kuvaajasta",
+     selitys="Toispuoleiset raja-arvot luetaan seuraamalla kuvaajaa kohti "
+             "tarkastelukohtaa vasemmalta ja oikealta. Avoin pallo kertoo, ettei "
+             "funktion arvoa siinä kohdassa ole – raja-arvo voi silti olla.",
+     milloin="Kun funktio annetaan kuvana. Kokeen tavallisin raja-arvotehtävä."),
+   E(otsikko="Esimerkki: itseisarvolausekkeen raja-arvo",
+     tehtava="Tutki, onko funktiolla $f(x) = \\frac{|x|}{x}$ raja-arvoa kohdassa 0.",
+     vaiheet=[
+       v("Puretaan itseisarvo paloittain. Positiivisella puolella $|x| = x$.",
+         r"\frac{|x|}{x} = \frac{x}{x} = 1, \quad x > 0"),
+       v("Negatiivisella puolella $|x| = -x$.",
+         r"\frac{|x|}{x} = \frac{-x}{x} = -1, \quad x < 0"),
+       v("Toispuoleiset raja-arvot ovat eri suuret, joten raja-arvoa ei ole.",
+         r"\lim_{x \to 0^-} f(x) = -1 \neq 1 = \lim_{x \to 0^+} f(x)"),
+     ],
+     selitys="Itseisarvolausekkeen raja-arvo tutkitaan aina purkamalla "
+             "itseisarvo ensin paloittain. Suora sijoitus ei kerro mitään."),
    V("Epäoleellinen raja-arvo"),
    K("Joskus funktion arvot eivät lähesty mitään lukua vaan kasvavat tai vähenevät "
      "rajatta. Silloin puhutaan epäoleellisesta raja-arvosta ja merkitään "
@@ -169,6 +211,12 @@ LUKU = {"otsikko": "MAA11 Analyysi ja jatkuva jakauma", "alaluvut": [
      selitys="Kohdassa $x = 2$ on pystysuora asymptootti. Merkin päättely "
              "kannattaa tehdä juuri näin: mieti onko nimittäjä pieni positiivinen "
              "vai pieni negatiivinen."),
+   S("muoto-a-per-nolla", "Muoto $\\frac{a}{0}$",
+     selitys="Jos sijoituksen jälkeen osoittaja on nollasta eroava ja nimittäjä "
+             "nolla, raja-arvoa ei ole. Merkki päätellään tutkimalla, onko "
+             "nimittäjä pieni positiivinen vai pieni negatiivinen.",
+     milloin="Heti sijoituksen jälkeen. Erotuksena muoto $\\frac{0}{0}$, jossa "
+             "raja-arvo voi hyvin olla olemassa – silloin lauseke sievennetään."),
    H("Merkintä $\\lim f(x) = \\infty$ on vakiintunut, mutta se tarkoittaa "
      "nimenomaan sitä, ettei raja-arvoa ole olemassa. Ääretön ei ole luku."),
  ]},
@@ -184,6 +232,27 @@ LUKU = {"otsikko": "MAA11 Analyysi ja jatkuva jakauma", "alaluvut": [
      milloin="Kun tutkitaan kuvaajan käyttäytymistä kaukana tai etsitään "
              "vaakasuoraa asymptoottia.",
      viittaa=["geometrinen-sarja"]),
+   V("Perusfunktioiden raja-arvot"),
+   K("Rationaalifunktion sääntö nojaa muutamaan perustulokseen, jotka kannattaa "
+     "tuntea erikseen. Potenssi kasvaa rajatta, sen käänteisluku menee nollaan, "
+     "ja eksponenttifunktion käytös riippuu kantaluvusta."),
+   S("potenssi-raja-arvo", "Potenssifunktio",
+     r"\lim_{x \to \infty} x^n = \infty \quad \text{ja} \quad \lim_{x \to \infty} \frac{1}{x^n} = 0",
+     r"n \in \mathbb{Z}_+",
+     "Kun $x \\to -\\infty$, parillinen eksponentti antaa $+\\infty$ ja pariton "
+     "$-\\infty$."),
+   S("eksponentti-raja-arvo", "Eksponenttifunktio",
+     r"a > 1: \lim_{x \to \infty} a^x = \infty, \quad 0 < a < 1: \lim_{x \to \infty} a^x = 0",
+     selitys="Kantaluku ratkaisee suunnan. Molemmissa tapauksissa raja-arvo "
+             "kohdassa $x \\to -\\infty$ on päinvastainen.",
+     milloin="Kun lausekkeessa on eksponenttifunktio ja muuttuja kasvaa rajatta.",
+     viittaa=["eksponenttifunktio"]),
+   S("juuri-raja-arvo", "Juurilauseke",
+     selitys="Juurilausekkeen raja-arvo saadaan usein laventamalla "
+             "liittolausekkeella tai supistamalla korkeimmalla potenssilla, "
+             "jolloin muoto $\\infty - \\infty$ purkautuu.",
+     milloin="Kun lausekkeessa on juuri ja suora sijoitus antaa muodon "
+             "$\\infty - \\infty$."),
    V("Rationaalifunktion raja-arvo"),
    K("Rationaalifunktiolla raja-arvo äärettömyydessä ratkeaa pelkästään "
      "vertaamalla osoittajan ja nimittäjän korkeimpia asteita. Vakiotermit ja "
@@ -219,6 +288,12 @@ LUKU = {"otsikko": "MAA11 Analyysi ja jatkuva jakauma", "alaluvut": [
      milloin="Löytyy ratkaisemalla nimittäjän nollakohdat ja tarkistamalla, "
              "supistuuko tekijä pois.",
      viittaa=["rationaalifunktio"]),
+   MIKSI("Asymptootit eivät ole oma käsitteensä vaan pelkkä nimi raja-arvolle. "
+         "Pystysuora asymptootti $x = a$ tarkoittaa, että funktiolla on kohdassa "
+         "$a$ epäoleellinen raja-arvo. Vaakasuora asymptootti $y = a$ tarkoittaa, "
+         "että raja-arvo äärettömyydessä on $a$. Siksi asymptootit löytyvät aina "
+         "laskemalla raja-arvoja, ei katsomalla kuvaajaa.",
+     otsikko="Asymptootti on raja-arvon toinen nimi"),
    H("Pystysuoraa asymptoottia kuvaaja ei koskaan leikkaa, koska siinä kohdassa "
      "funktiota ei ole määritelty. Vaakasuoran se saa leikata vapaasti."),
  ]},
@@ -228,6 +303,11 @@ LUKU = {"otsikko": "MAA11 Analyysi ja jatkuva jakauma", "alaluvut": [
      "kynää paperista. Täsmällisesti jatkuvuus kohdassa $a$ vaatii kolme asiaa "
      "yhtä aikaa: funktion on oltava määritelty kohdassa $a$, raja-arvon on "
      "oltava olemassa, ja näiden on oltava sama luku."),
+   S("epajatkuvuuden-tavat", "Kaksi tapaa olla epäjatkuva",
+     selitys="Joko toispuoleiset raja-arvot ovat eri suuret, jolloin raja-arvoa "
+             "ei ole lainkaan, tai raja-arvo on olemassa mutta eri kuin funktion "
+             "arvo siinä kohdassa.",
+     milloin="Kun perustellaan epäjatkuvuutta: kerro kumpi näistä on kyseessä."),
    S("jatkuvuus-liitoskohta", "Jatkuvuus kohdassa",
      r"\lim_{x \to a^-} f(x) = \lim_{x \to a^+} f(x) = f(a)",
      selitys="Kaikkien kolmen on oltava yhtä suuret: vasemmalta tullaan samaan "
@@ -262,6 +342,27 @@ LUKU = {"otsikko": "MAA11 Analyysi ja jatkuva jakauma", "alaluvut": [
              "välttämättä ole derivoituva. Toinen suunta siis pätee, toinen ei.",
      milloin="Perustelutehtävissä: jos funktio todetaan epäjatkuvaksi, siitä "
              "seuraa suoraan, ettei se ole derivoituva."),
+   S("toispuoleinen-derivaatta", "Toispuoleinen derivaatta",
+     r"f'(a^-) = \lim_{h \to 0^-} \frac{f(a+h) - f(a)}{h}",
+     selitys="Erotusosamäärän toispuoleinen raja-arvo. Oikeanpuoleinen saadaan "
+             "vastaavasti rajalla $h \\to 0^+$.",
+     milloin="Kun liitoskohdan derivoituvuutta tutkitaan täsmällisesti. "
+             "Käytännössä riittää usein derivoida kumpikin pala ja sijoittaa.",
+     viittaa=["erotusosamaara"]),
+   S("juuri-ei-derivoituva", "Juurifunktio nollassa",
+     r"f(x) = \sqrt{x}",
+     selitys="Jatkuva kohdassa $x = 0$, mutta ei derivoituva: tangentti on "
+             "pystysuora eikä pystysuoralla ole kulmakerrointa.",
+     milloin="Toinen vakiovastaesimerkki itseisarvofunktion rinnalla, kun "
+             "kysytään jatkuvaa muttei derivoituvaa funktiota.",
+     viittaa=["d-juuri"]),
+   S("parametrin-ratkaisu", "Parametrin ratkaiseminen",
+     selitys="Jos funktiossa on tuntematon vakio ja funktion pitää olla jatkuva "
+             "tai derivoituva, ehto antaa yhtälön, josta vakio ratkeaa. "
+             "Derivoituvuus vaatii kaksi ehtoa: jatkuvuus ja derivaattojen "
+             "yhtäsuuruus, siis kaksi yhtälöä kahdelle tuntemattomalle.",
+     milloin="Kun tehtävässä kysytään ”millä vakion arvolla funktio on jatkuva / "
+             "derivoituva”."),
    MIKSI("Miksi derivoituvuudesta seuraa jatkuvuus, muttei toisin päin? Derivaatta "
          "on erotusosamäärän raja-arvo. Jos funktio hyppäisi, osoittaja ei "
          "lähestyisi nollaa samalla kun nimittäjä lähestyy sitä, ja osamäärä "
@@ -414,6 +515,39 @@ LUKU = {"otsikko": "MAA11 Analyysi ja jatkuva jakauma", "alaluvut": [
      ],
      selitys="Jakokohta on aina siellä, missä lauseke vaihtuu – ei siellä, missä "
              "integroimisrajat ovat."),
+   S("integraalifunktio-paloittain", "Integraalifunktio paloittain",
+     selitys="Kumpikin pala integroidaan erikseen, jolloin syntyy kaksi "
+             "integroimisvakiota. Ne sidotaan toisiinsa vaatimalla, että "
+             "integraalifunktio on jatkuva liitoskohdassa.",
+     milloin="Kun paloittain määritellylle funktiolle pitää muodostaa "
+             "integraalifunktio, ei pelkkä määrätty integraali.",
+     viittaa=["integroimisvakio", "jatkuvuus-liitoskohta"]),
+   S("pinta-ala-osissa", "Pinta-ala osissa",
+     selitys="Kun kuvaaja koostuu paloista tai leikkaa $x$-akselin, pinta-ala "
+             "lasketaan osa kerrallaan ja osat summataan. Jokaisen osan rajat "
+             "haetaan leikkauskohdista.",
+     milloin="Aina kun alue ei ole yhtenäinen tai funktio vaihtaa merkkiä.",
+     viittaa=["pinta-ala-itseisarvo"]),
+   V("Kaaren pituus ja pyörähdyspinta"),
+   K("Määrättyä integraalia käytetään myös pituuden ja pinta-alan laskemiseen "
+     "kaarevasta käyrästä. Molemmissa kaavoissa esiintyy sama lauseke "
+     "$\\sqrt{1 + (f'(x))^2}$, joka on käyrän pienen palan pituus suhteessa "
+     "$x$-akselin pätkään."),
+   S("kaaren-pituus", "Käyrän kaaren pituus",
+     r"s = \int_a^b \sqrt{1 + (f'(x))^2} \,\mathrm{d}x",
+     selitys="Derivaattafunktion on oltava jatkuva koko välillä.",
+     milloin="Kun kysytään matkaa käyrää pitkin, ei suoraa etäisyyttä.",
+     viittaa=["maaratty-integraali"]),
+   S("pyorahdyspinta", "Pyörähdyspinnan ala",
+     r"A = 2\pi \int_a^b |f(x)| \sqrt{1 + (f'(x))^2} \,\mathrm{d}x",
+     selitys="Käyrän pyörähtäessä $x$-akselin ympäri syntyvän vaipan pinta-ala.",
+     milloin="Kun kysytään kappaleen pintaa, ei tilavuutta.",
+     viittaa=["pyorahdys-vaippa"]),
+   MIKSI("Miksi juuri $\\sqrt{1 + (f'(x))^2}$? Pieni pätkä käyrää on lähes suora, "
+         "jonka vaakasuora sivu on $\\mathrm{d}x$ ja pystysuora $f'(x)\\,\\mathrm{d}x$. "
+         "Pythagoraan lauseella pätkän pituus on "
+         "$\\sqrt{1 + (f'(x))^2}\\,\\mathrm{d}x$. Integrointi laskee nämä pätkät yhteen.",
+     otsikko="Mistä juurilauseke tulee?"),
    H("Itseisarvointegraalissa jakokohta on lausekkeen nollakohta, ei "
      "itseisarvomerkin paikka. Esimerkiksi $\\int_{-1}^{2} |x| \\,\\mathrm{d}x$ "
      "jaetaan kohdassa $x = 0$."),
@@ -441,6 +575,14 @@ LUKU = {"otsikko": "MAA11 Analyysi ja jatkuva jakauma", "alaluvut": [
      milloin="Kun integroitava funktio kasvaa rajatta välin reunassa, esimerkiksi "
              "$\\frac{1}{\\sqrt{x}}$ nollassa.",
      viittaa=["toispuoleiset"]),
+   S("epaoleellinen-sisalla", "Katkos välin sisällä",
+     selitys="Jos funktio kasvaa rajatta jossakin välin sisäpisteessä, "
+             "integraali jaetaan siinä kahteen osaan ja kumpikin tutkitaan "
+             "erikseen. Koko integraali suppenee vain, jos molemmat osat "
+             "suppenevat.",
+     milloin="Kun nimittäjän nollakohta osuu integroimisvälin sisään – tätä ei "
+             "huomaa ilman määrittelyjoukon tarkistusta.",
+     viittaa=["int-osittaminen"]),
    S("suppeneminen", "Suppeneminen ja hajaantuminen",
      selitys="Integraali suppenee, jos raja-arvo on olemassa ja äärellinen. "
              "Muuten se hajaantuu eikä sillä ole arvoa.",
@@ -480,6 +622,22 @@ LUKU = {"otsikko": "MAA11 Analyysi ja jatkuva jakauma", "alaluvut": [
      milloin="Kun tehtävässä annetaan funktio ja kysytään, onko se tiheysfunktio, "
              "tai kun vakio pitää ratkaista niin että kokonaisintegraali on 1.",
      viittaa=["tn-jakauma", "maaratty-integraali"]),
+   S("tiheysfunktio-ominaisuudet", "Tiheysfunktion kolme ominaisuutta",
+     selitys="1) $f(x) \\geq 0$ kaikilla $x$. 2) Koko integraali on yksi. "
+             "3) Todennäköisyys välillä on integraali kyseisen välin yli.",
+     milloin="Kun pitää osoittaa, että annettu funktio on tiheysfunktio: "
+             "tarkistetaan ensin epänegatiivisuus ja sitten kokonaisintegraali."),
+   S("tiheysfunktio-parametri", "Parametrin määrittäminen",
+     selitys="Tuntematon vakio ratkaistaan vaatimuksesta, että kokonaisintegraali "
+             "on yksi. Lopuksi on vielä tarkistettava, ettei saatu arvo riko "
+             "epänegatiivisuutta.",
+     milloin="Kun tehtävässä kysytään, millä vakion arvolla funktio on "
+             "tiheysfunktio."),
+   S("tn-kuvaajasta", "Todennäköisyys kuvaajasta",
+     selitys="Kun tiheysfunktion kuvaaja on annettu kuvana, todennäköisyys "
+             "saadaan suoraan geometrisen kuvion pinta-alana – usein "
+             "suorakulmiona, kolmiona tai puolisuunnikkaana.",
+     milloin="Kuvaajatehtävissä: laske pinta-ala geometrisesti äläkä integroi."),
    S("jatkuva-tn", "Todennäköisyys välillä",
      r"P(c \leq X \leq d) = \int_c^d f(x) \,\mathrm{d}x",
      selitys="Todennäköisyys on tiheysfunktion kuvaajan ja $x$-akselin väliin "
@@ -528,6 +686,18 @@ LUKU = {"otsikko": "MAA11 Analyysi ja jatkuva jakauma", "alaluvut": [
          "periaatteessa saada minkä tahansa arvon, kertyminen alkaa "
          "äärettömyydestä. Käytännössä alaraja on siellä, mistä tiheysfunktio "
          "lakkaa olemasta nolla."),
+   S("kertyma-derivaatta", "Kertymäfunktiosta tiheysfunktioksi", r"F'(x) = f(x)",
+     selitys="Tiheysfunktio saadaan kertymäfunktiosta derivoimalla – integroinnin "
+             "käänteistoimituksena. Yhteys toimii molempiin suuntiin.",
+     milloin="Kun kertymäfunktio on annettu ja tiheysfunktiota kysytään. "
+             "Derivointi tehdään paloittain, ja liitoskohtien yksittäiset arvot "
+             "eivät vaikuta tulokseen.",
+     viittaa=["integraalifunktio"]),
+   S("kertyma-muodostus", "Tiheysfunktiosta kertymäfunktioksi",
+     selitys="Integroidaan tiheysfunktio alarajasta muuttujaan $x$ asti. Tulos "
+             "on paloittain määritelty: nolla ennen jakauman alkua, kasvava "
+             "lauseke välillä ja yksi jakauman jälkeen.",
+     milloin="Kun kertymäfunktion lauseke pitää muodostaa tiheysfunktiosta."),
    L("$F$ on kasvava: todennäköisyys ei voi vähetä, kun rajaa siirretään oikealle",
      "$F(x) \\to 0$, kun $x \\to -\\infty$ ja $F(x) \\to 1$, kun $x \\to \\infty$",
      "$P(a \\leq X \\leq b) = F(b) - F(a)$",
@@ -556,6 +726,12 @@ LUKU = {"otsikko": "MAA11 Analyysi ja jatkuva jakauma", "alaluvut": [
              "odotusarvolla $\\mu$ ja keskihajonnalla $\\sigma$.",
      milloin="Kun tehtävässä sanotaan suureen olevan normaalijakautunut.",
      viittaa=["binomijakauma"]),
+   S("normaali-tiheysfunktio", "Normaalijakauman tiheysfunktio",
+     r"f(x) = \frac{1}{\sigma \sqrt{2\pi}} e^{-\frac{(x-\mu)^2}{2\sigma^2}}",
+     selitys="Tätä ei tarvitse muistaa ulkoa eikä integroida käsin. Kaava "
+             "kannattaa kuitenkin tunnistaa, koska siitä näkee symmetrian: "
+             "eksponentissa on $(x-\\mu)^2$, joka on sama kohdan $\\mu$ "
+             "molemmin puolin."),
    V("Kuvaajan muoto"),
    K("Kuvaaja on symmetrinen kellokäyrä. Huippu on odotusarvon $\\mu$ kohdalla, ja "
      "keskihajonta $\\sigma$ määrää leveyden: pieni hajonta tekee käyrästä kapean "
@@ -568,6 +744,14 @@ LUKU = {"otsikko": "MAA11 Analyysi ja jatkuva jakauma", "alaluvut": [
          "symmetrinen odotusarvon suhteen, puolet massasta on sen vasemmalla ja "
          "puolet oikealla puolella. Siksi $P(X \\leq \\mu) = 0{,}5$ aina, "
          "riippumatta siitä mitä $\\mu$ ja $\\sigma$ ovat."),
+   S("normaali-kaanteinen", "Satunnaismuuttujan arvon selvittäminen",
+     selitys="Joskus tunnetaan todennäköisyys ja etsitään sitä vastaava "
+             "muuttujan arvo, esimerkiksi raja, jonka alle jää 20 prosenttia. "
+             "Taulukosta tai laskimesta haetaan ensin $z$ ja siitä ratkaistaan "
+             "$x = \\mu + z\\sigma$.",
+     milloin="Kun tehtävässä annetaan prosenttiosuus ja kysytään rajaa – "
+             "esimerkiksi ”kuinka paljon vähintään”.",
+     viittaa=["normittaminen"]),
    H("Normaalijakauman tiheysfunktiota ei voi integroida alkeisfunktioilla. Juuri "
      "siksi todennäköisyydet luetaan taulukosta tai laskimesta – eikä siksi, että "
      "integrointi olisi liian työlästä."),
@@ -608,6 +792,25 @@ LUKU = {"otsikko": "MAA11 Analyysi ja jatkuva jakauma", "alaluvut": [
          "symmetrinen nollan suhteen, arvon $-z$ vasemmalle puolelle jäävä "
          "pinta-ala on yhtä suuri kuin arvon $z$ oikealle puolelle jäävä. "
          "Jälkimmäinen on $1 - \\Phi(z)$, koska koko pinta-ala on yksi."),
+   V("Eri jakaumien vertailu"),
+   K("Normitettu arvo on dimensioton: se kertoo etäisyyden keskihajonnoissa, ei "
+     "senttimetreissä tai pisteissä. Juuri siksi se on ainoa tapa verrata "
+     "suorituksia, jotka tulevat eri jakaumista. Suurempi $z$ tarkoittaa "
+     "parempaa suhteellista sijoitusta riippumatta siitä, mitä mitattiin."),
+   S("normitettu-vertailu", "Suoritusten vertailu",
+     selitys="Normita molemmat arvot omissa jakaumissaan ja vertaa saatuja "
+             "$z$-lukuja. Suurempi $z$ on parempi suhteessa muihin.",
+     milloin="Kun kysytään ”kummassa pärjäsi paremmin” ja kokeiden keskiarvot "
+             "tai hajonnat eroavat."),
+   V("Binomijakauman normaaliapproksimaatio"),
+   S("normaaliapproksimaatio", "Binomijakauman approksimointi",
+     r"X \sim \text{Bin}(n, p) \approx N\left( np, \sqrt{np(1-p)} \right)",
+     selitys="Kun toistoja on paljon, binomijakaumaa voidaan arvioida "
+             "normaalijakaumalla, jolla on sama odotusarvo ja keskihajonta. "
+             "Approksimaatio tarkentuu toistojen määrän kasvaessa.",
+     milloin="Kun binomijakauman toistomäärä on niin suuri, ettei summaa voi "
+             "laskea käsin.",
+     viittaa=["binomijakauma", "binomi-keskihajonta"]),
    E(tehtava="Pituudet ovat normaalijakautuneita, $\\mu = 170$ cm ja "
              "$\\sigma = 8$ cm. Kuinka suuri osuus on yli 180 cm?",
      vaiheet=[
