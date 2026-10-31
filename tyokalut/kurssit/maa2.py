@@ -1,11 +1,12 @@
 # -*- coding: utf-8 -*-
 """MAA2 Funktiot ja yhtälöt 1 (3 op)."""
-from .apu import S, K, V, H, L, E
+from .apu import S, K, V, H, L, E, K2, M, h, oikea, vaara
 
 LUKU = {"otsikko": "MAA2 Funktiot ja yhtälöt 1", "alaluvut": [
  {"otsikko": "2.1 Polynomit ja polynomifunktio", "sisalto": [
    S("polynomi", "Polynomifunktio", r"P(x) = a_n x^n + a_{n-1} x^{n-1} + \ldots + a_1 x + a_0", r"a_n \neq 0",
-     "Polynomin aste on korkeimman termin eksponentti $n$."),
+     "Polynomin aste on korkeimman termin eksponentti $n$.",
+     viittaa=["juurten-lukumaara", "d-potenssifunktio"]),
    S("polynomiyhtalo", "Polynomiyhtälö", r"P(x) = 0", selitys="$P(x)$ on polynomi."),
    S("juurten-lukumaara", "Juurten lukumäärä",
      r"\text{ratkaisuja} \leq \text{polynomin aste}",
@@ -17,9 +18,11 @@ LUKU = {"otsikko": "MAA2 Funktiot ja yhtälöt 1", "alaluvut": [
      r"(a+b)(c+d) = a(c+d) + b(c+d) = ac + ad + bc + bd"),
    V("Muistikaavat"),
    S("summan-nelio", "Summan neliö", r"(a+b)^2 = a^2 + 2ab + b^2",
-     selitys="Keskimmäinen termi $2ab$ unohtuu useammin kuin mikään muu."),
+     selitys="Keskimmäinen termi $2ab$ unohtuu useammin kuin mikään muu.",
+     viittaa=["ympyra-normaali"]),
    S("erotuksen-nelio", "Erotuksen neliö", r"(a-b)^2 = a^2 - 2ab + b^2"),
-   S("summan-ja-erotuksen-tulo", "Summan ja erotuksen tulo", r"(a+b)(a-b) = a^2 - b^2"),
+   S("summan-ja-erotuksen-tulo", "Summan ja erotuksen tulo", r"(a+b)(a-b) = a^2 - b^2",
+     viittaa=["tekijoihin-nollakohdat"]),
    E(r"(x+3)^2 = x^2 + 2 \cdot x \cdot 3 + 3^2 = x^2 + 6x + 9"),
    H("Summalle $a^2 + b^2$ ei ole vastaavaa tekijöihinjakoa reaaliluvuilla."),
  ]},
@@ -38,7 +41,8 @@ LUKU = {"otsikko": "MAA2 Funktiot ja yhtälöt 1", "alaluvut": [
    S("toisen-asteen-yhtalo", "Toisen asteen polynomiyhtälö", r"ax^2 + bx + c = 0", r"a \neq 0"),
    S("ratkaisukaava", "Ratkaisukaava", r"x = \frac{-b \pm \sqrt{b^2-4ac}}{2a}", r"a \neq 0"),
    S("diskriminantti", "Diskriminantti", r"D = b^2 - 4ac",
-     selitys="Juurilausekkeen sisus. Sen merkki kertoo ratkaisujen lukumäärän."),
+     selitys="Juurilausekkeen sisus. Sen merkki kertoo ratkaisujen lukumäärän.",
+     viittaa=["ratkaisukaava", "bolzano"]),
    L("Kaksi ratkaisua, jos $D > 0$",
      "Yksi ratkaisu, jos $D = 0$",
      "Ei ratkaisua, jos $D < 0$"),
@@ -50,18 +54,21 @@ LUKU = {"otsikko": "MAA2 Funktiot ja yhtälöt 1", "alaluvut": [
    S("epayhtalon-merkki", "Epäyhtälön kääntyminen", r"a < b \Leftrightarrow -a > -b",
      selitys="Epäyhtälömerkki kääntyy, kun molemmat puolet kerrotaan tai jaetaan negatiivisella luvulla."),
    S("paraabelin-merkki", "Toisen asteen lausekkeen merkki", r"a > 0",
-     selitys="Kun $a > 0$, lauseke on negatiivinen nollakohtien välissä ja positiivinen niiden ulkopuolella."),
+     selitys="Kun $a > 0$, lauseke on negatiivinen nollakohtien välissä ja positiivinen niiden ulkopuolella.",
+     viittaa=["merkkikaavio"]),
  ]},
  {"otsikko": "2.6 Rationaalifunktiot ja -yhtälöt", "sisalto": [
    S("rationaalifunktio", "Rationaalifunktio", r"f(x) = \frac{P(x)}{Q(x)}", r"Q(x) \neq 0",
-     "Kahden polynomin osamäärä. Nimittäjän nollakohdat eivät kuulu määrittelyjoukkoon."),
+     "Kahden polynomin osamäärä. Nimittäjän nollakohdat eivät kuulu määrittelyjoukkoon.",
+     viittaa=["int-kaanteisluku", "asymptootti-pysty"]),
    S("rationaaliyhtalo", "Rationaaliyhtälön ratkaiseminen",
      r"\frac{P(x)}{Q(x)} = 0 \Leftrightarrow P(x) = 0,\ Q(x) \neq 0",
      selitys="Osamäärä on nolla vain, jos osoittaja on nolla eikä nimittäjä."),
    H("Nimittäjän nollakohta on tarkistettava aina lopuksi: ratkaisu, joka nollaa nimittäjän, ei kelpaa."),
  ]},
  {"otsikko": "2.7 Juurifunktiot ja -yhtälöt", "sisalto": [
-   S("juurifunktio", "Juurifunktio", r"f(x) = \sqrt{g(x)}", r"g(x) \geq 0"),
+   S("juurifunktio", "Juurifunktio", r"f(x) = \sqrt{g(x)}", r"g(x) \geq 0",
+     viittaa=["murtopotenssi", "d-juuri"]),
    S("juuriyhtalo", "Juuriyhtälön ratkaiseminen",
      r"\sqrt{g(x)} = h(x) \Rightarrow g(x) = h(x)^2",
      selitys="Neliöinti ei ole yhtäpitävä muunnos, joten ratkaisut on tarkistettava alkuperäisessä yhtälössä."),
@@ -171,4 +178,39 @@ TEHTAVAT = [
     {"lauseke": "-1/x", "miksi": "Miinusmerkki peilaa käyrän toisiin neljänneksiin."},
     {"lauseke": "1/(x^2)", "miksi": "Neliö nimittäjässä tekee arvoista aina positiivisia."},
     {"lauseke": "x", "miksi": "Suora on määritelty kaikkialla, hyperbelillä on katkos nollassa."}]},
+]
+
+TEHTAVAT += [
+ K2("maa2-kuvaaja-tekijamuoto", "2.3 Polynomin tekijöihin jako",
+    "Mikä kuvaaja vastaa yhtälöä?", r"y = (x-1)(x+2)", "(x-1)*(x+2)",
+    [h("peilaaX"), h("pysty", 3), h("vaaka", 2)],
+    "Nollakohdat ovat $x = 1$ ja $x = -2$, ja paraabeli aukeaa ylöspäin.",
+    ikkuna={"x0": -4, "x1": 4, "y0": -5, "y1": 6}, saanto="tekijoihin-nollakohdat"),
+]
+
+TEHTAVAT += [
+ M("maa2-miten-epayhtalo", "2.5 Polynomiepäyhtälö",
+   "Määritä, millä muuttujan $x$ arvoilla pätee $x^2 - 5x + 6 > 0$.",
+   "Epäyhtälön merkki ratkeaa nollakohdista: ne jakavat lukusuoran väleihin.",
+   [oikea(teksti="Etsi nollakohdat, piirrä merkkikaavio ja lue siitä välit, joilla lauseke on positiivinen."),
+    vaara("Epäyhtälöä ei ratkaista kuten yhtälöä – vastaus on väli, ei yksittäisiä lukuja.", teksti="Ratkaise yhtälö $x^2-5x+6=0$ ja ilmoita juuret vastauksena."),
+    vaara("Neliöjuuri ei poista toisen asteen termiä, koska lausekkeessa on myös $x$-termi.", teksti="Ota puolittain neliöjuuri."),
+    vaara("Jakaminen muuttujalla hävittää ratkaisuja ja voi kääntää epäyhtälön.", teksti="Jaa puolittain $x$:llä ja ratkaise jäljelle jäävä epäyhtälö.")],
+   saanto="paraabelin-merkki"),
+ M("maa2-miten-rationaali", "2.6 Rationaalifunktiot ja -yhtälöt",
+   "Sievennä lauseke $\\frac{x^2-9}{x-3}$ ja ilmoita, milloin sieventäminen on sallittua.",
+   "Osoittaja jakautuu tekijöihin, jolloin yhteinen tekijä supistuu – mutta vain kun $x \\neq 3$.",
+   [oikea(teksti="Jaa osoittaja tekijöihin, supista yhteinen tekijä ja kirjoita määrittelyehto näkyviin."),
+    vaara("Termejä ei voi supistaa yksitellen summan yli – vain tekijöitä.", teksti="Supista $x^2$ ja $x$ keskenään."),
+    vaara("Nimittäjää ei kerrota pois, kun kyseessä ei ole yhtälö vaan lauseke.", teksti="Kerro lauseke puolittain nimittäjällä."),
+    vaara("Sijoittaminen ei sievennä lauseketta vaan antaa yksittäisen arvon.", teksti="Sijoita jokin $x$:n arvo ja laske tulos.")],
+   saanto="rationaalifunktio"),
+ M("maa2-miten-juuriyhtalo", "2.7 Juurifunktiot ja -yhtälöt",
+   "Ratkaise yhtälö $\\sqrt{2x+3} = x$.",
+   "Neliöinti ei ole yhtäpitävä muunnos, joten ratkaisut on tarkistettava alkuperäisessä yhtälössä.",
+   [oikea(teksti="Kirjoita määrittelyehdot, neliöi molemmat puolet, ratkaise ja tarkista ratkaisut."),
+    vaara("Pelkkä neliöinti tuottaa valeratkaisuja, jos tarkistus jää tekemättä.", teksti="Neliöi molemmat puolet ja ilmoita saadut juuret vastauksena."),
+    vaara("Juurta ei voi poistaa jakamalla.", teksti="Jaa molemmat puolet neliöjuurella."),
+    vaara("Juuri ei hajoa termeittäin: $\\sqrt{a+b} \\neq \\sqrt{a}+\\sqrt{b}$.", teksti="Pura juuri termeittäin ja ratkaise osat erikseen.")],
+   saanto="juuriyhtalo"),
 ]

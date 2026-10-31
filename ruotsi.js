@@ -1876,6 +1876,9 @@ function ruotsinPaluu() {
 rekisteroiAine({
   id: "ruotsi",
   nimi: "Ruotsi",
+  kuvaus: "Sanasto, kielioppi ja kuusi harjoitustyyppiä",
+  vari: "var(--luokka-verbi)",
+  kuvake: '<path d="M4 7h16M4 12h10M4 17h13"/>',
   tallennusavain: AVAIN,
   aineisto: "sanasto.json",
   latausvirhe: "Sanastoa ei saatu ladattua",

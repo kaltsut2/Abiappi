@@ -5,10 +5,13 @@ Kaavat kirjoitetaan LaTeXina siinä muodossa kuin ne ovat mafytaulukot.fi:ssä.
 Tekstin seassa kaava merkitään dollarimerkein.
 """
 
-def S(id, nimi, kaava=None, ehto=None, selitys=None):
-    """Sääntö – se, mikä kokeessa pitää muistaa."""
+def S(id, nimi, kaava=None, ehto=None, selitys=None, viittaa=None):
+    """Sääntö – se, mikä kokeessa pitää muistaa.
+
+    viittaa: muiden sääntöjen tunnuksia, usein toiselta kurssilta."""
     return {k: v for k, v in (("tyyppi", "saanto"), ("id", id), ("nimi", nimi),
-                              ("kaava", kaava), ("ehto", ehto), ("selitys", selitys))
+                              ("kaava", kaava), ("ehto", ehto), ("selitys", selitys),
+                              ("viittaa", viittaa))
             if v is not None}
 
 def K(teksti):      return {"tyyppi": "kappale", "teksti": teksti}
@@ -41,3 +44,37 @@ def vaara(miksi, kaava=None, teksti=None, lauseke=None):
     for a, b in (("kaava", kaava), ("teksti", teksti), ("lauseke", lauseke)):
         if b is not None: v[a] = b
     return v
+
+
+MUUNNOKSET = ("pysty", "vaaka", "peilaaX", "peilaaY", "venyta", "loivenna")
+
+def h(muunnos, kerroin=None, miksi=None):
+    """Harhautus kuvaajatehtävään: muunnos oikeasta lausekkeesta."""
+    assert muunnos in MUUNNOKSET, muunnos
+    ulos = {"muunnos": muunnos}
+    if kerroin is not None: ulos["kerroin"] = kerroin
+    if miksi is not None: ulos["miksi"] = miksi
+    return ulos
+
+def K2(id, alaluku, kysymys, kaava, lauseke, harhautukset, perustelu,
+       ikkuna=None, saanto=None):
+    """Kuvaajatehtävä, jonka vaihtoehdot johdetaan lausekkeesta."""
+    ulos = {"id": id, "tyyppi": "kuvaaja", "alaluku": alaluku, "kysymys": kysymys,
+            "kaava": kaava, "lauseke": lauseke, "harhautukset": harhautukset,
+            "perustelu": perustelu}
+    if ikkuna is not None: ulos["ikkuna"] = ikkuna
+    if saanto is not None: ulos["saanto"] = saanto
+    return ulos
+
+
+def M(id, alaluku, tehtavananto, perustelu, vaihtoehdot, saanto=None,
+      kysymys="Miten etenet?"):
+    """Miten etenet? – kokeen tehtävänanto ja työkalun valinta.
+
+    Sovelluksen tärkein tehtävätyyppi: ei lasketa, vaan tunnistetaan mitä
+    tehtävässä kysytään ja millä se ratkeaa."""
+    ulos = {"id": id, "tyyppi": "lahestymistapa", "alaluku": alaluku,
+            "tehtavananto": tehtavananto, "kysymys": kysymys,
+            "perustelu": perustelu, "vaihtoehdot": vaihtoehdot}
+    if saanto is not None: ulos["saanto"] = saanto
+    return ulos

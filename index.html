@@ -410,13 +410,16 @@ h4.valiotsikko { margin: 1rem 0 0.3rem; color: var(--muste-2); font-size: 0.85re
 p.teksti { margin: 0.4rem 0 0.9rem; color: var(--muste-2); font-size: 0.92rem; }
 
 .sana-rivi { display: flex; gap: 0.55rem; padding: 0.45rem 0; border-bottom: 1px solid var(--viiva); }
-.sana-rivi .osaaminen {
-  flex: none; width: 0.45rem; height: 0.45rem; border-radius: 999px; margin-top: 0.5rem;
+.osaaminen {
+  flex: none; width: 0.45rem; height: 0.45rem; border-radius: 999px;
   background: var(--viiva-vahva);
 }
-.sana-rivi .osaaminen[data-tila="opittava"] { background: var(--korostus); }
-.sana-rivi .osaaminen[data-tila="valmis"]   { background: var(--oikein); }
-.sana-rivi .osaaminen[data-tila="vaikea"]   { background: var(--vaarin); }
+.sana-rivi .osaaminen { margin-top: 0.5rem; }
+.alalukurivi .osaaminen,
+.alaluku .osaaminen   { margin: 0 0.1rem; }
+.osaaminen[data-tila="opittava"] { background: var(--korostus); }
+.osaaminen[data-tila="valmis"]   { background: var(--oikein); }
+.osaaminen[data-tila="vaikea"]   { background: var(--vaarin); }
 .sana-rivi .sisus { flex: 1; min-width: 0; }
 .sana-rivi .sv { font-weight: 600; }
 .sana-rivi .muodot { font-weight: 400; color: var(--muste-2); }
@@ -646,6 +649,32 @@ mark {
   color: var(--huomio-teksti);
 }
 
+/* Tehtävänanto: kokeen omaa tekstiä, siksi se erottuu lainauksena eikä
+   sekoitu sovelluksen omiin kehotteisiin. */
+.tehtavananto {
+  background: var(--pinta-2); border-radius: 14px;
+  border-left: 3px solid var(--huomio);
+  padding: 0.7rem 0.9rem; margin: 0 0 0.2rem; text-align: left;
+}
+.tehtavananto > p:first-child { margin: 0 0 0.25rem; color: var(--huomio-teksti); }
+.tehtavananto > p:last-child  { margin: 0; font-size: 1.02rem; line-height: 1.45; }
+
+/* Hakuosuma on painike, joka vie säännön omalle paikalleen teoriaan. */
+.saanto.osuma { cursor: pointer; transition: background-color 140ms ease, transform 140ms ease; }
+.saanto.osuma:hover  { background: color-mix(in srgb, var(--korostus-pehmea) 45%, var(--pinta-2)); }
+.saanto.osuma:active { transform: scale(0.995); }
+.saanto.osuma:focus-visible { outline: 2px solid var(--korostus-kirkas); outline-offset: 2px; }
+
+/* Ristiviittaus: sama sääntö tarvitaan usein toisella kurssilla. */
+.viittaukset { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.45rem; }
+.viittaus {
+  font-size: 0.78rem; font-weight: 600; cursor: pointer;
+  border: 1px solid var(--viiva-vahva); border-radius: 999px;
+  padding: 0.12rem 0.5rem; background: none; color: var(--korostus-kirkas);
+}
+.viittaus:hover { background: color-mix(in srgb, var(--korostus-kirkas) 14%, transparent); }
+.viittaus .luku { color: var(--muste-3); font-weight: 500; }
+
 .esimerkkilaatikko {
   border: 1px solid var(--viiva); border-radius: 12px;
   padding: 0.55rem 0.8rem; margin: 0.5rem 0;
@@ -666,12 +695,52 @@ mark {
 .kuvaaja { width: 100%; height: auto; display: block; }
 .kuvaaja .ruudukko line { stroke: var(--viiva); stroke-width: 0.5; }
 .kuvaaja .akselit line  { stroke: var(--muste-3); stroke-width: 1; }
+.kuvaaja .asteikko line  { stroke: var(--muste-3); stroke-width: 1; }
+.kuvaaja .asteikko text,
+.kuvaaja .akselinimet text { fill: var(--muste-3); font-size: 9px; font-weight: 600; }
+.kuvaaja .akselinimet text { fill: var(--muste-2); font-style: italic; font-size: 11px; }
+.kuvaaja .akselinimet polygon { fill: var(--muste-3); }
 .kuvaaja .kayra {
   fill: none; stroke: var(--korostus-kirkas); stroke-width: 2;
   stroke-linecap: round; stroke-linejoin: round;
 }
 .vaihtoehto.oikein .kuvaaja .kayra { stroke: var(--oikein); }
 .vaihtoehto.vaarin .kuvaaja .kayra { stroke: var(--vaarin); }
+
+/* ==========================================================================
+   Etusivu
+   ========================================================================== */
+/* Luokkasääntö display: grid voittaisi selaimen oman [hidden]-säännön, joten
+   piilotus varmistetaan erikseen. */
+[hidden] { display: none !important; }
+
+.etusivulla .ylapalkki { background: none; border-bottom: none; backdrop-filter: none; }
+.etusivu { display: flex; flex-direction: column; gap: 0.35rem; padding: 2.5rem 0 1rem; }
+.tervehdys { margin: 0; }
+.etusivu-otsikko { margin: 0.1rem 0 0.35rem; font-size: 2rem; letter-spacing: -0.02em; }
+.etusivu-selite { margin: 0 0 1.4rem; max-width: 34rem; }
+
+.ainevalinta { display: flex; flex-direction: column; gap: 0.6rem; }
+.ainekortti {
+  display: flex; align-items: center; gap: 0.8rem; width: 100%; text-align: left;
+  padding: 1rem; border-radius: 18px; background: var(--pinta);
+  border: 1px solid var(--viiva); cursor: pointer;
+  transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease;
+}
+.ainekortti:hover {
+  border-color: color-mix(in srgb, var(--laatanvari) 55%, var(--viiva));
+  background: color-mix(in srgb, var(--laatanvari) 7%, var(--pinta));
+}
+/* Painallus tuntuu heti, ei vasta irrotuksessa. */
+.ainekortti:active { transform: scale(0.985); }
+.ainekortti .nuoli, .ainekortti svg:last-child { color: var(--muste-3); flex: none; }
+.ainekortti .t-otsikko { margin: 0; }
+.ainekortti .t-nano { margin-top: 0.25rem; }
+.etusivu .versiorivi { margin-top: 1.6rem; text-align: center; }
+@media (prefers-reduced-motion: reduce) {
+  .ainekortti { transition: none; }
+  .ainekortti:active { transform: none; }
+}
 
 .vain-ruudunlukijalle {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;

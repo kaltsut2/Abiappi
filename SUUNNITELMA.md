@@ -105,6 +105,30 @@ ja Chrome piirtävät natiivisti. Ei kirjastoja. Muunnin tukee vain sitä
 osajoukkoa, jota aineisto käyttää: murtoluvut, potenssit, juuret, indeksit,
 summat, integraalit, raja-arvot, kreikkalaiset kirjaimet ja vertailumerkit.
 
+### Mikä tämä on ja mikä ei
+
+**Tämä on teoriapankki.** Tavoite on kattaa kaikki tiedot ja taidot, joita
+kokeessa tarvitaan, selattavassa ja haettavassa muodossa. Laskurutiini tulee
+kertauskurssilta, jolla on omat tehtävänsä – tätä sovellusta ei käytetä siellä.
+
+Siitä seuraa harjoituksille yksi sääntö:
+
+> **Harjoitus on olemassa vain, jos monivalinta oikeasti opettaa jotain.**
+> Jos aihetta ei voi harjoitella kunnolla, siihen ei tehdä harjoitusta
+> lainkaan. Tyhjä kohta on parempi kuin tekotehtävä.
+
+Käytännössä harjoitus kelpaa, kun se mittaa **tunnistamista ja työkalun
+valintaa**: mikä sääntö tähän sopii, mikä on määrittelyehto, millä tämä
+perustellaan, mikä kuvaaja vastaa yhtälöä. Harjoitus ei kelpaa, kun vastaus
+syntyy laskemalla – silloin se on kertauskurssin tehtävä, ei tämän.
+
+### Laskinkomennot
+
+A- ja B-osan tehtäviä ei eritellä. Myöhemmin TI-Nspiren komennot kootaan
+omaksi luvukseen, ja komento näkyy **kahdessa paikassa**: sen aiheen omassa
+teoriakohdassa ja kokoavassa luvussa. Ristiviittaukset toimivat molempiin
+suuntiin, joten tämä rakentuu samalle mekanismille kuin muutkin viittaukset.
+
 ### Tehtävätyypit
 
 Nämä eivät ole ruotsin tehtävätyyppien kopioita. Ruotsista periytyy kuori,
@@ -162,22 +186,26 @@ MAA10–MAA12 valinnaisia. Aineisto rakennetaan kurssi kerrallaan.
 Kaikki kurssit on kirjoitettu. Aineisto on tiedostoissa
 `tyokalut/kurssit/<kurssi>.py`, yksi tiedosto kurssia kohti.
 
-| Kurssi | Alalukuja | Sääntöjä |
-|---|---|---|
-| MAY1 Luvut ja yhtälöt | 9 | 25 |
-| MAA2 Funktiot ja yhtälöt 1 | 7 | 25 |
-| MAA3 Geometria | 7 | 32 |
-| MAA4 Analyyttinen geometria ja vektorit | 8 | 32 |
-| MAA5 Funktiot ja yhtälöt 2 | 8 | 30 |
-| MAA6 Derivaatta | 6 | 29 |
-| MAA7 Integraalilaskenta | 6 | 28 |
-| MAA8 Tilastot ja todennäköisyys | 8 | 30 |
-| MAA9 Talousmatematiikka | 5 | 19 |
-| MAA10 3D-geometria | 6 | 21 |
-| MAA11 Algoritmit ja lukuteoria | 10 | 26 |
-| MAA12 Analyysi ja jatkuva jakauma | 8 | 30 |
+**Numerointi noudattaa koulun omaa kurssijakoa**, joka poikkeaa
+valtakunnallisesta perusteasiakirjasta: koulu yhdistää derivaatan ja
+integraalilaskennan yhdeksi viiden opintopisteen MAA6:ksi, joten kaikki sen
+jälkeiset kurssit ovat yhtä numeroa pienempiä kuin perusteissa.
 
-Yhteensä 88 alalukua, 327 sääntöä ja 98 tehtävää.
+| Kurssi | op | Alalukuja | Perusteissa |
+|---|---|---|---|
+| MAY1 Luvut ja yhtälöt | 2 | 9 | MAY1 |
+| MAA2 Funktiot ja yhtälöt 1 | 3 | 7 | MAA2 |
+| MAA3 Geometria | 2 | 7 | MAA3 |
+| MAA4 Analyyttinen geometria ja vektorit | 3 | 8 | MAA4 |
+| MAA5 Funktiot ja yhtälöt 2 | 2 | 8 | MAA5 |
+| MAA6 Derivaatta ja integraalilaskenta | 5 | 12 | MAA6 + MAA7 |
+| MAA7 Tilastot ja todennäköisyys | 2 | 8 | MAA8 |
+| MAA8 Talousmatematiikka | 1 | 5 | MAA9 |
+| MAA9 3D-geometria | 2 | 6 | MAA10 |
+| MAA10 Algoritmit ja lukuteoria | 2 | 10 | MAA11 |
+| MAA11 Analyysi ja jatkuva jakauma | 2 | 8 | MAA12 |
+
+Yhteensä 88 alalukua, 327 sääntöä, 131 ristiviittausta ja 131 tehtävää.
 
 `tyokalut/rakenna_matikka.py` rakentaa `matikka.json`:in. Se on luettavampi
 kuin käsin kirjoitettu JSON ja tarkistaa samalla, että jokaisella tehtävällä

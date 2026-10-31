@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """MAY1 Luvut ja yhtälöt (2 op, yhteinen opintokokonaisuus)."""
-from .apu import S, K, V, H, L, E
+from .apu import S, K, V, H, L, E, K2, M, h, oikea, vaara
 
 LUKU = {"otsikko": "MAY1 Luvut ja yhtälöt", "alaluvut": [
  {"otsikko": "1.1 Lukujoukot ja peruslaskutoimitukset", "sisalto": [
@@ -16,10 +16,12 @@ LUKU = {"otsikko": "MAY1 Luvut ja yhtälöt", "alaluvut": [
  {"otsikko": "1.2 Vastaluku, käänteisluku ja itseisarvo", "sisalto": [
    S("vastaluku", "Vastaluku", r"a + (-a) = 0", selitys="Luvun ja sen vastaluvun summa on nolla."),
    S("kaanteisluku", "Käänteisluku", r"a \cdot \frac{1}{a} = 1", r"a \neq 0",
-     "Luvun ja sen käänteisluvun tulo on yksi. Nollalla ei ole käänteislukua."),
+     "Luvun ja sen käänteisluvun tulo on yksi. Nollalla ei ole käänteislukua.",
+     viittaa=["rationaalifunktio"]),
    S("itseisarvo", "Itseisarvo",
      r"|a| = \begin{cases} a, & a \geq 0 \\ -a, & a < 0 \end{cases}",
-     selitys="Luvun itseisarvo on sen etäisyys nollasta, joten se ei ole koskaan negatiivinen."),
+     selitys="Luvun itseisarvo on sen etäisyys nollasta, joten se ei ole koskaan negatiivinen.",
+     viittaa=["itseisarvoyhtalo", "itseisarvo-paloittain"]),
    S("itseisarvo-etaisyys", "Lukujen etäisyys", r"|a - b|",
      selitys="Kahden luvun etäisyys toisistaan on niiden erotuksen itseisarvo."),
    E(r"|{-5}| = 5, \quad |3 - 8| = |{-5}| = 5"),
@@ -37,14 +39,16 @@ LUKU = {"otsikko": "MAY1 Luvut ja yhtälöt", "alaluvut": [
    S("potenssi-potenssi", "Potenssin potenssi", r"(a^m)^n = a^{mn}",
      selitys="Tässä eksponentit kerrotaan – tämä sekoittuu helposti tulon sääntöön."),
    S("potenssi-negatiivinen", "Negatiivinen eksponentti", r"a^{-n} = \frac{1}{a^n}",
-     r"a \neq 0,\ n \in \mathbb{Z}_+"),
+     r"a \neq 0,\ n \in \mathbb{Z}_+",
+     viittaa=["murtopotenssi"]),
    S("potenssi-nolla", "Nolla eksponenttina", r"a^0 = 1", r"a \neq 0"),
    E(r"2^3 \cdot 2^4 = 2^{7} = 128", "Sama kantaluku 2, joten eksponentit yhteen."),
    H("Yleisin virhe on muuttaa kantalukua: $2^3 \\cdot 2^4 \\neq 4^7$. Kantaluku pysyy samana joka säännössä."),
  ]},
  {"otsikko": "1.4 Neliö- ja kuutiojuuri", "sisalto": [
    S("neliojuuri", "Neliöjuuri", r"\sqrt{a} = b \Leftrightarrow b^2 = a,\ b \geq 0", r"a \geq 0",
-     "$\\sqrt{a}$ on se ei-negatiivinen luku, jonka neliö on $a$."),
+     "$\\sqrt{a}$ on se ei-negatiivinen luku, jonka neliö on $a$.",
+     viittaa=["juurifunktio"]),
    S("kuutiojuuri", "Kuutiojuuri", r"\sqrt[3]{a}",
      selitys="Luku, jonka kuutio on $a$. Kuutiojuuri on määritelty myös negatiivisille luvuille."),
    V("Juuren laskusääntöjä"),
@@ -70,7 +74,8 @@ LUKU = {"otsikko": "MAY1 Luvut ja yhtälöt", "alaluvut": [
    S("nollakohta", "Funktion nollakohta", r"f(x) = 0",
      selitys="Kohta, jossa kuvaaja leikkaa $x$-akselin."),
    S("suora", "Suoran yhtälö", r"y = kx + b",
-     selitys="$k$ on kulmakerroin ja $b$ kohta, jossa suora leikkaa $y$-akselin."),
+     selitys="$k$ on kulmakerroin ja $b$ kohta, jossa suora leikkaa $y$-akselin.",
+     viittaa=["kulmakerroin", "suora-piste"]),
  ]},
  {"otsikko": "1.8 Ensimmäisen asteen yhtälö ja yhtälöpari", "sisalto": [
    K("Yhtälö on väite, jonka mukaan kaksi lauseketta ovat arvoltaan yhtä suuret. Lukua, jolla yhtälö on tosi, kutsutaan yhtälön ratkaisuksi eli juureksi."),
@@ -80,7 +85,8 @@ LUKU = {"otsikko": "MAY1 Luvut ja yhtälöt", "alaluvut": [
    H("Yhtälöparin voi ratkaista sijoitus- tai yhteenlaskumenetelmällä. Ratkaisu on se piste, jossa suorat leikkaavat."),
  ]},
  {"otsikko": "1.9 Potenssifunktio ja potenssiyhtälö", "sisalto": [
-   S("potenssifunktio", "Potenssifunktio", r"f(x) = x^n", r"n \in \mathbb{Z}_+"),
+   S("potenssifunktio", "Potenssifunktio", r"f(x) = x^n", r"n \in \mathbb{Z}_+",
+     viittaa=["d-potenssifunktio", "int-potenssi"]),
    S("potenssiyhtalo-parillinen", "Potenssiyhtälö, parillinen aste", r"x^n = a \Leftrightarrow x = \pm \sqrt[n]{a}",
      r"a \geq 0,\ n \text{ parillinen}",
      "Kaksi ratkaisua, koska parillinen potenssi hävittää merkin."),
@@ -159,4 +165,36 @@ TEHTAVAT = [
     {"lauseke": "x^2", "miksi": "Paraabeli on juurifunktion käänteisfunktio, ei sama käyrä."},
     {"lauseke": "abs(x)", "miksi": "Itseisarvo on määritelty myös negatiivisilla arvoilla."},
     {"lauseke": "x/2", "miksi": "Suora kasvaa tasaisesti, juurifunktion kasvu hidastuu."}]},
+]
+
+TEHTAVAT += [
+ K2("may1-kuvaaja-itseisarvo", "1.2 Vastaluku, käänteisluku ja itseisarvo",
+    "Mikä kuvaaja vastaa yhtälöä?", r"y = |x|", "abs(x)",
+    [h("peilaaX"), h("pysty", 2), h("vaaka", 2)],
+    "Itseisarvon kuvaaja on V:n muotoinen ja kärki on origossa.",
+    ikkuna={"x0": -4, "x1": 4, "y0": -3, "y1": 5}, saanto="itseisarvo"),
+ K2("may1-kuvaaja-eksponentti", "1.3 Potenssin laskusäännöt",
+    "Mikä kuvaaja vastaa yhtälöä?", r"y = 2^x", "2^x",
+    [h("peilaaY"), h("pysty", -2), h("venyta", 3)],
+    "Eksponenttifunktio kasvaa kiihtyvästi eikä saa koskaan arvoa nolla.",
+    ikkuna={"x0": -3, "x1": 3, "y0": -2, "y1": 8}),
+]
+
+TEHTAVAT += [
+ M("may1-miten-yhtalopari", "1.8 Ensimmäisen asteen yhtälö ja yhtälöpari",
+   "Suorakaiteen piiri on 24 cm ja pinta-ala 35 cm². Määritä sivujen pituudet.",
+   "Kaksi tuntematonta ja kaksi ehtoa, joten muodostetaan yhtälöpari.",
+   [oikea(teksti="Merkitse sivut $x$ ja $y$, kirjoita ehdot yhtälöpariksi ja ratkaise sijoittamalla."),
+    vaara("Yhtä yhtälöä ei riitä, kun tuntemattomia on kaksi.", teksti="Kirjoita yksi yhtälö pinta-alalle ja ratkaise se."),
+    vaara("Neliö on erikoistapaus – tehtävässä ei sanota, että sivut ovat yhtä pitkät.", teksti="Oleta, että kyseessä on neliö, ja ota piiristä neljäsosa."),
+    vaara("Kokeilu ei ole ratkaisu kokeessa, vaikka se sattuisi osumaan.", teksti="Kokeile kokonaislukupareja, kunnes molemmat ehdot toteutuvat.")],
+   saanto="ensimmaisen-asteen-yhtalo"),
+ M("may1-miten-prosentti", "1.5 Prosenttilaskenta",
+   "Tuotteen hinta nousi ensin 15 % ja laski sitten 15 %. Onko lopullinen hinta sama kuin alussa?",
+   "Peräkkäiset muutokset kerrotaan muutoskertoimina: $1{,}15 \\cdot 0{,}85 = 0{,}9775$.",
+   [oikea(teksti="Kerro alkuperäinen hinta muutoskertoimilla peräkkäin ja vertaa tulosta ykköseen."),
+    vaara("Prosentteja ei voi laskea yhteen tai vähentää toisistaan, koska ne lasketaan eri pohjasta.", teksti="Laske prosentit yhteen: $+15\\,\\%$ ja $-15\\,\\%$ kumoavat toisensa."),
+    vaara("Prosenttiyksikkö on eri suure kuin prosentti eikä sovi tähän.", teksti="Vertaa muutoksia prosenttiyksikköinä."),
+    vaara("Konkreettinen hinta ei ole annettu eikä sitä tarvita – kertoimet riittävät.", teksti="Valitse hinnaksi 100 € ja laske, koska muuten tehtävä ei ratkea.")],
+   saanto="muutoskerroin"),
 ]

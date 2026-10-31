@@ -25,9 +25,28 @@ function tallennettuAine() {
    siivoaminen käsin jättäisi varmasti jotain väliin. Lataus on sekä
    yksinkertaisin että ainoa varma tapa aloittaa puhtaalta pöydältä. */
 function vaihdaAine(id) {
-  if (!AINEET.some((a) => a.id === id) || id === aine.id) return;
+  if (!AINEET.some((a) => a.id === id) || (aine && id === aine.id)) return;
   try { localStorage.setItem(AINE_AVAIN, id); } catch (virhe) { /* ei kriittinen */ }
   location.reload();
+}
+
+/* Etusivulle palataan tyhjentämällä valinta. */
+function avaaEtusivu() {
+  try { localStorage.removeItem(AINE_AVAIN); } catch (virhe) { /* ei kriittinen */ }
+  location.reload();
+}
+
+/* Montako korttia tai tehtävää aineessa on aloitettu. Luetaan suoraan
+   tallennuksesta, jottei etusivu joudu lataamaan kumpaakin aineistoa. */
+function aineenEdistyminen(moduuli) {
+  try {
+    const raaka = localStorage.getItem(moduuli.tallennusavain);
+    if (!raaka) return 0;
+    const tiedot = JSON.parse(raaka);
+    return Object.keys(tiedot.kortit || {}).length;
+  } catch (virhe) {
+    return 0;
+  }
 }
 
 /* Harjoitusnäkymä näyttää vastauksen alla aineen oman lisätiedon – ruotsissa
@@ -1090,6 +1109,50 @@ function vaihdaValilehti(uusi) {
   naytto.focus({ preventScroll: true });
 }
 /* ==========================================================================
+   Etusivu – sovelluksen ensimmäinen näkymä, kun ainetta ei ole valittu
+
+   Oma näkymänsä eikä valintaikkuna: aineen valinta on iso päätös, jonka
+   jälkeen koko sovellus näyttää erilaiselta. Aineistoa ei ladata vielä,
+   joten etusivu avautuu heti.
+   ========================================================================== */
+function piirraEtusivu() {
+  document.body.classList.add("etusivulla");
+  $("#asetukset-nappi").hidden = true;
+  $("#palkin-nimi").hidden = true;
+  $("#alapalkki").textContent = "";
+
+  const juuri = el("div", "etusivu");
+  lisaa(juuri, el("p", "tervehdys t-nano haalein", "TERVETULOA"));
+  lisaa(juuri, el("h1", "etusivu-otsikko", "Abisanakirja"));
+  lisaa(juuri, el("p", "etusivu-selite t-pieni haalea",
+    "Oma tiivistelmä ylioppilaskokeeseen. Valitse aine, niin jatketaan siitä "
+    + "mihin jäit – kummallakin on oma edistymisensä."));
+
+  const lista = el("div", "ainevalinta");
+  for (const moduuli of AINEET) {
+    const kortti = el("button", "ainekortti");
+    kortti.type = "button";
+    kortti.style.setProperty("--laatanvari", moduuli.vari || "var(--korostus-kirkas)");
+    lisaa(kortti, laatta(moduuli.vari || "var(--korostus-kirkas)",
+                         moduuli.kuvake || KUVAKKEET.muodot));
+    const kasvaa = el("div", "kasvaa");
+    lisaa(kasvaa, el("div", "t-otsikko", moduuli.nimi));
+    lisaa(kasvaa, el("div", "t-pieni haalea", moduuli.kuvaus || ""));
+    const aloitettu = aineenEdistyminen(moduuli);
+    lisaa(kasvaa, el("div", "t-nano haalein",
+      aloitettu ? `${aloitettu} ALOITETTU` : "EI VIELÄ ALOITETTU"));
+    lisaa(kortti, kasvaa, ikoni('<path d="m9 6 6 6-6 6"/>', 20));
+    kortti.addEventListener("click", () => vaihdaAine(moduuli.id));
+    lisaa(lista, kortti);
+  }
+  lisaa(juuri, lista);
+  lisaa(juuri, el("p", "t-nano haalein versiorivi", `Abisanakirja versio ${VERSIO}`));
+
+  naytto.textContent = "";
+  naytto.appendChild(juuri);
+}
+
+/* ==========================================================================
    Asetukset – aineen valinta ja versio ympäröivät aineen omia rivejä
    ========================================================================== */
 function avaaAsetukset() {
@@ -1100,6 +1163,9 @@ function avaaAsetukset() {
         AINEET.map((a) => ({ nimi: a.nimi, arvo: a.id })), aine.id, "Aine", vaihdaAine));
       lisaa(sisus, lohko);
     }
+    if (AINEET.length > 1) {
+      lisaa(sisus, nappi("Palaa etusivulle", "hiljainen leve", avaaEtusivu));
+    }
     if (aine.asetukset) aine.asetukset(sisus, sulje);
     lisaa(sisus, el("p", "t-nano haalein versiorivi", `Abisanakirja versio ${VERSIO}`));
   });
@@ -1109,9 +1175,12 @@ function avaaAsetukset() {
    Käynnistys
    ========================================================================== */
 function kaynnista() {
-  aine = AINEET.find((a) => a.id === tallennettuAine()) || AINEET[0];
-  valilehti = aine.oletusValilehti || aine.valilehdet[0].id;
   $("#asetukset-nappi").addEventListener("click", avaaAsetukset);
+  aine = AINEET.find((a) => a.id === tallennettuAine());
+  /* Vain yksi aine: etusivulla ei olisi mitään valittavaa. */
+  if (!aine && AINEET.length === 1) aine = AINEET[0];
+  if (!aine) { piirraEtusivu(); return; }
+  valilehti = aine.oletusValilehti || aine.valilehdet[0].id;
 
   fetch(aine.aineisto)
     .then((vastaus) => {

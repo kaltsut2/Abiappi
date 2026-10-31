@@ -132,6 +132,31 @@ function lausekeFunktioksi(lauseke) {
 }
 
 /* --------------------------------------------------------------------------
+   Lausekkeen muunnokset
+
+   Yhdestä oikeasta lausekkeesta saadaan harhautukset, jotka ovat juuri niitä
+   sekaannuksia, joita kuvaajatehtävissä oikeasti tehdään: siirto väärään
+   suuntaan, peilaus, väärä kerroin.
+   -------------------------------------------------------------------------- */
+
+/* Korvaa muuttujan x koskematta funktionimiin (exp, max) tai vakioihin. */
+const MUUTTUJA = /(?<![A-Za-z])x(?![A-Za-z])/g;
+
+const MUUNNOKSET = {
+  pysty:        (l, k) => `(${l})${k < 0 ? "-" : "+"}${Math.abs(k)}`,
+  vaaka:        (l, k) => l.replace(MUUTTUJA, `(x${k < 0 ? "+" : "-"}${Math.abs(k)})`),
+  peilaaX:      (l)    => `-(${l})`,
+  peilaaY:      (l)    => l.replace(MUUTTUJA, "(-x)"),
+  venyta:       (l, k) => `${k}*(${l})`,
+  loivenna:     (l, k) => `(${l})/${k}`,
+};
+
+function muunnaLauseke(lauseke, muunnos, kerroin) {
+  const tee = MUUNNOKSET[muunnos];
+  return tee ? tee(String(lauseke), kerroin) : null;
+}
+
+/* --------------------------------------------------------------------------
    Piirto
    -------------------------------------------------------------------------- */
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -165,9 +190,56 @@ function piirraKuvaaja(lausekkeet, asetukset) {
   juuri.appendChild(ruudukko);
 
   const akselit = svg("g", { class: "akselit" });
-  akselit.appendChild(svg("line", { x1: 0, y1: py(0), x2: a.leveys, y2: py(0) }));
-  akselit.appendChild(svg("line", { x1: px(0), y1: 0, x2: px(0), y2: a.korkeus }));
+  const akseliY = Math.min(Math.max(py(0), 0), a.korkeus);   // pysy ruudun sisällä
+  const akseliX = Math.min(Math.max(px(0), 0), a.leveys);
+  akselit.appendChild(svg("line", { x1: 0, y1: akseliY, x2: a.leveys, y2: akseliY }));
+  akselit.appendChild(svg("line", { x1: akseliX, y1: 0, x2: akseliX, y2: a.korkeus }));
   juuri.appendChild(akselit);
+
+  /* Asteikko: lukuja vain sen verran kuin mahtuu luettavasti. Pienessä
+     ruudussa harvennetaan, jottei numeroista tule harmaata massaa. */
+  const merkinnat = svg("g", { class: "asteikko" });
+  const vali = (rajat, pituus) => {
+    const askeleet = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000];
+    const vahintaan = 34;                       // pikseliä merkinnän välein
+    return askeleet.find((v) => v / (rajat[1] - rajat[0]) * pituus >= vahintaan)
+        || askeleet[askeleet.length - 1];
+  };
+  const lukuteksti = (n) => String(Math.round(n * 100) / 100).replace(".", ",");
+
+  const dx = vali([a.x0, a.x1], a.leveys);
+  for (let x = Math.ceil(a.x0 / dx) * dx; x <= a.x1; x += dx) {
+    if (Math.abs(x) < 1e-9) continue;
+    merkinnat.appendChild(svg("line", { class: "piirto", x1: px(x), y1: akseliY - 3,
+                                        x2: px(x), y2: akseliY + 3 }));
+    const t = svg("text", { x: px(x), y: akseliY + 13, "text-anchor": "middle" });
+    t.textContent = lukuteksti(x);
+    merkinnat.appendChild(t);
+  }
+  const dy = vali([a.y0, a.y1], a.korkeus);
+  for (let y = Math.ceil(a.y0 / dy) * dy; y <= a.y1; y += dy) {
+    if (Math.abs(y) < 1e-9) continue;
+    merkinnat.appendChild(svg("line", { class: "piirto", x1: akseliX - 3, y1: py(y),
+                                        x2: akseliX + 3, y2: py(y) }));
+    const t = svg("text", { x: akseliX - 5, y: py(y) + 3.5, "text-anchor": "end" });
+    t.textContent = lukuteksti(y);
+    merkinnat.appendChild(t);
+  }
+  juuri.appendChild(merkinnat);
+
+  /* Akselien nimet kulmiin, kärkikolmiot suuntaa näyttämään. */
+  const nimet = svg("g", { class: "akselinimet" });
+  nimet.appendChild(svg("polygon", {
+    points: `${a.leveys},${akseliY} ${a.leveys - 6},${akseliY - 3} ${a.leveys - 6},${akseliY + 3}` }));
+  nimet.appendChild(svg("polygon", {
+    points: `${akseliX},0 ${akseliX - 3},6 ${akseliX + 3},6` }));
+  const nimiX = svg("text", { x: a.leveys - 4, y: akseliY - 7, "text-anchor": "end" });
+  nimiX.textContent = a.nimiX || "x";
+  const nimiY = svg("text", { x: akseliX + 7, y: 11 });
+  nimiY.textContent = a.nimiY || "y";
+  nimet.appendChild(nimiX);
+  nimet.appendChild(nimiY);
+  juuri.appendChild(nimet);
 
   for (const lauseke of lista) {
     const f = lausekeFunktioksi(lauseke);
@@ -199,5 +271,5 @@ function piirraKuvaaja(lausekkeet, asetukset) {
 }
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { lausekeFunktioksi, palat, jalkiliite };
+  module.exports = { lausekeFunktioksi, palat, jalkiliite, muunnaLauseke, MUUNNOKSET };
 }

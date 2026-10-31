@@ -13,8 +13,10 @@ import importlib, json, pathlib, sys, collections
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
 # Järjestys on kurssijärjestys, ei tekotahti.
-KURSSIT = ["may1", "maa2", "maa3", "maa4", "maa5", "maa6", "maa7",
-           "maa8", "maa9", "maa10", "maa11", "maa12"]
+# Koulun oma kurssijako: MAA6 yhdistää derivaatan ja integraalilaskennan, joten
+# numerointi eroaa valtakunnallisesta perusteasiakirjasta MAA7:stä alkaen.
+KURSSIT = ["may1", "maa2", "maa3", "maa4", "maa5", "maa6",
+           "maa7", "maa8", "maa9", "maa10", "maa11"]
 
 luvut, tehtavat, puuttuu = [], [], []
 for nimi in KURSSIT:
@@ -43,20 +45,40 @@ saannot = {k["id"] for l in luvut for a in l["alaluvut"]
            for k in a["sisalto"] if k["tyyppi"] == "saanto"}
 virheet = []
 nahdyt = set()
+MUUNNOKSET = {"pysty", "vaaka", "peilaaX", "peilaaY", "venyta", "loivenna"}
 for t in tehtavat:
     if t["id"] in nahdyt: virheet.append(f"{t['id']}: sama tunnus kahdesti")
     nahdyt.add(t["id"])
-    oikeita = sum(1 for v in t["vaihtoehdot"] if v.get("oikein"))
-    if oikeita != 1: virheet.append(f"{t['id']}: {oikeita} oikeaa vaihtoehtoa")
     if t["alaluku"] not in otsikot: virheet.append(f"{t['id']}: tuntematon alaluku {t['alaluku']}")
     if t.get("saanto") and t["saanto"] not in saannot:
         virheet.append(f"{t['id']}: tuntematon sääntö {t['saanto']}")
-    if len(t["vaihtoehdot"]) < 2: virheet.append(f"{t['id']}: alle kaksi vaihtoehtoa")
-    for v in t["vaihtoehdot"]:
-        if not v.get("oikein") and not v.get("miksi"):
-            virheet.append(f"{t['id']}: väärältä vaihtoehdolta puuttuu perustelu")
+
+    if "vaihtoehdot" in t:
+        oikeita = sum(1 for v in t["vaihtoehdot"] if v.get("oikein"))
+        if oikeita != 1: virheet.append(f"{t['id']}: {oikeita} oikeaa vaihtoehtoa")
+        if len(t["vaihtoehdot"]) < 2: virheet.append(f"{t['id']}: alle kaksi vaihtoehtoa")
+        for v in t["vaihtoehdot"]:
+            if not v.get("oikein") and not v.get("miksi"):
+                virheet.append(f"{t['id']}: väärältä vaihtoehdolta puuttuu perustelu")
+    elif "lauseke" in t:
+        # Vaihtoehdot johdetaan lausekkeesta latausvaiheessa.
+        harhat = t.get("harhautukset") or []
+        if len(harhat) < 2: virheet.append(f"{t['id']}: alle kaksi harhautusta")
+        for harha in harhat:
+            if harha.get("muunnos") not in MUUNNOKSET:
+                virheet.append(f"{t['id']}: tuntematon muunnos {harha.get('muunnos')}")
+    else:
+        virheet.append(f"{t['id']}: ei vaihtoehtoja eikä lauseketta")
 for id in saannot:
     if not id: virheet.append("säännöltä puuttuu tunnus")
+for luku in luvut:
+    for alaluku in luku["alaluvut"]:
+        for kohta in alaluku["sisalto"]:
+            for viite in kohta.get("viittaa", []):
+                if viite not in saannot:
+                    virheet.append(f"{kohta.get('id')}: tuntematon viittaus {viite}")
+                elif viite == kohta.get("id"):
+                    virheet.append(f"{kohta.get('id')}: viittaa itseensä")
 
 if virheet:
     for v in virheet: print("VIRHE:", v)

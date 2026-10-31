@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """MAA4 Analyyttinen geometria ja vektorit (3 op)."""
-from .apu import S, K, V, H, L, E, T, oikea, vaara
+from .apu import S, K, V, H, L, E, T, K2, M, h, oikea, vaara
 
 LUKU = {"otsikko": "MAA4 Analyyttinen geometria ja vektorit", "alaluvut": [
  {"otsikko": "4.1 Pisteet ja jana", "sisalto": [
@@ -26,7 +26,8 @@ LUKU = {"otsikko": "MAA4 Analyyttinen geometria ja vektorit", "alaluvut": [
  {"otsikko": "4.3 Kulmakerroin, yhdensuuntaisuus ja kohtisuoruus", "sisalto": [
    S("kulmakerroin", "Kulmakerroin",
      r"k = \tan \alpha = \frac{\Delta y}{\Delta x} = \frac{y_2 - y_1}{x_2 - x_1}",
-     selitys="$\\alpha$ on suoran suuntakulma."),
+     selitys="$\\alpha$ on suoran suuntakulma.",
+     viittaa=["derivaatta-kohdassa", "tangentti-yhtalo"]),
    L("$k > 0 \\Leftrightarrow$ nouseva suora",
      "$k < 0 \\Leftrightarrow$ laskeva suora",
      "$k = 0 \\Leftrightarrow$ suora on $x$-akselin suuntainen",
@@ -34,12 +35,14 @@ LUKU = {"otsikko": "MAA4 Analyyttinen geometria ja vektorit", "alaluvut": [
    S("yhdensuuntaisuus", "Yhdensuuntaisuusehto", r"s_1 \parallel s_2 \Leftrightarrow k_1 = k_2",
      selitys="Tai molemmat ovat $y$-akselin suuntaisia."),
    S("kohtisuoruus", "Kohtisuoruusehto", r"s_1 \perp s_2 \Leftrightarrow k_1 k_2 = -1",
-     selitys="Tai toinen on $x$- ja toinen $y$-akselin suuntainen."),
+     selitys="Tai toinen on $x$- ja toinen $y$-akselin suuntainen.",
+     viittaa=["normaali-yhtalo", "vektori-kohtisuoruus"]),
    S("suorien-kulma", "Suorien välinen kulma",
      r"\tan \varphi = \left| \frac{k_1 - k_2}{1 + k_1 k_2} \right|", r"\varphi \in [0^{\circ}, 90^{\circ}]"),
    S("pisteen-etaisyys", "Pisteen etäisyys suorasta",
      r"d = \frac{|ax_0 + by_0 + c|}{\sqrt{a^2 + b^2}}",
-     selitys="Suora on normaalimuodossa $ax + by + c = 0$."),
+     selitys="Suora on normaalimuodossa $ax + by + c = 0$.",
+     viittaa=["pisteen-etaisyys-tasosta"]),
    H("Etäisyyskaavassa suoran on oltava normaalimuodossa. Muodosta $y = kx + b$ pitää ensin siirtää kaikki samalle puolelle."),
  ]},
  {"otsikko": "4.4 Ympyrän ja paraabelin yhtälö", "sisalto": [
@@ -47,16 +50,19 @@ LUKU = {"otsikko": "MAA4 Analyyttinen geometria ja vektorit", "alaluvut": [
      selitys="Keskipiste $(x_0, y_0)$ ja säde $r$."),
    S("ympyra-origo", "Origokeskinen ympyrä", r"x^2 + y^2 = r^2"),
    S("ympyra-normaali", "Ympyrä, normaalimuoto", r"x^2 + y^2 + ax + by + c = 0",
-     selitys="Keskipistemuotoon päästään täydentämällä neliöksi."),
+     selitys="Keskipistemuotoon päästään täydentämällä neliöksi.",
+     viittaa=["summan-nelio"]),
    S("paraabeli-huippu", "Paraabeli, huippumuoto", r"y - y_0 = a(x - x_0)^2",
      selitys="Huippu on pisteessä $(x_0, y_0)$."),
    S("paraabeli-yleinen", "Paraabeli, yleinen muoto", r"y = ax^2 + bx + c",
-     selitys="$a > 0$ aukeaa ylöspäin, $a < 0$ alaspäin."),
+     selitys="$a > 0$ aukeaa ylöspäin, $a < 0$ alaspäin.",
+     viittaa=["toisen-asteen-yhtalo", "diskriminantti"]),
    H("Normaalimuodosta ei näe keskipistettä eikä sädettä. Neliöksi täydentäminen on se välivaihe, jota kokeessa odotetaan."),
  ]},
  {"otsikko": "4.5 Itseisarvoyhtälö", "sisalto": [
    S("itseisarvoyhtalo", "Itseisarvoyhtälö", r"|f(x)| = a \Leftrightarrow f(x) = a \text{ tai } f(x) = -a", r"a \geq 0",
-     "Itseisarvomerkit puretaan kahdeksi tapaukseksi."),
+     "Itseisarvomerkit puretaan kahdeksi tapaukseksi.",
+     viittaa=["itseisarvo"]),
    S("itseisarvo-negatiivinen", "Ei ratkaisua", r"|f(x)| = a, \ a < 0",
      selitys="Itseisarvo ei voi olla negatiivinen, joten ratkaisuja ei ole."),
    S("itseisarvo-etaisyytena", "Itseisarvo etäisyytenä", r"|x - a| = d",
@@ -64,7 +70,8 @@ LUKU = {"otsikko": "MAA4 Analyyttinen geometria ja vektorit", "alaluvut": [
  ]},
  {"otsikko": "4.6 Vektorin käsite", "sisalto": [
    S("vektori-pituus", "Vektorin pituus", r"|\overline{a}| = \sqrt{a_x^2 + a_y^2}",
-     selitys="Avaruudessa mukaan tulee $a_z^2$."),
+     selitys="Avaruudessa mukaan tulee $a_z^2$.",
+     viittaa=["avaruusvektori-pituus", "pythagoras"]),
    S("vektori-kanta", "Kantavektoriesitys", r"\overline{a} = a_x \overline{i} + a_y \overline{j}",
      selitys="$\\overline{i}$ ja $\\overline{j}$ ovat akselien suuntaiset yksikkövektorit."),
    S("yksikkovektori", "Yksikkövektori", r"\overline{a}^{\,0} = \frac{\overline{a}}{|\overline{a}|}",
@@ -86,7 +93,8 @@ LUKU = {"otsikko": "MAA4 Analyyttinen geometria ja vektorit", "alaluvut": [
  ]},
  {"otsikko": "4.8 Pistetulo ja vektoreiden välinen kulma", "sisalto": [
    S("pistetulo", "Pistetulo", r"\overline{a} \cdot \overline{b} = a_x b_x + a_y b_y",
-     selitys="Tulos on luku, ei vektori."),
+     selitys="Tulos on luku, ei vektori.",
+     viittaa=["avaruus-pistetulo", "ristitulo"]),
    S("pistetulo-kulma", "Vektoreiden välinen kulma",
      r"\cos \alpha = \frac{\overline{a} \cdot \overline{b}}{|\overline{a}| |\overline{b}|}"),
    S("vektori-kohtisuoruus", "Kohtisuoruusehto",
@@ -166,4 +174,31 @@ TEHTAVAT = [
     vaara("Ilman siirtoja huippu olisi origossa.", lauseke="x^2")],
    kysymys="Mikä kuvaaja vastaa yhtälöä?", kaava=r"y + 1 = (x - 2)^2",
    ikkuna={"x0": -2, "x1": 6, "y0": -3, "y1": 6}, saanto="paraabeli-huippu"),
+]
+
+TEHTAVAT += [
+ K2("maa4-kuvaaja-huippumuoto", "4.4 Ympyrän ja paraabelin yhtälö",
+    "Mikä kuvaaja vastaa yhtälöä?", r"y = -(x+1)^2 + 3", "-((x+1)^2)+3",
+    [h("peilaaX"), h("vaaka", 2), h("pysty", -4)],
+    "Miinusmerkki kääntää paraabelin alaspäin ja huippu on pisteessä $(-1, 3)$.",
+    ikkuna={"x0": -5, "x1": 3, "y0": -4, "y1": 5}, saanto="paraabeli-huippu"),
+]
+
+TEHTAVAT += [
+ M("maa4-miten-ympyra", "4.4 Ympyrän ja paraabelin yhtälö",
+   "Määritä ympyrän $x^2 + y^2 - 4x + 2y - 4 = 0$ keskipiste ja säde.",
+   "Normaalimuodosta ei näe keskipistettä: se paljastuu vasta neliöksi täydentämällä.",
+   [oikea(teksti="Täydennä $x$- ja $y$-termit neliöiksi ja lue keskipiste ja säde keskipistemuodosta."),
+    vaara("Kertoimet eivät ole keskipisteen koordinaatteja sellaisenaan.", teksti="Lue keskipiste suoraan kertoimista $-4$ ja $2$."),
+    vaara("Vakiotermi ei ole säteen neliö ennen täydentämistä.", teksti="Ota säteeksi $\\sqrt{4}$ ja keskipisteeksi origo."),
+    vaara("Derivointi ei liity ympyrän yhtälön muotoiluun.", teksti="Derivoi yhtälö ja etsi ääriarvokohdat.")],
+   saanto="ympyra-normaali"),
+ M("maa4-miten-kohtisuoruus", "4.8 Pistetulo ja vektoreiden välinen kulma",
+   "Nelikulmion kärjet ovat $A$, $B$, $C$ ja $D$. Osoita, että lävistäjät $AC$ ja $BD$ ovat kohtisuorassa toisiaan vastaan.",
+   "Kohtisuoruus osoitetaan vektoreilla: pistetulon on oltava nolla.",
+   [oikea(teksti="Muodosta lävistäjävektorit kärkipisteistä ja osoita, että niiden pistetulo on nolla."),
+    vaara("Kulmakerroinehto toimii suorille, mutta vektorit ovat tässä suorempi tie eikä pystysuora lävistäjä tuota ongelmaa.", teksti="Laske molempien lävistäjien kulmakertoimet ja osoita, että tulo on $-1$."),
+    vaara("Ristitulo on avaruuden työkalu eikä kerro kohtisuoruudesta vaan yhdensuuntaisuudesta.", teksti="Laske lävistäjävektoreiden ristitulo ja osoita, että se on nollavektori."),
+    vaara("Pituuksien yhtäsuuruus ei kerro mitään kulmasta.", teksti="Osoita, että lävistäjät ovat yhtä pitkät.")],
+   saanto="vektori-kohtisuoruus"),
 ]

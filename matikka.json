@@ -59,14 +59,21 @@
        "nimi": "Käänteisluku",
        "kaava": "a \\cdot \\frac{1}{a} = 1",
        "ehto": "a \\neq 0",
-       "selitys": "Luvun ja sen käänteisluvun tulo on yksi. Nollalla ei ole käänteislukua."
+       "selitys": "Luvun ja sen käänteisluvun tulo on yksi. Nollalla ei ole käänteislukua.",
+       "viittaa": [
+        "rationaalifunktio"
+       ]
       },
       {
        "tyyppi": "saanto",
        "id": "itseisarvo",
        "nimi": "Itseisarvo",
        "kaava": "|a| = \\begin{cases} a, & a \\geq 0 \\\\ -a, & a < 0 \\end{cases}",
-       "selitys": "Luvun itseisarvo on sen etäisyys nollasta, joten se ei ole koskaan negatiivinen."
+       "selitys": "Luvun itseisarvo on sen etäisyys nollasta, joten se ei ole koskaan negatiivinen.",
+       "viittaa": [
+        "itseisarvoyhtalo",
+        "itseisarvo-paloittain"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -138,7 +145,10 @@
        "id": "potenssi-negatiivinen",
        "nimi": "Negatiivinen eksponentti",
        "kaava": "a^{-n} = \\frac{1}{a^n}",
-       "ehto": "a \\neq 0,\\ n \\in \\mathbb{Z}_+"
+       "ehto": "a \\neq 0,\\ n \\in \\mathbb{Z}_+",
+       "viittaa": [
+        "murtopotenssi"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -167,7 +177,10 @@
        "nimi": "Neliöjuuri",
        "kaava": "\\sqrt{a} = b \\Leftrightarrow b^2 = a,\\ b \\geq 0",
        "ehto": "a \\geq 0",
-       "selitys": "$\\sqrt{a}$ on se ei-negatiivinen luku, jonka neliö on $a$."
+       "selitys": "$\\sqrt{a}$ on se ei-negatiivinen luku, jonka neliö on $a$.",
+       "viittaa": [
+        "juurifunktio"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -266,7 +279,11 @@
        "id": "suora",
        "nimi": "Suoran yhtälö",
        "kaava": "y = kx + b",
-       "selitys": "$k$ on kulmakerroin ja $b$ kohta, jossa suora leikkaa $y$-akselin."
+       "selitys": "$k$ on kulmakerroin ja $b$ kohta, jossa suora leikkaa $y$-akselin.",
+       "viittaa": [
+        "kulmakerroin",
+        "suora-piste"
+       ]
       }
      ]
     },
@@ -305,7 +322,11 @@
        "id": "potenssifunktio",
        "nimi": "Potenssifunktio",
        "kaava": "f(x) = x^n",
-       "ehto": "n \\in \\mathbb{Z}_+"
+       "ehto": "n \\in \\mathbb{Z}_+",
+       "viittaa": [
+        "d-potenssifunktio",
+        "int-potenssi"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -343,7 +364,11 @@
        "nimi": "Polynomifunktio",
        "kaava": "P(x) = a_n x^n + a_{n-1} x^{n-1} + \\ldots + a_1 x + a_0",
        "ehto": "a_n \\neq 0",
-       "selitys": "Polynomin aste on korkeimman termin eksponentti $n$."
+       "selitys": "Polynomin aste on korkeimman termin eksponentti $n$.",
+       "viittaa": [
+        "juurten-lukumaara",
+        "d-potenssifunktio"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -385,7 +410,10 @@
        "id": "summan-nelio",
        "nimi": "Summan neliö",
        "kaava": "(a+b)^2 = a^2 + 2ab + b^2",
-       "selitys": "Keskimmäinen termi $2ab$ unohtuu useammin kuin mikään muu."
+       "selitys": "Keskimmäinen termi $2ab$ unohtuu useammin kuin mikään muu.",
+       "viittaa": [
+        "ympyra-normaali"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -397,7 +425,10 @@
        "tyyppi": "saanto",
        "id": "summan-ja-erotuksen-tulo",
        "nimi": "Summan ja erotuksen tulo",
-       "kaava": "(a+b)(a-b) = a^2 - b^2"
+       "kaava": "(a+b)(a-b) = a^2 - b^2",
+       "viittaa": [
+        "tekijoihin-nollakohdat"
+       ]
       },
       {
        "tyyppi": "esimerkki",
@@ -462,7 +493,11 @@
        "id": "diskriminantti",
        "nimi": "Diskriminantti",
        "kaava": "D = b^2 - 4ac",
-       "selitys": "Juurilausekkeen sisus. Sen merkki kertoo ratkaisujen lukumäärän."
+       "selitys": "Juurilausekkeen sisus. Sen merkki kertoo ratkaisujen lukumäärän.",
+       "viittaa": [
+        "ratkaisukaava",
+        "bolzano"
+       ]
       },
       {
        "tyyppi": "lista",
@@ -498,7 +533,10 @@
        "id": "paraabelin-merkki",
        "nimi": "Toisen asteen lausekkeen merkki",
        "kaava": "a > 0",
-       "selitys": "Kun $a > 0$, lauseke on negatiivinen nollakohtien välissä ja positiivinen niiden ulkopuolella."
+       "selitys": "Kun $a > 0$, lauseke on negatiivinen nollakohtien välissä ja positiivinen niiden ulkopuolella.",
+       "viittaa": [
+        "merkkikaavio"
+       ]
       }
      ]
     },
@@ -511,7 +549,11 @@
        "nimi": "Rationaalifunktio",
        "kaava": "f(x) = \\frac{P(x)}{Q(x)}",
        "ehto": "Q(x) \\neq 0",
-       "selitys": "Kahden polynomin osamäärä. Nimittäjän nollakohdat eivät kuulu määrittelyjoukkoon."
+       "selitys": "Kahden polynomin osamäärä. Nimittäjän nollakohdat eivät kuulu määrittelyjoukkoon.",
+       "viittaa": [
+        "int-kaanteisluku",
+        "asymptootti-pysty"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -534,7 +576,11 @@
        "id": "juurifunktio",
        "nimi": "Juurifunktio",
        "kaava": "f(x) = \\sqrt{g(x)}",
-       "ehto": "g(x) \\geq 0"
+       "ehto": "g(x) \\geq 0",
+       "viittaa": [
+        "murtopotenssi",
+        "d-juuri"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -580,7 +626,10 @@
        "id": "yhdenmuotoisuus-tilavuus",
        "nimi": "Tilavuuksien suhde",
        "kaava": "\\frac{V'}{V} = k^3",
-       "selitys": "Tilavuus kasvaa suhteen kuutiossa."
+       "selitys": "Tilavuus kasvaa suhteen kuutiossa.",
+       "viittaa": [
+        "tilavuusintegraali"
+       ]
       },
       {
        "tyyppi": "huomio",
@@ -602,14 +651,22 @@
        "id": "kolmion-ala",
        "nimi": "Kolmion pinta-ala",
        "kaava": "A = \\frac{ah}{2} = \\frac{1}{2} ab \\sin \\gamma",
-       "selitys": "Jälkimmäinen muoto toimii, kun tiedetään kaksi sivua ja niiden välinen kulma."
+       "selitys": "Jälkimmäinen muoto toimii, kun tiedetään kaksi sivua ja niiden välinen kulma.",
+       "viittaa": [
+        "ristitulo-pituus"
+       ]
       },
       {
        "tyyppi": "saanto",
        "id": "pythagoras",
        "nimi": "Pythagoraan lause",
        "kaava": "a^2 + b^2 = c^2",
-       "selitys": "Vain suorakulmaisessa kolmiossa. $a$ ja $b$ ovat kateetit, $c$ hypotenuusa."
+       "selitys": "Vain suorakulmaisessa kolmiossa. $a$ ja $b$ ovat kateetit, $c$ hypotenuusa.",
+       "viittaa": [
+        "janan-pituus",
+        "pisteiden-etaisyys-3d",
+        "ympyrakartio"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -640,7 +697,10 @@
        "id": "kosinilause",
        "nimi": "Kosinilause",
        "kaava": "c^2 = a^2 + b^2 - 2ab \\cos \\gamma",
-       "selitys": "Pythagoraan lauseen yleistys: kun $\\gamma = 90^{\\circ}$, kosinitermi häviää."
+       "selitys": "Pythagoraan lauseen yleistys: kun $\\gamma = 90^{\\circ}$, kosinitermi häviää.",
+       "viittaa": [
+        "pistetulo-kulma"
+       ]
       },
       {
        "tyyppi": "valiotsikko",
@@ -706,7 +766,10 @@
        "tyyppi": "saanto",
        "id": "ympyran-ala",
        "nimi": "Ympyrän pinta-ala",
-       "kaava": "A = \\pi r^2"
+       "kaava": "A = \\pi r^2",
+       "viittaa": [
+        "ympyra-keskipiste"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -818,7 +881,10 @@
        "tyyppi": "saanto",
        "id": "pallon-tilavuus",
        "nimi": "Pallon tilavuus",
-       "kaava": "V = \\frac{4}{3} \\pi r^3"
+       "kaava": "V = \\frac{4}{3} \\pi r^3",
+       "viittaa": [
+        "pyorahdyskappale"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -911,7 +977,11 @@
        "id": "kulmakerroin",
        "nimi": "Kulmakerroin",
        "kaava": "k = \\tan \\alpha = \\frac{\\Delta y}{\\Delta x} = \\frac{y_2 - y_1}{x_2 - x_1}",
-       "selitys": "$\\alpha$ on suoran suuntakulma."
+       "selitys": "$\\alpha$ on suoran suuntakulma.",
+       "viittaa": [
+        "derivaatta-kohdassa",
+        "tangentti-yhtalo"
+       ]
       },
       {
        "tyyppi": "lista",
@@ -934,7 +1004,11 @@
        "id": "kohtisuoruus",
        "nimi": "Kohtisuoruusehto",
        "kaava": "s_1 \\perp s_2 \\Leftrightarrow k_1 k_2 = -1",
-       "selitys": "Tai toinen on $x$- ja toinen $y$-akselin suuntainen."
+       "selitys": "Tai toinen on $x$- ja toinen $y$-akselin suuntainen.",
+       "viittaa": [
+        "normaali-yhtalo",
+        "vektori-kohtisuoruus"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -948,7 +1022,10 @@
        "id": "pisteen-etaisyys",
        "nimi": "Pisteen etäisyys suorasta",
        "kaava": "d = \\frac{|ax_0 + by_0 + c|}{\\sqrt{a^2 + b^2}}",
-       "selitys": "Suora on normaalimuodossa $ax + by + c = 0$."
+       "selitys": "Suora on normaalimuodossa $ax + by + c = 0$.",
+       "viittaa": [
+        "pisteen-etaisyys-tasosta"
+       ]
       },
       {
        "tyyppi": "huomio",
@@ -977,7 +1054,10 @@
        "id": "ympyra-normaali",
        "nimi": "Ympyrä, normaalimuoto",
        "kaava": "x^2 + y^2 + ax + by + c = 0",
-       "selitys": "Keskipistemuotoon päästään täydentämällä neliöksi."
+       "selitys": "Keskipistemuotoon päästään täydentämällä neliöksi.",
+       "viittaa": [
+        "summan-nelio"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -991,7 +1071,11 @@
        "id": "paraabeli-yleinen",
        "nimi": "Paraabeli, yleinen muoto",
        "kaava": "y = ax^2 + bx + c",
-       "selitys": "$a > 0$ aukeaa ylöspäin, $a < 0$ alaspäin."
+       "selitys": "$a > 0$ aukeaa ylöspäin, $a < 0$ alaspäin.",
+       "viittaa": [
+        "toisen-asteen-yhtalo",
+        "diskriminantti"
+       ]
       },
       {
        "tyyppi": "huomio",
@@ -1008,7 +1092,10 @@
        "nimi": "Itseisarvoyhtälö",
        "kaava": "|f(x)| = a \\Leftrightarrow f(x) = a \\text{ tai } f(x) = -a",
        "ehto": "a \\geq 0",
-       "selitys": "Itseisarvomerkit puretaan kahdeksi tapaukseksi."
+       "selitys": "Itseisarvomerkit puretaan kahdeksi tapaukseksi.",
+       "viittaa": [
+        "itseisarvo"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -1034,7 +1121,11 @@
        "id": "vektori-pituus",
        "nimi": "Vektorin pituus",
        "kaava": "|\\overline{a}| = \\sqrt{a_x^2 + a_y^2}",
-       "selitys": "Avaruudessa mukaan tulee $a_z^2$."
+       "selitys": "Avaruudessa mukaan tulee $a_z^2$.",
+       "viittaa": [
+        "avaruusvektori-pituus",
+        "pythagoras"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -1101,7 +1192,11 @@
        "id": "pistetulo",
        "nimi": "Pistetulo",
        "kaava": "\\overline{a} \\cdot \\overline{b} = a_x b_x + a_y b_y",
-       "selitys": "Tulos on luku, ei vektori."
+       "selitys": "Tulos on luku, ei vektori.",
+       "viittaa": [
+        "avaruus-pistetulo",
+        "ristitulo"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -1139,7 +1234,10 @@
        "id": "radiaani",
        "nimi": "Radiaani",
        "kaava": "x = \\frac{b}{r}",
-       "selitys": "Kulma radiaaneina on kulmaa vastaavan kaaren pituuden ja ympyrän säteen suhde."
+       "selitys": "Kulma radiaaneina on kulmaa vastaavan kaaren pituuden ja ympyrän säteen suhde.",
+       "viittaa": [
+        "sektorin-kaari"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -1182,7 +1280,11 @@
        "id": "trig-perusyhtalo",
        "nimi": "Trigonometrian peruskaava",
        "kaava": "\\sin^2 x + \\cos^2 x = 1",
-       "selitys": "Seuraa suoraan Pythagoraan lauseesta yksikköympyrässä."
+       "selitys": "Seuraa suoraan Pythagoraan lauseesta yksikköympyrässä.",
+       "viittaa": [
+        "pythagoras",
+        "yksikkoympyra"
+       ]
       },
       {
        "tyyppi": "huomio",
@@ -1198,14 +1300,22 @@
        "id": "sin-ominaisuudet",
        "nimi": "Sinifunktio",
        "kaava": "f(x) = \\sin x",
-       "selitys": "Määrittelyjoukko $\\mathbb{R}$, arvojoukko $[-1, 1]$, jakso $2\\pi$, pariton."
+       "selitys": "Määrittelyjoukko $\\mathbb{R}$, arvojoukko $[-1, 1]$, jakso $2\\pi$, pariton.",
+       "viittaa": [
+        "d-sin",
+        "int-sin"
+       ]
       },
       {
        "tyyppi": "saanto",
        "id": "cos-ominaisuudet",
        "nimi": "Kosinifunktio",
        "kaava": "f(x) = \\cos x",
-       "selitys": "Määrittelyjoukko $\\mathbb{R}$, arvojoukko $[-1, 1]$, jakso $2\\pi$, parillinen."
+       "selitys": "Määrittelyjoukko $\\mathbb{R}$, arvojoukko $[-1, 1]$, jakso $2\\pi$, parillinen.",
+       "viittaa": [
+        "d-cos",
+        "int-cos"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -1291,7 +1401,11 @@
        "nimi": "Murtopotenssi",
        "kaava": "a^{\\frac{m}{n}} = \\sqrt[n]{a^m} = \\left( \\sqrt[n]{a} \\right)^m",
        "ehto": "a > 0,\\ m \\in \\mathbb{Z},\\ n \\in \\mathbb{Z}_+",
-       "selitys": "Juuri ja potenssi ovat sama asia eri merkinnällä."
+       "selitys": "Juuri ja potenssi ovat sama asia eri merkinnällä.",
+       "viittaa": [
+        "potenssi-tulo",
+        "d-juuri"
+       ]
       },
       {
        "tyyppi": "esimerkki",
@@ -1309,7 +1423,11 @@
        "nimi": "Eksponenttifunktio",
        "kaava": "f(x) = a^x",
        "ehto": "a > 0,\\ a \\neq 1",
-       "selitys": "Arvojoukko on positiiviset reaaliluvut: $a^x > 0$ aina."
+       "selitys": "Arvojoukko on positiiviset reaaliluvut: $a^x > 0$ aina.",
+       "viittaa": [
+        "d-exp",
+        "koron-korko"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -1341,7 +1459,12 @@
        "nimi": "Logaritmin määritelmä",
        "kaava": "\\log_a x = y \\Leftrightarrow a^y = x",
        "ehto": "a > 0,\\ a \\neq 1,\\ x > 0",
-       "selitys": "Logaritmi vastaa kysymykseen: mihin potenssiin kantaluku korotetaan."
+       "selitys": "Logaritmi vastaa kysymykseen: mihin potenssiin kantaluku korotetaan.",
+       "viittaa": [
+        "eksponenttifunktio",
+        "d-ln",
+        "int-kaanteisluku"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -1378,7 +1501,10 @@
        "id": "log-potenssi",
        "nimi": "Potenssin logaritmi",
        "kaava": "\\log_a x^y = y \\log_a x",
-       "ehto": "x > 0"
+       "ehto": "x > 0",
+       "viittaa": [
+        "potenssi-potenssi"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -1432,7 +1558,7 @@
    ]
   },
   {
-   "otsikko": "MAA6 Derivaatta",
+   "otsikko": "MAA6 Derivaatta ja integraalilaskenta",
    "alaluvut": [
     {
      "otsikko": "6.1 Raja-arvo ja jatkuvuus",
@@ -1446,14 +1572,21 @@
        "id": "raja-arvo",
        "nimi": "Raja-arvo",
        "kaava": "\\lim_{x \\to x_0} f(x) = a",
-       "selitys": "Funktion arvot lähestyvät lukua $a$, kun $x$ lähestyy kohtaa $x_0$."
+       "selitys": "Funktion arvot lähestyvät lukua $a$, kun $x$ lähestyy kohtaa $x_0$.",
+       "viittaa": [
+        "raja-arvo-aareton"
+       ]
       },
       {
        "tyyppi": "saanto",
        "id": "jatkuvuus",
        "nimi": "Jatkuvuus kohdassa",
        "kaava": "\\lim_{x \\to x_0} f(x) = f(x_0)",
-       "selitys": "Funktio on jatkuva, kun raja-arvo on olemassa ja sama kuin funktion arvo."
+       "selitys": "Funktio on jatkuva, kun raja-arvo on olemassa ja sama kuin funktion arvo.",
+       "viittaa": [
+        "jatkuvuus-liitoskohta",
+        "bolzano"
+       ]
       },
       {
        "tyyppi": "huomio",
@@ -1476,7 +1609,11 @@
        "id": "derivaatta-kohdassa",
        "nimi": "Derivaatta kohdassa",
        "kaava": "f'(x_0) = \\lim_{x \\to x_0} \\frac{f(x) - f(x_0)}{x - x_0} = \\lim_{h \\to 0} \\frac{f(x_0+h) - f(x_0)}{h}",
-       "selitys": "Erotusosamäärän raja-arvo eli tangentin kulmakerroin."
+       "selitys": "Erotusosamäärän raja-arvo eli tangentin kulmakerroin.",
+       "viittaa": [
+        "kulmakerroin",
+        "erotusosamaara"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -1551,7 +1688,11 @@
        "tyyppi": "saanto",
        "id": "d-potenssifunktio",
        "nimi": "Potenssifunktio",
-       "kaava": "\\mathrm{D} x^n = n x^{n-1}"
+       "kaava": "\\mathrm{D} x^n = n x^{n-1}",
+       "viittaa": [
+        "int-potenssi",
+        "potenssifunktio"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -1592,7 +1733,11 @@
        "id": "d-ln",
        "nimi": "Luonnollinen logaritmi",
        "kaava": "\\mathrm{D} \\ln |x| = \\frac{1}{x}",
-       "ehto": "x \\neq 0"
+       "ehto": "x \\neq 0",
+       "viittaa": [
+        "logaritmi",
+        "int-kaanteisluku"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -1607,7 +1752,10 @@
        "nimi": "Neliöjuuri",
        "kaava": "\\mathrm{D} \\sqrt{x} = \\frac{1}{2\\sqrt{x}}",
        "ehto": "x > 0",
-       "selitys": "Seuraa potenssisäännöstä, kun $\\sqrt{x} = x^{\\frac{1}{2}}$."
+       "selitys": "Seuraa potenssisäännöstä, kun $\\sqrt{x} = x^{\\frac{1}{2}}$.",
+       "viittaa": [
+        "murtopotenssi"
+       ]
       }
      ]
     },
@@ -1619,7 +1767,10 @@
        "id": "tangentti-yhtalo",
        "nimi": "Tangentin yhtälö",
        "kaava": "y - f(x_0) = f'(x_0)(x - x_0)",
-       "selitys": "Suoran yhtälö, jonka kulmakerroin on derivaatta."
+       "selitys": "Suoran yhtälö, jonka kulmakerroin on derivaatta.",
+       "viittaa": [
+        "suora-piste"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -1627,7 +1778,10 @@
        "nimi": "Normaalin yhtälö",
        "kaava": "y - f(x_0) = -\\frac{1}{f'(x_0)}(x - x_0)",
        "ehto": "f'(x_0) \\neq 0",
-       "selitys": "Kohtisuoruusehdosta: kulmakertoimien tulo on $-1$."
+       "selitys": "Kohtisuoruusehdosta: kulmakertoimien tulo on $-1$.",
+       "viittaa": [
+        "kohtisuoruus"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -1660,13 +1814,20 @@
        "id": "aariarvokohta",
        "nimi": "Ääriarvokohdan välttämätön ehto",
        "kaava": "f'(x_0) = 0",
-       "selitys": "Derivaatan nollakohta on ehdokas, ei vielä todiste."
+       "selitys": "Derivaatan nollakohta on ehdokas, ei vielä todiste.",
+       "viittaa": [
+        "suurin-pienin-lause"
+       ]
       },
       {
        "tyyppi": "saanto",
        "id": "merkkikaavio",
        "nimi": "Merkkikaavio",
-       "selitys": "Ääriarvolaji ratkeaa derivaatan merkin vaihtumisesta: $+ \\rightarrow -$ on maksimi, $- \\rightarrow +$ on minimi."
+       "selitys": "Ääriarvolaji ratkeaa derivaatan merkin vaihtumisesta: $+ \\rightarrow -$ on maksimi, $- \\rightarrow +$ on minimi.",
+       "viittaa": [
+        "paraabelin-merkki",
+        "pinta-ala-itseisarvo"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -1679,14 +1840,9 @@
        "teksti": "Derivaatan nollakohta ei aina ole ääriarvokohta: esimerkiksi funktiolla $f(x) = x^3$ on $f'(0) = 0$, mutta funktio on silti kasvava."
       }
      ]
-    }
-   ]
-  },
-  {
-   "otsikko": "MAA7 Integraalilaskenta",
-   "alaluvut": [
+    },
     {
-     "otsikko": "7.1 Integraalifunktio",
+     "otsikko": "6.7 Integraalifunktio",
      "sisalto": [
       {
        "tyyppi": "kappale",
@@ -1697,7 +1853,10 @@
        "id": "integraalifunktio",
        "nimi": "Integraalifunktio",
        "kaava": "\\mathrm{D} F(x) = f(x)",
-       "selitys": "$F$ on funktion $f$ integraalifunktio."
+       "selitys": "$F$ on funktion $f$ integraalifunktio.",
+       "viittaa": [
+        "d-potenssifunktio"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -1725,7 +1884,7 @@
      ]
     },
     {
-     "otsikko": "7.2 Integroimiskaavoja",
+     "otsikko": "6.8 Integroimiskaavoja",
      "sisalto": [
       {
        "tyyppi": "saanto",
@@ -1739,7 +1898,11 @@
        "nimi": "Potenssifunktio",
        "kaava": "\\int x^n \\,\\mathrm{d}x = \\frac{1}{n+1} \\cdot x^{n+1} + C",
        "ehto": "n \\neq -1",
-       "selitys": "Eksponenttia kasvatetaan yhdellä ja jaetaan uudella eksponentilla."
+       "selitys": "Eksponenttia kasvatetaan yhdellä ja jaetaan uudella eksponentilla.",
+       "viittaa": [
+        "d-potenssifunktio",
+        "potenssi-nolla"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -1747,20 +1910,30 @@
        "nimi": "Käänteislukufunktio",
        "kaava": "\\int \\frac{1}{x} \\,\\mathrm{d}x = \\ln |x| + C",
        "ehto": "x \\neq 0",
-       "selitys": "Tämä on se tapaus, jota potenssisääntö ei kata."
+       "selitys": "Tämä on se tapaus, jota potenssisääntö ei kata.",
+       "viittaa": [
+        "d-ln",
+        "logaritmi"
+       ]
       },
       {
        "tyyppi": "saanto",
        "id": "int-sin",
        "nimi": "Sinifunktio",
        "kaava": "\\int \\sin x \\,\\mathrm{d}x = -\\cos x + C",
-       "selitys": "Miinusmerkki tulee tähän – derivoinnissa se on kosinilla."
+       "selitys": "Miinusmerkki tulee tähän – derivoinnissa se on kosinilla.",
+       "viittaa": [
+        "d-sin"
+       ]
       },
       {
        "tyyppi": "saanto",
        "id": "int-cos",
        "nimi": "Kosinifunktio",
-       "kaava": "\\int \\cos x \\,\\mathrm{d}x = \\sin x + C"
+       "kaava": "\\int \\cos x \\,\\mathrm{d}x = \\sin x + C",
+       "viittaa": [
+        "d-cos"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -1796,14 +1969,17 @@
      ]
     },
     {
-     "otsikko": "7.3 Määrätty integraali",
+     "otsikko": "6.9 Määrätty integraali",
      "sisalto": [
       {
        "tyyppi": "saanto",
        "id": "maaratty-integraali",
        "nimi": "Määrätty integraali",
        "kaava": "\\int_a^b f(x) \\,\\mathrm{d}x = F(b) - F(a)",
-       "selitys": "Tulos on luku, ei funktio. Integroimisvakio kumoutuu."
+       "selitys": "Tulos on luku, ei funktio. Integroimisvakio kumoutuu.",
+       "viittaa": [
+        "epaoleellinen-aareton"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -1840,7 +2016,7 @@
      ]
     },
     {
-     "otsikko": "7.4 Suorakaidesääntö",
+     "otsikko": "6.10 Suorakaidesääntö",
      "sisalto": [
       {
        "tyyppi": "kappale",
@@ -1850,7 +2026,10 @@
        "tyyppi": "saanto",
        "id": "suorakaidesaanto",
        "nimi": "Suorakaidesääntö",
-       "kaava": "\\int_a^b f(x) \\,\\mathrm{d}x \\approx h \\left( f(x_1) + f(x_2) + \\ldots + f(x_n) \\right) = h \\sum_{i=1}^{n} f(x_i)"
+       "kaava": "\\int_a^b f(x) \\,\\mathrm{d}x \\approx h \\left( f(x_1) + f(x_2) + \\ldots + f(x_n) \\right) = h \\sum_{i=1}^{n} f(x_i)",
+       "viittaa": [
+        "aritmeettinen-summa"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -1865,7 +2044,7 @@
      ]
     },
     {
-     "otsikko": "7.5 Pinta-alan laskeminen",
+     "otsikko": "6.11 Pinta-alan laskeminen",
      "sisalto": [
       {
        "tyyppi": "saanto",
@@ -1895,7 +2074,10 @@
        "id": "pinta-ala-itseisarvo",
        "nimi": "Kun käyrä vaihtaa merkkiä",
        "kaava": "A = \\int_a^b |f(x)| \\,\\mathrm{d}x",
-       "selitys": "Väli on jaettava nollakohdissa osiin ja laskettava osat erikseen."
+       "selitys": "Väli on jaettava nollakohdissa osiin ja laskettava osat erikseen.",
+       "viittaa": [
+        "merkkikaavio"
+       ]
       },
       {
        "tyyppi": "huomio",
@@ -1904,7 +2086,7 @@
      ]
     },
     {
-     "otsikko": "7.6 Tilavuuden laskeminen",
+     "otsikko": "6.12 Tilavuuden laskeminen",
      "sisalto": [
       {
        "tyyppi": "saanto",
@@ -1918,7 +2100,11 @@
        "id": "pyorahdyskappale",
        "nimi": "Pyörähdyskappaleen tilavuus",
        "kaava": "V = \\pi \\int_a^b (f(x))^2 \\,\\mathrm{d}x",
-       "selitys": "Kun käyrä pyörähtää $x$-akselin ympäri, poikkileikkaus on ympyrä, jonka säde on $f(x)$."
+       "selitys": "Kun käyrä pyörähtää $x$-akselin ympäri, poikkileikkaus on ympyrä, jonka säde on $f(x)$.",
+       "viittaa": [
+        "ympyran-ala",
+        "pallon-tilavuus"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -1931,17 +2117,21 @@
    ]
   },
   {
-   "otsikko": "MAA8 Tilastot ja todennäköisyys",
+   "otsikko": "MAA7 Tilastot ja todennäköisyys",
    "alaluvut": [
     {
-     "otsikko": "8.1 Keskiluvut",
+     "otsikko": "7.1 Keskiluvut",
      "sisalto": [
       {
        "tyyppi": "saanto",
        "id": "keskiarvo",
        "nimi": "Keskiarvo",
        "kaava": "\\overline{x} = \\frac{\\sum_{i=1}^{n} x_i}{n} = \\frac{\\sum_{i=1}^{k} f_i x_i}{\\sum_{i=1}^{k} f_i}",
-       "selitys": "Jälkimmäinen muoto on frekvensseillä painotettu keskiarvo."
+       "selitys": "Jälkimmäinen muoto on frekvensseillä painotettu keskiarvo.",
+       "viittaa": [
+        "odotusarvo",
+        "jatkuva-odotusarvo"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -1971,14 +2161,18 @@
      ]
     },
     {
-     "otsikko": "8.2 Hajonta",
+     "otsikko": "7.2 Hajonta",
      "sisalto": [
       {
        "tyyppi": "saanto",
        "id": "keskihajonta",
        "nimi": "Keskihajonta",
        "kaava": "s_n = \\sqrt{\\frac{\\sum_{i=1}^{n} (x_i - \\overline{x})^2}{n}}",
-       "selitys": "Koko perusjoukon keskihajonta."
+       "selitys": "Koko perusjoukon keskihajonta.",
+       "viittaa": [
+        "jakauman-keskihajonta",
+        "normittaminen"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -2001,7 +2195,7 @@
      ]
     },
     {
-     "otsikko": "8.3 Korrelaatio ja regressio",
+     "otsikko": "7.3 Korrelaatio ja regressio",
      "sisalto": [
       {
        "tyyppi": "saanto",
@@ -2037,7 +2231,7 @@
      ]
     },
     {
-     "otsikko": "8.4 Todennäköisyyden käsite",
+     "otsikko": "7.4 Todennäköisyyden käsite",
      "sisalto": [
       {
        "tyyppi": "saanto",
@@ -2069,7 +2263,7 @@
      ]
     },
     {
-     "otsikko": "8.5 Kombinatoriikka",
+     "otsikko": "7.5 Kombinatoriikka",
      "sisalto": [
       {
        "tyyppi": "saanto",
@@ -2097,13 +2291,20 @@
        "id": "kombinaatio",
        "nimi": "Kombinaatiot",
        "kaava": "\\binom{n}{k} = \\frac{n!}{k! \\, (n-k)!}",
-       "selitys": "$k$ alkiota $n$:stä, järjestyksellä ei väliä. Laskimessa nCr."
+       "selitys": "$k$ alkiota $n$:stä, järjestyksellä ei väliä. Laskimessa nCr.",
+       "viittaa": [
+        "binomikaava",
+        "binomijakauma"
+       ]
       },
       {
        "tyyppi": "saanto",
        "id": "binomikaava",
        "nimi": "Newtonin binomikaava",
-       "kaava": "(a+b)^n = \\sum_{k=0}^{n} \\binom{n}{k} a^{n-k} b^k"
+       "kaava": "(a+b)^n = \\sum_{k=0}^{n} \\binom{n}{k} a^{n-k} b^k",
+       "viittaa": [
+        "summan-nelio"
+       ]
       },
       {
        "tyyppi": "huomio",
@@ -2112,7 +2313,7 @@
      ]
     },
     {
-     "otsikko": "8.6 Todennäköisyyden laskusäännöt",
+     "otsikko": "7.6 Todennäköisyyden laskusäännöt",
      "sisalto": [
       {
        "tyyppi": "saanto",
@@ -2149,21 +2350,27 @@
      ]
     },
     {
-     "otsikko": "8.7 Diskreetti jakauma ja odotusarvo",
+     "otsikko": "7.7 Diskreetti jakauma ja odotusarvo",
      "sisalto": [
       {
        "tyyppi": "saanto",
        "id": "tn-jakauma",
        "nimi": "Diskreetti todennäköisyysjakauma",
        "kaava": "p_1 + p_2 + \\ldots + p_n = 1",
-       "selitys": "Kaikkien arvojen todennäköisyyksien summa on yksi."
+       "selitys": "Kaikkien arvojen todennäköisyyksien summa on yksi.",
+       "viittaa": [
+        "tiheysfunktio"
+       ]
       },
       {
        "tyyppi": "saanto",
        "id": "odotusarvo",
        "nimi": "Odotusarvo",
        "kaava": "E(X) = \\mu = \\sum_{i=1}^{n} p_i x_i",
-       "selitys": "Pitkän ajan keskiarvo."
+       "selitys": "Pitkän ajan keskiarvo.",
+       "viittaa": [
+        "jatkuva-odotusarvo"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -2174,7 +2381,7 @@
      ]
     },
     {
-     "otsikko": "8.8 Binomijakauma",
+     "otsikko": "7.8 Binomijakauma",
      "sisalto": [
       {
        "tyyppi": "kappale",
@@ -2184,7 +2391,10 @@
        "tyyppi": "saanto",
        "id": "binomijakauma",
        "nimi": "Binomijakauma",
-       "kaava": "P(X = k) = \\binom{n}{k} p^k (1-p)^{n-k}"
+       "kaava": "P(X = k) = \\binom{n}{k} p^k (1-p)^{n-k}",
+       "viittaa": [
+        "normaalijakauma"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -2207,10 +2417,10 @@
    ]
   },
   {
-   "otsikko": "MAA9 Talousmatematiikka",
+   "otsikko": "MAA8 Talousmatematiikka",
    "alaluvut": [
     {
-     "otsikko": "9.1 Aritmeettinen lukujono ja summa",
+     "otsikko": "8.1 Aritmeettinen lukujono ja summa",
      "sisalto": [
       {
        "tyyppi": "kappale",
@@ -2236,7 +2446,10 @@
        "id": "aritmeettinen-summa",
        "nimi": "Aritmeettinen summa",
        "kaava": "\\sum_{i=1}^{n} a_i = n \\cdot \\frac{a_1 + a_n}{2}",
-       "selitys": "Termien lukumäärä kertaa ensimmäisen ja viimeisen keskiarvo."
+       "selitys": "Termien lukumäärä kertaa ensimmäisen ja viimeisen keskiarvo.",
+       "viittaa": [
+        "suorakaidesaanto"
+       ]
       },
       {
        "tyyppi": "huomio",
@@ -2245,7 +2458,7 @@
      ]
     },
     {
-     "otsikko": "9.2 Geometrinen lukujono, summa ja sarja",
+     "otsikko": "8.2 Geometrinen lukujono, summa ja sarja",
      "sisalto": [
       {
        "tyyppi": "kappale",
@@ -2263,7 +2476,11 @@
        "id": "geometrinen-termi",
        "nimi": "Yleinen termi",
        "kaava": "a_n = a_1 q^{n-1}",
-       "ehto": "n = 1, 2, 3, \\ldots"
+       "ehto": "n = 1, 2, 3, \\ldots",
+       "viittaa": [
+        "koron-korko",
+        "eksponenttifunktio"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -2285,7 +2502,10 @@
        "nimi": "Geometrinen sarja",
        "kaava": "\\sum_{i=1}^{\\infty} a_i = \\frac{a_1}{1 - q}",
        "ehto": "|q| < 1",
-       "selitys": "Suppenee vain, kun suhdeluvun itseisarvo on alle yksi."
+       "selitys": "Suppenee vain, kun suhdeluvun itseisarvo on alle yksi.",
+       "viittaa": [
+        "raja-arvo-aareton"
+       ]
       },
       {
        "tyyppi": "huomio",
@@ -2294,7 +2514,7 @@
      ]
     },
     {
-     "otsikko": "9.3 Korkolaskut",
+     "otsikko": "8.3 Korkolaskut",
      "sisalto": [
       {
        "tyyppi": "saanto",
@@ -2322,7 +2542,11 @@
        "id": "koron-korko",
        "nimi": "Koron korko",
        "kaava": "K_n = K q^n",
-       "selitys": "$n$ on korkokausien lukumäärä. Tämä on geometrinen lukujono."
+       "selitys": "$n$ on korkokausien lukumäärä. Tämä on geometrinen lukujono.",
+       "viittaa": [
+        "geometrinen-termi",
+        "jatkuva-korko"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -2345,14 +2569,17 @@
      ]
     },
     {
-     "otsikko": "9.4 Nykyarvo ja diskonttaus",
+     "otsikko": "8.4 Nykyarvo ja diskonttaus",
      "sisalto": [
       {
        "tyyppi": "saanto",
        "id": "nykyarvo",
        "nimi": "Nykyarvo",
        "kaava": "K = \\frac{K_n}{q^n}",
-       "selitys": "Mikä pääoma tänään kasvaa summaksi $K_n$ $n$ kauden kuluttua."
+       "selitys": "Mikä pääoma tänään kasvaa summaksi $K_n$ $n$ kauden kuluttua.",
+       "viittaa": [
+        "potenssi-negatiivinen"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -2368,7 +2595,7 @@
      ]
     },
     {
-     "otsikko": "9.5 Talletukset ja lainat",
+     "otsikko": "8.5 Talletukset ja lainat",
      "sisalto": [
       {
        "tyyppi": "saanto",
@@ -2396,10 +2623,10 @@
    ]
   },
   {
-   "otsikko": "MAA10 3D-geometria",
+   "otsikko": "MAA9 3D-geometria",
    "alaluvut": [
     {
-     "otsikko": "10.1 Vektorit avaruudessa",
+     "otsikko": "9.1 Vektorit avaruudessa",
      "sisalto": [
       {
        "tyyppi": "saanto",
@@ -2412,13 +2639,21 @@
        "tyyppi": "saanto",
        "id": "avaruusvektori-pituus",
        "nimi": "Vektorin pituus",
-       "kaava": "|\\overline{a}| = \\sqrt{a_x^2 + a_y^2 + a_z^2}"
+       "kaava": "|\\overline{a}| = \\sqrt{a_x^2 + a_y^2 + a_z^2}",
+       "viittaa": [
+        "vektori-pituus",
+        "pythagoras"
+       ]
       },
       {
        "tyyppi": "saanto",
        "id": "avaruus-pistetulo",
        "nimi": "Pistetulo avaruudessa",
-       "kaava": "\\overline{a} \\cdot \\overline{b} = a_x b_x + a_y b_y + a_z b_z"
+       "kaava": "\\overline{a} \\cdot \\overline{b} = a_x b_x + a_y b_y + a_z b_z",
+       "viittaa": [
+        "pistetulo",
+        "vektori-kohtisuoruus"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -2429,14 +2664,18 @@
      ]
     },
     {
-     "otsikko": "10.2 Ristitulo",
+     "otsikko": "9.2 Ristitulo",
      "sisalto": [
       {
        "tyyppi": "saanto",
        "id": "ristitulo",
        "nimi": "Ristitulo",
        "kaava": "\\overline{a} \\times \\overline{b} = \\begin{vmatrix} \\overline{i} & \\overline{j} & \\overline{k} \\\\ a_x & a_y & a_z \\\\ b_x & b_y & b_z \\end{vmatrix}",
-       "selitys": "Tulos on vektori, joka on kohtisuorassa molempia vastaan."
+       "selitys": "Tulos on vektori, joka on kohtisuorassa molempia vastaan.",
+       "viittaa": [
+        "determinantti-2x2",
+        "kolmion-ala"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -2464,7 +2703,7 @@
      ]
     },
     {
-     "otsikko": "10.3 Suora avaruudessa",
+     "otsikko": "9.3 Suora avaruudessa",
      "sisalto": [
       {
        "tyyppi": "saanto",
@@ -2472,7 +2711,10 @@
        "nimi": "Suoran vektorimuoto",
        "kaava": "\\overline{r} = \\overline{r_0} + t \\overline{s}",
        "ehto": "t \\in \\mathbb{R}",
-       "selitys": "$\\overline{r_0}$ on suoran pisteen paikkavektori ja $\\overline{s}$ suuntavektori."
+       "selitys": "$\\overline{r_0}$ on suoran pisteen paikkavektori ja $\\overline{s}$ suuntavektori.",
+       "viittaa": [
+        "suora-parametri"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -2487,7 +2729,7 @@
      ]
     },
     {
-     "otsikko": "10.4 Taso avaruudessa",
+     "otsikko": "9.4 Taso avaruudessa",
      "sisalto": [
       {
        "tyyppi": "saanto",
@@ -2513,7 +2755,10 @@
        "id": "pisteen-etaisyys-tasosta",
        "nimi": "Pisteen etäisyys tasosta",
        "kaava": "d = \\frac{|ax_0 + by_0 + cz_0 + d|}{\\sqrt{a^2 + b^2 + c^2}}",
-       "selitys": "Sama rakenne kuin tasossa pisteen etäisyydellä suorasta."
+       "selitys": "Sama rakenne kuin tasossa pisteen etäisyydellä suorasta.",
+       "viittaa": [
+        "pisteen-etaisyys"
+       ]
       },
       {
        "tyyppi": "huomio",
@@ -2522,7 +2767,7 @@
      ]
     },
     {
-     "otsikko": "10.5 Kulmat avaruudessa",
+     "otsikko": "9.5 Kulmat avaruudessa",
      "sisalto": [
       {
        "tyyppi": "saanto",
@@ -2556,7 +2801,7 @@
      ]
     },
     {
-     "otsikko": "10.6 Kahden muuttujan funktio",
+     "otsikko": "9.6 Kahden muuttujan funktio",
      "sisalto": [
       {
        "tyyppi": "saanto",
@@ -2570,7 +2815,10 @@
        "id": "osittaisderivaatta",
        "nimi": "Osittaisderivaatta",
        "kaava": "\\frac{\\partial f}{\\partial x}",
-       "selitys": "Derivoidaan $x$:n suhteen pitäen $y$ vakiona."
+       "selitys": "Derivoidaan $x$:n suhteen pitäen $y$ vakiona.",
+       "viittaa": [
+        "derivaattafunktio"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -2584,10 +2832,10 @@
    ]
   },
   {
-   "otsikko": "MAA11 Algoritmit ja lukuteoria",
+   "otsikko": "MAA10 Algoritmit ja lukuteoria",
    "alaluvut": [
     {
-     "otsikko": "11.1 Algoritminen ajattelu",
+     "otsikko": "10.1 Algoritminen ajattelu",
      "sisalto": [
       {
        "tyyppi": "kappale",
@@ -2620,7 +2868,7 @@
      ]
     },
     {
-     "otsikko": "11.2 Vuokaavio",
+     "otsikko": "10.2 Vuokaavio",
      "sisalto": [
       {
        "tyyppi": "kappale",
@@ -2642,7 +2890,7 @@
      ]
     },
     {
-     "otsikko": "11.3 Konnektiivit ja totuusarvot",
+     "otsikko": "10.3 Konnektiivit ja totuusarvot",
      "sisalto": [
       {
        "tyyppi": "kappale",
@@ -2702,7 +2950,7 @@
      ]
     },
     {
-     "otsikko": "11.4 Boolen algebra",
+     "otsikko": "10.4 Boolen algebra",
      "sisalto": [
       {
        "tyyppi": "saanto",
@@ -2737,7 +2985,7 @@
      ]
     },
     {
-     "otsikko": "11.5 Jaollisuus ja jakoyhtälö",
+     "otsikko": "10.5 Jaollisuus ja jakoyhtälö",
      "sisalto": [
       {
        "tyyppi": "saanto",
@@ -2753,7 +3001,10 @@
        "nimi": "Jakoyhtälö",
        "kaava": "a = qb + r",
        "ehto": "0 \\leq r < |b|,\\ b \\neq 0",
-       "selitys": "Jokainen kokonaisluku voidaan jakaa jäännöksellä yhdellä ainoalla tavalla. $q$ on osamäärä ja $r$ jakojäännös."
+       "selitys": "Jokainen kokonaisluku voidaan jakaa jäännöksellä yhdellä ainoalla tavalla. $q$ on osamäärä ja $r$ jakojäännös.",
+       "viittaa": [
+        "kongruenssi"
+       ]
       },
       {
        "tyyppi": "esimerkki",
@@ -2767,7 +3018,7 @@
      ]
     },
     {
-     "otsikko": "11.6 Alkuluvut ja aritmetiikan peruslause",
+     "otsikko": "10.6 Alkuluvut ja aritmetiikan peruslause",
      "sisalto": [
       {
        "tyyppi": "saanto",
@@ -2782,7 +3033,10 @@
        "nimi": "Aritmetiikan peruslause",
        "kaava": "n = p_1^{a_1} p_2^{a_2} \\ldots p_k^{a_k}",
        "ehto": "n > 1",
-       "selitys": "Jokainen ykköstä suurempi kokonaisluku voidaan esittää alkulukujen tulona, ja esitys on tekijöiden järjestystä lukuun ottamatta yksikäsitteinen."
+       "selitys": "Jokainen ykköstä suurempi kokonaisluku voidaan esittää alkulukujen tulona, ja esitys on tekijöiden järjestystä lukuun ottamatta yksikäsitteinen.",
+       "viittaa": [
+        "tekijoihin-nollakohdat"
+       ]
       },
       {
        "tyyppi": "esimerkki",
@@ -2795,14 +3049,18 @@
      ]
     },
     {
-     "otsikko": "11.7 Suurin yhteinen tekijä ja Eukleideen algoritmi",
+     "otsikko": "10.7 Suurin yhteinen tekijä ja Eukleideen algoritmi",
      "sisalto": [
       {
        "tyyppi": "saanto",
        "id": "syt",
        "nimi": "Suurin yhteinen tekijä",
        "kaava": "\\operatorname{syt}(a, b)",
-       "selitys": "Suurin luku, joka jakaa sekä $a$:n että $b$:n."
+       "selitys": "Suurin luku, joka jakaa sekä $a$:n että $b$:n.",
+       "viittaa": [
+        "eukleides",
+        "diofantos-ratkeavuus"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -2834,7 +3092,7 @@
      ]
     },
     {
-     "otsikko": "11.8 Kongruenssi",
+     "otsikko": "10.8 Kongruenssi",
      "sisalto": [
       {
        "tyyppi": "saanto",
@@ -2867,7 +3125,7 @@
      ]
     },
     {
-     "otsikko": "11.9 Diofantoksen yhtälö",
+     "otsikko": "10.9 Diofantoksen yhtälö",
      "sisalto": [
       {
        "tyyppi": "kappale",
@@ -2899,7 +3157,7 @@
      ]
     },
     {
-     "otsikko": "11.10 Numeerinen yhtälönratkaisu",
+     "otsikko": "10.10 Numeerinen yhtälönratkaisu",
      "sisalto": [
       {
        "tyyppi": "kappale",
@@ -2911,7 +3169,11 @@
        "nimi": "Newtonin menetelmä",
        "kaava": "x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}",
        "ehto": "f'(x_n) \\neq 0",
-       "selitys": "Luku $x_0$ on alkuarvo. Seuraava arvo on kohta, jossa tangentti leikkaa $x$-akselin."
+       "selitys": "Luku $x_0$ on alkuarvo. Seuraava arvo on kohta, jossa tangentti leikkaa $x$-akselin.",
+       "viittaa": [
+        "derivaatta-kohdassa",
+        "tangentti-yhtalo"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -2925,7 +3187,10 @@
        "id": "puolitus",
        "nimi": "Puolitusmenetelmä",
        "kaava": "f(a)f(b) < 0",
-       "selitys": "Jos funktio vaihtaa merkkiä välillä, jatkuvalla funktiolla on nollakohta välissä. Väli puolitetaan toistuvasti."
+       "selitys": "Jos funktio vaihtaa merkkiä välillä, jatkuvalla funktiolla on nollakohta välissä. Väli puolitetaan toistuvasti.",
+       "viittaa": [
+        "bolzano"
+       ]
       },
       {
        "tyyppi": "huomio",
@@ -2936,10 +3201,10 @@
    ]
   },
   {
-   "otsikko": "MAA12 Analyysi ja jatkuva jakauma",
+   "otsikko": "MAA11 Analyysi ja jatkuva jakauma",
    "alaluvut": [
     {
-     "otsikko": "12.1 Paloittain määritelty funktio",
+     "otsikko": "11.1 Paloittain määritelty funktio",
      "sisalto": [
       {
        "tyyppi": "saanto",
@@ -2953,12 +3218,15 @@
        "id": "itseisarvo-paloittain",
        "nimi": "Itseisarvo paloittain",
        "kaava": "|x| = \\begin{cases} x, & x \\geq 0 \\\\ -x, & x < 0 \\end{cases}",
-       "selitys": "Tunnetuin paloittain määritelty funktio."
+       "selitys": "Tunnetuin paloittain määritelty funktio.",
+       "viittaa": [
+        "itseisarvo"
+       ]
       }
      ]
     },
     {
-     "otsikko": "12.2 Jatkuvuus ja derivoituvuus",
+     "otsikko": "11.2 Jatkuvuus ja derivoituvuus",
      "sisalto": [
       {
        "tyyppi": "saanto",
@@ -2972,14 +3240,20 @@
        "id": "jatkuvuus-liitoskohta",
        "nimi": "Jatkuvuus liitoskohdassa",
        "kaava": "\\lim_{x \\to a^-} f(x) = \\lim_{x \\to a^+} f(x) = f(a)",
-       "selitys": "Kaikkien kolmen on oltava samat."
+       "selitys": "Kaikkien kolmen on oltava samat.",
+       "viittaa": [
+        "jatkuvuus"
+       ]
       },
       {
        "tyyppi": "saanto",
        "id": "derivoituvuus",
        "nimi": "Derivoituvuus liitoskohdassa",
        "kaava": "f'(a^-) = f'(a^+)",
-       "selitys": "Toispuoleisten derivaattojen on oltava yhtä suuret."
+       "selitys": "Toispuoleisten derivaattojen on oltava yhtä suuret.",
+       "viittaa": [
+        "derivaatta-kohdassa"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -2994,14 +3268,18 @@
      ]
     },
     {
-     "otsikko": "12.3 Jatkuvien funktioiden ominaisuuksia",
+     "otsikko": "11.3 Jatkuvien funktioiden ominaisuuksia",
      "sisalto": [
       {
        "tyyppi": "saanto",
        "id": "bolzano",
        "nimi": "Bolzanon lause",
        "kaava": "f(a)f(b) < 0 \\Rightarrow \\exists c \\in \\,]a, b[ : f(c) = 0",
-       "selitys": "Jos jatkuva funktio vaihtaa merkkiä välillä, sillä on nollakohta välissä."
+       "selitys": "Jos jatkuva funktio vaihtaa merkkiä välillä, sillä on nollakohta välissä.",
+       "viittaa": [
+        "puolitus",
+        "jatkuvuus"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -3016,14 +3294,18 @@
      ]
     },
     {
-     "otsikko": "12.4 Käänteisfunktio",
+     "otsikko": "11.4 Käänteisfunktio",
      "sisalto": [
       {
        "tyyppi": "saanto",
        "id": "kaanteisfunktio",
        "nimi": "Käänteisfunktio",
        "kaava": "f^{-1}(f(x)) = x",
-       "selitys": "Olemassa, kun funktio on aidosti monotoninen eli joko aidosti kasvava tai aidosti vähenevä."
+       "selitys": "Olemassa, kun funktio on aidosti monotoninen eli joko aidosti kasvava tai aidosti vähenevä.",
+       "viittaa": [
+        "logaritmifunktio",
+        "eksponenttifunktio"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -3036,18 +3318,24 @@
        "id": "kaanteisfunktion-derivaatta",
        "nimi": "Käänteisfunktion derivaatta",
        "kaava": "(f^{-1})'(y_0) = \\frac{1}{f'(x_0)}",
-       "ehto": "y_0 = f(x_0),\\ f'(x_0) \\neq 0"
+       "ehto": "y_0 = f(x_0),\\ f'(x_0) \\neq 0",
+       "viittaa": [
+        "d-yhdistetty"
+       ]
       }
      ]
     },
     {
-     "otsikko": "12.5 Raja-arvot äärettömyydessä",
+     "otsikko": "11.5 Raja-arvot äärettömyydessä",
      "sisalto": [
       {
        "tyyppi": "saanto",
        "id": "raja-arvo-aareton",
        "nimi": "Raja-arvo äärettömyydessä",
-       "kaava": "\\lim_{x \\to \\infty} f(x)"
+       "kaava": "\\lim_{x \\to \\infty} f(x)",
+       "viittaa": [
+        "geometrinen-sarja"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -3067,7 +3355,10 @@
        "id": "asymptootti-pysty",
        "nimi": "Pystysuora asymptootti",
        "kaava": "x = a",
-       "selitys": "Nimittäjän nollakohta, joka ei supistu pois."
+       "selitys": "Nimittäjän nollakohta, joka ei supistu pois.",
+       "viittaa": [
+        "rationaalifunktio"
+       ]
       },
       {
        "tyyppi": "esimerkki",
@@ -3077,13 +3368,16 @@
      ]
     },
     {
-     "otsikko": "12.6 Epäoleelliset integraalit",
+     "otsikko": "11.6 Epäoleelliset integraalit",
      "sisalto": [
       {
        "tyyppi": "saanto",
        "id": "epaoleellinen-aareton",
        "nimi": "Ääretön integroimisväli",
-       "kaava": "\\int_a^{\\infty} f(x) \\,\\mathrm{d}x = \\lim_{b \\to \\infty} \\int_a^b f(x) \\,\\mathrm{d}x"
+       "kaava": "\\int_a^{\\infty} f(x) \\,\\mathrm{d}x = \\lim_{b \\to \\infty} \\int_a^b f(x) \\,\\mathrm{d}x",
+       "viittaa": [
+        "maaratty-integraali"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -3101,14 +3395,18 @@
      ]
     },
     {
-     "otsikko": "12.7 Jatkuva jakauma",
+     "otsikko": "11.7 Jatkuva jakauma",
      "sisalto": [
       {
        "tyyppi": "saanto",
        "id": "tiheysfunktio",
        "nimi": "Tiheysfunktio",
        "kaava": "f(x) \\geq 0, \\quad \\int_{-\\infty}^{\\infty} f(x) \\,\\mathrm{d}x = 1",
-       "selitys": "Pinta-ala käyrän alla on yksi."
+       "selitys": "Pinta-ala käyrän alla on yksi.",
+       "viittaa": [
+        "tn-jakauma",
+        "maaratty-integraali"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -3138,7 +3436,7 @@
      ]
     },
     {
-     "otsikko": "12.8 Normaalijakauma ja normittaminen",
+     "otsikko": "11.8 Normaalijakauma ja normittaminen",
      "sisalto": [
       {
        "tyyppi": "saanto",
@@ -3158,7 +3456,11 @@
        "id": "normittaminen",
        "nimi": "Normittaminen",
        "kaava": "Z = \\frac{X - \\mu}{\\sigma}",
-       "selitys": "Kertoo, kuinka monen keskihajonnan päässä arvo on keskiarvosta."
+       "selitys": "Kertoo, kuinka monen keskihajonnan päässä arvo on keskiarvosta.",
+       "viittaa": [
+        "keskihajonta",
+        "keskiarvo"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -3408,6 +3710,117 @@
      "miksi": "Suora kasvaa tasaisesti, juurifunktion kasvu hidastuu."
     }
    ]
+  },
+  {
+   "id": "may1-kuvaaja-itseisarvo",
+   "tyyppi": "kuvaaja",
+   "alaluku": "1.2 Vastaluku, käänteisluku ja itseisarvo",
+   "kysymys": "Mikä kuvaaja vastaa yhtälöä?",
+   "kaava": "y = |x|",
+   "lauseke": "abs(x)",
+   "harhautukset": [
+    {
+     "muunnos": "peilaaX"
+    },
+    {
+     "muunnos": "pysty",
+     "kerroin": 2
+    },
+    {
+     "muunnos": "vaaka",
+     "kerroin": 2
+    }
+   ],
+   "perustelu": "Itseisarvon kuvaaja on V:n muotoinen ja kärki on origossa.",
+   "ikkuna": {
+    "x0": -4,
+    "x1": 4,
+    "y0": -3,
+    "y1": 5
+   },
+   "saanto": "itseisarvo"
+  },
+  {
+   "id": "may1-kuvaaja-eksponentti",
+   "tyyppi": "kuvaaja",
+   "alaluku": "1.3 Potenssin laskusäännöt",
+   "kysymys": "Mikä kuvaaja vastaa yhtälöä?",
+   "kaava": "y = 2^x",
+   "lauseke": "2^x",
+   "harhautukset": [
+    {
+     "muunnos": "peilaaY"
+    },
+    {
+     "muunnos": "pysty",
+     "kerroin": -2
+    },
+    {
+     "muunnos": "venyta",
+     "kerroin": 3
+    }
+   ],
+   "perustelu": "Eksponenttifunktio kasvaa kiihtyvästi eikä saa koskaan arvoa nolla.",
+   "ikkuna": {
+    "x0": -3,
+    "x1": 3,
+    "y0": -2,
+    "y1": 8
+   }
+  },
+  {
+   "id": "may1-miten-yhtalopari",
+   "tyyppi": "lahestymistapa",
+   "alaluku": "1.8 Ensimmäisen asteen yhtälö ja yhtälöpari",
+   "tehtavananto": "Suorakaiteen piiri on 24 cm ja pinta-ala 35 cm². Määritä sivujen pituudet.",
+   "kysymys": "Miten etenet?",
+   "perustelu": "Kaksi tuntematonta ja kaksi ehtoa, joten muodostetaan yhtälöpari.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Merkitse sivut $x$ ja $y$, kirjoita ehdot yhtälöpariksi ja ratkaise sijoittamalla."
+    },
+    {
+     "miksi": "Yhtä yhtälöä ei riitä, kun tuntemattomia on kaksi.",
+     "teksti": "Kirjoita yksi yhtälö pinta-alalle ja ratkaise se."
+    },
+    {
+     "miksi": "Neliö on erikoistapaus – tehtävässä ei sanota, että sivut ovat yhtä pitkät.",
+     "teksti": "Oleta, että kyseessä on neliö, ja ota piiristä neljäsosa."
+    },
+    {
+     "miksi": "Kokeilu ei ole ratkaisu kokeessa, vaikka se sattuisi osumaan.",
+     "teksti": "Kokeile kokonaislukupareja, kunnes molemmat ehdot toteutuvat."
+    }
+   ],
+   "saanto": "ensimmaisen-asteen-yhtalo"
+  },
+  {
+   "id": "may1-miten-prosentti",
+   "tyyppi": "lahestymistapa",
+   "alaluku": "1.5 Prosenttilaskenta",
+   "tehtavananto": "Tuotteen hinta nousi ensin 15 % ja laski sitten 15 %. Onko lopullinen hinta sama kuin alussa?",
+   "kysymys": "Miten etenet?",
+   "perustelu": "Peräkkäiset muutokset kerrotaan muutoskertoimina: $1{,}15 \\cdot 0{,}85 = 0{,}9775$.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Kerro alkuperäinen hinta muutoskertoimilla peräkkäin ja vertaa tulosta ykköseen."
+    },
+    {
+     "miksi": "Prosentteja ei voi laskea yhteen tai vähentää toisistaan, koska ne lasketaan eri pohjasta.",
+     "teksti": "Laske prosentit yhteen: $+15\\,\\%$ ja $-15\\,\\%$ kumoavat toisensa."
+    },
+    {
+     "miksi": "Prosenttiyksikkö on eri suure kuin prosentti eikä sovi tähän.",
+     "teksti": "Vertaa muutoksia prosenttiyksikköinä."
+    },
+    {
+     "miksi": "Konkreettinen hinta ei ole annettu eikä sitä tarvita – kertoimet riittävät.",
+     "teksti": "Valitse hinnaksi 100 € ja laske, koska muuten tehtävä ei ratkea."
+    }
+   ],
+   "saanto": "muutoskerroin"
   },
   {
    "id": "maa2-ehto-rationaali",
@@ -3740,6 +4153,116 @@
    ]
   },
   {
+   "id": "maa2-kuvaaja-tekijamuoto",
+   "tyyppi": "kuvaaja",
+   "alaluku": "2.3 Polynomin tekijöihin jako",
+   "kysymys": "Mikä kuvaaja vastaa yhtälöä?",
+   "kaava": "y = (x-1)(x+2)",
+   "lauseke": "(x-1)*(x+2)",
+   "harhautukset": [
+    {
+     "muunnos": "peilaaX"
+    },
+    {
+     "muunnos": "pysty",
+     "kerroin": 3
+    },
+    {
+     "muunnos": "vaaka",
+     "kerroin": 2
+    }
+   ],
+   "perustelu": "Nollakohdat ovat $x = 1$ ja $x = -2$, ja paraabeli aukeaa ylöspäin.",
+   "ikkuna": {
+    "x0": -4,
+    "x1": 4,
+    "y0": -5,
+    "y1": 6
+   },
+   "saanto": "tekijoihin-nollakohdat"
+  },
+  {
+   "id": "maa2-miten-epayhtalo",
+   "tyyppi": "lahestymistapa",
+   "alaluku": "2.5 Polynomiepäyhtälö",
+   "tehtavananto": "Määritä, millä muuttujan $x$ arvoilla pätee $x^2 - 5x + 6 > 0$.",
+   "kysymys": "Miten etenet?",
+   "perustelu": "Epäyhtälön merkki ratkeaa nollakohdista: ne jakavat lukusuoran väleihin.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Etsi nollakohdat, piirrä merkkikaavio ja lue siitä välit, joilla lauseke on positiivinen."
+    },
+    {
+     "miksi": "Epäyhtälöä ei ratkaista kuten yhtälöä – vastaus on väli, ei yksittäisiä lukuja.",
+     "teksti": "Ratkaise yhtälö $x^2-5x+6=0$ ja ilmoita juuret vastauksena."
+    },
+    {
+     "miksi": "Neliöjuuri ei poista toisen asteen termiä, koska lausekkeessa on myös $x$-termi.",
+     "teksti": "Ota puolittain neliöjuuri."
+    },
+    {
+     "miksi": "Jakaminen muuttujalla hävittää ratkaisuja ja voi kääntää epäyhtälön.",
+     "teksti": "Jaa puolittain $x$:llä ja ratkaise jäljelle jäävä epäyhtälö."
+    }
+   ],
+   "saanto": "paraabelin-merkki"
+  },
+  {
+   "id": "maa2-miten-rationaali",
+   "tyyppi": "lahestymistapa",
+   "alaluku": "2.6 Rationaalifunktiot ja -yhtälöt",
+   "tehtavananto": "Sievennä lauseke $\\frac{x^2-9}{x-3}$ ja ilmoita, milloin sieventäminen on sallittua.",
+   "kysymys": "Miten etenet?",
+   "perustelu": "Osoittaja jakautuu tekijöihin, jolloin yhteinen tekijä supistuu – mutta vain kun $x \\neq 3$.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Jaa osoittaja tekijöihin, supista yhteinen tekijä ja kirjoita määrittelyehto näkyviin."
+    },
+    {
+     "miksi": "Termejä ei voi supistaa yksitellen summan yli – vain tekijöitä.",
+     "teksti": "Supista $x^2$ ja $x$ keskenään."
+    },
+    {
+     "miksi": "Nimittäjää ei kerrota pois, kun kyseessä ei ole yhtälö vaan lauseke.",
+     "teksti": "Kerro lauseke puolittain nimittäjällä."
+    },
+    {
+     "miksi": "Sijoittaminen ei sievennä lauseketta vaan antaa yksittäisen arvon.",
+     "teksti": "Sijoita jokin $x$:n arvo ja laske tulos."
+    }
+   ],
+   "saanto": "rationaalifunktio"
+  },
+  {
+   "id": "maa2-miten-juuriyhtalo",
+   "tyyppi": "lahestymistapa",
+   "alaluku": "2.7 Juurifunktiot ja -yhtälöt",
+   "tehtavananto": "Ratkaise yhtälö $\\sqrt{2x+3} = x$.",
+   "kysymys": "Miten etenet?",
+   "perustelu": "Neliöinti ei ole yhtäpitävä muunnos, joten ratkaisut on tarkistettava alkuperäisessä yhtälössä.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Kirjoita määrittelyehdot, neliöi molemmat puolet, ratkaise ja tarkista ratkaisut."
+    },
+    {
+     "miksi": "Pelkkä neliöinti tuottaa valeratkaisuja, jos tarkistus jää tekemättä.",
+     "teksti": "Neliöi molemmat puolet ja ilmoita saadut juuret vastauksena."
+    },
+    {
+     "miksi": "Juurta ei voi poistaa jakamalla.",
+     "teksti": "Jaa molemmat puolet neliöjuurella."
+    },
+    {
+     "miksi": "Juuri ei hajoa termeittäin: $\\sqrt{a+b} \\neq \\sqrt{a}+\\sqrt{b}$.",
+     "teksti": "Pura juuri termeittäin ja ratkaise osat erikseen."
+    }
+   ],
+   "saanto": "juuriyhtalo"
+  },
+  {
    "id": "maa3-saanto-kosini",
    "tyyppi": "laskusaanto",
    "alaluku": "3.3 Sini- ja kosinilause",
@@ -3896,32 +4419,6 @@
    "saanto": "sektorin-ala"
   },
   {
-   "id": "maa3-ehto-sinilause",
-   "tyyppi": "maarittelyehto",
-   "alaluku": "3.3 Sini- ja kosinilause",
-   "perustelu": "Kolmion kulma on aina $0^{\\circ}$ ja $180^{\\circ}$ väliltä.",
-   "vaihtoehdot": [
-    {
-     "oikein": true,
-     "kaava": "0^{\\circ} < \\alpha < 180^{\\circ}"
-    },
-    {
-     "miksi": "Kolmion kulma voi olla tylppä, joten yläraja ei ole $90^{\\circ}$.",
-     "kaava": "0^{\\circ} < \\alpha < 90^{\\circ}"
-    },
-    {
-     "miksi": "Kulma ei voi olla nolla eikä oikokulma, muuten kolmiota ei ole.",
-     "kaava": "0^{\\circ} \\leq \\alpha \\leq 180^{\\circ}"
-    },
-    {
-     "miksi": "Tämä on koko kierroksen väli, ei kolmion kulman.",
-     "kaava": "0^{\\circ} < \\alpha < 360^{\\circ}"
-    }
-   ],
-   "kysymys": "Millä välillä kolmion kulma $\\alpha$ voi olla?",
-   "saanto": "kulmien-summa"
-  },
-  {
    "id": "maa3-kuvaaja-pallo",
    "tyyppi": "kuvaaja",
    "alaluku": "3.7 Lieriö, kartio ja pallo",
@@ -3953,6 +4450,60 @@
     "y0": 0,
     "y1": 100
    }
+  },
+  {
+   "id": "maa3-miten-kolmio",
+   "tyyppi": "lahestymistapa",
+   "alaluku": "3.3 Sini- ja kosinilause",
+   "tehtavananto": "Kolmion sivujen pituudet ovat 5, 7 ja 9. Määritä kolmion suurin kulma.",
+   "kysymys": "Miten etenet?",
+   "perustelu": "Kolme sivua tunnetaan ja kulma haetaan, mikä on kosinilauseen tilanne. Suurin kulma on pisimmän sivun vastainen.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Käytä kosinilausetta ja ratkaise pisintä sivua vastaava kulma."
+    },
+    {
+     "miksi": "Sinilause vaatisi sivun ja sen vastaisen kulman parin, eikä yhtään kulmaa ole annettu.",
+     "teksti": "Käytä sinilausetta."
+    },
+    {
+     "miksi": "Pythagoraan lause pätee vain suorakulmaisessa kolmiossa, eikä tässä tiedetä sellaista.",
+     "teksti": "Käytä Pythagoraan lausetta."
+    },
+    {
+     "miksi": "Heronin kaava antaa pinta-alan, ei kulmaa.",
+     "teksti": "Laske pinta-ala Heronin kaavalla ja päättele kulma siitä."
+    }
+   ],
+   "saanto": "kosinilause"
+  },
+  {
+   "id": "maa3-miten-kartio",
+   "tyyppi": "lahestymistapa",
+   "alaluku": "3.7 Lieriö, kartio ja pallo",
+   "tehtavananto": "Suoran ympyräkartion pohjan säde on 3 ja sivujana 5. Määritä kartion tilavuus.",
+   "kysymys": "Miten etenet?",
+   "perustelu": "Tilavuus tarvitsee korkeuden, joka saadaan sivujanasta ja säteestä Pythagoraan lauseella.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Ratkaise korkeus Pythagoraan lauseella sivujanasta ja säteestä, sijoita sitten tilavuuden kaavaan."
+    },
+    {
+     "miksi": "Sivujana ei ole korkeus – se on kartion kylkeä pitkin.",
+     "teksti": "Sijoita sivujana suoraan korkeuden paikalle tilavuuden kaavaan."
+    },
+    {
+     "miksi": "Vaipan pinta-ala ei vastaa kysymykseen tilavuudesta.",
+     "teksti": "Laske vaipan pinta-ala kaavalla $A = \\pi r s$."
+    },
+    {
+     "miksi": "Kartion tilavuus on kolmasosa vastaavasta lieriöstä, ei sama.",
+     "teksti": "Laske lieriön tilavuus $\\pi r^2 h$ samoilla mitoilla."
+    }
+   ],
+   "saanto": "ympyrakartio"
   },
   {
    "id": "maa4-saanto-etaisyys",
@@ -4179,6 +4730,89 @@
    }
   },
   {
+   "id": "maa4-kuvaaja-huippumuoto",
+   "tyyppi": "kuvaaja",
+   "alaluku": "4.4 Ympyrän ja paraabelin yhtälö",
+   "kysymys": "Mikä kuvaaja vastaa yhtälöä?",
+   "kaava": "y = -(x+1)^2 + 3",
+   "lauseke": "-((x+1)^2)+3",
+   "harhautukset": [
+    {
+     "muunnos": "peilaaX"
+    },
+    {
+     "muunnos": "vaaka",
+     "kerroin": 2
+    },
+    {
+     "muunnos": "pysty",
+     "kerroin": -4
+    }
+   ],
+   "perustelu": "Miinusmerkki kääntää paraabelin alaspäin ja huippu on pisteessä $(-1, 3)$.",
+   "ikkuna": {
+    "x0": -5,
+    "x1": 3,
+    "y0": -4,
+    "y1": 5
+   },
+   "saanto": "paraabeli-huippu"
+  },
+  {
+   "id": "maa4-miten-ympyra",
+   "tyyppi": "lahestymistapa",
+   "alaluku": "4.4 Ympyrän ja paraabelin yhtälö",
+   "tehtavananto": "Määritä ympyrän $x^2 + y^2 - 4x + 2y - 4 = 0$ keskipiste ja säde.",
+   "kysymys": "Miten etenet?",
+   "perustelu": "Normaalimuodosta ei näe keskipistettä: se paljastuu vasta neliöksi täydentämällä.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Täydennä $x$- ja $y$-termit neliöiksi ja lue keskipiste ja säde keskipistemuodosta."
+    },
+    {
+     "miksi": "Kertoimet eivät ole keskipisteen koordinaatteja sellaisenaan.",
+     "teksti": "Lue keskipiste suoraan kertoimista $-4$ ja $2$."
+    },
+    {
+     "miksi": "Vakiotermi ei ole säteen neliö ennen täydentämistä.",
+     "teksti": "Ota säteeksi $\\sqrt{4}$ ja keskipisteeksi origo."
+    },
+    {
+     "miksi": "Derivointi ei liity ympyrän yhtälön muotoiluun.",
+     "teksti": "Derivoi yhtälö ja etsi ääriarvokohdat."
+    }
+   ],
+   "saanto": "ympyra-normaali"
+  },
+  {
+   "id": "maa4-miten-kohtisuoruus",
+   "tyyppi": "lahestymistapa",
+   "alaluku": "4.8 Pistetulo ja vektoreiden välinen kulma",
+   "tehtavananto": "Nelikulmion kärjet ovat $A$, $B$, $C$ ja $D$. Osoita, että lävistäjät $AC$ ja $BD$ ovat kohtisuorassa toisiaan vastaan.",
+   "kysymys": "Miten etenet?",
+   "perustelu": "Kohtisuoruus osoitetaan vektoreilla: pistetulon on oltava nolla.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Muodosta lävistäjävektorit kärkipisteistä ja osoita, että niiden pistetulo on nolla."
+    },
+    {
+     "miksi": "Kulmakerroinehto toimii suorille, mutta vektorit ovat tässä suorempi tie eikä pystysuora lävistäjä tuota ongelmaa.",
+     "teksti": "Laske molempien lävistäjien kulmakertoimet ja osoita, että tulo on $-1$."
+    },
+    {
+     "miksi": "Ristitulo on avaruuden työkalu eikä kerro kohtisuoruudesta vaan yhdensuuntaisuudesta.",
+     "teksti": "Laske lävistäjävektoreiden ristitulo ja osoita, että se on nollavektori."
+    },
+    {
+     "miksi": "Pituuksien yhtäsuuruus ei kerro mitään kulmasta.",
+     "teksti": "Osoita, että lävistäjät ovat yhtä pitkät."
+    }
+   ],
+   "saanto": "vektori-kohtisuoruus"
+  },
+  {
    "id": "maa5-ehto-logaritmi",
    "tyyppi": "maarittelyehto",
    "alaluku": "5.7 Logaritmi ja logaritmin laskusäännöt",
@@ -4399,6 +5033,145 @@
    }
   },
   {
+   "id": "maa5-kuvaaja-cos",
+   "tyyppi": "kuvaaja",
+   "alaluku": "5.3 Sini- ja kosinifunktio",
+   "kysymys": "Mikä kuvaaja vastaa yhtälöä?",
+   "kaava": "y = \\\\cos x",
+   "lauseke": "cos(x)",
+   "harhautukset": [
+    {
+     "muunnos": "peilaaX"
+    },
+    {
+     "muunnos": "venyta",
+     "kerroin": 2
+    },
+    {
+     "muunnos": "pysty",
+     "kerroin": 1
+    }
+   ],
+   "perustelu": "Kosini saa arvon 1 kohdassa $x = 0$ ja jakso on $2\\pi$.",
+   "ikkuna": {
+    "x0": -6.3,
+    "x1": 6.3,
+    "y0": -2.5,
+    "y1": 2.5
+   },
+   "saanto": "cos-ominaisuudet"
+  },
+  {
+   "id": "maa5-kuvaaja-amplitudi",
+   "tyyppi": "kuvaaja",
+   "alaluku": "5.3 Sini- ja kosinifunktio",
+   "kysymys": "Mikä kuvaaja vastaa yhtälöä?",
+   "kaava": "y = 2 \\\\sin x",
+   "lauseke": "2*sin(x)",
+   "harhautukset": [
+    {
+     "muunnos": "loivenna",
+     "kerroin": 2
+    },
+    {
+     "muunnos": "peilaaX"
+    },
+    {
+     "muunnos": "pysty",
+     "kerroin": 2
+    }
+   ],
+   "perustelu": "Kerroin 2 kaksinkertaistaa amplitudin, joten arvojoukko on $[-2, 2]$.",
+   "ikkuna": {
+    "x0": -6.3,
+    "x1": 6.3,
+    "y0": -3,
+    "y1": 3
+   },
+   "saanto": "sin-ominaisuudet"
+  },
+  {
+   "id": "maa5-miten-eksponentti",
+   "tyyppi": "lahestymistapa",
+   "alaluku": "5.6 Eksponenttifunktio ja -yhtälö",
+   "tehtavananto": "Ratkaise yhtälö $3^{2x} = 27$.",
+   "kysymys": "Miten etenet?",
+   "perustelu": "Molemmat puolet saadaan samaan kantaan, jolloin eksponentit voi asettaa yhtä suuriksi.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Kirjoita oikea puoli samaan kantaan ja aseta eksponentit yhtä suuriksi."
+    },
+    {
+     "miksi": "Logaritmi toimii, mutta samaan kantaan kirjoittaminen on tässä suorempi ja virheettömämpi tie.",
+     "teksti": "Ota puolittain kymmenkantainen logaritmi ja ratkaise desimaalilukuna."
+    },
+    {
+     "miksi": "Eksponenttia ei voi siirtää kertoimeksi jakamalla.",
+     "teksti": "Jaa molemmat puolet kolmella."
+    },
+    {
+     "miksi": "Neliöjuuri ei poista eksponenttia, jossa on muuttuja.",
+     "teksti": "Ota puolittain neliöjuuri."
+    }
+   ],
+   "saanto": "eksponenttiyhtalo"
+  },
+  {
+   "id": "maa5-miten-trigyhtalo",
+   "tyyppi": "lahestymistapa",
+   "alaluku": "5.4 Trigonometriset yhtälöt",
+   "tehtavananto": "Ratkaise yhtälö $\\sin x = \\frac{1}{2}$ välillä $[0, 2\\pi]$.",
+   "kysymys": "Miten etenet?",
+   "perustelu": "Siniyhtälöllä on kaksi ratkaisuperhettä, ja annettu väli rajaa niistä sopivat.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Etsi perusratkaisu, kirjoita molemmat ratkaisuperheet ja poimi niistä annetulle välille osuvat."
+    },
+    {
+     "miksi": "Yksi ratkaisu ei riitä: sini saa saman arvon kahdessa neljänneksessä.",
+     "teksti": "Laske $\\arcsin \\frac{1}{2}$ ja ilmoita se vastauksena."
+    },
+    {
+     "miksi": "Plus-miinus kuuluu kosiniyhtälölle, ei siniyhtälölle.",
+     "teksti": "Kirjoita ratkaisuksi $x = \\pm \\arcsin \\frac{1}{2} + n \\cdot 2\\pi$."
+    },
+    {
+     "miksi": "Jakso $\\pi$ kuuluu tangentille.",
+     "teksti": "Lisää perusratkaisuun monikerta $n\\pi$."
+    }
+   ],
+   "saanto": "sin-yhtalo"
+  },
+  {
+   "id": "maa5-miten-logaritmi",
+   "tyyppi": "lahestymistapa",
+   "alaluku": "5.8 Logaritmifunktio ja -yhtälö",
+   "tehtavananto": "Ratkaise yhtälö $\\ln x + \\ln(x-3) = \\ln 4$.",
+   "kysymys": "Miten etenet?",
+   "perustelu": "Logaritmit yhdistetään tulon säännöllä, mutta määrittelyehdot rajaavat ratkaisut.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Kirjoita määrittelyehdot, yhdistä vasen puoli tulon logaritmiksi ja tarkista ratkaisut ehtoja vasten."
+    },
+    {
+     "miksi": "Ilman määrittelyehtoja mukaan jää ratkaisu, jolla logaritmi ei ole määritelty.",
+     "teksti": "Yhdistä logaritmit ja ratkaise syntyvä toisen asteen yhtälö."
+    },
+    {
+     "miksi": "Logaritmien summa ei ole summan logaritmi.",
+     "teksti": "Kirjoita vasen puoli muotoon $\\ln(x + x - 3)$."
+    },
+    {
+     "miksi": "Eksponenttifunktio ei poista logaritmia termeittäin.",
+     "teksti": "Korota $e$:n potenssiin kumpikin termi erikseen."
+    }
+   ],
+   "saanto": "logaritmiyhtalo"
+  },
+  {
    "id": "maa6-saanto-osamaara",
    "tyyppi": "laskusaanto",
    "alaluku": "6.3 Yleisiä derivointikaavoja",
@@ -4616,9 +5389,119 @@
    }
   },
   {
-   "id": "maa7-saanto-potenssi",
+   "id": "maa6-kuvaaja-aariarvot",
+   "tyyppi": "kuvaaja",
+   "alaluku": "6.6 Funktion kulku ja ääriarvot",
+   "kysymys": "Mikä kuvaaja vastaa yhtälöä?",
+   "kaava": "y = x^3 - 3x",
+   "lauseke": "x^3-3*x",
+   "harhautukset": [
+    {
+     "muunnos": "peilaaX"
+    },
+    {
+     "muunnos": "pysty",
+     "kerroin": 3
+    },
+    {
+     "muunnos": "vaaka",
+     "kerroin": 2
+    }
+   ],
+   "perustelu": "Derivaatan $3x^2-3$ nollakohdat ovat $x = \\pm 1$: maksimi vasemmalla, minimi oikealla.",
+   "ikkuna": {
+    "x0": -3,
+    "x1": 3,
+    "y0": -5,
+    "y1": 5
+   },
+   "saanto": "merkkikaavio"
+  },
+  {
+   "id": "maa6-miten-aariarvot",
+   "tyyppi": "lahestymistapa",
+   "alaluku": "6.6 Funktion kulku ja ääriarvot",
+   "tehtavananto": "Määritä funktion $f(x) = x^3 - 3x$ suurin ja pienin arvo välillä $[0, 3]$.",
+   "kysymys": "Miten etenet?",
+   "perustelu": "Suljetulla välillä ehdokkaita ovat derivaatan nollakohdat **ja** välin päätepisteet.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Derivoi, etsi derivaatan nollakohdat väliltä ja vertaa funktion arvoja niissä sekä välin päätepisteissä."
+    },
+    {
+     "miksi": "Päätepisteet unohtuvat – suljetulla välillä ääriarvo voi olla juuri reunalla.",
+     "teksti": "Derivoi, etsi nollakohdat ja laske funktion arvot niissä."
+    },
+    {
+     "miksi": "Pelkät päätepisteet eivät riitä, koska välissä voi olla ääriarvo.",
+     "teksti": "Sijoita välin päätepisteet ja valitse suurempi ja pienempi."
+    },
+    {
+     "miksi": "Toinen derivaatta kertoo ääriarvon lajin, muttei vertaa arvoja keskenään.",
+     "teksti": "Laske toinen derivaatta ja päättele siitä suurin arvo."
+    }
+   ],
+   "saanto": "suurin-pienin"
+  },
+  {
+   "id": "maa6-miten-tangentti",
+   "tyyppi": "lahestymistapa",
+   "alaluku": "6.5 Tangentti ja normaali",
+   "tehtavananto": "Määritä käyrän $y = x^2$ tangentin yhtälö siinä pisteessä, jossa $x = 2$.",
+   "kysymys": "Miten etenet?",
+   "perustelu": "Tangentin kulmakerroin on derivaatan arvo kyseisessä kohdassa.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Laske derivaatan arvo kohdassa $x = 2$, laske pisteen $y$-koordinaatti ja sijoita yhden pisteen kaavaan."
+    },
+    {
+     "miksi": "Funktion arvo ei ole kulmakerroin – ne ovat eri asia.",
+     "teksti": "Käytä kulmakertoimena funktion arvoa kohdassa $x = 2$."
+    },
+    {
+     "miksi": "Normaali on kohtisuorassa tangenttia vastaan, eli eri suora.",
+     "teksti": "Käytä kulmakertoimena derivaatan käänteisluvun vastalukua."
+    },
+    {
+     "miksi": "Kahden pisteen kautta kulkeva suora olisi sekantti, ei tangentti.",
+     "teksti": "Valitse käyrältä kaksi pistettä ja laske niiden kautta kulkeva suora."
+    }
+   ],
+   "saanto": "tangentti-yhtalo"
+  },
+  {
+   "id": "maa6-miten-ketju",
+   "tyyppi": "lahestymistapa",
+   "alaluku": "6.3 Yleisiä derivointikaavoja",
+   "tehtavananto": "Derivoi funktio $f(x) = \\sin(3x^2)$.",
+   "kysymys": "Miten etenet?",
+   "perustelu": "Sisällä on oma funktionsa, joten tarvitaan ketjusääntöä.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Derivoi ulkofunktio sisäfunktion paikalla ja kerro sisäfunktion derivaatalla."
+    },
+    {
+     "miksi": "Sisäfunktion derivaatta jää pois – tämä on ketjusäännön yleisin virhe.",
+     "teksti": "Derivoi sini ja jätä sisus ennalleen."
+    },
+    {
+     "miksi": "Tulon derivaatta koskee kahden funktion tuloa, eikä tässä ole tuloa.",
+     "teksti": "Käytä tulon derivointisääntöä."
+    },
+    {
+     "miksi": "Osamäärän sääntö ei sovi, koska lausekkeessa ei ole osamäärää.",
+     "teksti": "Käytä osamäärän derivointisääntöä."
+    }
+   ],
+   "saanto": "d-yhdistetty"
+  },
+  {
+   "id": "maa6-int-saanto-potenssi",
    "tyyppi": "laskusaanto",
-   "alaluku": "7.2 Integroimiskaavoja",
+   "alaluku": "6.8 Integroimiskaavoja",
    "perustelu": "Potenssisäännössä eksponentti kasvaa yhdellä ja jaetaan uudella eksponentilla.",
    "vaihtoehdot": [
     {
@@ -4643,9 +5526,9 @@
    "saanto": "int-potenssi"
   },
   {
-   "id": "maa7-saanto-sin",
+   "id": "maa6-int-saanto-sin",
    "tyyppi": "laskusaanto",
-   "alaluku": "7.2 Integroimiskaavoja",
+   "alaluku": "6.8 Integroimiskaavoja",
    "perustelu": "Sinin integraali on miinus kosini.",
    "vaihtoehdot": [
     {
@@ -4670,9 +5553,9 @@
    "saanto": "int-sin"
   },
   {
-   "id": "maa7-ehto-potenssisaanto",
+   "id": "maa6-int-ehto-potenssisaanto",
    "tyyppi": "maarittelyehto",
-   "alaluku": "7.2 Integroimiskaavoja",
+   "alaluku": "6.8 Integroimiskaavoja",
    "perustelu": "Potenssisäännössä jaetaan luvulla $n+1$, joka ei saa olla nolla.",
    "vaihtoehdot": [
     {
@@ -4697,9 +5580,9 @@
    "saanto": "int-potenssi"
   },
   {
-   "id": "maa7-valivaihe-pinta-ala",
+   "id": "maa6-int-valivaihe-pinta-ala",
    "tyyppi": "valivaihe",
-   "alaluku": "7.5 Pinta-alan laskeminen",
+   "alaluku": "6.11 Pinta-alan laskeminen",
    "perustelu": "Kun funktio vaihtaa merkkiä, väli on jaettava nollakohdissa.",
    "vaihtoehdot": [
     {
@@ -4723,26 +5606,26 @@
    "saanto": "pinta-ala-itseisarvo"
   },
   {
-   "id": "maa7-valivaihe-maaratty",
+   "id": "maa6-int-valivaihe-maaratty",
    "tyyppi": "valivaihe",
-   "alaluku": "7.3 Määrätty integraali",
+   "alaluku": "6.9 Määrätty integraali",
    "perustelu": "Määrätty integraali on integraalifunktion arvojen erotus ylärajalla ja alarajalla.",
    "vaihtoehdot": [
     {
      "oikein": true,
-     "kaava": "\\frac{2^3}{3} - \\frac{0^3}{3} = \\frac{8}{3}"
+     "kaava": "F(2) - F(0), \\text{ kun } F(x) = \\frac{x^3}{3}"
     },
     {
      "miksi": "Rajat on sijoitettu väärinpäin, jolloin merkki kääntyy.",
-     "kaava": "\\frac{0^3}{3} - \\frac{2^3}{3}"
+     "kaava": "F(0) - F(2)"
     },
     {
-     "miksi": "Integroimisvakio ei kuulu määrättyyn integraaliin – se kumoutuu.",
-     "kaava": "\\frac{2^3}{3} + C"
+     "miksi": "Integroimisvakio ei kuulu määrättyyn integraaliin – se kumoutuu erotuksessa.",
+     "kaava": "F(2) - F(0) + C"
     },
     {
-     "miksi": "Tämä on derivaatan arvo, ei integraali.",
-     "kaava": "2 \\cdot 2 = 4"
+     "miksi": "Derivointi on päinvastainen toimitus kuin tässä tarvitaan.",
+     "kaava": "\\mathrm{D} x^2 = 2x"
     }
    ],
    "kysymys": "Mikä on seuraava välivaihe?",
@@ -4750,9 +5633,9 @@
    "saanto": "maaratty-integraali"
   },
   {
-   "id": "maa7-perustelu-vakio",
+   "id": "maa6-int-perustelu-vakio",
    "tyyppi": "perustelu",
-   "alaluku": "7.1 Integraalifunktio",
+   "alaluku": "6.7 Integraalifunktio",
    "perustelu": "Vakion derivaatta on nolla, joten vakio ei näy derivoitaessa.",
    "vaihtoehdot": [
     {
@@ -4776,9 +5659,9 @@
    "saanto": "integroimisvakio"
   },
   {
-   "id": "maa7-perustelu-pariton",
+   "id": "maa6-int-perustelu-pariton",
    "tyyppi": "perustelu",
-   "alaluku": "7.3 Määrätty integraali",
+   "alaluku": "6.9 Määrätty integraali",
    "perustelu": "Parittomalla funktiolla akselin ylä- ja alapuoliset alat ovat yhtä suuret ja kumoavat toisensa.",
    "vaihtoehdot": [
     {
@@ -4802,9 +5685,9 @@
    "saanto": "int-pariton"
   },
   {
-   "id": "maa7-kuvaaja-integraalifunktio",
+   "id": "maa6-int-kuvaaja-integraalifunktio",
    "tyyppi": "kuvaaja",
-   "alaluku": "7.1 Integraalifunktio",
+   "alaluku": "6.7 Integraalifunktio",
    "perustelu": "Vakiofunktion $f(x) = 2$ integraalifunktio on suora, jonka kulmakerroin on 2.",
    "vaihtoehdot": [
     {
@@ -4834,9 +5717,63 @@
    }
   },
   {
-   "id": "maa8-saanto-kombinaatio",
+   "id": "maa6-int-miten-pinta-ala",
+   "tyyppi": "lahestymistapa",
+   "alaluku": "6.11 Pinta-alan laskeminen",
+   "tehtavananto": "Laske käyrien $y = x^2$ ja $y = x$ rajaaman alueen pinta-ala.",
+   "kysymys": "Miten etenet?",
+   "perustelu": "Kahden käyrän väliin jäävä ala on ylemmän ja alemman erotuksen integraali leikkauskohtien välillä.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Ratkaise leikkauskohdat, päättele kumpi käyrä on ylempänä ja integroi erotus niiden välillä."
+    },
+    {
+     "miksi": "Ilman leikkauskohtia integroimisrajat jäävät arvaukseksi.",
+     "teksti": "Integroi molemmat funktiot välillä $[0, 1]$ ja laske tulokset yhteen."
+    },
+    {
+     "miksi": "Summa ei anna väliin jäävää alaa vaan jotain muuta.",
+     "teksti": "Integroi funktioiden summa leikkauskohtien välillä."
+    },
+    {
+     "miksi": "Erotuksen järjestys ratkaisee merkin: alempi miinus ylempi antaa negatiivisen alan.",
+     "teksti": "Integroi erotus $x^2 - x$ ja ilmoita tulos sellaisenaan."
+    }
+   ],
+   "saanto": "pinta-ala-kahden-valissa"
+  },
+  {
+   "id": "maa6-int-miten-tilavuus",
+   "tyyppi": "lahestymistapa",
+   "alaluku": "6.12 Tilavuuden laskeminen",
+   "tehtavananto": "Käyrä $y = \\sqrt{x}$ pyörähtää $x$-akselin ympäri välillä $[0, 4]$. Määritä syntyvän kappaleen tilavuus.",
+   "kysymys": "Miten etenet?",
+   "perustelu": "Pyörähdyskappaleen poikkileikkaus on ympyrä, jonka säde on funktion arvo.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Sijoita pyörähdystilavuuden kaavaan $V = \\pi \\int (f(x))^2 \\,\\mathrm{d}x$ ja integroi."
+    },
+    {
+     "miksi": "Ilman neliöintiä ja $\\pi$-kerrointa tulos on pinta-ala, ei tilavuus.",
+     "teksti": "Integroi funktio välillä ja kerro tulos korkeudella."
+    },
+    {
+     "miksi": "Kaaren pituuden kaava vastaa eri kysymykseen.",
+     "teksti": "Käytä kaaren pituuden kaavaa."
+    },
+    {
+     "miksi": "Lieriön kaava olettaisi säteen vakioksi, mutta se muuttuu.",
+     "teksti": "Laske lieriön tilavuus säteellä $\\sqrt{4}$."
+    }
+   ],
+   "saanto": "pyorahdyskappale"
+  },
+  {
+   "id": "maa7-saanto-kombinaatio",
    "tyyppi": "laskusaanto",
-   "alaluku": "8.5 Kombinatoriikka",
+   "alaluku": "7.5 Kombinatoriikka",
    "perustelu": "Järjestyksellä ei ole väliä, joten kyse on kombinaatioista.",
    "vaihtoehdot": [
     {
@@ -4860,9 +5797,9 @@
    "saanto": "kombinaatio"
   },
   {
-   "id": "maa8-saanto-yhteenlasku",
+   "id": "maa7-saanto-yhteenlasku",
    "tyyppi": "laskusaanto",
-   "alaluku": "8.6 Todennäköisyyden laskusäännöt",
+   "alaluku": "7.6 Todennäköisyyden laskusäännöt",
    "perustelu": "Yhteenlaskusäännössä leikkaus vähennetään, jottei sitä lasketa kahdesti.",
    "vaihtoehdot": [
     {
@@ -4886,9 +5823,9 @@
    "saanto": "yhteenlaskusaanto"
   },
   {
-   "id": "maa8-perustelu-riippumattomuus",
+   "id": "maa7-perustelu-riippumattomuus",
    "tyyppi": "perustelu",
-   "alaluku": "8.6 Todennäköisyyden laskusäännöt",
+   "alaluku": "7.6 Todennäköisyyden laskusäännöt",
    "perustelu": "Ilman takaisinpanoa ensimmäinen nosto muuttaa toisen nostotodennäköisyyttä.",
    "vaihtoehdot": [
     {
@@ -4912,9 +5849,9 @@
    "saanto": "tulosaanto"
   },
   {
-   "id": "maa8-perustelu-korrelaatio",
+   "id": "maa7-perustelu-korrelaatio",
    "tyyppi": "perustelu",
-   "alaluku": "8.3 Korrelaatio ja regressio",
+   "alaluku": "7.3 Korrelaatio ja regressio",
    "perustelu": "Korrelaatio kertoo vain lineaarisesta yhteydestä, ei syystä ja seurauksesta.",
    "vaihtoehdot": [
     {
@@ -4938,9 +5875,9 @@
    "saanto": "korrelaatio-tulkinta"
   },
   {
-   "id": "maa8-valivaihe-binomi",
+   "id": "maa7-valivaihe-binomi",
    "tyyppi": "valivaihe",
-   "alaluku": "8.8 Binomijakauma",
+   "alaluku": "7.8 Binomijakauma",
    "perustelu": "Binomitodennäköisyydessä $n = 5$, $k = 2$ ja $p = \\frac{1}{6}$.",
    "vaihtoehdot": [
     {
@@ -4964,9 +5901,9 @@
    "saanto": "binomijakauma"
   },
   {
-   "id": "maa8-valivaihe-vastatapahtuma",
+   "id": "maa7-valivaihe-vastatapahtuma",
    "tyyppi": "valivaihe",
-   "alaluku": "8.4 Todennäköisyyden käsite",
+   "alaluku": "7.4 Todennäköisyyden käsite",
    "perustelu": "”Ainakin yksi” on helpointa laskea vastatapahtuman kautta.",
    "vaihtoehdot": [
     {
@@ -4990,9 +5927,9 @@
    "saanto": "vastatapahtuma"
   },
   {
-   "id": "maa8-ehto-ehdollinen",
+   "id": "maa7-ehto-ehdollinen",
    "tyyppi": "maarittelyehto",
-   "alaluku": "8.6 Todennäköisyyden laskusäännöt",
+   "alaluku": "7.6 Todennäköisyyden laskusäännöt",
    "perustelu": "Ehdollisessa todennäköisyydessä jaetaan ehdon todennäköisyydellä.",
    "vaihtoehdot": [
     {
@@ -5016,9 +5953,9 @@
    "saanto": "ehdollinen-tn"
   },
   {
-   "id": "maa8-kuvaaja-regressio",
+   "id": "maa7-kuvaaja-regressio",
    "tyyppi": "kuvaaja",
-   "alaluku": "8.3 Korrelaatio ja regressio",
+   "alaluku": "7.3 Korrelaatio ja regressio",
    "perustelu": "Negatiivinen korrelaatio tarkoittaa laskevaa regressiosuoraa.",
    "vaihtoehdot": [
     {
@@ -5048,9 +5985,63 @@
    }
   },
   {
-   "id": "maa9-saanto-geometrinen",
+   "id": "maa7-miten-ryhma",
+   "tyyppi": "lahestymistapa",
+   "alaluku": "7.5 Kombinatoriikka",
+   "tehtavananto": "Kurssilla on 20 opiskelijaa. Kuinka monella tavalla heistä voidaan valita kolmen hengen ryhmä?",
+   "kysymys": "Miten etenet?",
+   "perustelu": "Ryhmässä järjestyksellä ei ole merkitystä, joten kyse on kombinaatioista.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Laske kombinaatioiden lukumäärä: valitaan 3 alkiota 20:stä ilman järjestystä."
+    },
+    {
+     "miksi": "Variaatio laskisi myös järjestykset, jolloin jokainen ryhmä tulisi mukaan kuusi kertaa.",
+     "teksti": "Laske variaatioiden lukumäärä, koska valittavia on kolme."
+    },
+    {
+     "miksi": "Permutaatio järjestäisi kaikki 20 opiskelijaa.",
+     "teksti": "Laske permutaatioiden lukumäärä $20!$."
+    },
+    {
+     "miksi": "Potenssi vastaisi valintaa takaisinpanolla, jolloin sama henkilö voisi tulla valituksi uudestaan.",
+     "teksti": "Laske $20^3$."
+    }
+   ],
+   "saanto": "kombinaatio"
+  },
+  {
+   "id": "maa7-miten-vahintaan",
+   "tyyppi": "lahestymistapa",
+   "alaluku": "7.4 Todennäköisyyden käsite",
+   "tehtavananto": "Noppaa heitetään 10 kertaa. Mikä on todennäköisyys saada vähintään yksi kuutonen?",
+   "kysymys": "Miten etenet?",
+   "perustelu": "”Vähintään yksi” on suoraan laskettuna monta tapausta, mutta vastatapahtumana yksi.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Laske vastatapahtuman ”ei yhtään kuutosta” todennäköisyys ja vähennä se ykkösestä."
+    },
+    {
+     "miksi": "Täsmälleen yksi on eri tapahtuma kuin vähintään yksi.",
+     "teksti": "Laske binomijakaumalla todennäköisyys saada täsmälleen yksi kuutonen."
+    },
+    {
+     "miksi": "Todennäköisyyksien kertominen kymmenellä voi antaa ykköstä suuremman luvun.",
+     "teksti": "Kerro yhden heiton todennäköisyys heittojen määrällä."
+    },
+    {
+     "miksi": "Tämä on todennäköisyys, että kaikki kymmenen ovat kuutosia.",
+     "teksti": "Laske $\\left(\\frac{1}{6}\\right)^{10}$."
+    }
+   ],
+   "saanto": "vastatapahtuma"
+  },
+  {
+   "id": "maa8-saanto-geometrinen",
    "tyyppi": "laskusaanto",
-   "alaluku": "9.2 Geometrinen lukujono, summa ja sarja",
+   "alaluku": "8.2 Geometrinen lukujono, summa ja sarja",
    "perustelu": "Pääoma kerrotaan joka kaudella samalla korkotekijällä, mikä on geometrinen lukujono.",
    "vaihtoehdot": [
     {
@@ -5074,9 +6065,9 @@
    "saanto": "geometrinen-termi"
   },
   {
-   "id": "maa9-saanto-korko",
+   "id": "maa8-saanto-korko",
    "tyyppi": "laskusaanto",
-   "alaluku": "9.3 Korkolaskut",
+   "alaluku": "8.3 Korkolaskut",
    "perustelu": "Koron korossa pääoma kerrotaan korkotekijällä kerran jokaista korkokautta kohti.",
    "vaihtoehdot": [
     {
@@ -5100,9 +6091,9 @@
    "saanto": "koron-korko"
   },
   {
-   "id": "maa9-ehto-sarja",
+   "id": "maa8-ehto-sarja",
    "tyyppi": "maarittelyehto",
-   "alaluku": "9.2 Geometrinen lukujono, summa ja sarja",
+   "alaluku": "8.2 Geometrinen lukujono, summa ja sarja",
    "perustelu": "Geometrinen sarja suppenee vain, kun suhdeluvun itseisarvo on alle yksi.",
    "vaihtoehdot": [
     {
@@ -5126,9 +6117,9 @@
    "saanto": "geometrinen-sarja"
   },
   {
-   "id": "maa9-valivaihe-nykyarvo",
+   "id": "maa8-valivaihe-nykyarvo",
    "tyyppi": "valivaihe",
-   "alaluku": "9.4 Nykyarvo ja diskonttaus",
+   "alaluku": "8.4 Nykyarvo ja diskonttaus",
    "perustelu": "Nykyarvossa jaetaan korkotekijän potenssilla.",
    "vaihtoehdot": [
     {
@@ -5152,35 +6143,9 @@
    "saanto": "nykyarvo"
   },
   {
-   "id": "maa9-valivaihe-aritmeettinen",
-   "tyyppi": "valivaihe",
-   "alaluku": "9.1 Aritmeettinen lukujono ja summa",
-   "perustelu": "Yleisessä termissä kerroin on $n-1$.",
-   "vaihtoehdot": [
-    {
-     "oikein": true,
-     "kaava": "a_{10} = 3 + (10-1) \\cdot 4 = 39"
-    },
-    {
-     "miksi": "Kerroin on $n-1$, ei $n$: ensimmäiseen termiin ei lisätä erotuslukua.",
-     "kaava": "a_{10} = 3 + 10 \\cdot 4 = 43"
-    },
-    {
-     "miksi": "Tämä on geometrisen jonon kaava.",
-     "kaava": "a_{10} = 3 \\cdot 4^9"
-    },
-    {
-     "miksi": "Ensimmäinen termi ja erotusluku ovat vaihtaneet paikkaa.",
-     "kaava": "a_{10} = 4 + 9 \\cdot 3 = 31"
-    }
-   ],
-   "kysymys": "Aritmeettisen jonon $a_1 = 3$ ja $d = 4$. Mikä on $a_{10}$?",
-   "saanto": "aritmeettinen-termi"
-  },
-  {
-   "id": "maa9-perustelu-korko",
+   "id": "maa8-perustelu-korko",
    "tyyppi": "perustelu",
-   "alaluku": "9.3 Korkolaskut",
+   "alaluku": "8.3 Korkolaskut",
    "perustelu": "Koron korossa myös kertynyt korko kasvaa korkoa, joten kasvu on geometrista.",
    "vaihtoehdot": [
     {
@@ -5204,9 +6169,9 @@
    "saanto": "koron-korko"
   },
   {
-   "id": "maa9-kuvaaja-korko",
+   "id": "maa8-kuvaaja-korko",
    "tyyppi": "kuvaaja",
-   "alaluku": "9.3 Korkolaskut",
+   "alaluku": "8.3 Korkolaskut",
    "perustelu": "Koron korolla kasvava pääoma on eksponentiaalinen, ei lineaarinen.",
    "vaihtoehdot": [
     {
@@ -5236,9 +6201,65 @@
    }
   },
   {
-   "id": "maa10-saanto-normaali",
+   "id": "maa8-kuvaaja-geometrinen",
+   "tyyppi": "kuvaaja",
+   "alaluku": "8.2 Geometrinen lukujono, summa ja sarja",
+   "kysymys": "Mikä kuvaaja vastaa yhtälöä?",
+   "kaava": "y = 2 \\\\cdot 1{,}5^x",
+   "lauseke": "2*1.5^x",
+   "harhautukset": [
+    {
+     "muunnos": "venyta",
+     "kerroin": 3
+    },
+    {
+     "muunnos": "pysty",
+     "kerroin": 3
+    },
+    {
+     "muunnos": "peilaaY"
+    }
+   ],
+   "perustelu": "Geometrinen kasvu lähtee arvosta 2 ja kiihtyy suhdeluvun 1,5 mukaan.",
+   "ikkuna": {
+    "x0": 0,
+    "x1": 8,
+    "y0": 0,
+    "y1": 30
+   },
+   "saanto": "geometrinen-termi"
+  },
+  {
+   "id": "maa8-miten-laina",
+   "tyyppi": "lahestymistapa",
+   "alaluku": "8.5 Talletukset ja lainat",
+   "tehtavananto": "Laina on 200 000 €, korko 3 % vuodessa ja laina-aika 20 vuotta tasaerin. Määritä kuukausierä.",
+   "kysymys": "Miten etenet?",
+   "perustelu": "Tasaerälaina on annuiteetti, ja korkokausi on kuukausi, joten korkoprosentti jaetaan kahdellatoista.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Käytä annuiteettikaavaa ja muunna sekä korkoprosentti että erien määrä kuukausitasolle."
+    },
+    {
+     "miksi": "Vuosikorko ei kelpaa sellaisenaan, kun erät maksetaan kuukausittain.",
+     "teksti": "Sijoita annuiteettikaavaan vuosikorko ja 20 erää."
+    },
+    {
+     "miksi": "Tasajakoon ei sisälly korkoa lainkaan.",
+     "teksti": "Jaa lainapääoma kuukausien lukumäärällä."
+    },
+    {
+     "miksi": "Koron korko kertoo pääoman kasvun, ei maksuerää.",
+     "teksti": "Laske koron korolla pääoman loppuarvo ja jaa se erien määrällä."
+    }
+   ],
+   "saanto": "annuiteetti"
+  },
+  {
+   "id": "maa9-saanto-normaali",
    "tyyppi": "laskusaanto",
-   "alaluku": "10.4 Taso avaruudessa",
+   "alaluku": "9.4 Taso avaruudessa",
    "perustelu": "Tason normaalivektori saadaan kahden tason suuntaisen vektorin ristitulona.",
    "vaihtoehdot": [
     {
@@ -5262,9 +6283,9 @@
    "saanto": "ristitulo"
   },
   {
-   "id": "maa10-saanto-ristitulo-pituus",
+   "id": "maa9-saanto-ristitulo-pituus",
    "tyyppi": "laskusaanto",
-   "alaluku": "10.2 Ristitulo",
+   "alaluku": "9.2 Ristitulo",
    "perustelu": "Ristitulon pituus on vektoreiden virittämän suunnikkaan pinta-ala.",
    "vaihtoehdot": [
     {
@@ -5288,9 +6309,9 @@
    "saanto": "ristitulo-pituus"
   },
   {
-   "id": "maa10-perustelu-ristikkaiset",
+   "id": "maa9-perustelu-ristikkaiset",
    "tyyppi": "perustelu",
-   "alaluku": "10.3 Suora avaruudessa",
+   "alaluku": "9.3 Suora avaruudessa",
    "perustelu": "Avaruudessa suorat voivat olla ristikkäisiä: ei leikkaa eikä yhdensuuntainen.",
    "vaihtoehdot": [
     {
@@ -5314,9 +6335,9 @@
    "saanto": "suora-3d-vektori"
   },
   {
-   "id": "maa10-valivaihe-kulma",
+   "id": "maa9-valivaihe-kulma",
    "tyyppi": "valivaihe",
-   "alaluku": "10.5 Kulmat avaruudessa",
+   "alaluku": "9.5 Kulmat avaruudessa",
    "perustelu": "Suoran ja tason kulma saadaan vähentämällä normaalin kanssa laskettu kulma yhdeksästäkymmenestä.",
    "vaihtoehdot": [
     {
@@ -5340,9 +6361,9 @@
    "saanto": "suoran-ja-tason-kulma"
   },
   {
-   "id": "maa10-ehto-ristitulo",
+   "id": "maa9-ehto-ristitulo",
    "tyyppi": "maarittelyehto",
-   "alaluku": "10.2 Ristitulo",
+   "alaluku": "9.2 Ristitulo",
    "perustelu": "Ristitulo on nollavektori täsmälleen silloin, kun vektorit ovat yhdensuuntaiset.",
    "vaihtoehdot": [
     {
@@ -5366,9 +6387,9 @@
    "saanto": "ristitulo-nolla"
   },
   {
-   "id": "maa10-valivaihe-etaisyys",
+   "id": "maa9-valivaihe-etaisyys",
    "tyyppi": "valivaihe",
-   "alaluku": "10.4 Taso avaruudessa",
+   "alaluku": "9.4 Taso avaruudessa",
    "perustelu": "Pisteen etäisyys tasosta lasketaan tason normaalimuodosta.",
    "vaihtoehdot": [
     {
@@ -5392,9 +6413,36 @@
    "saanto": "pisteen-etaisyys-tasosta"
   },
   {
-   "id": "maa11-saanto-demorgan",
+   "id": "maa9-miten-taso",
+   "tyyppi": "lahestymistapa",
+   "alaluku": "9.4 Taso avaruudessa",
+   "tehtavananto": "Määritä sen tason yhtälö, joka kulkee pisteiden $A$, $B$ ja $C$ kautta.",
+   "kysymys": "Miten etenet?",
+   "perustelu": "Normaalivektori saadaan ristitulona kahdesta tason suuntaisesta vektorista.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Muodosta kaksi tasonsuuntaista vektoria kärjistä, laske niiden ristitulo normaaliksi ja käytä pisteen ja normaalin kaavaa."
+    },
+    {
+     "miksi": "Pistetulo antaa luvun, josta ei saa normaalivektoria.",
+     "teksti": "Laske vektoreiden pistetulo ja käytä sitä normaalina."
+    },
+    {
+     "miksi": "Kolme yhtälöä neljälle kertoimelle ei määrää tasoa yksikäsitteisesti ilman lisäehtoa.",
+     "teksti": "Sijoita kaikki kolme pistettä yhtälöön $ax+by+cz+d=0$ ja ratkaise kertoimet."
+    },
+    {
+     "miksi": "Keskipiste ei määrää tason suuntaa.",
+     "teksti": "Laske pisteiden keskipiste ja aseta taso kulkemaan sen kautta."
+    }
+   ],
+   "saanto": "tason-piste-normaali"
+  },
+  {
+   "id": "maa10-saanto-demorgan",
    "tyyppi": "laskusaanto",
-   "alaluku": "11.4 Boolen algebra",
+   "alaluku": "10.4 Boolen algebra",
    "perustelu": "De Morganin laki kääntää konnektiivin: negaatio jakautuu molemmille ja ∧ vaihtuu ∨:ksi.",
    "vaihtoehdot": [
     {
@@ -5419,9 +6467,9 @@
    "saanto": "de-morgan"
   },
   {
-   "id": "maa11-saanto-syt",
+   "id": "maa10-saanto-syt",
    "tyyppi": "laskusaanto",
-   "alaluku": "11.7 Suurin yhteinen tekijä ja Eukleideen algoritmi",
+   "alaluku": "10.7 Suurin yhteinen tekijä ja Eukleideen algoritmi",
    "perustelu": "Eukleideen algoritmissa pari $(a,b)$ korvataan parilla $(b,r)$, jossa $r$ on jakojäännös.",
    "vaihtoehdot": [
     {
@@ -5446,9 +6494,9 @@
    "saanto": "eukleides"
   },
   {
-   "id": "maa11-perustelu-peruslause",
+   "id": "maa10-perustelu-peruslause",
    "tyyppi": "perustelu",
-   "alaluku": "11.6 Alkuluvut ja aritmetiikan peruslause",
+   "alaluku": "10.6 Alkuluvut ja aritmetiikan peruslause",
    "perustelu": "Aritmetiikan peruslause takaa, että alkutekijäesitys on yksikäsitteinen.",
    "vaihtoehdot": [
     {
@@ -5472,9 +6520,9 @@
    "saanto": "aritmetiikan-peruslause"
   },
   {
-   "id": "maa11-perustelu-implikaatio",
+   "id": "maa10-perustelu-implikaatio",
    "tyyppi": "perustelu",
-   "alaluku": "11.3 Konnektiivit ja totuusarvot",
+   "alaluku": "10.3 Konnektiivit ja totuusarvot",
    "perustelu": "Implikaatio $p \\Rightarrow q$ on epätosi vain, kun $p$ on tosi ja $q$ epätosi.",
    "vaihtoehdot": [
     {
@@ -5498,9 +6546,9 @@
    "saanto": "implikaatio"
   },
   {
-   "id": "maa11-valivaihe-jakoyhtalo",
+   "id": "maa10-valivaihe-jakoyhtalo",
    "tyyppi": "valivaihe",
-   "alaluku": "11.5 Jaollisuus ja jakoyhtälö",
+   "alaluku": "10.5 Jaollisuus ja jakoyhtälö",
    "perustelu": "Jakojäännöksen on oltava välillä $0 \\leq r < |b|$.",
    "vaihtoehdot": [
     {
@@ -5524,9 +6572,9 @@
    "saanto": "jakoyhtalo"
   },
   {
-   "id": "maa11-valivaihe-kongruenssi",
+   "id": "maa10-valivaihe-kongruenssi",
    "tyyppi": "valivaihe",
-   "alaluku": "11.8 Kongruenssi",
+   "alaluku": "10.8 Kongruenssi",
    "perustelu": "$a \\equiv b \\pmod n$ tarkoittaa, että $n$ jakaa erotuksen $a - b$.",
    "vaihtoehdot": [
     {
@@ -5551,9 +6599,9 @@
    "saanto": "kongruenssi"
   },
   {
-   "id": "maa11-valivaihe-newton",
+   "id": "maa10-valivaihe-newton",
    "tyyppi": "valivaihe",
-   "alaluku": "11.10 Numeerinen yhtälönratkaisu",
+   "alaluku": "10.10 Numeerinen yhtälönratkaisu",
    "perustelu": "Newtonin iteraatiokaava on $x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}$.",
    "vaihtoehdot": [
     {
@@ -5577,9 +6625,9 @@
    "saanto": "newton"
   },
   {
-   "id": "maa11-ehto-diofantos",
+   "id": "maa10-ehto-diofantos",
    "tyyppi": "maarittelyehto",
-   "alaluku": "11.9 Diofantoksen yhtälö",
+   "alaluku": "10.9 Diofantoksen yhtälö",
    "perustelu": "Diofantoksen yhtälöllä on kokonaislukuratkaisuja täsmälleen silloin, kun $\\operatorname{syt}(a,b)$ jakaa vakiotermin.",
    "vaihtoehdot": [
     {
@@ -5604,9 +6652,9 @@
    "saanto": "diofantos-ratkeavuus"
   },
   {
-   "id": "maa11-ehto-newton",
+   "id": "maa10-ehto-newton",
    "tyyppi": "maarittelyehto",
-   "alaluku": "11.10 Numeerinen yhtälönratkaisu",
+   "alaluku": "10.10 Numeerinen yhtälönratkaisu",
    "perustelu": "Iteraatiokaavassa jaetaan derivaatalla, joten se ei saa olla nolla.",
    "vaihtoehdot": [
     {
@@ -5631,9 +6679,9 @@
    "saanto": "newton"
   },
   {
-   "id": "maa11-saanto-toisto",
+   "id": "maa10-saanto-toisto",
    "tyyppi": "laskusaanto",
-   "alaluku": "11.1 Algoritminen ajattelu",
+   "alaluku": "10.1 Algoritminen ajattelu",
    "perustelu": "Toisto päättyy, kun lopetusehto täyttyy. Jos mikään ei muuta ehtoa, algoritmi ei pysähdy.",
    "vaihtoehdot": [
     {
@@ -5657,9 +6705,90 @@
    "saanto": "toisto"
   },
   {
-   "id": "maa12-ehto-derivoituvuus",
+   "id": "maa10-miten-syt",
+   "tyyppi": "lahestymistapa",
+   "alaluku": "10.7 Suurin yhteinen tekijä ja Eukleideen algoritmi",
+   "tehtavananto": "Määritä lukujen 126 ja 84 suurin yhteinen tekijä.",
+   "kysymys": "Miten etenet?",
+   "perustelu": "Eukleideen algoritmi antaa tuloksen muutamalla jakolaskulla ilman tekijöihin jakoa.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Käytä Eukleideen algoritmia: jaa jäännöksellä ja toista, kunnes jäännös on nolla."
+    },
+    {
+     "miksi": "Alkutekijöihin jako toimii pienillä luvuilla mutta on hidas ja virhealtis isommilla.",
+     "teksti": "Jaa molemmat luvut alkutekijöihin ja poimi yhteiset."
+    },
+    {
+     "miksi": "Tämä antaa pienimmän yhteisen jaettavan, ei suurinta yhteistä tekijää.",
+     "teksti": "Kerro luvut keskenään ja jaa tulos niiden erotuksella."
+    },
+    {
+     "miksi": "Erotus ei ole yleisesti suurin yhteinen tekijä.",
+     "teksti": "Laske lukujen erotus."
+    }
+   ],
+   "saanto": "eukleides"
+  },
+  {
+   "id": "maa10-miten-kongruenssi",
+   "tyyppi": "lahestymistapa",
+   "alaluku": "10.8 Kongruenssi",
+   "tehtavananto": "Ratkaise kongruenssiyhtälö $7x \\equiv 3 \\pmod{11}$.",
+   "kysymys": "Miten etenet?",
+   "perustelu": "Kongruenssissa ei jaeta, vaan kerrotaan kertoimen käänteisalkiolla modulo 11.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Etsi luvun 7 käänteisalkio modulo 11 ja kerro yhtälö sillä."
+    },
+    {
+     "miksi": "Kongruenssissa ei voi jakaa vapaasti – jakolasku ei ole määritelty.",
+     "teksti": "Jaa molemmat puolet seitsemällä."
+    },
+    {
+     "miksi": "Modulia ei vähennetä muuttujasta.",
+     "teksti": "Vähennä molemmilta puolilta 11."
+    },
+    {
+     "miksi": "Kokeilu käy pienellä modulilla, mutta ratkaisun perustelu jää puuttumaan.",
+     "teksti": "Kokeile kaikki arvot $x = 0, 1, \\ldots, 10$ ja valitse toimiva."
+    }
+   ],
+   "saanto": "kongruenssi"
+  },
+  {
+   "id": "maa10-miten-algoritmi",
+   "tyyppi": "lahestymistapa",
+   "alaluku": "10.1 Algoritminen ajattelu",
+   "tehtavananto": "Kirjoita algoritmi, joka etsii taulukon suurimman luvun.",
+   "kysymys": "Miten etenet?",
+   "perustelu": "Suurimman etsiminen vaatii muistissa pidettävän tähänastisen suurimman ja yhden läpikäynnin.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Aseta ensimmäinen alkio suurimmaksi, käy loput läpi toistolla ja päivitä suurin, jos vastaan tulee isompi."
+    },
+    {
+     "miksi": "Lajittelu toimii mutta tekee turhaa työtä: yksi läpikäynti riittää.",
+     "teksti": "Lajittele taulukko suuruusjärjestykseen ja ota viimeinen alkio."
+    },
+    {
+     "miksi": "Ilman vertailua ei synny valintaa, ja algoritmi palauttaisi viimeisen alkion.",
+     "teksti": "Käy taulukko läpi ja palauta viimeisenä käsitelty alkio."
+    },
+    {
+     "miksi": "Keskiarvo ei ole taulukon alkio eikä vastaa kysymykseen.",
+     "teksti": "Laske alkioiden keskiarvo ja valitse sitä lähin alkio."
+    }
+   ],
+   "saanto": "toisto"
+  },
+  {
+   "id": "maa11-ehto-derivoituvuus",
    "tyyppi": "maarittelyehto",
-   "alaluku": "12.2 Jatkuvuus ja derivoituvuus",
+   "alaluku": "11.2 Jatkuvuus ja derivoituvuus",
    "perustelu": "Liitoskohdassa vaaditaan sekä jatkuvuus että toispuoleisten derivaattojen yhtäsuuruus.",
    "vaihtoehdot": [
     {
@@ -5683,9 +6812,9 @@
    "saanto": "derivoituvuus"
   },
   {
-   "id": "maa12-perustelu-bolzano",
+   "id": "maa11-perustelu-bolzano",
    "tyyppi": "perustelu",
-   "alaluku": "12.3 Jatkuvien funktioiden ominaisuuksia",
+   "alaluku": "11.3 Jatkuvien funktioiden ominaisuuksia",
    "perustelu": "Jatkuva funktio ei voi vaihtaa merkkiä ohittamatta nollaa.",
    "vaihtoehdot": [
     {
@@ -5709,9 +6838,9 @@
    "saanto": "bolzano"
   },
   {
-   "id": "maa12-saanto-normitus",
+   "id": "maa11-saanto-normitus",
    "tyyppi": "laskusaanto",
-   "alaluku": "12.8 Normaalijakauma ja normittaminen",
+   "alaluku": "11.8 Normaalijakauma ja normittaminen",
    "perustelu": "Normittaminen vähentää keskiarvon ja jakaa keskihajonnalla.",
    "vaihtoehdot": [
     {
@@ -5735,9 +6864,9 @@
    "saanto": "normittaminen"
   },
   {
-   "id": "maa12-saanto-phi",
+   "id": "maa11-saanto-phi",
    "tyyppi": "laskusaanto",
-   "alaluku": "12.8 Normaalijakauma ja normittaminen",
+   "alaluku": "11.8 Normaalijakauma ja normittaminen",
    "perustelu": "Taulukossa on vain positiiviset $z$-arvot, joten negatiiviset käännetään symmetrialla.",
    "vaihtoehdot": [
     {
@@ -5761,9 +6890,9 @@
    "saanto": "phi-symmetria"
   },
   {
-   "id": "maa12-valivaihe-rajaarvo",
+   "id": "maa11-valivaihe-rajaarvo",
    "tyyppi": "valivaihe",
-   "alaluku": "12.5 Raja-arvot äärettömyydessä",
+   "alaluku": "11.5 Raja-arvot äärettömyydessä",
    "perustelu": "Samat asteet osoittajassa ja nimittäjässä: raja-arvo on korkeimpien termien kerrointen suhde.",
    "vaihtoehdot": [
     {
@@ -5788,9 +6917,9 @@
    "saanto": "rationaali-raja-arvo"
   },
   {
-   "id": "maa12-valivaihe-epaoleellinen",
+   "id": "maa11-valivaihe-epaoleellinen",
    "tyyppi": "valivaihe",
-   "alaluku": "12.6 Epäoleelliset integraalit",
+   "alaluku": "11.6 Epäoleelliset integraalit",
    "perustelu": "Ääretön raja korvataan muuttujalla ja otetaan raja-arvo.",
    "vaihtoehdot": [
     {
@@ -5815,9 +6944,9 @@
    "saanto": "epaoleellinen-aareton"
   },
   {
-   "id": "maa12-kuvaaja-itseisarvo",
+   "id": "maa11-kuvaaja-itseisarvo",
    "tyyppi": "kuvaaja",
-   "alaluku": "12.2 Jatkuvuus ja derivoituvuus",
+   "alaluku": "11.2 Jatkuvuus ja derivoituvuus",
    "perustelu": "Itseisarvofunktio on jatkuva mutta sen kuvaajassa on kärki nollassa.",
    "vaihtoehdot": [
     {
@@ -5845,6 +6974,89 @@
     "y0": -1,
     "y1": 5
    }
+  },
+  {
+   "id": "maa11-kuvaaja-asymptootti",
+   "tyyppi": "kuvaaja",
+   "alaluku": "11.5 Raja-arvot äärettömyydessä",
+   "kysymys": "Mikä kuvaaja vastaa yhtälöä?",
+   "kaava": "y = \\\\frac{1}{x-2}",
+   "lauseke": "1/(x-2)",
+   "harhautukset": [
+    {
+     "muunnos": "vaaka",
+     "kerroin": -4
+    },
+    {
+     "muunnos": "peilaaX"
+    },
+    {
+     "muunnos": "pysty",
+     "kerroin": 2
+    }
+   ],
+   "perustelu": "Pystysuora asymptootti on nimittäjän nollakohdassa $x = 2$.",
+   "ikkuna": {
+    "x0": -3,
+    "x1": 7,
+    "y0": -5,
+    "y1": 5
+   },
+   "saanto": "asymptootti-pysty"
+  },
+  {
+   "id": "maa11-miten-derivoituvuus",
+   "tyyppi": "lahestymistapa",
+   "alaluku": "11.2 Jatkuvuus ja derivoituvuus",
+   "tehtavananto": "Tutki, onko paloittain määritelty funktio derivoituva liitoskohdassa $x = 1$.",
+   "kysymys": "Miten etenet?",
+   "perustelu": "Derivoituvuus edellyttää ensin jatkuvuutta ja sitten toispuoleisten derivaattojen yhtäsuuruutta.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Tarkista ensin jatkuvuus toispuoleisilla raja-arvoilla ja vasta sitten toispuoleisten derivaattojen yhtäsuuruus."
+    },
+    {
+     "miksi": "Jatkuvuus ei riitä: $|x|$ on jatkuva muttei derivoituva nollassa.",
+     "teksti": "Tarkista, että toispuoleiset raja-arvot ovat yhtä suuret."
+    },
+    {
+     "miksi": "Jos funktio hyppää liitoskohdassa, derivaattojen vertailu ei auta.",
+     "teksti": "Derivoi molemmat palat ja vertaa derivaattoja."
+    },
+    {
+     "miksi": "Sijoittaminen kertoo funktion arvon muttei derivoituvuudesta.",
+     "teksti": "Sijoita $x = 1$ molempiin lausekkeisiin ja vertaa tuloksia."
+    }
+   ],
+   "saanto": "derivoituvuus"
+  },
+  {
+   "id": "maa11-miten-normaali",
+   "tyyppi": "lahestymistapa",
+   "alaluku": "11.8 Normaalijakauma ja normittaminen",
+   "tehtavananto": "Pituudet ovat normaalijakautuneita siten, että $\\mu = 170$ cm ja $\\sigma = 8$ cm. Kuinka suuri osuus on yli 180 cm?",
+   "kysymys": "Miten etenet?",
+   "perustelu": "Taulukko on tehty normitetulle jakaumalle, joten arvo on ensin normitettava.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Normita arvo kaavalla $z = \\frac{x-\\mu}{\\sigma}$ ja lue taulukosta $1 - \\Phi(z)$."
+    },
+    {
+     "miksi": "Taulukko antaa osuuden, joka jää arvon alapuolelle – yli jäävä osuus on sen komplementti.",
+     "teksti": "Normita arvo ja lue taulukosta $\\Phi(z)$."
+    },
+    {
+     "miksi": "Taulukkoa ei voi käyttää normittamattomalle arvolle.",
+     "teksti": "Lue taulukosta suoraan arvoa 180 vastaava kohta."
+    },
+    {
+     "miksi": "Erotus senttimetreinä ei ole normitettu arvo.",
+     "teksti": "Laske erotus $180 - 170$ ja lue taulukosta kohta 10."
+    }
+   ],
+   "saanto": "normittaminen"
   }
  ]
 }

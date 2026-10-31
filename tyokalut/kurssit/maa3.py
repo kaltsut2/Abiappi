@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """MAA3 Geometria (2 op)."""
-from .apu import S, K, V, H, L, E, T, oikea, vaara
+from .apu import S, K, V, H, L, E, T, M, oikea, vaara
 
 LUKU = {"otsikko": "MAA3 Geometria", "alaluvut": [
  {"otsikko": "3.1 Yhdenmuotoisuus ja yhtenevyys", "sisalto": [
@@ -10,15 +10,18 @@ LUKU = {"otsikko": "MAA3 Geometria", "alaluvut": [
    S("yhdenmuotoisuus-ala", "Pinta-alojen suhde", r"\frac{A'}{A} = k^2",
      selitys="Pinta-ala kasvaa suhteen neliössä."),
    S("yhdenmuotoisuus-tilavuus", "Tilavuuksien suhde", r"\frac{V'}{V} = k^3",
-     selitys="Tilavuus kasvaa suhteen kuutiossa."),
+     selitys="Tilavuus kasvaa suhteen kuutiossa.",
+     viittaa=["tilavuusintegraali"]),
    H("Tämä on kokeiden klassikko: jos mitat kaksinkertaistuvat, pinta-ala nelinkertaistuu ja tilavuus kahdeksankertaistuu."),
  ]},
  {"otsikko": "3.2 Kolmion perusteet", "sisalto": [
    S("kulmien-summa", "Kolmion kulmien summa", r"\alpha + \beta + \gamma = 180^{\circ}"),
    S("kolmion-ala", "Kolmion pinta-ala", r"A = \frac{ah}{2} = \frac{1}{2} ab \sin \gamma",
-     selitys="Jälkimmäinen muoto toimii, kun tiedetään kaksi sivua ja niiden välinen kulma."),
+     selitys="Jälkimmäinen muoto toimii, kun tiedetään kaksi sivua ja niiden välinen kulma.",
+     viittaa=["ristitulo-pituus"]),
    S("pythagoras", "Pythagoraan lause", r"a^2 + b^2 = c^2",
-     selitys="Vain suorakulmaisessa kolmiossa. $a$ ja $b$ ovat kateetit, $c$ hypotenuusa."),
+     selitys="Vain suorakulmaisessa kolmiossa. $a$ ja $b$ ovat kateetit, $c$ hypotenuusa.",
+     viittaa=["janan-pituus", "pisteiden-etaisyys-3d", "ympyrakartio"]),
    S("heron", "Heronin kaava",
      r"A = \sqrt{p(p-a)(p-b)(p-c)}", r"p = \frac{a+b+c}{2}",
      "Pinta-ala pelkistä sivujen pituuksista."),
@@ -29,7 +32,8 @@ LUKU = {"otsikko": "MAA3 Geometria", "alaluvut": [
      r"\frac{a}{\sin \alpha} = \frac{b}{\sin \beta} = \frac{c}{\sin \gamma}",
      selitys="Sivu ja sen vastaisen kulman sini ovat samassa suhteessa."),
    S("kosinilause", "Kosinilause", r"c^2 = a^2 + b^2 - 2ab \cos \gamma",
-     selitys="Pythagoraan lauseen yleistys: kun $\\gamma = 90^{\\circ}$, kosinitermi häviää."),
+     selitys="Pythagoraan lauseen yleistys: kun $\\gamma = 90^{\\circ}$, kosinitermi häviää.",
+     viittaa=["pistetulo-kulma"]),
    V("Kumpaa käytetään"),
    L("Sinilause: tiedossa kaksi kulmaa ja yksi sivu, tai kaksi sivua ja toisen vastainen kulma",
      "Kosinilause: tiedossa kolme sivua, tai kaksi sivua ja niiden välinen kulma"),
@@ -46,7 +50,8 @@ LUKU = {"otsikko": "MAA3 Geometria", "alaluvut": [
    S("nelion-ala", "Neliö", r"A = a^2", selitys="Lävistäjä $d = a\\sqrt{2}$."),
  ]},
  {"otsikko": "3.5 Ympyrä ja sen osat", "sisalto": [
-   S("ympyran-ala", "Ympyrän pinta-ala", r"A = \pi r^2"),
+   S("ympyran-ala", "Ympyrän pinta-ala", r"A = \pi r^2",
+     viittaa=["ympyra-keskipiste"]),
    S("ympyran-piiri", "Kehän pituus eli piiri", r"p = 2\pi r"),
    S("sektorin-kaari", "Sektorin kaaren pituus", r"b = \frac{\alpha}{360^{\circ}} \cdot 2\pi r"),
    S("sektorin-ala", "Sektorin pinta-ala",
@@ -76,7 +81,8 @@ LUKU = {"otsikko": "MAA3 Geometria", "alaluvut": [
      selitys="$s$ on sivujana."),
    V("Pallo"),
    S("pallon-ala", "Pallon pinta-ala", r"A = 4\pi r^2"),
-   S("pallon-tilavuus", "Pallon tilavuus", r"V = \frac{4}{3} \pi r^3"),
+   S("pallon-tilavuus", "Pallon tilavuus", r"V = \frac{4}{3} \pi r^3",
+     viittaa=["pyorahdyskappale"]),
    S("pallokalotti", "Pallokalotin pinta-ala", r"A = 2\pi r h", r"0 < h \leq 2r"),
    H("Kartion vaipassa käytetään sivujanaa $s$, ei korkeutta $h$. Ne liittyvät toisiinsa Pythagoraan lauseella: $s^2 = r^2 + h^2$."),
  ]},
@@ -136,14 +142,6 @@ TEHTAVAT = [
     vaara("Kulma ei vähennä pinta-alaa suoraan vaan osuutena.", kaava=r"A = \pi r^2 - 60^{\circ}")],
    kysymys="Mikä on sektorin pinta-ala, kun keskuskulma on $60^{\\circ}$?", saanto="sektorin-ala"),
 
- T("maa3-ehto-sinilause", "maarittelyehto", "3.3 Sini- ja kosinilause",
-   "Kolmion kulma on aina $0^{\\circ}$ ja $180^{\\circ}$ väliltä.",
-   [oikea(kaava=r"0^{\circ} < \alpha < 180^{\circ}"),
-    vaara("Kolmion kulma voi olla tylppä, joten yläraja ei ole $90^{\\circ}$.", kaava=r"0^{\circ} < \alpha < 90^{\circ}"),
-    vaara("Kulma ei voi olla nolla eikä oikokulma, muuten kolmiota ei ole.", kaava=r"0^{\circ} \leq \alpha \leq 180^{\circ}"),
-    vaara("Tämä on koko kierroksen väli, ei kolmion kulman.", kaava=r"0^{\circ} < \alpha < 360^{\circ}")],
-   kysymys="Millä välillä kolmion kulma $\\alpha$ voi olla?", saanto="kulmien-summa"),
-
  T("maa3-kuvaaja-pallo", "kuvaaja", "3.7 Lieriö, kartio ja pallo",
    "Pallon tilavuus kasvaa säteen kuutiossa, joten kuvaaja on kolmannen asteen käyrä.",
    [oikea(lauseke="4/3*3.14159*x^3"),
@@ -153,4 +151,23 @@ TEHTAVAT = [
    kysymys="Mikä kuvaaja esittää pallon tilavuutta säteen funktiona?",
    kaava=r"V = \frac{4}{3}\pi r^3", ikkuna={"x0": 0, "x1": 3, "y0": 0, "y1": 100},
    saanto="pallon-tilavuus"),
+]
+
+TEHTAVAT += [
+ M("maa3-miten-kolmio", "3.3 Sini- ja kosinilause",
+   "Kolmion sivujen pituudet ovat 5, 7 ja 9. Määritä kolmion suurin kulma.",
+   "Kolme sivua tunnetaan ja kulma haetaan, mikä on kosinilauseen tilanne. Suurin kulma on pisimmän sivun vastainen.",
+   [oikea(teksti="Käytä kosinilausetta ja ratkaise pisintä sivua vastaava kulma."),
+    vaara("Sinilause vaatisi sivun ja sen vastaisen kulman parin, eikä yhtään kulmaa ole annettu.", teksti="Käytä sinilausetta."),
+    vaara("Pythagoraan lause pätee vain suorakulmaisessa kolmiossa, eikä tässä tiedetä sellaista.", teksti="Käytä Pythagoraan lausetta."),
+    vaara("Heronin kaava antaa pinta-alan, ei kulmaa.", teksti="Laske pinta-ala Heronin kaavalla ja päättele kulma siitä.")],
+   saanto="kosinilause"),
+ M("maa3-miten-kartio", "3.7 Lieriö, kartio ja pallo",
+   "Suoran ympyräkartion pohjan säde on 3 ja sivujana 5. Määritä kartion tilavuus.",
+   "Tilavuus tarvitsee korkeuden, joka saadaan sivujanasta ja säteestä Pythagoraan lauseella.",
+   [oikea(teksti="Ratkaise korkeus Pythagoraan lauseella sivujanasta ja säteestä, sijoita sitten tilavuuden kaavaan."),
+    vaara("Sivujana ei ole korkeus – se on kartion kylkeä pitkin.", teksti="Sijoita sivujana suoraan korkeuden paikalle tilavuuden kaavaan."),
+    vaara("Vaipan pinta-ala ei vastaa kysymykseen tilavuudesta.", teksti="Laske vaipan pinta-ala kaavalla $A = \\pi r s$."),
+    vaara("Kartion tilavuus on kolmasosa vastaavasta lieriöstä, ei sama.", teksti="Laske lieriön tilavuus $\\pi r^2 h$ samoilla mitoilla.")],
+   saanto="ympyrakartio"),
 ]

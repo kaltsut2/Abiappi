@@ -16,11 +16,15 @@ let matikka = null;                 // aineisto sellaisenaan
 let matikanTehtavat = [];           // kaikki tehtävät luettelojärjestyksessä
 let tehtavatAlaluvuittain = new Map();
 let matikanValinta = null;          // { otsikko, tehtavat }
+let saannotTunnuksella = new Map(); // sääntötunnus -> { kohta, alaluku, luku }
 let matikanIstunto = null;
 
 const MATIKAN_AVAIN = "matikka.edistyminen.v1";
 
 const TEHTAVALAJIT = [
+  { id: "lahestymistapa", nimi: "Miten etenet?", kehote: "Miten etenet?",
+    kuvaus: "Kokeen tehtävänanto – valitse työkalu, älä laske",
+    vari: "var(--korostus-kirkas)" },
   { id: "maarittelyehto", nimi: "Määrittelyehdot", kehote: "Millä ehdolla määritelty?",
     kuvaus: "Milloin nimittäjä, juuri tai logaritmi rajoittaa",
     vari: "var(--luokka-prepositio)" },
@@ -46,9 +50,27 @@ const lajinTiedot = (id) => TEHTAVALAJIT.find((l) => l.id === id) || TEHTAVALAJI
 function valmisteleMatikka(data) {
   matikka = data;
   lataaEdistyminen();
+  saannotTunnuksella = new Map();
+  for (const luku of data.luvut) {
+    for (const alaluku of luku.alaluvut) {
+      for (const kohta of alaluku.sisalto || []) {
+        kohta._haku = hakuteksti(kohta, alaluku.otsikko, luku.otsikko);
+        kohta._alaluku = alaluku.otsikko;
+        if (kohta.tyyppi === "saanto" && kohta.id) {
+          saannotTunnuksella.set(kohta.id, { kohta, alaluku: alaluku.otsikko, luku: luku.otsikko });
+        }
+      }
+    }
+  }
   matikanTehtavat = [];
   tehtavatAlaluvuittain = new Map();
   for (const tehtava of data.tehtavat || []) {
+    /* Generoidut kuvaajavaihtoehdot avataan kerran latauksessa, jotta muu
+       koodi näkee tehtävät samanlaisina riippumatta siitä, onko vaihtoehdot
+       kirjoitettu käsin vai johdettu lausekkeesta. */
+    if (tehtava.lauseke && !tehtava.vaihtoehdot) {
+      tehtava.vaihtoehdot = kuvaajanVaihtoehdot(tehtava);
+    }
     matikanTehtavat.push(tehtava);
     const avain = tehtava.alaluku || "";
     if (!tehtavatAlaluvuittain.has(avain)) tehtavatAlaluvuittain.set(avain, []);
@@ -57,6 +79,28 @@ function valmisteleMatikka(data) {
 }
 
 function alaluvunTehtavat(otsikko) { return tehtavatAlaluvuittain.get(otsikko) || []; }
+
+/* Kuvaajatehtävän harhautukset syntyvät oikeasta lausekkeesta muuntamalla.
+   Perustelu kertoo, mikä sekaannus kuhunkin vaihtoehtoon johtaa. */
+const MUUNNOKSEN_SYY = {
+  pysty:    (k) => `Vakiotermi siirtää kuvaajaa pystysuunnassa ${k > 0 ? "ylös" : "alas"}, ei muuta sen muotoa.`,
+  vaaka:    (k) => `Muuttujasta vähentäminen siirtää kuvaajaa vaakasuunnassa ${k > 0 ? "oikealle" : "vasemmalle"} – pystysuunta ei muutu.`,
+  peilaaX:  () => "Miinusmerkki koko lausekkeen edessä peilaa kuvaajan $x$-akselin suhteen.",
+  peilaaY:  () => "Muuttujan merkin vaihto peilaa kuvaajan $y$-akselin suhteen.",
+  venyta:   (k) => `Kerroin ${k} venyttää kuvaajaa pystysuunnassa jyrkemmäksi.`,
+  loivenna: (k) => `Jakaminen luvulla ${k} litistää kuvaajaa pystysuunnassa loivemmaksi.`,
+};
+
+function kuvaajanVaihtoehdot(tehtava) {
+  const ulos = [{ lauseke: tehtava.lauseke, oikein: true }];
+  for (const harhautus of tehtava.harhautukset || []) {
+    const lauseke = muunnaLauseke(tehtava.lauseke, harhautus.muunnos, harhautus.kerroin);
+    const syy = MUUNNOKSEN_SYY[harhautus.muunnos];
+    if (!lauseke || !syy) continue;
+    ulos.push({ lauseke, miksi: harhautus.miksi || syy(harhautus.kerroin) });
+  }
+  return ulos;
+}
 
 function luvunTehtavat(luku) {
   const ulos = [];
@@ -136,6 +180,8 @@ function matikanKohta(kohta) {
       lisaa(s, tekstiKaavoilla(kohta.selitys));
       lisaa(laatikko, s);
     }
+    const viittaukset = viittauslohko(kohta);
+    if (viittaukset) lisaa(laatikko, viittaukset);
     return laatikko;
   }
   if (kohta.tyyppi === "esimerkki") {
@@ -166,9 +212,103 @@ function matikanKohta(kohta) {
   return null;
 }
 
+/* Kaavat ovat LaTeXia, joten hakusana "murtoluku" ei osuisi merkintään
+   \frac. Jokaiselle merkinnälle kirjataan sen suomenkieliset nimet, ja ne
+   liitetään hakutekstiin. Näin teoriasta voi etsiä sillä sanalla, joka
+   mielessä on – ei sillä, miltä merkintä näyttää. */
+const KAAVASANAT = {
+  frac: "murtoluku osamäärä jakolasku", dfrac: "murtoluku",
+  sqrt: "juuri neliöjuuri kuutiojuuri", int: "integraali", sum: "summa",
+  prod: "tulo", lim: "raja-arvo", infty: "ääretön äärettömyys",
+  sin: "sini", cos: "kosini", tan: "tangentti", log: "logaritmi",
+  ln: "luonnollinen logaritmi", lg: "kymmenkantainen logaritmi",
+  pi: "pii", alpha: "alfa", beta: "beeta", gamma: "gamma", delta: "delta",
+  theta: "theeta", varphi: "fii", phi: "fii", sigma: "sigma", mu: "myy",
+  lambda: "lambda", omega: "omega", Delta: "delta muutos",
+  neq: "eri suuri erisuuri", leq: "pienempi tai yhtä suuri korkeintaan",
+  geq: "suurempi tai yhtä suuri vähintään", pm: "plus miinus",
+  cdot: "kertolasku tulo", times: "kertolasku ristitulo", div: "jakolasku",
+  binom: "binomikerroin kombinaatio", equiv: "kongruenssi",
+  mid: "jaollisuus jakaa", mathrm: "", operatorname: "",
+  overline: "vektori keskiarvo", vec: "vektori", partial: "osittaisderivaatta",
+  Rightarrow: "implikaatio seuraa", Leftrightarrow: "ekvivalenssi yhtäpitävä",
+  land: "konjunktio ja", lor: "disjunktio tai", neg: "negaatio ei",
+  forall: "kaikilla", exists: "on olemassa", in: "kuuluu joukkoon",
+  mathbb: "lukujoukko", pmod: "modulo jakojäännös", circ: "aste",
+  begin: "", end: "", left: "", right: "", text: "", quad: "",
+};
+
+function kaavanSanat(latex) {
+  const osat = [];
+  for (const komento of String(latex).match(/\\[A-Za-z]+/g) || []) {
+    const sanat = KAAVASANAT[komento.slice(1)];
+    if (sanat) osat.push(sanat);
+  }
+  /* Myös pelkkä merkintä ilman kenoviivoja, jotta "x^2" ja "ab" löytyvät. */
+  osat.push(String(latex).replace(/\\[A-Za-z]+/g, " ").replace(/[{}]/g, ""));
+  return osat.join(" ");
+}
+
+/* Hakuteksti rakennetaan kerran latauksessa, ei joka näppäimen painalluksella. */
+function hakuteksti(kohta, alaluku, luku) {
+  const osat = [kohta.nimi, kohta.teksti, kohta.selitys, alaluku, luku];
+  for (const kentta of ["kaava", "ehto"]) {
+    if (kohta[kentta]) osat.push(kohta[kentta], kaavanSanat(kohta[kentta]));
+  }
+  for (const rivi of kohta.rivit || []) osat.push(rivi, kaavanSanat(rivi));
+  return osat.filter(Boolean).join(" ").toLowerCase();
+}
+
+/* Sama sääntö tarvitaan usein toisella kurssilla: derivointi nojaa
+   murtopotenssiin, integrointi merkkikaavioon. Viittaus kertoo myös kurssin,
+   jottei tarvitse arvata mistä se löytyy. Tälle samalle mekanismille
+   rakentuvat myöhemmin TI-Nspiren komentoviittaukset. */
+function viittauslohko(kohta) {
+  const kohteet = (kohta.viittaa || [])
+    .map((id) => [id, saannotTunnuksella.get(id)])
+    .filter(([, tiedot]) => tiedot);
+  if (!kohteet.length) return null;
+  const rivi = el("div", "viittaukset");
+  for (const [id, tiedot] of kohteet) {
+    const b = el("button", "viittaus");
+    b.type = "button";
+    lisaa(b, document.createTextNode(tiedot.kohta.nimi + " "));
+    lisaa(b, el("span", "luku", tiedot.luku.split(" ")[0]));
+    b.title = "Näytä: " + tiedot.alaluku;
+    b.addEventListener("click", (tapahtuma) => {
+      tapahtuma.stopPropagation();
+      teoriaHaku = "";
+      teoriaKohdistus = id;
+      piirra();
+    });
+    lisaa(rivi, b);
+  }
+  return rivi;
+}
+
 function osuukoMatikanHakuun(kohta, matala) {
-  const kentat = [kohta.nimi, kohta.teksti, kohta.selitys, kohta.kaava, kohta.ehto];
-  return kentat.some((k) => k && String(k).toLowerCase().includes(matala));
+  return (kohta._haku || "").includes(matala);
+}
+
+/* Alaluvun osaaminen on sen tehtävien yhteenveto: vihreä kun kaikki kokeillut
+   menivät oikein, punainen kun yksikään ei, keltainen siltä väliltä.
+   Tieto on jo kerätty – tämä vain näyttää sen siellä, missä sitä katsotaan. */
+function alaluvunOsaaminen(otsikko) {
+  const tehtavat = alaluvunTehtavat(otsikko).filter(tehtavanTila);
+  if (!tehtavat.length) return null;
+  const tilat = tehtavat.map(tehtavanOsaaminen);
+  if (tilat.every((t) => t === "valmis")) return "valmis";
+  if (tilat.every((t) => t === "vaikea")) return "vaikea";
+  return "opittava";
+}
+
+function osaamismerkki(tila, otsikko) {
+  const merkki = el("i", "osaaminen");
+  if (tila) merkki.dataset.tila = tila;
+  merkki.title = { valmis: "Osattu", opittava: "Osittain", vaikea: "Vaikea" }[tila]
+    || "Ei kokeiltu";
+  if (otsikko) merkki.title += ": " + otsikko;
+  return merkki;
 }
 
 function matikanHarjoitteleNappi(otsikko, tehtavat) {
@@ -204,7 +344,26 @@ function matikanTeoria() {
         lisaa(juuri, el("h3", "alaluku t-vali", alaluku.otsikko || luku.otsikko));
         for (const kohta of osuvat) {
           const solmu = matikanKohta(kohta);
-          if (solmu) lisaa(juuri, solmu);
+          if (!solmu) continue;
+          /* Osuma on pikakulku omalle paikalleen teoriassa, samoin kuin
+             ruotsin sanastossa. */
+          if (kohta.tyyppi === "saanto" && kohta.id) {
+            solmu.classList.add("osuma");
+            solmu.setAttribute("role", "button");
+            solmu.tabIndex = 0;
+            const avaa = () => {
+              teoriaHaku = "";
+              teoriaKohdistus = kohta.id;
+              piirra();
+            };
+            solmu.addEventListener("click", avaa);
+            solmu.addEventListener("keydown", (tapahtuma) => {
+              if (tapahtuma.key !== "Enter" && tapahtuma.key !== " ") return;
+              tapahtuma.preventDefault();
+              avaa();
+            });
+          }
+          lisaa(juuri, solmu);
         }
       }
     }
@@ -252,6 +411,7 @@ function matikanTeoria() {
       for (const alaluku of luku.alaluvut) {
         const alarivi = el("button", "alalukurivi");
         alarivi.type = "button";
+        lisaa(alarivi, osaamismerkki(alaluvunOsaaminen(alaluku.otsikko), alaluku.otsikko));
         lisaa(alarivi, el("span", null, alaluku.otsikko));
         const tehtavia = alaluvunTehtavat(alaluku.otsikko).length;
         if (tehtavia) lisaa(alarivi, el("span", "maara t-pieni", String(tehtavia)));
@@ -281,7 +441,9 @@ function matikanTeoria() {
     for (const alaluku of luku.alaluvut) {
       const rivi = el("h3", "alaluku t-vali");
       rivi.id = lukuTunniste(alaluku.otsikko);
-      lisaa(rivi, varineliö(vari), el("span", null, alaluku.otsikko));
+      lisaa(rivi, varineliö(vari), el("span", "kasvaa", alaluku.otsikko));
+      const tila = alaluvunOsaaminen(alaluku.otsikko);
+      if (tila) lisaa(rivi, osaamismerkki(tila, alaluku.otsikko));
       const nappi2 = matikanHarjoitteleNappi(alaluku.otsikko, alaluvunTehtavat(alaluku.otsikko));
       if (nappi2) lisaa(rivi, nappi2);
       lisaa(juuri, rivi);
@@ -428,6 +590,16 @@ function matikanIstuntoNakyma() {
   lisaa(juuri, yla);
 
   const kortti = el("div", "kortti");
+  /* Tehtävänanto on kokeen kieltä ja luetaan kokonaisena, joten se saa oman
+     lohkonsa kysymyksen ylle – ei kehotteen perään pienellä. */
+  if (tehtava.tehtavananto) {
+    const anto = el("div", "tehtavananto");
+    lisaa(anto, el("p", "t-nano haalein", "TEHTÄVÄ"));
+    const teksti = el("p");
+    lisaa(teksti, tekstiKaavoilla(tehtava.tehtavananto));
+    lisaa(anto, teksti);
+    lisaa(kortti, anto);
+  }
   const kysymys = el("div", "kysymys");
   lisaa(kysymys, el("p", "kehote t-nano haalein", (tehtava.kysymys || laji.kehote).toUpperCase()));
   if (tehtava.kaava) lisaa(kysymys, kaavalohko(tehtava.kaava, "iso"));
@@ -574,6 +746,9 @@ function matikanAsetukset(sisus, sulje) {
 rekisteroiAine({
   id: "matikka",
   nimi: "Matikka",
+  kuvaus: "Pitkän matematiikan teoriapankki, MAY1–MAA12",
+  vari: "var(--korostus-kirkas)",
+  kuvake: '<path d="M5 7h6M8 4v6M13.5 8.5h5.5M13.5 15h5.5M13.5 18h5.5M5 14.5l5 5M10 14.5l-5 5"/>',
   tallennusavain: MATIKAN_AVAIN,
   aineisto: "matikka.json",
   latausvirhe: "Matematiikan aineistoa ei saatu ladattua",
