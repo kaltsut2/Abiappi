@@ -3204,76 +3204,7 @@
    "otsikko": "MAA11 Analyysi ja jatkuva jakauma",
    "alaluvut": [
     {
-     "otsikko": "11.1 Määrittely- ja arvojoukko",
-     "sisalto": [
-      {
-       "tyyppi": "kappale",
-       "teksti": "Funktio on sääntö, joka liittää jokaiseen sallittuun lähtöarvoon täsmälleen yhden tuloksen. Kaksi joukkoa määrää, mitä funktio oikeastaan on: mistä luvuista se saa lähteä ja mitä lukuja se voi tuottaa."
-      },
-      {
-       "tyyppi": "saanto",
-       "id": "maarittelyjoukko",
-       "nimi": "Määrittelyjoukko",
-       "kaava": "M_f",
-       "selitys": "Ne muuttujan arvot, joilla funktion lauseke on olemassa. Usein kaikki reaaliluvut, mutta nimittäjä, parillinen juuri ja logaritmi rajaavat joukkoa.",
-       "milloin": "Ensimmäinen asia, joka selvitetään mistä tahansa lausekkeesta. Ilman sitä ratkaisujen joukossa voi olla lukuja, joilla funktiota ei ole edes olemassa."
-      },
-      {
-       "tyyppi": "saanto",
-       "id": "arvojoukko",
-       "nimi": "Arvojoukko",
-       "kaava": "A_f",
-       "selitys": "Ne luvut, jotka funktio todella saa arvoikseen, kun muuttuja käy läpi koko määrittelyjoukon.",
-       "milloin": "Kun kysytään, voiko funktio saada tietyn arvon, tai kun etsitään suurinta ja pienintä arvoa."
-      },
-      {
-       "tyyppi": "valiotsikko",
-       "teksti": "Kolme rajoittajaa"
-      },
-      {
-       "tyyppi": "kappale",
-       "teksti": "Määrittelyjoukkoa kaventaa käytännössä vain kolme asiaa, ja ne kannattaa osata ulkoa. Nimittäjä ei saa olla nolla, parillisen juuren alla oleva lauseke ei saa olla negatiivinen, ja logaritmin sisus on oltava aidosti positiivinen."
-      },
-      {
-       "tyyppi": "lista",
-       "rivit": [
-        "Nimittäjä: $\\frac{1}{g(x)}$ vaatii $g(x) \\neq 0$",
-        "Parillinen juuri: $\\sqrt{g(x)}$ vaatii $g(x) \\geq 0$",
-        "Logaritmi: $\\ln g(x)$ vaatii $g(x) > 0$"
-       ]
-      },
-      {
-       "tyyppi": "miksi",
-       "otsikko": "Miksi juuressa ja logaritmissa on eri ehto?",
-       "teksti": "Miksi juuri nolla kelpaa juurelle muttei logaritmille? Neliöjuuri kysyy, mikä luku toiseen korotettuna antaa sisuksen – ja $0^2 = 0$, joten $\\sqrt{0} = 0$ on aivan kelvollinen. Logaritmi taas kysyy, mihin potenssiin kantaluku korotetaan. Mikään potenssi ei tuota nollaa, koska $a^x$ on aina aidosti positiivinen. Siksi logaritmin sisus ei saa yltää nollaan asti."
-      },
-      {
-       "tyyppi": "esimerkki",
-       "tehtava": "Määritä funktion $f(x) = \\frac{\\sqrt{x-1}}{x-4}$ määrittelyjoukko.",
-       "vaiheet": [
-        {
-         "kaava": "x - 1 \\geq 0 \\Leftrightarrow x \\geq 1",
-         "teksti": "Juuri vaatii, ettei sisus ole negatiivinen."
-        },
-        {
-         "kaava": "x - 4 \\neq 0 \\Leftrightarrow x \\neq 4",
-         "teksti": "Nimittäjä ei saa olla nolla."
-        },
-        {
-         "kaava": "M_f = \\{ x \\in \\mathbb{R} : x \\geq 1 \\text{ ja } x \\neq 4 \\}",
-         "teksti": "Molempien on oltava voimassa yhtä aikaa, joten ehdot yhdistetään."
-        }
-       ],
-       "selitys": "Huomaa, että luku 4 on muuten sallitulla alueella mutta putoaa pois nimittäjän takia. Määrittelyjoukkoon voi siis jäädä reikä."
-      },
-      {
-       "tyyppi": "huomio",
-       "teksti": "Kun lausekkeessa on useampi rajoittaja, ehdot yhdistetään sanalla **ja**, eivät sanalla tai. Jokaisen ehdon on toteuduttava samanaikaisesti."
-      }
-     ]
-    },
-    {
-     "otsikko": "11.2 Paloittain määritelty funktio",
+     "otsikko": "11.1 Paloittain määritelty funktio",
      "sisalto": [
       {
        "tyyppi": "kappale",
@@ -3324,10 +3255,10 @@
         },
         {
          "kaava": "1 + 1 = 2 \\quad \\text{mutta} \\quad 1^2 = 1",
-         "teksti": "Kohdassa $x = 1$ ensimmäinen pala lähestyy arvoa 2 ja toinen alkaa arvosta 1. Kuvaajassa on siis hyppy."
+         "teksti": "Kohdassa $x = 1$ ensimmäinen pala lähestyy arvoa 2 ja toinen alkaa arvosta 1, joten kuvaajassa on hyppy."
         }
        ],
-       "selitys": "Hyppy tarkoittaa, ettei funktio ole jatkuva kohdassa $x = 1$. Juuri tätä seuraava alaluku tutkii."
+       "selitys": "Hyppy tarkoittaa, ettei funktio ole jatkuva kohdassa $x = 1$."
       },
       {
        "tyyppi": "huomio",
@@ -3336,7 +3267,110 @@
      ]
     },
     {
-     "otsikko": "11.3 Raja-arvo ja jatkuvuus",
+     "otsikko": "11.2 Käänteisfunktio",
+     "sisalto": [
+      {
+       "tyyppi": "kappale",
+       "teksti": "Funktio vie luvun toiseksi. Käänteisfunktio tekee saman takaperin: se palauttaa alkuperäisen luvun. Jos $f$ kertoo kahdella, käänteisfunktio jakaa kahdella. Jos $f$ on eksponenttifunktio, käänteisfunktio on logaritmi."
+      },
+      {
+       "tyyppi": "valiotsikko",
+       "teksti": "Määrittely- ja arvojoukko"
+      },
+      {
+       "tyyppi": "kappale",
+       "teksti": "Käänteisfunktiota ei voi ymmärtää ilman näitä kahta joukkoa, koska juuri ne vaihtavat keskenään paikkaa. Alkuperäisen funktion arvojoukosta tulee käänteisfunktion määrittelyjoukko ja päinvastoin."
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "maarittelyjoukko",
+       "nimi": "Määrittelyjoukko",
+       "kaava": "M_f",
+       "selitys": "Ne muuttujan arvot, joilla funktion lauseke on olemassa. Nimittäjä, parillinen juuri ja logaritmi ovat ainoat asiat, jotka sitä käytännössä rajaavat.",
+       "milloin": "Ensimmäinen asia, joka selvitetään mistä tahansa lausekkeesta."
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "arvojoukko",
+       "nimi": "Arvojoukko",
+       "kaava": "A_f",
+       "selitys": "Ne luvut, jotka funktio todella saa arvoikseen, kun muuttuja käy läpi koko määrittelyjoukon.",
+       "milloin": "Kun kysytään, voiko funktio saada tietyn arvon, tai kun käänteisfunktion määrittelyjoukkoa etsitään."
+      },
+      {
+       "tyyppi": "lista",
+       "rivit": [
+        "Nimittäjä: $\\frac{1}{g(x)}$ vaatii $g(x) \\neq 0$",
+        "Parillinen juuri: $\\sqrt{g(x)}$ vaatii $g(x) \\geq 0$",
+        "Logaritmi: $\\ln g(x)$ vaatii $g(x) > 0$"
+       ]
+      },
+      {
+       "tyyppi": "valiotsikko",
+       "teksti": "Milloin käänteisfunktio on olemassa"
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "kaanteisfunktio",
+       "nimi": "Käänteisfunktio",
+       "kaava": "f^{-1}(f(x)) = x",
+       "selitys": "Käänteisfunktio kumoaa alkuperäisen funktion vaikutuksen. Se on olemassa vain, jos funktio on aidosti monotoninen eli joko aidosti kasvava tai aidosti vähenevä koko määrittelyjoukossaan.",
+       "milloin": "Kun yhtälöstä $y = f(x)$ halutaan ratkaista $x$, tai kun kysytään onko funktiolla käänteisfunktiota.",
+       "viittaa": [
+        "logaritmifunktio",
+        "eksponenttifunktio"
+       ]
+      },
+      {
+       "tyyppi": "miksi",
+       "teksti": "Miksi monotonisuutta vaaditaan? Käänteisfunktion on oltava funktio, eli jokaiselle arvolle saa löytyä vain yksi alkuperäinen luku. Paraabeli $f(x) = x^2$ saa arvon 4 sekä kohdassa $x = 2$ että $x = -2$. Käänteisfunktion pitäisi palauttaa molemmat, mikä on mahdotonta. Rajaamalla määrittelyjoukoksi $x \\geq 0$ funktiosta tulee aidosti kasvava ja käänteisfunktio $\\sqrt{x}$ on olemassa."
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "kaanteisfunktio-kuvaaja",
+       "nimi": "Käänteisfunktion kuvaaja",
+       "selitys": "Käänteisfunktion kuvaaja on alkuperäisen peilikuva suoran $y = x$ suhteen. Määrittely- ja arvojoukko vaihtavat paikkaa.",
+       "milloin": "Kun käänteisfunktio pitää hahmotella tai kun halutaan sen määrittelyjoukko ilman laskemista."
+      },
+      {
+       "tyyppi": "esimerkki",
+       "tehtava": "Määritä funktion $f(x) = 2x + 3$ käänteisfunktio.",
+       "vaiheet": [
+        {
+         "kaava": "y = 2x + 3",
+         "teksti": "Merkitään funktion arvo kirjaimella $y$."
+        },
+        {
+         "kaava": "x = \\frac{y - 3}{2}",
+         "teksti": "Ratkaistaan $x$ tästä yhtälöstä."
+        },
+        {
+         "kaava": "f^{-1}(x) = \\frac{x - 3}{2}",
+         "teksti": "Vaihdetaan kirjainten roolit, koska käänteisfunktiossakin muuttuja merkitään $x$:llä."
+        }
+       ],
+       "selitys": "Tarkistus: $f^{-1}(f(1)) = f^{-1}(5) = 1$, kuten pitääkin."
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "kaanteisfunktion-derivaatta",
+       "nimi": "Käänteisfunktion derivaatta",
+       "kaava": "(f^{-1})'(y_0) = \\frac{1}{f'(x_0)}",
+       "ehto": "y_0 = f(x_0),\\ f'(x_0) \\neq 0",
+       "selitys": "Käänteisfunktion derivaatta on alkuperäisen derivaatan käänteisluku, mutta laskettuna eri kohdassa.",
+       "milloin": "Kun käänteisfunktion derivaattaa kysytään eikä käänteisfunktiota itseään saa ratkaistua lausekkeena.",
+       "viittaa": [
+        "d-yhdistetty"
+       ]
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Merkintä $f^{-1}$ ei tarkoita potenssia $-1$ eli käänteislukua. $f^{-1}(x)$ ja $\\frac{1}{f(x)}$ ovat eri asioita."
+      }
+     ]
+    },
+    {
+     "otsikko": "11.3 Toispuoleiset raja-arvot ja epäoleellinen raja-arvo",
      "sisalto": [
       {
        "tyyppi": "kappale",
@@ -3375,8 +3409,132 @@
       },
       {
        "tyyppi": "valiotsikko",
-       "teksti": "Jatkuvuus"
+       "teksti": "Epäoleellinen raja-arvo"
       },
+      {
+       "tyyppi": "kappale",
+       "teksti": "Joskus funktion arvot eivät lähesty mitään lukua vaan kasvavat tai vähenevät rajatta. Silloin puhutaan epäoleellisesta raja-arvosta ja merkitään $\\infty$ tai $-\\infty$. Tämä ei tarkoita, että raja-arvo olisi olemassa lukuna – merkintä vain kertoo, mihin suuntaan arvot karkaavat."
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "epaoleellinen-raja-arvo",
+       "nimi": "Epäoleellinen raja-arvo",
+       "kaava": "\\lim_{x \\to a} f(x) = \\infty",
+       "selitys": "Funktion arvot kasvavat rajatta, kun muuttuja lähestyy kohtaa $a$. Varsinaista raja-arvoa ei ole olemassa.",
+       "milloin": "Rationaalifunktion nimittäjän nollakohdassa, joka ei supistu pois. Tästä seuraa pystysuora asymptootti.",
+       "viittaa": [
+        "asymptootti-pysty"
+       ]
+      },
+      {
+       "tyyppi": "esimerkki",
+       "tehtava": "Tutki funktion $f(x) = \\frac{1}{x-2}$ toispuoleisia raja-arvoja kohdassa $x = 2$.",
+       "vaiheet": [
+        {
+         "kaava": "\\lim_{x \\to 2^-} \\frac{1}{x-2} = -\\infty",
+         "teksti": "Vasemmalta lähestyttäessä nimittäjä on pieni negatiivinen luku, joten osamäärä on suuri negatiivinen."
+        },
+        {
+         "kaava": "\\lim_{x \\to 2^+} \\frac{1}{x-2} = \\infty",
+         "teksti": "Oikealta nimittäjä on pieni positiivinen luku ja osamäärä kasvaa rajatta."
+        },
+        {
+         "kaava": "\\lim_{x \\to 2} \\frac{1}{x-2} \\text{ ei ole olemassa}",
+         "teksti": "Toispuoleiset raja-arvot eroavat, joten varsinaista raja-arvoa ei ole."
+        }
+       ],
+       "selitys": "Kohdassa $x = 2$ on pystysuora asymptootti. Merkin päättely kannattaa tehdä juuri näin: mieti onko nimittäjä pieni positiivinen vai pieni negatiivinen."
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Merkintä $\\lim f(x) = \\infty$ on vakiintunut, mutta se tarkoittaa nimenomaan sitä, ettei raja-arvoa ole olemassa. Ääretön ei ole luku."
+      }
+     ]
+    },
+    {
+     "otsikko": "11.4 Raja-arvo äärettömyydessä",
+     "sisalto": [
+      {
+       "tyyppi": "kappale",
+       "teksti": "Edellä lähestyttiin jotakin kohtaa. Yhtä hyvin voidaan kysyä, mitä funktiolle tapahtuu, kun muuttuja itse kasvaa rajatta. Vastaus kertoo kuvaajan käyttäytymisen kaukana origosta, ja siitä saadaan vaakasuorat asymptootit."
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "raja-arvo-aareton",
+       "nimi": "Raja-arvo äärettömyydessä",
+       "kaava": "\\lim_{x \\to \\infty} f(x)",
+       "selitys": "Mitä arvoa funktio lähestyy, kun muuttuja kasvaa rajatta. Vastaavasti $x \\to -\\infty$.",
+       "milloin": "Kun tutkitaan kuvaajan käyttäytymistä kaukana tai etsitään vaakasuoraa asymptoottia.",
+       "viittaa": [
+        "geometrinen-sarja"
+       ]
+      },
+      {
+       "tyyppi": "valiotsikko",
+       "teksti": "Rationaalifunktion raja-arvo"
+      },
+      {
+       "tyyppi": "kappale",
+       "teksti": "Rationaalifunktiolla raja-arvo äärettömyydessä ratkeaa pelkästään vertaamalla osoittajan ja nimittäjän korkeimpia asteita. Vakiotermit ja alemmat potenssit häviävät merkityksettömiksi, kun muuttuja kasvaa."
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "rationaali-raja-arvo",
+       "nimi": "Rationaalifunktion raja-arvo",
+       "selitys": "Jos osoittajan aste on pienempi, raja-arvo on 0. Jos asteet ovat samat, raja-arvo on korkeimpien termien kerrointen suhde. Jos osoittajan aste on suurempi, raja-arvoa ei ole äärellisenä.",
+       "milloin": "Aina kun rationaalifunktiosta kysytään raja-arvoa äärettömyydessä tai vaakasuoraa asymptoottia."
+      },
+      {
+       "tyyppi": "miksi",
+       "teksti": "Miksi vain korkeimmat asteet merkitsevät? Kun $x = 1000$, termi $x^2$ on miljoona ja termi $3x$ on kolmetuhatta eli kolme promillea edellisestä. Mitä suuremmaksi $x$ kasvaa, sitä pienempi osuus matalammilla termeillä on – ja raja-arvossa niiden osuus menee nollaan. Saman näkee supistamalla sekä osoittaja että nimittäjä korkeimmalla potenssilla."
+      },
+      {
+       "tyyppi": "esimerkki",
+       "tehtava": "Määritä raja-arvo $\\lim_{x \\to \\infty} \\frac{2x^2 + 3}{x^2 - 1}$.",
+       "vaiheet": [
+        {
+         "kaava": "\\frac{2 + \\frac{3}{x^2}}{1 - \\frac{1}{x^2}}",
+         "teksti": "Supistetaan osoittaja ja nimittäjä korkeimmalla potenssilla $x^2$."
+        },
+        {
+         "kaava": "\\frac{3}{x^2} \\to 0 \\quad \\text{ja} \\quad \\frac{1}{x^2} \\to 0",
+         "teksti": "Kun $x$ kasvaa rajatta, murto-osat lähestyvät nollaa."
+        },
+        {
+         "kaava": "\\frac{2}{1} = 2",
+         "teksti": "Jäljelle jää korkeimpien termien kerrointen suhde."
+        }
+       ],
+       "selitys": "Sama tulos saadaan suoraan säännöstä: asteet ovat samat, joten raja-arvo on kerrointen suhde."
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "asymptootti-vaaka",
+       "nimi": "Vaakasuora asymptootti",
+       "kaava": "y = a",
+       "ehto": "\\lim_{x \\to \\infty} f(x) = a",
+       "selitys": "Suora, jota kuvaaja lähestyy kaukana. Kuvaaja saa leikata vaakasuoran asymptootin – se ei ole kielletty."
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "asymptootti-pysty",
+       "nimi": "Pystysuora asymptootti",
+       "kaava": "x = a",
+       "selitys": "Nimittäjän nollakohta, joka ei supistu pois. Lähestyttäessä sitä funktion arvot kasvavat tai vähenevät rajatta.",
+       "milloin": "Löytyy ratkaisemalla nimittäjän nollakohdat ja tarkistamalla, supistuuko tekijä pois.",
+       "viittaa": [
+        "rationaalifunktio"
+       ]
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Pystysuoraa asymptoottia kuvaaja ei koskaan leikkaa, koska siinä kohdassa funktiota ei ole määritelty. Vaakasuoran se saa leikata vapaasti."
+      }
+     ]
+    },
+    {
+     "otsikko": "11.5 Jatkuvuuden ja derivoituvuuden tutkiminen",
+     "sisalto": [
       {
        "tyyppi": "kappale",
        "teksti": "Arkikielessä jatkuva kuvaaja on sellainen, jonka voi piirtää nostamatta kynää paperista. Täsmällisesti jatkuvuus kohdassa $a$ vaatii kolme asiaa yhtä aikaa: funktion on oltava määritelty kohdassa $a$, raja-arvon on oltava olemassa, ja näiden on oltava sama luku."
@@ -3448,19 +3606,84 @@
      ]
     },
     {
-     "otsikko": "11.4 Derivoituvien ja jatkuvien funktioiden ominaisuuksia",
+     "otsikko": "11.6 Jatkuvien ja derivoituvien funktioiden yleisiä ominaisuuksia",
      "sisalto": [
       {
        "tyyppi": "kappale",
-       "teksti": "Jatkuvuus ei ole pelkkä tekninen ehto. Siitä seuraa kaksi tulosta, jotka ovat kokeessa jatkuvasti käytössä perusteluina. Molemmat kuulostavat itsestään selviltä, ja juuri siksi ne kannattaa muistaa nimeltä: nimeltä mainittu lause on pätevä perustelu, mutuntuntuma ei."
+       "teksti": "Jatkuvuus ja derivoituvuus eivät ole pelkkiä teknisiä ehtoja. Niistä seuraa joukko tuloksia, joilla kokeessa perustellaan asioita, joita ei voi laskea: että yhtälöllä on ratkaisu, että ratkaisuja on tasan yksi, tai että epäyhtälö pätee kaikilla muuttujan arvoilla. Tämä alaluku kokoaa ne työkalut."
+      },
+      {
+       "tyyppi": "valiotsikko",
+       "teksti": "Arvojoukon määrittäminen"
+      },
+      {
+       "tyyppi": "kappale",
+       "teksti": "Arvojoukko kertoo, mitä lukuja funktio todella saa arvoikseen. Jatkuvalla funktiolla se löytyy kulkua tutkimalla: derivaatan nollakohdat kertovat ääriarvot, ja jatkuvuus takaa, että kaikki väliin jäävät arvot saadaan."
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "arvojoukon-maaritys",
+       "nimi": "Arvojoukko kulkukaavion avulla",
+       "selitys": "Derivoi, etsi derivaatan nollakohdat, laadi kulkukaavio ja laske funktion arvot ääriarvokohdissa. Jatkuvana funktiona funktio saa kaikki arvot löydettyjen ääriarvojen väliltä.",
+       "milloin": "Kun kysytään arvojoukkoa tai sitä, voiko funktio saada jonkin tietyn arvon.",
+       "viittaa": [
+        "merkkikaavio",
+        "aariarvokohta"
+       ]
+      },
+      {
+       "tyyppi": "miksi",
+       "teksti": "Miksi jatkuvuutta tarvitaan arvojoukon päättelyyn? Kulkukaavio kertoo vain ääriarvot. Se, että funktio saa myös kaikki niiden väliin jäävät arvot, on jatkuvuuden seuraus: jatkuva funktio ei voi hypätä arvon yli. Epäjatkuvalla funktiolla arvojoukkoon voi jäädä reikiä."
+      },
+      {
+       "tyyppi": "kappale",
+       "teksti": "Suljetulla välillä tarkastelu on helpompi: ääriarvoehdokkaita ovat derivaatan nollakohdat **ja** välin päätepisteet. Avoimella tai rajoittamattomalla välillä on lisäksi tutkittava, mitä funktiolle tapahtuu välin reunoilla tai äärettömyydessä."
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "suurin-pienin-lause",
+       "nimi": "Ääriarvolause",
+       "selitys": "Suljetulla välillä jatkuva funktio saavuttaa sekä suurimman että pienimmän arvonsa. Ne löytyvät joko derivaatan nollakohdista tai välin päätepisteistä.",
+       "milloin": "Kun etsitään suurinta tai pienintä arvoa suljetulla välillä. Lause takaa, että sellainen ylipäätään on olemassa.",
+       "viittaa": [
+        "suurin-pienin"
+       ]
+      },
+      {
+       "tyyppi": "esimerkki",
+       "otsikko": "Esimerkki: arvojoukko",
+       "tehtava": "Määritä funktion $f(x) = x^2 - 4x + 1$ arvojoukko.",
+       "vaiheet": [
+        {
+         "kaava": "f'(x) = 2x - 4 = 0 \\Leftrightarrow x = 2",
+         "teksti": "Derivoidaan ja etsitään derivaatan nollakohta."
+        },
+        {
+         "kaava": "f(2) = 4 - 8 + 1 = -3",
+         "teksti": "Kulkukaaviosta: derivaatta vaihtaa merkin miinuksesta plussaksi, joten kohdassa $x = 2$ on minimi."
+        },
+        {
+         "kaava": "A_f = [-3, \\infty[",
+         "teksti": "Funktio kasvaa rajatta molempiin suuntiin, ja jatkuvana se saa kaikki arvot minimistä ylöspäin."
+        }
+       ],
+       "selitys": "Huomaa perustelun kaksi osaa: kulkukaavio antaa minimin, jatkuvuus takaa kaikki sitä suuremmat arvot."
+      },
+      {
+       "tyyppi": "valiotsikko",
+       "teksti": "Nollakohtien lukumäärä"
+      },
+      {
+       "tyyppi": "kappale",
+       "teksti": "Kokeen klassinen tehtävä on osoittaa, että yhtälöllä on tasan yksi ratkaisu. Sitä ei yleensä voi laskea. Vastaus kootaan kahdesta erillisestä perustelusta: Bolzanon lause antaa **ainakin yhden** nollakohdan ja aito monotonisuus rajaa niitä **korkeintaan yhteen**. Yhdessä nämä antavat tasan yhden."
       },
       {
        "tyyppi": "saanto",
        "id": "bolzano",
        "nimi": "Bolzanon lause",
        "kaava": "f(a)f(b) < 0 \\Rightarrow \\exists c \\in \\,]a, b[ \\,:\\, f(c) = 0",
-       "selitys": "Jos jatkuva funktio saa välin päissä erimerkkiset arvot, sillä on nollakohta jossakin välin sisällä.",
-       "milloin": "Kun pitää perustella, että yhtälöllä on ratkaisu, vaikka sitä ei osata laskea. Myös puolitusmenetelmän perustelu.",
+       "selitys": "Jos jatkuva funktio saa välin päissä erimerkkiset arvot, sillä on ainakin yksi nollakohta välin sisällä.",
+       "milloin": "Kun pitää perustella, että ratkaisu on olemassa, vaikka sitä ei osata laskea. Myös puolitusmenetelmän perustelu.",
        "viittaa": [
         "puolitus",
         "jatkuvuus"
@@ -3471,191 +3694,131 @@
        "teksti": "Tulon merkki $f(a)f(b) < 0$ on vain kätevä tapa sanoa, että arvot ovat erimerkkiset: negatiivinen tulo syntyy täsmälleen silloin, kun toinen tekijä on positiivinen ja toinen negatiivinen. Jatkuvuutta tarvitaan, koska epäjatkuva funktio voi hypätä negatiiviselta puolelta positiiviselle käymättä koskaan nollassa."
       },
       {
+       "tyyppi": "saanto",
+       "id": "aidosti-monotoninen",
+       "nimi": "Aito monotonisuus ja nollakohdat",
+       "kaava": "f'(x) > 0 \\text{ kaikilla } x \\Rightarrow \\text{korkeintaan yksi nollakohta}",
+       "selitys": "Aidosti kasvava tai aidosti vähenevä funktio ei voi palata samaan arvoon kahdesti, joten nollakohtia on korkeintaan yksi.",
+       "milloin": "Toinen puolisko ”tasan yksi nollakohta” -perustelusta. Osoitetaan derivaatan merkki vakioksi koko välillä.",
+       "viittaa": [
+        "kasvava",
+        "merkkikaavio"
+       ]
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "nollakohtien-lukumaara",
+       "nimi": "Tasan yksi nollakohta",
+       "selitys": "Bolzanon lause antaa ainakin yhden nollakohdan, aito monotonisuus korkeintaan yhden. Molemmat perustelut tarvitaan – kumpikaan ei yksin riitä.",
+       "milloin": "Aina kun tehtävässä lukee ”osoita, että yhtälöllä on tasan yksi ratkaisu”."
+      },
+      {
        "tyyppi": "esimerkki",
-       "tehtava": "Osoita, että yhtälöllä $x^3 + x - 1 = 0$ on ratkaisu välillä $]0, 1[$.",
+       "otsikko": "Esimerkki: tasan yksi nollakohta",
+       "tehtava": "Osoita, että yhtälöllä $x^3 + x - 1 = 0$ on tasan yksi ratkaisu.",
        "vaiheet": [
         {
          "kaava": "f(x) = x^3 + x - 1",
-         "teksti": "Merkitään vasen puoli funktioksi. Polynomifunktio on jatkuva kaikkialla, joten Bolzanon lauseen ehto täyttyy."
+         "teksti": "Merkitään vasen puoli funktioksi. Polynomifunktio on jatkuva ja derivoituva kaikkialla."
         },
         {
-         "kaava": "f(0) = -1 \\quad \\text{ja} \\quad f(1) = 1",
-         "teksti": "Lasketaan arvot välin päissä."
+         "kaava": "f(0) = -1 < 0 \\quad \\text{ja} \\quad f(1) = 1 > 0",
+         "teksti": "Ainakin yksi: arvot välin päissä ovat erimerkkiset, joten Bolzanon lauseen mukaan nollakohta on välissä."
         },
         {
-         "kaava": "f(0)f(1) = -1 < 0",
-         "teksti": "Arvot ovat erimerkkiset, joten tulo on negatiivinen ja nollakohta on välissä."
+         "kaava": "f'(x) = 3x^2 + 1 > 0",
+         "teksti": "Korkeintaan yksi: derivaatta on aidosti positiivinen kaikkialla, joten funktio on aidosti kasvava."
+        },
+        {
+         "kaava": "\\text{ainakin yksi} + \\text{korkeintaan yksi} = \\text{tasan yksi}",
+         "teksti": "Yhdessä nämä antavat vastauksen."
         }
        ],
-       "selitys": "Huomaa, ettei ratkaisua tarvinnut laskea. Lause kertoo, että se on olemassa – ja juuri sitä tehtävässä kysyttiin."
-      },
-      {
-       "tyyppi": "saanto",
-       "id": "suurin-pienin-lause",
-       "nimi": "Ääriarvolause",
-       "selitys": "Suljetulla välillä jatkuva funktio saavuttaa sekä suurimman että pienimmän arvonsa. Ne löytyvät joko derivaatan nollakohdista tai välin päätepisteistä.",
-       "milloin": "Kun etsitään suurinta tai pienintä arvoa suljetulla välillä. Lause takaa, että sellainen ylipäätään on olemassa.",
-       "viittaa": [
-        "aariarvokohta",
-        "suurin-pienin"
-       ]
-      },
-      {
-       "tyyppi": "huomio",
-       "teksti": "Molemmat lauseet vaativat jatkuvuutta ja ääriarvolause lisäksi suljetun välin. Avoimella välillä suurinta arvoa ei välttämättä saavuteta: funktio $f(x) = x$ välillä $]0,1[$ lähestyy ykköstä muttei saavuta sitä."
-      }
-     ]
-    },
-    {
-     "otsikko": "11.5 Käänteisfunktio",
-     "sisalto": [
-      {
-       "tyyppi": "kappale",
-       "teksti": "Funktio vie luvun toiseksi. Käänteisfunktio tekee saman takaperin: se palauttaa alkuperäisen luvun. Jos $f$ kertoo kahdella, käänteisfunktio jakaa kahdella. Jos $f$ on eksponenttifunktio, käänteisfunktio on logaritmi."
-      },
-      {
-       "tyyppi": "saanto",
-       "id": "kaanteisfunktio",
-       "nimi": "Käänteisfunktio",
-       "kaava": "f^{-1}(f(x)) = x",
-       "selitys": "Käänteisfunktio kumoaa alkuperäisen funktion vaikutuksen. Se on olemassa vain, jos funktio on aidosti monotoninen eli joko aidosti kasvava tai aidosti vähenevä koko määrittelyjoukossaan.",
-       "milloin": "Kun yhtälöstä $y = f(x)$ halutaan ratkaista $x$, tai kun kysytään onko funktiolla käänteisfunktiota.",
-       "viittaa": [
-        "logaritmifunktio",
-        "eksponenttifunktio"
-       ]
-      },
-      {
-       "tyyppi": "miksi",
-       "teksti": "Miksi monotonisuutta vaaditaan? Käänteisfunktion on oltava funktio, eli jokaiselle arvolle saa löytyä vain yksi alkuperäinen luku. Paraabeli $f(x) = x^2$ saa arvon 4 sekä kohdassa $x = 2$ että $x = -2$. Käänteisfunktion pitäisi palauttaa molemmat, mikä on mahdotonta. Rajaamalla määrittelyjoukoksi $x \\geq 0$ funktiosta tulee aidosti kasvava ja käänteisfunktio $\\sqrt{x}$ on olemassa."
-      },
-      {
-       "tyyppi": "saanto",
-       "id": "kaanteisfunktio-kuvaaja",
-       "nimi": "Käänteisfunktion kuvaaja",
-       "selitys": "Käänteisfunktion kuvaaja on alkuperäisen peilikuva suoran $y = x$ suhteen. Määrittely- ja arvojoukko vaihtavat paikkaa.",
-       "milloin": "Kun käänteisfunktio pitää hahmotella tai kun halutaan nähdä sen määrittelyjoukko ilman laskemista."
-      },
-      {
-       "tyyppi": "esimerkki",
-       "tehtava": "Määritä funktion $f(x) = 2x + 3$ käänteisfunktio.",
-       "vaiheet": [
-        {
-         "kaava": "y = 2x + 3",
-         "teksti": "Merkitään funktion arvo kirjaimella $y$."
-        },
-        {
-         "kaava": "x = \\frac{y - 3}{2}",
-         "teksti": "Ratkaistaan $x$ tästä yhtälöstä."
-        },
-        {
-         "kaava": "f^{-1}(x) = \\frac{x - 3}{2}",
-         "teksti": "Vaihdetaan kirjainten roolit, koska käänteisfunktiossakin muuttuja on tapana merkitä $x$:llä."
-        }
-       ],
-       "selitys": "Tarkistus: $f^{-1}(f(1)) = f^{-1}(5) = 1$, kuten pitääkin."
-      },
-      {
-       "tyyppi": "saanto",
-       "id": "kaanteisfunktion-derivaatta",
-       "nimi": "Käänteisfunktion derivaatta",
-       "kaava": "(f^{-1})'(y_0) = \\frac{1}{f'(x_0)}",
-       "ehto": "y_0 = f(x_0),\\ f'(x_0) \\neq 0",
-       "selitys": "Käänteisfunktion derivaatta on alkuperäisen derivaatan käänteisluku – mutta laskettuna eri kohdassa.",
-       "milloin": "Kun käänteisfunktion derivaattaa kysytään eikä käänteisfunktiota itseään saa ratkaistua lausekkeena.",
-       "viittaa": [
-        "d-yhdistetty"
-       ]
-      },
-      {
-       "tyyppi": "huomio",
-       "teksti": "Merkintä $f^{-1}$ ei tarkoita potenssia $-1$ eli käänteislukua. $f^{-1}(x)$ ja $\\frac{1}{f(x)}$ ovat eri asioita."
-      }
-     ]
-    },
-    {
-     "otsikko": "11.6 Raja-arvot äärettömyydessä",
-     "sisalto": [
-      {
-       "tyyppi": "kappale",
-       "teksti": "Tähän asti raja-arvossa on lähestytty jotakin lukua. Yhtä hyvin voidaan kysyä, mitä funktiolle tapahtuu, kun muuttuja kasvaa rajatta. Vastaus kertoo kuvaajan käyttäytymisen kaukana origosta – ja siitä saadaan asymptootit."
-      },
-      {
-       "tyyppi": "saanto",
-       "id": "raja-arvo-aareton",
-       "nimi": "Raja-arvo äärettömyydessä",
-       "kaava": "\\lim_{x \\to \\infty} f(x)",
-       "selitys": "Mitä arvoa funktio lähestyy, kun muuttuja kasvaa rajatta. Vastaavasti $x \\to -\\infty$.",
-       "milloin": "Kun tutkitaan kuvaajan käyttäytymistä kaukana tai etsitään vaakasuoraa asymptoottia.",
-       "viittaa": [
-        "geometrinen-sarja"
-       ]
+       "selitys": "Huomaa, ettei ratkaisua tarvinnut laskea. Molemmat puoliskot on kirjoitettava näkyviin – pelkkä Bolzano ei kerro lukumäärää."
       },
       {
        "tyyppi": "valiotsikko",
-       "teksti": "Rationaalifunktion raja-arvo"
+       "teksti": "Epäyhtälön todistaminen ääriarvon avulla"
       },
       {
        "tyyppi": "kappale",
-       "teksti": "Rationaalifunktiolla raja-arvo äärettömyydessä ratkeaa pelkästään vertaamalla osoittajan ja nimittäjän korkeimpia asteita. Vakiotermit ja alemmat potenssit häviävät merkityksettömiksi, kun muuttuja kasvaa."
+       "teksti": "Jos pitää osoittaa, että $f(x) \\geq 0$ kaikilla muuttujan arvoilla, ei riitä kokeilla muutamaa lukua. Oikea työkalu on globaali ääriarvo: jos funktion pienin arvo on ei-negatiivinen, väite pätee kaikkialla."
       },
       {
        "tyyppi": "saanto",
-       "id": "rationaali-raja-arvo",
-       "nimi": "Rationaalifunktion raja-arvo",
-       "selitys": "Jos osoittajan aste on pienempi, raja-arvo on 0. Jos asteet ovat samat, raja-arvo on korkeimpien termien kerrointen suhde. Jos osoittajan aste on suurempi, raja-arvoa ei ole äärellisenä.",
-       "milloin": "Aina kun rationaalifunktiosta kysytään raja-arvoa äärettömyydessä tai vaakasuoraa asymptoottia."
-      },
-      {
-       "tyyppi": "miksi",
-       "teksti": "Miksi vain korkeimmat asteet merkitsevät? Kun $x = 1000$, termi $x^2$ on miljoona ja termi $3x$ on kolmetuhatta. Jälkimmäinen on kolme promillea edellisestä. Mitä suuremmaksi $x$ kasvaa, sitä pienempi osuus matalammilla termeillä on – ja raja-arvossa niiden osuus menee nollaan. Tämän näkee myös supistamalla sekä osoittaja että nimittäjä korkeimmalla potenssilla."
-      },
-      {
-       "tyyppi": "esimerkki",
-       "tehtava": "Määritä raja-arvo $\\lim_{x \\to \\infty} \\frac{2x^2 + 3}{x^2 - 1}$.",
-       "vaiheet": [
-        {
-         "kaava": "\\frac{2 + \\frac{3}{x^2}}{1 - \\frac{1}{x^2}}",
-         "teksti": "Supistetaan osoittaja ja nimittäjä korkeimmalla potenssilla $x^2$."
-        },
-        {
-         "kaava": "\\frac{3}{x^2} \\to 0 \\quad \\text{ja} \\quad \\frac{1}{x^2} \\to 0",
-         "teksti": "Kun $x$ kasvaa rajatta, murto-osat lähestyvät nollaa."
-        },
-        {
-         "kaava": "\\frac{2}{1} = 2",
-         "teksti": "Jäljelle jää korkeimpien termien kerrointen suhde."
-        }
-       ],
-       "selitys": "Sama tulos saadaan suoraan säännöstä: asteet ovat samat, joten raja-arvo on kerrointen suhde."
-      },
-      {
-       "tyyppi": "saanto",
-       "id": "asymptootti-vaaka",
-       "nimi": "Vaakasuora asymptootti",
-       "kaava": "y = a",
-       "ehto": "\\lim_{x \\to \\infty} f(x) = a",
-       "selitys": "Suora, jota kuvaaja lähestyy kaukana. Kuvaaja saa leikata vaakasuoran asymptootin – se ei ole kielletty."
-      },
-      {
-       "tyyppi": "saanto",
-       "id": "asymptootti-pysty",
-       "nimi": "Pystysuora asymptootti",
-       "kaava": "x = a",
-       "selitys": "Nimittäjän nollakohta, joka ei supistu pois. Lähestyttäessä sitä funktion arvot kasvavat tai vähenevät rajatta.",
-       "milloin": "Löytyy ratkaisemalla nimittäjän nollakohdat ja tarkistamalla, supistuuko tekijä pois.",
+       "id": "epayhtalo-aariarvolla",
+       "nimi": "Epäyhtälö pienimmän arvon avulla",
+       "selitys": "Etsi derivaatan avulla funktion pienin arvo. Jos se on ei-negatiivinen, funktio on ei-negatiivinen kaikkialla.",
+       "milloin": "Kun tehtävänä on osoittaa epäyhtälö todeksi kaikilla muuttujan arvoilla.",
        "viittaa": [
-        "rationaalifunktio"
+        "aariarvokohta"
        ]
       },
       {
+       "tyyppi": "miksi",
+       "teksti": "Miksi pienin arvo riittää? Jos funktio ei missään alita nollaa, se on kaikkialla vähintään nolla – muuta väite ei vaadikaan. Jatkuvuutta tarvitaan vielä siihen, että merkki voi vaihtua vain nollakohdassa: jatkuva funktio ei voi hypätä positiiviselta puolelta negatiiviselle."
+      },
+      {
        "tyyppi": "huomio",
-       "teksti": "Pystysuoraa asymptoottia kuvaaja ei koskaan leikkaa, koska siinä kohdassa funktiota ei ole määritelty. Vaakasuoran se saa leikata vapaasti."
+       "teksti": "Suljetulla välillä päätepisteet ovat ääriarvoehdokkaita siinä missä derivaatan nollakohdatkin, ja juuri ne unohtuvat useimmin. Avoimella välillä taas suurinta arvoa ei välttämättä saavuteta lainkaan: $f(x) = x$ välillä $]0,1[$ lähestyy ykköstä muttei saavuta sitä."
       }
      ]
     },
     {
-     "otsikko": "11.7 Epäoleelliset integraalit",
+     "otsikko": "11.7 Määrätty integraali ja paloittain määritelty funktio",
+     "sisalto": [
+      {
+       "tyyppi": "kappale",
+       "teksti": "Määrätty integraali laskee käyrän alle jäävän pinta-alan. Jos funktio on paloittain määritelty, integroitava lauseke vaihtuu kesken välin. Silloin integraalia ei voi laskea yhtenä palana, vaan väli on jaettava liitoskohdassa osiin ja jokainen osa integroitava omalla lausekkeellaan."
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "integraali-paloittain",
+       "nimi": "Paloittain määritellyn funktion integraali",
+       "kaava": "\\int_a^b f(x) \\,\\mathrm{d}x = \\int_a^c f_1(x) \\,\\mathrm{d}x + \\int_c^b f_2(x) \\,\\mathrm{d}x",
+       "ehto": "a < c < b",
+       "selitys": "Väli katkaistaan liitoskohdassa $c$ ja kummallekin osalle käytetään sen oman palan lauseketta.",
+       "milloin": "Aina kun integroimisväli ylittää kohdan, jossa funktion lauseke vaihtuu – myös itseisarvoa sisältävissä integraaleissa.",
+       "viittaa": [
+        "int-osittaminen",
+        "paloittain"
+       ]
+      },
+      {
+       "tyyppi": "miksi",
+       "teksti": "Miksi jakaminen on pakollista? Integraalifunktio on eri funktio eri paloissa. Jos sijoittaisi ylärajan toisen palan integraalifunktioon ja alarajan samaan, laskettaisiin pinta-alaa funktiolle, joka ei ole se funktio, jota tehtävässä tarkastellaan. Jako liitoskohdassa on ainoa tapa saada kumpikin pala laskettua omana itsenään."
+      },
+      {
+       "tyyppi": "esimerkki",
+       "tehtava": "Laske $\\int_0^3 f(x) \\,\\mathrm{d}x$, kun $f(x) = x$, kun $x < 1$, ja $f(x) = 2$, kun $x \\geq 1$.",
+       "vaiheet": [
+        {
+         "kaava": "\\int_0^1 x \\,\\mathrm{d}x + \\int_1^3 2 \\,\\mathrm{d}x",
+         "teksti": "Liitoskohta on $x = 1$, joten väli jaetaan siinä."
+        },
+        {
+         "kaava": "\\left[ \\frac{x^2}{2} \\right]_0^1 = \\frac{1}{2}",
+         "teksti": "Ensimmäinen osa potenssisäännöllä."
+        },
+        {
+         "kaava": "\\left[ 2x \\right]_1^3 = 6 - 2 = 4",
+         "teksti": "Toinen osa on suorakaide: vakio kertaa välin pituus."
+        },
+        {
+         "kaava": "\\frac{1}{2} + 4 = \\frac{9}{2}",
+         "teksti": "Osat lasketaan yhteen."
+        }
+       ],
+       "selitys": "Jakokohta on aina siellä, missä lauseke vaihtuu – ei siellä, missä integroimisrajat ovat."
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Itseisarvointegraalissa jakokohta on lausekkeen nollakohta, ei itseisarvomerkin paikka. Esimerkiksi $\\int_{-1}^{2} |x| \\,\\mathrm{d}x$ jaetaan kohdassa $x = 0$."
+      }
+     ]
+    },
+    {
+     "otsikko": "11.8 Epäoleelliset integraalit",
      "sisalto": [
       {
        "tyyppi": "kappale",
@@ -3682,7 +3845,10 @@
        "nimi": "Katkos integroimisvälillä",
        "kaava": "\\int_a^b f(x) \\,\\mathrm{d}x = \\lim_{t \\to b^-} \\int_a^t f(x) \\,\\mathrm{d}x",
        "selitys": "Kun funktio ei ole määritelty välin päätepisteessä, rajaa lähestytään toispuoleisesti.",
-       "milloin": "Kun integroitava funktio kasvaa rajatta välin reunassa, esimerkiksi $\\frac{1}{\\sqrt{x}}$ nollassa."
+       "milloin": "Kun integroitava funktio kasvaa rajatta välin reunassa, esimerkiksi $\\frac{1}{\\sqrt{x}}$ nollassa.",
+       "viittaa": [
+        "toispuoleiset"
+       ]
       },
       {
        "tyyppi": "saanto",
@@ -3708,7 +3874,7 @@
          "teksti": "Kun $b$ kasvaa rajatta, $\\frac{1}{b}$ lähestyy nollaa."
         }
        ],
-       "selitys": "Raja-arvo on äärellinen, joten integraali suppenee ja sen arvo on 1. Äärettömän pitkän alueen pinta-ala voi siis olla äärellinen – se on tämän aiheen yllättävin tulos."
+       "selitys": "Raja-arvo on äärellinen, joten integraali suppenee ja sen arvo on 1. Äärettömän pitkän alueen pinta-ala voi siis olla äärellinen."
       },
       {
        "tyyppi": "huomio",
@@ -3717,7 +3883,7 @@
      ]
     },
     {
-     "otsikko": "11.8 Jatkuva todennäköisyysjakauma",
+     "otsikko": "11.9 Tiheysfunktio ja odotusarvo",
      "sisalto": [
       {
        "tyyppi": "kappale",
@@ -3725,7 +3891,7 @@
       },
       {
        "tyyppi": "miksi",
-       "teksti": "Miksi yksittäisen arvon todennäköisyys on nolla? Jos kysytään todennäköisyyttä sille, että pituus on tasan 170,000000... cm, vaihtoehtoja on äärettömän monta ja jokaisen osuus kutistuu nollaan. Siksi jatkuvassa jakaumassa ei kysytä ”mikä on todennäköisyys arvolle 170” vaan ”mikä on todennäköisyys välille 169,5–170,5”. Tästä seuraa myös, että $P(X < a)$ ja $P(X \\leq a)$ ovat sama luku."
+       "teksti": "Miksi yksittäisen arvon todennäköisyys on nolla? Jos kysytään todennäköisyyttä sille, että pituus on tasan 170,000000… cm, vaihtoehtoja on äärettömän monta ja jokaisen osuus kutistuu nollaan. Siksi jatkuvassa jakaumassa ei kysytä ”mikä on todennäköisyys arvolle 170” vaan ”mikä on todennäköisyys välille 169,5–170,5”. Tästä seuraa myös, että $P(X < a)$ ja $P(X \\leq a)$ ovat sama luku."
       },
       {
        "tyyppi": "saanto",
@@ -3733,7 +3899,7 @@
        "nimi": "Tiheysfunktio",
        "kaava": "f(x) \\geq 0, \\quad \\int_{-\\infty}^{\\infty} f(x) \\,\\mathrm{d}x = 1",
        "selitys": "Tiheysfunktio ei anna todennäköisyyksiä vaan niiden tiheyden. Todennäköisyys on käyrän alle jäävä pinta-ala, ja koko pinta-ala on yksi.",
-       "milloin": "Kun tehtävässä annetaan funktio ja kysytään, onko se tiheysfunktio: tarkista epänegatiivisuus ja että kokonaisintegraali on 1.",
+       "milloin": "Kun tehtävässä annetaan funktio ja kysytään, onko se tiheysfunktio, tai kun vakio pitää ratkaista niin että kokonaisintegraali on 1.",
        "viittaa": [
         "tn-jakauma",
         "maaratty-integraali"
@@ -3748,19 +3914,31 @@
        "milloin": "Kaikissa jatkuvan jakauman todennäköisyyslaskuissa."
       },
       {
-       "tyyppi": "saanto",
-       "id": "kertymafunktio",
-       "nimi": "Kertymäfunktio",
-       "kaava": "F(x) = \\int_{-\\infty}^{x} f(t) \\,\\mathrm{d}t",
-       "selitys": "Kertoo todennäköisyyden sille, että muuttuja saa korkeintaan arvon $x$. Kertymäfunktio on tiheysfunktion integraalifunktio.",
-       "milloin": "Kun halutaan $P(X \\leq x)$ suoraan, tai kun taulukosta luetaan valmiita arvoja."
+       "tyyppi": "esimerkki",
+       "tehtava": "Millä vakion $c$ arvolla funktio $f(x) = cx$ välillä $[0, 2]$ ja nolla muualla on tiheysfunktio?",
+       "vaiheet": [
+        {
+         "kaava": "\\int_0^2 cx \\,\\mathrm{d}x = 1",
+         "teksti": "Tiheysfunktion kokonaisintegraalin on oltava yksi."
+        },
+        {
+         "kaava": "\\left[ \\frac{cx^2}{2} \\right]_0^2 = 2c",
+         "teksti": "Integroidaan ja sijoitetaan rajat."
+        },
+        {
+         "kaava": "c = \\frac{1}{2}",
+         "teksti": "Ratkaistaan vakio yhtälöstä $2c = 1$."
+        }
+       ],
+       "selitys": "Lisäksi on tarkistettava, ettei funktio saa negatiivisia arvoja – tässä $c > 0$ ja $x \\geq 0$, joten ehto täyttyy."
       },
       {
        "tyyppi": "saanto",
        "id": "jatkuva-odotusarvo",
        "nimi": "Odotusarvo",
        "kaava": "\\mu = \\int_{-\\infty}^{\\infty} x f(x) \\,\\mathrm{d}x",
-       "selitys": "Diskreetin jakauman summa $\\sum p_i x_i$ muuttuu integraaliksi, kun arvoja on äärettömän monta.",
+       "selitys": "Diskreetin jakauman summa $\\sum p_i x_i$ muuttuu integraaliksi, kun arvoja on äärettömän monta. Painotettu keskiarvo, jossa paino on tiheys.",
+       "milloin": "Kun kysytään jatkuvan jakauman keskimääräistä arvoa.",
        "viittaa": [
         "odotusarvo"
        ]
@@ -3782,19 +3960,111 @@
      ]
     },
     {
-     "otsikko": "11.9 Normaalijakauma ja normittaminen",
+     "otsikko": "11.10 Kertymäfunktio",
      "sisalto": [
       {
        "tyyppi": "kappale",
-       "teksti": "Normaalijakauma on jatkuvista jakaumista tärkein. Se kuvaa hämmästyttävän monia luonnossa esiintyviä suureita: pituutta, mittausvirhettä, koetuloksia. Kuvaaja on symmetrinen kellokäyrä, jonka huippu on odotusarvon kohdalla ja jonka leveyden määrää keskihajonta."
+       "teksti": "Tiheysfunktiosta todennäköisyys saadaan integroimalla joka kerta erikseen. Kertymäfunktio tekee tämän työn etukäteen: se kertoo suoraan, millä todennäköisyydellä muuttuja jää korkeintaan annettuun arvoon."
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "kertymafunktio",
+       "nimi": "Kertymäfunktio",
+       "kaava": "F(x) = \\int_{-\\infty}^{x} f(t) \\,\\mathrm{d}t",
+       "selitys": "Kertoo todennäköisyyden $P(X \\leq x)$. Kertymäfunktio on tiheysfunktion integraalifunktio, ja käänteisesti tiheysfunktio on kertymäfunktion derivaatta.",
+       "milloin": "Kun halutaan ”korkeintaan”-todennäköisyys suoraan, tai kun taulukosta luetaan valmiita arvoja.",
+       "viittaa": [
+        "integraalifunktio"
+       ]
+      },
+      {
+       "tyyppi": "miksi",
+       "teksti": "Miksi integroimisraja on $-\\infty$? Kertymä tarkoittaa kaikkea, mikä on kertynyt kyseiseen kohtaan mennessä. Koska jatkuva muuttuja voi periaatteessa saada minkä tahansa arvon, kertyminen alkaa äärettömyydestä. Käytännössä alaraja on siellä, mistä tiheysfunktio lakkaa olemasta nolla."
+      },
+      {
+       "tyyppi": "lista",
+       "rivit": [
+        "$F$ on kasvava: todennäköisyys ei voi vähetä, kun rajaa siirretään oikealle",
+        "$F(x) \\to 0$, kun $x \\to -\\infty$ ja $F(x) \\to 1$, kun $x \\to \\infty$",
+        "$P(a \\leq X \\leq b) = F(b) - F(a)$",
+        "$P(X > a) = 1 - F(a)$"
+       ]
+      },
+      {
+       "tyyppi": "esimerkki",
+       "tehtava": "Satunnaismuuttujan kertymäfunktio on $F(x) = \\frac{x^2}{4}$ välillä $[0,2]$. Määritä $P(1 \\leq X \\leq 2)$.",
+       "vaiheet": [
+        {
+         "kaava": "P(1 \\leq X \\leq 2) = F(2) - F(1)",
+         "teksti": "Välin todennäköisyys on kertymien erotus."
+        },
+        {
+         "kaava": "F(2) = \\frac{4}{4} = 1, \\quad F(1) = \\frac{1}{4}",
+         "teksti": "Sijoitetaan arvot kertymäfunktioon."
+        },
+        {
+         "kaava": "1 - \\frac{1}{4} = \\frac{3}{4}",
+         "teksti": "Lasketaan erotus."
+        }
+       ],
+       "selitys": "Kertymäfunktion kanssa ei tarvinnut integroida lainkaan – työ oli tehty jo valmiiksi."
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Kertymäfunktio antaa aina ”korkeintaan”-todennäköisyyden. Jos kysytään ”vähintään” tai ”yli”, vastaus on $1 - F(a)$."
+      }
+     ]
+    },
+    {
+     "otsikko": "11.11 Normaalijakauma",
+     "sisalto": [
+      {
+       "tyyppi": "kappale",
+       "teksti": "Normaalijakauma on jatkuvista jakaumista tärkein. Se kuvaa hämmästyttävän monia luonnossa esiintyviä suureita: pituutta, mittausvirhettä, koetuloksia. Syy on se, että kun satunnaisuus syntyy monen pienen riippumattoman tekijän summana, lopputulos asettuu lähes aina normaalijakaumaksi."
       },
       {
        "tyyppi": "saanto",
        "id": "normaalijakauma",
        "nimi": "Normaalijakauma",
        "kaava": "X \\sim N(\\mu, \\sigma)",
-       "selitys": "Merkintä kertoo, että muuttuja noudattaa normaalijakaumaa odotusarvolla $\\mu$ ja keskihajonnalla $\\sigma$. Käyrä on symmetrinen odotusarvon suhteen.",
-       "milloin": "Kun tehtävässä sanotaan suureen olevan normaalijakautunut."
+       "selitys": "Merkintä kertoo, että muuttuja noudattaa normaalijakaumaa odotusarvolla $\\mu$ ja keskihajonnalla $\\sigma$.",
+       "milloin": "Kun tehtävässä sanotaan suureen olevan normaalijakautunut.",
+       "viittaa": [
+        "binomijakauma"
+       ]
+      },
+      {
+       "tyyppi": "valiotsikko",
+       "teksti": "Kuvaajan muoto"
+      },
+      {
+       "tyyppi": "kappale",
+       "teksti": "Kuvaaja on symmetrinen kellokäyrä. Huippu on odotusarvon $\\mu$ kohdalla, ja keskihajonta $\\sigma$ määrää leveyden: pieni hajonta tekee käyrästä kapean ja korkean, suuri hajonta matalan ja leveän. Pinta-ala on aina yksi, joten leveneminen madaltaa käyrää väistämättä."
+      },
+      {
+       "tyyppi": "lista",
+       "rivit": [
+        "Noin 68 % arvoista on välillä $\\mu \\pm \\sigma$",
+        "Noin 95 % arvoista on välillä $\\mu \\pm 2\\sigma$",
+        "Noin 99,7 % arvoista on välillä $\\mu \\pm 3\\sigma$"
+       ]
+      },
+      {
+       "tyyppi": "miksi",
+       "teksti": "Symmetria on normaalijakauman käytetyin ominaisuus. Koska käyrä on symmetrinen odotusarvon suhteen, puolet massasta on sen vasemmalla ja puolet oikealla puolella. Siksi $P(X \\leq \\mu) = 0{,}5$ aina, riippumatta siitä mitä $\\mu$ ja $\\sigma$ ovat."
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Normaalijakauman tiheysfunktiota ei voi integroida alkeisfunktioilla. Juuri siksi todennäköisyydet luetaan taulukosta tai laskimesta – eikä siksi, että integrointi olisi liian työlästä."
+      }
+     ]
+    },
+    {
+     "otsikko": "11.12 Normittaminen",
+     "sisalto": [
+      {
+       "tyyppi": "kappale",
+       "teksti": "Normaalijakaumia on äärettömän monta, yksi jokaiselle odotusarvon ja keskihajonnan yhdistelmälle. Taulukkoa ei voi tehdä niille kaikille. Normittaminen muuntaa minkä tahansa niistä samaksi standardijakaumaksi, jolloin yksi taulukko riittää."
       },
       {
        "tyyppi": "saanto",
@@ -3817,12 +4087,12 @@
       },
       {
        "tyyppi": "miksi",
-       "teksti": "Miksi normittaminen ylipäätään tarvitaan? Normaalijakaumia on äärettömän monta, yksi jokaiselle odotusarvon ja keskihajonnan yhdistelmälle. Taulukkoa ei voi tehdä niille kaikille. Normittaminen muuntaa minkä tahansa niistä samaksi standardijakaumaksi, jolloin yksi taulukko riittää. Vähennys $X - \\mu$ siirtää huipun nollaan ja jako $\\sigma$:llä venyttää tai kutistaa käyrän vakioleveyteen."
+       "teksti": "Kaava on kaksivaiheinen muunnos. Vähennys $X - \\mu$ siirtää kellokäyrän huipun nollaan, jolloin odotusarvoksi tulee 0. Jako $\\sigma$:llä venyttää tai kutistaa käyrän vakioleveyteen, jolloin keskihajonnaksi tulee 1. Tuloksena on dimensioton luku: se kertoo etäisyyden keskihajonnoissa, ei senttimetreissä tai kilogrammoissa. Juuri siksi eri suureista tulevia arvoja voi vertailla vasta normittamisen jälkeen."
       },
       {
        "tyyppi": "saanto",
        "id": "kertymafunktio-phi",
-       "nimi": "Kertymäfunktio",
+       "nimi": "Normitetun jakauman kertymäfunktio",
        "kaava": "\\Phi(z) = P(Z \\leq z)",
        "selitys": "Taulukosta luettava arvo: todennäköisyys sille, että normitettu muuttuja jää korkeintaan arvoon $z$.",
        "milloin": "Taulukko antaa aina ”korkeintaan”-todennäköisyyden. Muut muodot johdetaan siitä."
@@ -3856,7 +4126,7 @@
          "teksti": "Yli jäävä osuus on loput ykkösestä."
         }
        ],
-       "selitys": "Noin 10,6 prosenttia on yli 180 cm. Huomaa, että taulukko antoi aina ”korkeintaan”-osuuden ja haluttu suunta saatiin vähentämällä."
+       "selitys": "Noin 10,6 prosenttia on yli 180 cm. Taulukko antoi ”korkeintaan”-osuuden, ja haluttu suunta saatiin vähentämällä."
       },
       {
        "tyyppi": "huomio",
@@ -7170,7 +7440,7 @@
   {
    "id": "maa11-ehto-derivoituvuus",
    "tyyppi": "maarittelyehto",
-   "alaluku": "11.3 Raja-arvo ja jatkuvuus",
+   "alaluku": "11.5 Jatkuvuuden ja derivoituvuuden tutkiminen",
    "perustelu": "Liitoskohdassa vaaditaan sekä jatkuvuus että toispuoleisten derivaattojen yhtäsuuruus.",
    "vaihtoehdot": [
     {
@@ -7196,7 +7466,7 @@
   {
    "id": "maa11-perustelu-bolzano",
    "tyyppi": "perustelu",
-   "alaluku": "11.4 Derivoituvien ja jatkuvien funktioiden ominaisuuksia",
+   "alaluku": "11.6 Jatkuvien ja derivoituvien funktioiden yleisiä ominaisuuksia",
    "perustelu": "Jatkuva funktio ei voi vaihtaa merkkiä ohittamatta nollaa.",
    "vaihtoehdot": [
     {
@@ -7222,7 +7492,7 @@
   {
    "id": "maa11-saanto-normitus",
    "tyyppi": "laskusaanto",
-   "alaluku": "11.9 Normaalijakauma ja normittaminen",
+   "alaluku": "11.12 Normittaminen",
    "perustelu": "Normittaminen vähentää keskiarvon ja jakaa keskihajonnalla.",
    "vaihtoehdot": [
     {
@@ -7248,7 +7518,7 @@
   {
    "id": "maa11-saanto-phi",
    "tyyppi": "laskusaanto",
-   "alaluku": "11.9 Normaalijakauma ja normittaminen",
+   "alaluku": "11.12 Normittaminen",
    "perustelu": "Taulukossa on vain positiiviset $z$-arvot, joten negatiiviset käännetään symmetrialla.",
    "vaihtoehdot": [
     {
@@ -7274,7 +7544,7 @@
   {
    "id": "maa11-valivaihe-rajaarvo",
    "tyyppi": "valivaihe",
-   "alaluku": "11.6 Raja-arvot äärettömyydessä",
+   "alaluku": "11.4 Raja-arvo äärettömyydessä",
    "perustelu": "Samat asteet osoittajassa ja nimittäjässä: raja-arvo on korkeimpien termien kerrointen suhde.",
    "vaihtoehdot": [
     {
@@ -7301,7 +7571,7 @@
   {
    "id": "maa11-valivaihe-epaoleellinen",
    "tyyppi": "valivaihe",
-   "alaluku": "11.7 Epäoleelliset integraalit",
+   "alaluku": "11.8 Epäoleelliset integraalit",
    "perustelu": "Ääretön raja korvataan muuttujalla ja otetaan raja-arvo.",
    "vaihtoehdot": [
     {
@@ -7328,7 +7598,7 @@
   {
    "id": "maa11-kuvaaja-itseisarvo",
    "tyyppi": "kuvaaja",
-   "alaluku": "11.3 Raja-arvo ja jatkuvuus",
+   "alaluku": "11.5 Jatkuvuuden ja derivoituvuuden tutkiminen",
    "perustelu": "Itseisarvofunktio on jatkuva mutta sen kuvaajassa on kärki nollassa.",
    "vaihtoehdot": [
     {
@@ -7360,7 +7630,7 @@
   {
    "id": "maa11-kuvaaja-asymptootti",
    "tyyppi": "kuvaaja",
-   "alaluku": "11.6 Raja-arvot äärettömyydessä",
+   "alaluku": "11.4 Raja-arvo äärettömyydessä",
    "kysymys": "Mikä kuvaaja vastaa yhtälöä?",
    "kaava": "y = \\\\frac{1}{x-2}",
    "lauseke": "1/(x-2)",
@@ -7389,7 +7659,7 @@
   {
    "id": "maa11-miten-derivoituvuus",
    "tyyppi": "lahestymistapa",
-   "alaluku": "11.3 Raja-arvo ja jatkuvuus",
+   "alaluku": "11.5 Jatkuvuuden ja derivoituvuuden tutkiminen",
    "tehtavananto": "Tutki, onko paloittain määritelty funktio derivoituva liitoskohdassa $x = 1$.",
    "kysymys": "Miten etenet?",
    "perustelu": "Derivoituvuus edellyttää ensin jatkuvuutta ja sitten toispuoleisten derivaattojen yhtäsuuruutta.",
@@ -7416,7 +7686,7 @@
   {
    "id": "maa11-miten-normaali",
    "tyyppi": "lahestymistapa",
-   "alaluku": "11.9 Normaalijakauma ja normittaminen",
+   "alaluku": "11.12 Normittaminen",
    "tehtavananto": "Pituudet ovat normaalijakautuneita siten, että $\\mu = 170$ cm ja $\\sigma = 8$ cm. Kuinka suuri osuus on yli 180 cm?",
    "kysymys": "Miten etenet?",
    "perustelu": "Taulukko on tehty normitetulle jakaumalle, joten arvo on ensin normitettava.",
@@ -7439,6 +7709,114 @@
     }
    ],
    "saanto": "normittaminen"
+  },
+  {
+   "id": "maa11-miten-arvojoukko",
+   "tyyppi": "lahestymistapa",
+   "alaluku": "11.6 Jatkuvien ja derivoituvien funktioiden yleisiä ominaisuuksia",
+   "tehtavananto": "Määritä funktion $f(x) = x^2 - 6x + 5$ arvojoukko.",
+   "kysymys": "Miten etenet?",
+   "perustelu": "Arvojoukko löytyy kulkukaaviosta: ääriarvo antaa rajan, ja jatkuvuus takaa kaikki sen toisella puolella olevat arvot.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Derivoi, etsi derivaatan nollakohdat, laadi kulkukaavio ja päättele arvojoukko ääriarvosta."
+    },
+    {
+     "miksi": "Määrittelyjoukko kertoo sallitut lähtöarvot, ei sitä mitä funktio saa arvoikseen.",
+     "teksti": "Määritä määrittelyjoukko ja ilmoita se arvojoukkona."
+    },
+    {
+     "miksi": "Yksittäiset sijoitukset eivät kerro, mitä kaikkea funktio saa – ja ne jättävät ääriarvon löytymättä.",
+     "teksti": "Sijoita muutama luku ja kerää saadut arvot joukoksi."
+    },
+    {
+     "miksi": "Nollakohdat kertovat missä funktio leikkaa $x$-akselin, eivät arvojoukkoa.",
+     "teksti": "Ratkaise funktion nollakohdat ja käytä niitä arvojoukon rajoina."
+    }
+   ],
+   "saanto": "arvojoukon-maaritys"
+  },
+  {
+   "id": "maa11-miten-nollakohdat",
+   "tyyppi": "lahestymistapa",
+   "alaluku": "11.6 Jatkuvien ja derivoituvien funktioiden yleisiä ominaisuuksia",
+   "tehtavananto": "Osoita, että yhtälöllä $e^x + x = 2$ on tasan yksi ratkaisu.",
+   "kysymys": "Miten etenet?",
+   "perustelu": "”Tasan yksi” vaatii kaksi erillistä perustelua: Bolzano antaa ainakin yhden, aito monotonisuus korkeintaan yhden.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Osoita Bolzanon lauseella ainakin yksi nollakohta ja derivaatan merkillä, että funktio on aidosti monotoninen – siis korkeintaan yksi."
+    },
+    {
+     "miksi": "Bolzanon lause kertoo vain, että ratkaisu on olemassa. Se ei rajaa lukumäärää.",
+     "teksti": "Käytä Bolzanon lausetta ja totea, että ratkaisu on olemassa."
+    },
+    {
+     "miksi": "Monotonisuus yksin kertoo korkeintaan yhden, muttei sitä että yksi on olemassa.",
+     "teksti": "Osoita, että funktio on aidosti kasvava."
+    },
+    {
+     "miksi": "Yhtälöä ei saa ratkaistua alkeisfunktioilla, ja tehtävä kysyykin perustelua eikä ratkaisua.",
+     "teksti": "Ratkaise yhtälö ja laske juurten lukumäärä."
+    }
+   ],
+   "saanto": "nollakohtien-lukumaara"
+  },
+  {
+   "id": "maa11-miten-epayhtalo",
+   "tyyppi": "lahestymistapa",
+   "alaluku": "11.6 Jatkuvien ja derivoituvien funktioiden yleisiä ominaisuuksia",
+   "tehtavananto": "Osoita, että $e^x \\geq x + 1$ kaikilla reaaliluvuilla $x$.",
+   "kysymys": "Miten etenet?",
+   "perustelu": "Siirretään kaikki samalle puolelle ja osoitetaan, ettei syntyvä funktio alita nollaa.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Tarkastele erotusfunktiota $f(x) = e^x - x - 1$ ja osoita derivaatan avulla, että sen pienin arvo on nolla."
+    },
+    {
+     "miksi": "Muutama sijoitus ei todista mitään kaikista reaaliluvuista.",
+     "teksti": "Sijoita useita lukuja ja totea epäyhtälön pätevän."
+    },
+    {
+     "miksi": "Epäyhtälöä ei saa ratkaistua kuten yhtälöä, koska $e^x$ ja $x$ eivät yhdisty.",
+     "teksti": "Ratkaise epäyhtälö suoraan muuttujan suhteen."
+    },
+    {
+     "miksi": "Logaritmi ei ole monotoninen muunnos molemmille puolille, kun oikea puoli voi olla negatiivinen.",
+     "teksti": "Ota puolittain luonnollinen logaritmi."
+    }
+   ],
+   "saanto": "epayhtalo-aariarvolla"
+  },
+  {
+   "id": "maa11-miten-paloittain-integraali",
+   "tyyppi": "lahestymistapa",
+   "alaluku": "11.7 Määrätty integraali ja paloittain määritelty funktio",
+   "tehtavananto": "Laske $\\int_{-1}^{2} |x| \\,\\mathrm{d}x$.",
+   "kysymys": "Miten etenet?",
+   "perustelu": "Itseisarvo vaihtaa lauseketta nollakohdassaan, joten väli on jaettava siinä.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Jaa integroimisväli kohdassa $x = 0$ ja integroi kummallakin osalla sen oma lauseke."
+    },
+    {
+     "miksi": "Itseisarvomerkkejä ei voi vain jättää pois – negatiivisella puolella lauseke on $-x$.",
+     "teksti": "Poista itseisarvomerkit ja integroi $x$ koko välillä."
+    },
+    {
+     "miksi": "Integraalin tulos ei ole koskaan negatiivinen tässä tilanteessa, mutta merkin kääntäminen jälkikäteen ei korjaa väärää lauseketta.",
+     "teksti": "Integroi $x$ koko välillä ja ota lopuksi tuloksesta itseisarvo."
+    },
+    {
+     "miksi": "Jakokohta on lausekkeen nollakohta, ei integroimisvälin keskipiste.",
+     "teksti": "Jaa väli keskeltä kohdassa $x = 0{,}5$."
+    }
+   ],
+   "saanto": "integraali-paloittain"
   }
  ]
 }
