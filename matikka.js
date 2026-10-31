@@ -430,9 +430,8 @@ function matikanTeoria() {
     rivi.type = "button";
     const tunnus = (luku.otsikko.match(/^([A-ZÅÄÖ]*\d+)\s/) || [])[1];
     /* Kurssitunnus on viisi merkkiä, eikä se mahdu laattaan kutistumatta.
-       Pelkkä värillinen teksti lukee paremmin ja pitää rivin kevyempänä;
-       kiinteä vähimmäisleveys pitää otsikot samassa pylväässä. */
-    const merkki = el("span", "kurssitunnus", tunnus || "·");
+       Pelkkä värillinen teksti lukee paremmin ja pitää rivin kevyempänä. */
+    const merkki = el("span", "lukutunnus pitka", tunnus || "·");
     merkki.style.setProperty("--laatanvari", kurssiVari(jarjestys));
     lisaa(rivi, merkki);
     const kasvaa = el("div", "kasvaa");

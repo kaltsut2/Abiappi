@@ -1408,7 +1408,11 @@ function naytaTeoria() {
     rivi.type = "button";
     const numero = (luku.otsikko.match(/^(\d+)\s/) || [])[1];
     const nimi = numero ? luku.otsikko.slice(numero.length + 1) : luku.otsikko;
-    lisaa(rivi, laatta(lukuVari(luku.otsikko), numero || "·", true));
+    /* Sama tunnus kuin matematiikan sisällyksessä: värillinen teksti, ei
+       laattaa. Aineiden sisällysluettelot ovat saman kirjan sivuja. */
+    const merkki = el("span", "lukutunnus", numero || "·");
+    merkki.style.setProperty("--laatanvari", lukuVari(luku.otsikko));
+    lisaa(rivi, merkki);
     const kasvaa = el("div", "kasvaa");
     lisaa(kasvaa, el("div", "t-vali", nimi));
     lisaa(rivi, kasvaa, el("span", "maara t-pieni", String(sanoja)));

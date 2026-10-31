@@ -481,15 +481,18 @@ textarea.laatikko {
    jottei yksinumeroinen luvun numero kutistu turhaan. */
 .laatta.pitka { font-size: 0.66rem; letter-spacing: -0.03em; }
 
-/* Matematiikan sisällysluettelossa tunnus on tekstiä eikä laattaa: MAA10 ei
-   mahdu laattaan kutistumatta. Sävy tummennetaan musteeseen päin, koska
-   laatan pehmeä pohja ei ole enää kantamassa kontrastia. */
-.kurssitunnus {
-  flex: none; min-width: 3.5rem;
+/* Sisällysluettelon tunnus on tekstiä eikä laattaa: MAA10 ei mahtuisi laattaan
+   kutistumatta, ja sama ratkaisu pitää ruotsin ja matematiikan sisällykset
+   samannäköisinä. Sävy tummennetaan musteeseen päin, koska laatan pehmeä pohja
+   ei ole enää kantamassa kontrastia. Vähimmäisleveys pitää otsikot pylväässä. */
+.lukutunnus {
+  flex: none; min-width: 1.7rem;
   font-size: 0.82rem; font-weight: 600; letter-spacing: 0.01em;
   font-variant-numeric: tabular-nums;
   color: color-mix(in srgb, var(--laatanvari) 72%, var(--muste));
 }
+/* Kurssitunnus on viisi merkkiä yhden sijaan, joten pylväs on leveämpi. */
+.lukutunnus.pitka { min-width: 3.5rem; }
 .rivi:has(.laatta) { padding: 0.7rem 0.3rem; }
 
 /* Osaston otsikko: tunnusväri, nimi ja – jos osasto kerää jotain – lukumäärä. */
@@ -961,8 +964,13 @@ body.etusivulla { background: var(--etusivu-tausta); color: var(--etusivu-muste)
   background: var(--laatanvari); color: #fff;
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14);
 }
-/* Ohut viiva katoaa tummalta pohjalta, jolloin tunnus jää lippujen alle. */
-.ainekortti .laatta.tayte svg { stroke-width: 2.1; }
+/* Ohut viiva katoaa tummalta pohjalta: reunojen pehmennys sekoittaa sen
+   taustaan, jolloin valkoinen lukee harmaana. Isompi merkki ja paksumpi viiva
+   korjaavat sen – väri on sama #fff, mutta nyt sitä on tarpeeksi. */
+.ainekortti .laatta.tayte svg {
+  width: 1.9rem; height: 1.9rem; stroke-width: 2.5;
+  stroke: #fff; color: #fff;
+}
 
 /* Tuleva aine: sama rakenne, hiljaisempi pinta. Kortti ei ole painettava,
    joten se ei myöskään saa näyttää siltä – ei nuolta, ei painallusta. */
