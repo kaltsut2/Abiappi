@@ -428,7 +428,7 @@ textarea.laatikko {
 .laatta.pitka { font-size: 0.66rem; letter-spacing: -0.03em; }
 .rivi:has(.laatta) { padding: 0.7rem 0.3rem; }
 
-/* Osaston otsikko: tunnusväri, nimi ja lukumäärä pillerissä. */
+/* Osaston otsikko: tunnusväri, nimi ja – jos osasto kerää jotain – lukumäärä. */
 .osasto { display: flex; align-items: center; gap: 0.5rem; margin: 2rem 0 0.35rem; }
 .osasto:first-child { margin-top: 0.4rem; }
 .osasto .merkki-kuvake { color: var(--laatanvari); display: grid; place-items: center; }
@@ -680,11 +680,25 @@ mark {
 /* ==========================================================================
    Matematiikka – kaavat, säännöt ja kuvaajat
    ========================================================================== */
-/* MathML on selaimen omaa ladontaa: koko ja väri peritään, muuta ei tarvita. */
+/* MathML on selaimen omaa ladontaa, mutta selain tarvitsee siihen
+   matematiikkafontin: ilman sitä se ei tiedä, kuinka suureksi integraalimerkki
+   venyy tai mihin sen rajat kuuluvat, ja ne latoutuvat merkin päälle. Siksi
+   fontti kulkee sovelluksen mukana – tavallinen leipätekstifontti ei kelpaa,
+   vaikka siinä olisi samat merkit. */
+@font-face {
+  font-family: "STIX Two Math";
+  src: url("fontit/STIXTwoMath-Regular.woff2") format("woff2");
+  font-display: swap;
+}
 .kaava           { display: inline-block; vertical-align: middle; }
-.kaava math      { font-size: 1.05em; }
-.kaava.lohko     { display: block; text-align: center; margin: 0.55rem 0; }
-.kaava.lohko math{ font-size: 1.25em; }
+/* Yleisnimi math on varalla niille selaimille, joissa on oma matematiikkafontti. */
+.kaava math      { font-family: "STIX Two Math", math; font-size: 1.05em; }
+/* Pitkä kaava ei mahdu puhelimen leveyteen, ja katkaistu kaava on väärä kaava,
+   joten lohkokaava vierii sivusuunnassa. Keskitys tehdään automaattimarginaalilla
+   eikä text-alignilla: ylivuotaessa auto-marginaali nollautuu, jolloin kaava
+   alkaa vasemmasta reunasta eikä sen alku jää vierityksen ulottumattomiin. */
+.kaava.lohko     { display: flex; overflow-x: auto; margin: 0.55rem 0; }
+.kaava.lohko math{ margin: auto; font-size: 1.25em; }
 .kaava.iso math  { font-size: 1.6em; }
 /* Tuntematon komento näkyy punaisena, jotta puuttuva tuki huomataan
    aineistoa kirjoittaessa eikä vasta kokeessa. */

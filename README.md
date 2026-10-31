@@ -39,6 +39,7 @@ osoite, `localStorage`-avain, paluunuolen kohde ja yläpalkin otsikko.
 | `lahde/Ruotsin_sanasto.docx` | Sama sisältö Word-muodossa, luettavaksi |
 | `tyokalut/rakenna_sanasto.py` | Muuntaa lähteen JSONiksi |
 | `tyokalut/tee_ikonit.sh` | Tekee kotinäytön ikonit `ikoni-lahde.png`:stä |
+| `fontit/STIXTwoMath-Regular.woff2` | Matematiikkafontti. Selain tarvitsee sen MathMLn ladontaan: ilman sitä esimerkiksi integraalin rajat latoutuvat merkin päälle. Lisenssi `fontit/OFL.txt` |
 | `manifest.webmanifest` | Kotinäyttöasennuksen tiedot |
 | `ikoni.svg` | Ikoni vektorina (selaimen välilehti) |
 | `ikoni-*-v1.png` | Kotinäytön ikonit, **generoituja** |

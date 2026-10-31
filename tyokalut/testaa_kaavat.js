@@ -57,6 +57,23 @@ const TESTIT = [
   ["\\begin{vmatrix} a & b \\\\ c & d \\end{vmatrix} = ad - bc", ["<mo>|</mo>", "<mtable", "<mtd>"]],
   ["\\begin{pmatrix} a \\\\ b \\end{pmatrix}", ["<mo>(</mo>", "<mo>)</mo>"]],
   ["a \\text{ ja } b", ["<mtext>\u00A0ja\u00A0</mtext>"]],
+  /* Itseisarvoviivan ympäriltä ei saa jäädä väljää eikä funktionimen
+     jäljestä puuttua ohutta väliä – kumpikin näkyy heti kaavan ladonnassa. */
+  ["\\ln |x|",               ["lspace=\"0em\" rspace=\"0em\">|</mo>"]],
+  ["|2x - 1| = 5",           ["lspace=\"0em\" rspace=\"0em\">|</mo>"]],
+  ["\\abs{x}",               ["lspace=\"0em\" rspace=\"0em\">|</mo>"]],
+  ["\\sin x",                ["<mrow class=\"funktio\"><mi>sin</mi><mspace width=\"0.17em\"/></mrow><mi>x</mi>"]],
+  ["\\cos^2 x",              ["<mrow class=\"funktio\"><msup><mi>cos</mi><mn>2</mn></msup><mspace width=\"0.17em\"/></mrow>"]],
+  ["\\frac{\\sin x}{x}",      ["<mfrac><mrow><mrow class=\"funktio\">", "</mrow><mi>x</mi></mfrac>"]],
+  ["x \\ln a",               ["<mi>x</mi><mspace width=\"0.17em\"/><mrow class=\"funktio\">"]],
+  /* Etumerkki ei ole vähennyslasku: n \neq -1, ei "n ≠ − 1". */
+  ["n \\neq -1",             ["<mo>≠</mo><mo form=\"prefix\">−</mo><mn>1</mn>"]],
+  ["-\\cos x + C",           ["<mo form=\"prefix\">−</mo><mrow class=\"funktio\">"]],
+  ["a - b",                  ["<mi>a</mi><mo>−</mo><mi>b</mi>"]],
+  ["\\ln |x| + C",            ["|</mo><mo>+</mo><mi>C</mi>"]],
+  ["(a + b) - c",            [")</mo><mo>−</mo><mi>c</mi>"]],
+  ["x = 0{,}5",              ["<mn>0</mn><mo lspace=\"0em\" rspace=\"0em\">,</mo><mn>5</mn>"]],
+  ["= \\ln x",               ["<mo>=</mo><mrow class=\"funktio\">"]],
   ["\\tuntematon",            ["kaavavirhe"]],
   ["",                        ["<math"]],
 ];

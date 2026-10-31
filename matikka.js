@@ -420,16 +420,12 @@ function matikanTeoria() {
   }
 
   /* Sisällysluettelo: kurssit auki klikkaamalla, alaluvusta suoraan perille. */
-  const saantoja = matikka.luvut.reduce((summa, luku) => summa + luku.alaluvut.reduce(
-    (a, al) => a + (al.sisalto || []).filter((k) => k.tyyppi === "saanto").length, 0), 0);
   lisaa(juuri, osastonOtsikko(
-    { nimi: "Kurssit", vari: "var(--korostus-kirkas)", kuvake: KUVAKKEET.kurssit }, saantoja));
+    { nimi: "Kurssit", vari: "var(--korostus-kirkas)", kuvake: KUVAKKEET.kurssit }));
 
   const sisallys = el("div", "rivilista");
   for (const [jarjestys, luku] of matikka.luvut.entries()) {
     const auki = teoriaAuki.has(luku.otsikko);
-    const maara = luku.alaluvut.reduce(
-      (a, al) => a + (al.sisalto || []).filter((k) => k.tyyppi === "saanto").length, 0);
     const rivi = el("button", "rivi");
     rivi.type = "button";
     const tunnus = (luku.otsikko.match(/^([A-ZÅÄÖ]*\d+)\s/) || [])[1];
@@ -438,7 +434,7 @@ function matikanTeoria() {
     lisaa(rivi, merkki);
     const kasvaa = el("div", "kasvaa");
     lisaa(kasvaa, el("div", "t-vali", tunnus ? luku.otsikko.slice(tunnus.length + 1) : luku.otsikko));
-    lisaa(rivi, kasvaa, el("span", "maara t-pieni", String(maara)));
+    lisaa(rivi, kasvaa);
     const nuoli = ikoni('<path d="m9 6 6 6-6 6"/>', 18);
     nuoli.classList.add("sisallysnuoli");
     nuoli.dataset.auki = auki ? "kylla" : "ei";
@@ -457,8 +453,6 @@ function matikanTeoria() {
         alarivi.type = "button";
         lisaa(alarivi, osaamismerkki(alaluvunOsaaminen(alaluku.otsikko), alaluku.otsikko));
         lisaa(alarivi, el("span", null, alaluku.otsikko));
-        const tehtavia = alaluvunTehtavat(alaluku.otsikko).length;
-        if (tehtavia) lisaa(alarivi, el("span", "maara t-pieni", String(tehtavia)));
         alarivi.addEventListener("click", () => {
           /* Suljetaan ennen vieritystä: sisällys kutistuu ja kohteen paikka muuttuu. */
           teoriaAuki.delete(luku.otsikko);

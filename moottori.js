@@ -535,7 +535,10 @@ function osastonOtsikko(osasto, maara) {
   rivi.style.setProperty("--laatanvari", osasto.vari);
   const merkki = el("span", "merkki-kuvake");
   lisaa(merkki, ikoni(osasto.kuvake, 18));
-  lisaa(rivi, merkki, el("span", "nimi", osasto.nimi), el("span", "pilleri", String(maara)));
+  lisaa(rivi, merkki, el("span", "nimi", osasto.nimi));
+  /* Lukumäärä on valinnainen: osasto voi olla pelkkä väliotsikko, jolloin
+     pilleriä ei piirretä lainkaan sen sijaan että siinä lukisi "undefined". */
+  if (maara != null) lisaa(rivi, el("span", "pilleri", String(maara)));
   return rivi;
 }
 

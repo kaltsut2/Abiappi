@@ -49,6 +49,19 @@ const FUNKTIOT = ["arcsin", "arccos", "arctan", "sinh", "cosh", "tanh",
   "sin", "cos", "tan", "cot", "sec", "csc", "log", "ln", "lg", "exp",
   "max", "min", "det", "dim", "gcd", "deg", "mod"];
 
+const ON_FUNKTIO = new RegExp(`^<mi>(?:${FUNKTIOT.join("|")})</mi>$`);
+const FUNKTIOKUORI = '<mrow class="funktio">';
+const OHUT_VALI = '<mspace width="0.17em"/>';
+/* Sulkeva sulku ja itseisarvoviiva päättävät lausekkeen: niiden jäljessä
+   miinus on taas vähennyslasku, vaikka edellä onkin <mo>. */
+const SULKEVA = /^<mo[^>]*>[)\]}|‖⟩]<\/mo>$/;
+const ETUMERKIT = {
+  "<mo>−</mo>": '<mo form="prefix">−</mo>',
+  "<mo>+</mo>": '<mo form="prefix">+</mo>',
+  "<mo>±</mo>": '<mo form="prefix">±</mo>',
+  "<mo>∓</mo>": '<mo form="prefix">∓</mo>',
+};
+
 const ISOT = { sum: "∑", prod: "∏", int: "∫", iint: "∬", oint: "∮",
                bigcup: "⋃", bigcap: "⋂", lim: "lim" };
 
@@ -136,7 +149,20 @@ function jasennaJono(lukija, lopettajat) {
     if (pala.laji === "loppumerkki") { lukija.ota(); break; }
     if (lopettajat && pala.laji === "komento" && lopettajat.includes(pala.arvo)) break;
     if (pala.laji === "sarake" || (pala.laji === "komento" && pala.arvo === "\\")) break;
-    osat.push(jasennaKorotettu(lukija));
+    let osa = jasennaKorotettu(lukija);
+    const edella = osat.length ? osat[osat.length - 1] : null;
+    /* Lausekkeen alussa tai operaattorin jäljessä miinus on etumerkki eikä
+       vähennyslasku. Ilman tätä selain väljentää sen molemmin puolin ja
+       lopputulos on "n ≠ − 1". */
+    if (ETUMERKIT[osa] && (!edella || (edella.startsWith("<mo") && !SULKEVA.test(edella)))) {
+      osa = ETUMERKIT[osa];
+    } else if (osa.startsWith(FUNKTIOKUORI) && edella && !edella.startsWith("<mo")) {
+      /* Funktionimen edestä väli tulee vasta tässä, koska vasta tässä tiedetään
+         mitä sen edellä on: x \ln a on "x ln a", mutta = \ln a ei ole
+         "=  ln a" – operaattori väljentää jo itse. */
+      osat.push(OHUT_VALI);
+    }
+    osat.push(osa);
   }
   return osat.length ? osat : ["<mrow></mrow>"];
 }
@@ -151,10 +177,16 @@ function jasennaKorotettu(lukija) {
     else if (pala.laji === "yla" && yla === null) { lukija.ota(); yla = jasennaAtomi(lukija); }
     else break;
   }
-  if (ala !== null && yla !== null) return `<msubsup>${pohja}${ala}${yla}</msubsup>`;
-  if (ala !== null) return `<msub>${pohja}${ala}</msub>`;
-  if (yla !== null) return `<msup>${pohja}${yla}</msup>`;
-  return pohja;
+  let tulos = pohja;
+  if (ala !== null && yla !== null) tulos = `<msubsup>${pohja}${ala}${yla}</msubsup>`;
+  else if (ala !== null) tulos = `<msub>${pohja}${ala}</msub>`;
+  else if (yla !== null) tulos = `<msup>${pohja}${yla}</msup>`;
+  /* Funktionimen ja argumentin väliin kuuluu ohut väli: sin x, ei sinx. Väli
+     tulee vasta indeksien jälkeen, jotta sin^2 x pysyy kasassa, ja mrow pitää
+     parin yhtenä atomina, jottei se hajota murtoviivan osoittajaa. Luokasta
+     jäsennin tunnistaa funktion myöhemmin, kun se laskee välit sen eteen. */
+  if (ON_FUNKTIO.test(pohja)) tulos = `${FUNKTIOKUORI}${tulos}${OHUT_VALI}</mrow>`;
+  return tulos;
 }
 
 /* Yksi ryhmä {...} tai yksi atomi – jäljempänä indeksien sisällöksi. */
@@ -185,7 +217,7 @@ function jasennaAtomi(lukija) {
   const pala = lukija.ota();
   switch (pala.laji) {
     case "loppu": return "<mrow></mrow>";
-    case "alku": return kaari(jasennaJono(lukija));
+    case "alku": return ryhmaAtomi(kaari(jasennaJono(lukija)));
     case "luku": return `<mn>${pala.arvo.replace(".", ",")}</mn>`;
     case "kirjain": return `<mi>${pala.arvo}</mi>`;
     case "merkki": return merkkiAtomi(pala.arvo);
@@ -194,7 +226,22 @@ function jasennaAtomi(lukija) {
   }
 }
 
+/* Itseisarvoviiva on sulku eikä operaattori. Ilman tätä selain lukee sen
+   MathMLn operaattoritaulusta "tai"-merkkinä ja väljentää molemmilta puolilta,
+   jolloin |x| latoutuu muotoon | x |. */
+function viiva(merkki) {
+  return `<mo fence="true" stretchy="false" lspace="0em" rspace="0em">${merkki}</mo>`;
+}
+
+/* Aaltosulkeet tekevät merkistä tavallisen: LaTeXissa desimaalipilkku
+   kirjoitetaan 0{,}5, jottei pilkku saisi luettelopilkun väljyyttä. */
+function ryhmaAtomi(sisus) {
+  const yksin = sisus.match(/^<mo>([^<]*)<\/mo>$/);
+  return yksin ? `<mo lspace="0em" rspace="0em">${yksin[1]}</mo>` : sisus;
+}
+
 function merkkiAtomi(merkki) {
+  if (merkki === "|") return viiva("|");
   if (merkki === "-") return "<mo>−</mo>";
   if (merkki === "*") return "<mo>⋅</mo>";
   if (merkki === "'") return "<mo>′</mo>";
@@ -262,7 +309,7 @@ function komentoAtomi(lukija, nimi) {
     return kaari;
   }
   if (nimi === "hat") return `<mover accent="true">${jasennaRyhma(lukija)}<mo>^</mo></mover>`;
-  if (nimi === "abs") return `<mrow><mo>|</mo>${jasennaRyhma(lukija)}<mo>|</mo></mrow>`;
+  if (nimi === "abs") return `<mrow>${viiva("|")}${jasennaRyhma(lukija)}${viiva("|")}</mrow>`;
 
   if (nimi === "not") {
     const seuraava = jasennaAtomi(lukija);
@@ -328,7 +375,7 @@ function suluton(lukija, nimi) {
     merkki = SULUT[merkki] != null ? SULUT[merkki] : merkki;
   }
   if (!merkki) return "";
-  return `<mo${nimi === "left" ? ' fence="true"' : ' fence="true"'}>${suojaa(merkki)}</mo>`;
+  return `<mo fence="true" form="${nimi === "left" ? "prefix" : "postfix"}">${suojaa(merkki)}</mo>`;
 }
 
 /* \begin{cases} ... \\ ... \end{cases} – määrittelyehdot ja paloittain
