@@ -543,6 +543,7 @@ function osastonOtsikko(osasto, maara) {
 const KUVAKKEET = {
   muodot:     '<path d="M4 7h16M4 12h10M4 17h13"/>',
   suku:       '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M12 4.5v15"/>',
+  taivutus:   '<rect x="3.5" y="4.5" width="17" height="15" rx="2.2"/><path d="M3.5 9.4h17"/><path d="M12 9.4v10.1"/>',
   rektio:     '<path d="m9.6 14.4 4.8-4.8"/><path d="m11 7.6 1.8-1.8a3.6 3.6 0 0 1 5.1 5.1L16.1 12.7"/><path d="m13 16.4-1.8 1.8a3.6 3.6 0 0 1-5.1-5.1L7.9 11.3"/>',
   paikka:     '<path d="M12 21s6.4-5.9 6.4-10.4a6.4 6.4 0 1 0-12.8 0C5.6 15.1 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.3"/>',
   vastakohta: '<path d="m7.5 8.5-3 3 3 3"/><path d="m16.5 8.5 3 3-3 3"/><path d="M4.5 11.5h15"/>',
@@ -550,6 +551,15 @@ const KUVAKKEET = {
   kortti:     '<rect x="3" y="6.5" width="14" height="11" rx="2"/><path d="M7.5 4.5h11a2 2 0 0 1 2 2v9"/>',
   kyna:       '<path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="m14.5 6.5 3 3"/>',
   ruudukko:   '<rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.6"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.6"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.6"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.6"/>',
+  /* Matematiikan tehtävälajit: kuvake kertoo mitä tehtävässä kysytään, jotta
+     lajit erottuvat listassa ilman että selitettä tarvitsee lukea. */
+  risteys:    '<path d="M12 21v-6.2"/><path d="M12 14.8 6.4 9.2V5"/><path d="m12 14.8 5.6-5.6V5"/><path d="m4.4 7.1 2-2.2 2 2.2"/><path d="m15.6 7.1 2-2.2 2 2.2"/>',
+  ehto:       '<circle cx="12" cy="12" r="7.4"/><path d="m6.8 17.2 10.4-10.4"/>',
+  kirja:      '<path d="M12 7.2S9.8 5 4.4 5v12.4c5.4 0 7.6 2.1 7.6 2.1s2.2-2.1 7.6-2.1V5c-5.4 0-7.6 2.2-7.6 2.2z"/><path d="M12 7.2v12.3"/>',
+  oivallus:   '<path d="M9.4 17.6h5.2"/><path d="M10.2 20.4h3.6"/><path d="M12 3.6a5.5 5.5 0 0 0-3.2 10c.5.4.9 1.1.9 1.8h4.6c0-.7.4-1.4.9-1.8A5.5 5.5 0 0 0 12 3.6z"/>',
+  portaat:    '<path d="M3.6 19.4h4.6v-4h4.6v-4h4.6v-4h2.4"/>',
+  kayra:      '<path d="M4.6 3.8v15.6h15"/><path d="M7 16.5c2.6 0 2.4-7.5 5-7.5s2.4 4.5 5 4.5"/>',
+  kurssit:    '<path d="m12 3.4 8.4 4.1-8.4 4.1-8.4-4.1z"/><path d="m3.6 12 8.4 4.1 8.4-4.1"/><path d="m3.6 16.3 8.4 4.1 8.4-4.1"/>',
 };
 
 function laatta(vari, sisalto, numero) {

@@ -1071,7 +1071,7 @@ function sukuTehtavat() {
 
 
 const HARJOITUKSET = [
-  { id: "taivutus",   osasto: "Muodot",      vari: "var(--korostus-kirkas)",     kuvake: KUVAKKEET.muodot,
+  { id: "taivutus",   osasto: "Muodot",      vari: "var(--korostus-kirkas)",     kuvake: KUVAKKEET.taivutus,
     nimi: "Taivutustreeni",   kuvaus: "Kaikki muodot omiin kenttiinsä",                  tee: taivutusTehtavat },
   { id: "suku",       osasto: "Muodot",      vari: "var(--luokka-substantiivi)", kuvake: KUVAKKEET.suku,
     nimi: "en vai ett",       kuvaus: "Substantiivien suku nopeasti",                    tee: sukuTehtavat },
@@ -1086,7 +1086,7 @@ const HARJOITUKSET = [
 ];
 
 const OSASTOT = [
-  { nimi: "Muodot",      vari: "var(--korostus-kirkas)",   kuvake: KUVAKKEET.muodot },
+  { nimi: "Muodot",      vari: "var(--korostus-kirkas)",   kuvake: KUVAKKEET.taivutus },
   { nimi: "Prepositiot", vari: "var(--luokka-prepositio)", kuvake: KUVAKKEET.paikka },
   { nimi: "Merkitys",    vari: "var(--huomio)",            kuvake: KUVAKKEET.lause },
 ];
@@ -1878,7 +1878,8 @@ rekisteroiAine({
   nimi: "Ruotsi",
   kuvaus: "Sanasto, kielioppi ja kuusi harjoitustyyppiä",
   vari: "var(--luokka-verbi)",
-  kuvake: '<path d="M4 7h16M4 12h10M4 17h13"/>',
+  kuvake: '<path d="M20.5 13.4a2.5 2.5 0 0 1-2.5 2.5H9.2L4.5 19.5V6.5A2.5 2.5 0 0 1 7 4h11a2.5 2.5 0 0 1 2.5 2.5z"/>'
+        + '<path d="M8.8 8.5h7.4"/><path d="M8.8 11.6h4.4"/>',
   tallennusavain: AVAIN,
   aineisto: "sanasto.json",
   latausvirhe: "Sanastoa ei saatu ladattua",

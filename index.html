@@ -50,9 +50,9 @@
      saa työkseen ne kohdat, joissa väri on pintaa eikä tekstiä. */
   --korostus:     #00509d;
   --korostus-2:   #00509d;
-  --korostus-kirkas: #1e96fc;
+  --korostus-kirkas: #2f6690;
   --korostus-syva:   #003f88;
-  --korostus-pehmea: rgba(30, 150, 252, 0.12);
+  --korostus-pehmea: rgba(47, 102, 144, 0.12);
   --huomio:       #ffc94a;
   --huomio-teksti: #7a5a00;   /* kirkas keltainen ei erotu valkoisesta */
   --oikein:       #1a7f4b;
@@ -77,6 +77,11 @@
      esikuvissa. Väri jää korostuksille, ei painikkeille. */
   --nappi-tayte:  #1b1813;
   --nappi-teksti: #ffffff;
+
+  /* Otsikot antiikvalla: laitteen oma kirjakirjasin erottaa luettavan
+     sisällön käyttöliittymän tarroista ja napeista. */
+  --kirjasin-otsikko: ui-serif, "Iowan Old Style", "Palatino Linotype",
+                      Palatino, "Hoefler Text", Georgia, serif;
 
   --pyoristys:    22px;
   --pyoristys-s:  14px;
@@ -113,7 +118,7 @@
 
     --korostus:   #a2d6f9;
     --korostus-2: #a2d6f9;
-    --korostus-kirkas: #1e96fc;
+    --korostus-kirkas: #6fa8cc;
     --korostus-syva:   #003f88;
     --korostus-pehmea: rgba(162, 214, 249, 0.16);
     --huomio:     #ffc94a;
@@ -141,8 +146,14 @@ body {
 }
 
 /* Typografia: kirjainväli ja riviväli seuraavat kokoa, eivät ole vakioita. */
-.t-nayttava { font-size: clamp(2rem, 8.5vw, 3rem); line-height: 1.04; letter-spacing: -0.03em; font-weight: 700; }
-.t-otsikko  { font-size: 1.45rem; line-height: 1.18; letter-spacing: -0.022em; font-weight: 700; }
+.t-nayttava {
+  font-family: var(--kirjasin-otsikko);
+  font-size: clamp(2.1rem, 9vw, 3.1rem); line-height: 1.06; letter-spacing: -0.015em; font-weight: 600;
+}
+.t-otsikko {
+  font-family: var(--kirjasin-otsikko);
+  font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.008em; font-weight: 600;
+}
 .t-vali     { font-size: 1.06rem; line-height: 1.32; letter-spacing: -0.012em; font-weight: 650; }
 .t-pieni    { font-size: 0.875rem; line-height: 1.45; letter-spacing: 0.004em; }
 .t-nano     { font-size: 0.75rem; line-height: 1.35; letter-spacing: 0.02em; font-weight: 550; }
@@ -371,18 +382,27 @@ textarea.laatikko {
 /* ==========================================================================
    5. Listat, teoria ja haku
    ========================================================================== */
-.rivilista { display: grid; gap: 0.5rem; }
+/* Lista rajautuu ylä- ja alaviivaan. Yhden rivin lista jäisi muuten kokonaan
+   näkymättömäksi: ei korttia, ei erotinta, ei mitään mihin tarttua. */
+.rivilista { display: flex; flex-direction: column; border-top: 1px solid var(--viiva); }
+/* Osaston otsikko piirtää jo oman viivansa, joten listaan ei tule toista. */
+.osasto + .rivilista { border-top: 0; }
 .rivi {
-  display: flex; align-items: center; gap: 0.85rem; width: 100%; text-align: left;
-  padding: 0.95rem 1.05rem; border: 0; border-radius: 18px;
-  background: var(--pinta); color: inherit; font: inherit; cursor: pointer;
+  display: flex; align-items: center; gap: 0.9rem; width: 100%; text-align: left;
+  padding: 0.9rem 0.3rem; border: 0; border-radius: 10px;
+  background: none; color: inherit; font: inherit; cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: transform 120ms var(--liike-painallus), background-color 120ms linear;
+  transition: background-color 120ms linear;
 }
-/* Rivi erottuu taustasta omana vaaleana pintanaan. Levyn ja kortin sisällä
-   tausta on jo sama vaalea, joten siellä rivi ottaa askeleen tummemmalle. */
-.levy .rivi, .kortti .rivi { background: var(--pinta-2); }
-.rivi:active { transform: scale(0.99); background: var(--pinta-2); }
+/* Hiusviiva piirretään elementin sisään, jotta painalluksen taustaväri
+   ulottuu viivan yli eikä jätä vaaleaa rakoa rivien väliin. */
+.rivilista > .rivi { box-shadow: inset 0 -1px 0 var(--viiva); }
+.rivi .t-vali { font-family: var(--kirjasin-otsikko); font-size: 1.12rem; font-weight: 600; letter-spacing: 0; }
+.rivi:active { background: var(--pinta-2); }
+/* Yksinäinen rivi pinossa ei ole listan jäsen, joten erotinviiva ei riitä:
+   se saa oman pintansa, jotta sen tunnistaa painettavaksi. */
+.pino > .rivi { background: var(--pinta-2); border-radius: var(--pyoristys-s); padding: 0.9rem 1rem; }
+.pino > .rivi:active { background: var(--viiva); }
 .rivi .kasvaa { flex: 1; min-width: 0; }
 .rivi .maara { color: var(--huomio-teksti); font-variant-numeric: tabular-nums; font-weight: 600; }
 .rivi .nuoli { color: var(--muste-3); flex: none; }
@@ -390,26 +410,34 @@ textarea.laatikko {
 /* Värillinen laatta rivin alussa. Väri kertoo mitä sanaluokkaa tai aihetta
    rivi koskee; hehku on laatan oma, ei koko kortin, jotta lista pysyy rauhallisena. */
 .laatta {
-  flex: none; width: 2.9rem; height: 2.9rem; border-radius: 1rem;
+  flex: none; width: 2.75rem; height: 2.75rem; border-radius: 0.9rem;
   display: grid; place-items: center;
-  background: color-mix(in srgb, var(--laatanvari) 20%, var(--pinta));
+  background: color-mix(in srgb, var(--laatanvari) 34%, var(--pinta));
   /* Kuvake sekoitetaan musteeseen, jotta kirkas keltainen pysyy luettavana
      vaalealla pohjalla eikä tummu liikaa tummalla. */
   color: color-mix(in srgb, var(--laatanvari) 74%, var(--muste));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--laatanvari) 34%, transparent),
-              0 6px 16px -10px var(--laatanvari);
 }
-.laatta.numero { font-weight: 700; font-size: 0.95rem; letter-spacing: -0.02em; }
+/* Numerolaatassa väri kantaa tekstiä, ei kuvaketta: sävyä vähennetään, jotta
+   kurssitunnus pysyy luettavana myös vaaleimmilla pastelleilla. */
+.laatta.numero {
+  font-weight: 700; font-size: 0.95rem; letter-spacing: -0.02em;
+  color: color-mix(in srgb, var(--laatanvari) 38%, var(--muste));
+}
 /* Kurssitunnus MAA12 on viisi merkkiä yhden sijaan. Kavennetaan vain se,
    jottei yksinumeroinen luvun numero kutistu turhaan. */
 .laatta.pitka { font-size: 0.66rem; letter-spacing: -0.03em; }
-.rivi:has(.laatta) { padding: 0.7rem 0.9rem; }
+.rivi:has(.laatta) { padding: 0.7rem 0.3rem; }
 
 /* Osaston otsikko: tunnusväri, nimi ja lukumäärä pillerissä. */
-.osasto { display: flex; align-items: center; gap: 0.5rem; margin: 1.4rem 0 0.6rem; }
-.osasto:first-child { margin-top: 0.25rem; }
+.osasto { display: flex; align-items: center; gap: 0.5rem; margin: 2rem 0 0.35rem; }
+.osasto:first-child { margin-top: 0.4rem; }
 .osasto .merkki-kuvake { color: var(--laatanvari); display: grid; place-items: center; }
-.osasto .nimi { font-weight: 650; letter-spacing: -0.01em; }
+.osasto .nimi {
+  font-size: 0.74rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.15em; color: var(--muste-2);
+}
+/* Viiva jatkaa tarrasta rivin loppuun: osaston alku näkyy silmäillen. */
+.osasto::after { content: ""; flex: 1; height: 1px; background: var(--viiva); }
 .pilleri {
   font-size: 0.72rem; font-weight: 700; line-height: 1;
   padding: 0.28rem 0.5rem; border-radius: 999px;
@@ -419,14 +447,17 @@ textarea.laatikko {
 
 h2.luku {
   display: flex; align-items: center; gap: 0.5rem;
-  margin: 2.25rem 0 0.35rem; padding-top: 1rem;
-  border-top: 1.5px solid var(--korostus);
-  color: var(--korostus); scroll-margin-top: 5.5rem;
+  margin: 2.5rem 0 0.4rem; padding-top: 0.9rem;
+  border-top: 1.5px solid var(--viiva-vahva);
+  font-family: var(--kirjasin-otsikko); font-weight: 600; letter-spacing: -0.005em;
+  color: var(--muste); scroll-margin-top: 5.5rem;
 }
 h2.luku:first-of-type { margin-top: 0.75rem; }
 h3.alaluku {
   display: flex; align-items: baseline; gap: 0.6rem;
-  margin: 1.6rem 0 0.5rem; color: var(--korostus-2); scroll-margin-top: 5.5rem;
+  margin: 1.7rem 0 0.5rem; scroll-margin-top: 5.5rem;
+  font-family: var(--kirjasin-otsikko); font-weight: 600; letter-spacing: -0.005em;
+  color: var(--muste);
 }
 h3.alaluku .harjoita {
   flex: none; margin-left: auto; font-size: 0.72rem; font-weight: 600;
@@ -623,8 +654,10 @@ mark {
 @media (prefers-contrast: more) {
   :root { --viiva: var(--muste-3); --viiva-vahva: var(--muste-2); }
   /* Pehmeät pinnat tunnistaa normaalisti varjosta ja sävyerosta. Kun kontrastia
-     pyydetään lisää, ne saavat takaisin näkyvän reunaviivan. */
-  .kortti, .rivi, .ainekortti, .vaihtoehto { border: 1.5px solid var(--viiva); }
+     pyydetään lisää, ne saavat näkyvän reunan – listoissa vahvemman erotinviivan. */
+  .kortti, .vaihtoehto { border: 1.5px solid var(--viiva); }
+  .rivilista, .ainevalinta { border-top-color: var(--viiva-vahva); }
+  .rivilista > .rivi, .ainekortti { box-shadow: inset 0 -1.5px 0 var(--viiva-vahva); }
 }
 @media (prefers-reduced-motion: reduce) {
   .nappi:active, .kuvakenappi:active, .vaihtoehto:active, .rivi:active { transform: none; }
@@ -669,7 +702,8 @@ mark {
   padding: 0.95rem 1.05rem; margin: 0.7rem 0;
 }
 .saanto-ylarivi  { display: flex; align-items: center; gap: 0.4rem; }
-.saanto-nimi     { color: var(--muste); }
+.saanto-nimi     { color: var(--muste); font-family: var(--kirjasin-otsikko);
+                   font-size: 1.12rem; font-weight: 600; letter-spacing: 0; }
 .saanto-ehto     { margin: 0.1rem 0 0; color: var(--muste-2); text-align: center; }
 .saanto-selitys  { margin: 0.35rem 0 0; }
 .lippu.osa {
@@ -773,29 +807,34 @@ mark {
 .etusivu { display: flex; flex-direction: column; gap: 0.35rem; padding: 2.5rem 0 1rem; }
 .tervehdys { margin: 0; }
 .etusivu-otsikko {
-  margin: 0.1rem 0 0.5rem; font-size: clamp(2.1rem, 9vw, 2.9rem);
-  font-weight: 700; line-height: 1.05; letter-spacing: -0.03em;
+  margin: 0.1rem 0 0.5rem; font-family: var(--kirjasin-otsikko);
+  font-size: clamp(2.3rem, 10vw, 3.2rem);
+  font-weight: 600; line-height: 1.04; letter-spacing: -0.012em;
 }
 .etusivu-selite { margin: 0 0 1.4rem; max-width: 34rem; }
 
-.ainevalinta { display: flex; flex-direction: column; gap: 0.75rem; }
+.ainevalinta { display: flex; flex-direction: column; border-top: 1px solid var(--viiva); }
 .ainekortti {
-  display: flex; align-items: center; gap: 0.9rem; width: 100%; text-align: left;
-  padding: 1.25rem 1.15rem; border-radius: var(--pyoristys); border: 0; cursor: pointer;
-  background: color-mix(in srgb, var(--laatanvari) 14%, var(--pinta));
-  box-shadow: var(--varjo);
-  transition: transform 160ms ease, background-color 160ms ease;
+  display: flex; align-items: center; gap: 1rem; width: 100%; text-align: left;
+  padding: 1.25rem 0.3rem; border: 0; border-radius: 10px; cursor: pointer;
+  background: none; box-shadow: inset 0 -1px 0 var(--viiva);
+  transition: background-color 160ms ease;
 }
-.ainekortti:hover { background: color-mix(in srgb, var(--laatanvari) 24%, var(--pinta)); }
-/* Painallus tuntuu heti, ei vasta irrotuksessa. */
-.ainekortti:active { transform: scale(0.985); }
+.ainekortti:hover { background: var(--pinta-2); }
+.ainekortti:active { background: var(--pinta-2); }
+.ainekortti .t-otsikko { font-size: 1.65rem; }
+/* Etusivulla laattoja on vain kaksi, joten sävy saa olla selvempi kuin
+   pitkissä listoissa, joissa sama kylläisyys kävisi levottomaksi. */
+.ainekortti .laatta {
+  width: 3.1rem; height: 3.1rem;
+  background: color-mix(in srgb, var(--laatanvari) 48%, var(--pinta));
+}
 .ainekortti .nuoli, .ainekortti svg:last-child { color: var(--muste-3); flex: none; }
 .ainekortti .t-otsikko { margin: 0; }
 .ainekortti .t-nano { margin-top: 0.25rem; }
 .etusivu .versiorivi { margin-top: 1.6rem; text-align: center; }
 @media (prefers-reduced-motion: reduce) {
   .ainekortti { transition: none; }
-  .ainekortti:active { transform: none; }
 }
 
 .vain-ruudunlukijalle {

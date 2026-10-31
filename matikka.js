@@ -24,22 +24,22 @@ const MATIKAN_AVAIN = "matikka.edistyminen.v1";
 const TEHTAVALAJIT = [
   { id: "lahestymistapa", nimi: "Miten etenet?", kehote: "Miten etenet?",
     kuvaus: "Kokeen tehtävänanto – valitse työkalu, älä laske",
-    vari: "var(--korostus-kirkas)" },
+    vari: "var(--korostus-kirkas)", kuvake: "risteys" },
   { id: "maarittelyehto", nimi: "Määrittelyehdot", kehote: "Millä ehdolla määritelty?",
     kuvaus: "Milloin nimittäjä, juuri tai logaritmi rajoittaa",
-    vari: "var(--luokka-prepositio)" },
+    vari: "var(--luokka-prepositio)", kuvake: "ehto" },
   { id: "laskusaanto", nimi: "Laskusäännöt", kehote: "Mikä sääntö sopii?",
     kuvaus: "Valitse sieventämiseen oikea sääntö",
-    vari: "var(--korostus-kirkas)" },
+    vari: "var(--luokka-substantiivi)", kuvake: "kirja" },
   { id: "perustelu", nimi: "Perustelut", kehote: "Millä tämä perustellaan?",
     kuvaus: "Kokeessa ulkoa osattavat perustelut",
-    vari: "var(--luokka-verbi)" },
+    vari: "var(--luokka-verbi)", kuvake: "oivallus" },
   { id: "valivaihe", nimi: "Seuraava välivaihe", kehote: "Mikä askel seuraa?",
     kuvaus: "Tunnista mitä tehdään seuraavaksi ja miksi",
-    vari: "var(--luokka-adjektiivi)" },
+    vari: "var(--luokka-adjektiivi)", kuvake: "portaat" },
   { id: "kuvaaja", nimi: "Yhtälö ja kuvaaja", kehote: "Mikä kuvaaja vastaa yhtälöä?",
     kuvaus: "Tavallisimmat käyrät tunnistettuna",
-    vari: "var(--huomio)" },
+    vari: "var(--huomio)", kuvake: "kayra" },
 ];
 
 const lajinTiedot = (id) => TEHTAVALAJIT.find((l) => l.id === id) || TEHTAVALAJIT[0];
@@ -423,7 +423,7 @@ function matikanTeoria() {
   const saantoja = matikka.luvut.reduce((summa, luku) => summa + luku.alaluvut.reduce(
     (a, al) => a + (al.sisalto || []).filter((k) => k.tyyppi === "saanto").length, 0), 0);
   lisaa(juuri, osastonOtsikko(
-    { nimi: "Kurssit", vari: "var(--korostus-kirkas)", kuvake: KUVAKKEET.muodot }, saantoja));
+    { nimi: "Kurssit", vari: "var(--korostus-kirkas)", kuvake: KUVAKKEET.kurssit }, saantoja));
 
   const sisallys = el("div", "rivilista");
   for (const [jarjestys, luku] of matikka.luvut.entries()) {
@@ -523,7 +523,7 @@ function matikanHarjoitukset() {
     if (!tehtavat.length) continue;
     const rivi = el("button", "rivi");
     rivi.type = "button";
-    lisaa(rivi, laatta(laji.vari, KUVAKKEET.muodot));
+    lisaa(rivi, laatta(laji.vari, KUVAKKEET[laji.kuvake]));
     const kasvaa = el("div", "kasvaa");
     lisaa(kasvaa, el("div", "t-vali", laji.nimi));
     lisaa(kasvaa, el("div", "t-pieni haalea", laji.kuvaus));
@@ -535,7 +535,7 @@ function matikanHarjoitukset() {
 
   const kurssit = el("div", "rivilista");
   lisaa(juuri, osastonOtsikko(
-    { nimi: "Kurssit", vari: "var(--luokka-substantiivi)", kuvake: KUVAKKEET.muodot },
+    { nimi: "Kurssit", vari: "var(--luokka-substantiivi)", kuvake: KUVAKKEET.kurssit },
     matikanTehtavat.length));
   for (const luku of matikka.luvut) {
     const tehtavat = luvunTehtavat(luku);
