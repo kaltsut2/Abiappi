@@ -16,6 +16,7 @@ let matikka = null;                 // aineisto sellaisenaan
 let matikanTehtavat = [];           // kaikki tehtävät luettelojärjestyksessä
 let tehtavatAlaluvuittain = new Map();
 let matikanValinta = null;          // { otsikko, tehtavat }
+let avoinKurssi = null;             // teoriassa avoinna oleva kurssi, otsikko
 let saannotTunnuksella = new Map(); // sääntötunnus -> { kohta, alaluku, luku }
 let matikanIstunto = null;
 
@@ -79,6 +80,14 @@ function valmisteleMatikka(data) {
 }
 
 function alaluvunTehtavat(otsikko) { return tehtavatAlaluvuittain.get(otsikko) || []; }
+
+/* Minkä kurssin sivulta sääntö löytyy. Ristiviittaus ja tehtävän
+   "Näytä sääntö teoriassa" tarvitsevat tämän, koska sääntöön ei voi enää
+   hypätä avaamatta ensin sen kurssia. */
+function saannonKurssi(id) {
+  const tiedot = saannotTunnuksella.get(id);
+  return tiedot ? tiedot.luku : null;
+}
 
 /* Kuvaajatehtävän harhautukset syntyvät oikeasta lausekkeesta muuntamalla.
    Perustelu kertoo, mikä sekaannus kuhunkin vaihtoehtoon johtaa. */
@@ -359,6 +368,7 @@ function viittauslohko(kohta) {
       tapahtuma.stopPropagation();
       teoriaHaku = "";
       teoriaKohdistus = id;
+      avoinKurssi = saannonKurssi(id);
       piirra();
     });
     lisaa(rivi, b);
@@ -412,7 +422,14 @@ function matikanTeoria() {
     return juuri;
   }
 
+  /* Avoin kurssi voittaa valikon, mutta haku voittaa molemmat: hakutulokset
+     koskevat koko aineistoa eivätkä yhtä kurssia. */
   const haku = teoriaHaku.trim();
+  if (!haku && avoinKurssi) {
+    const luku = matikka.luvut.find((l) => l.otsikko === avoinKurssi);
+    if (luku) return kurssinSivu(luku);
+    avoinKurssi = null;
+  }
   if (haku.length >= 2) {
     const matala = haku.toLowerCase();
     let osumia = 0;
@@ -455,28 +472,32 @@ function matikanTeoria() {
     return juuri;
   }
 
-  /* Sisällysluettelo: kurssit auki klikkaamalla, alaluvusta suoraan perille. */
-  lisaa(juuri, osastonOtsikko(
-    { nimi: "Kurssit", vari: "var(--korostus-kirkas)", kuvake: KUVAKKEET.kurssit }));
+  /* Kurssivalikko on oma sivunsa. Koko matematiikan teoria on yli kaksisataa
+     sääntöä, eikä niitä kannata ladata samaan vieritykseen: valikosta
+     avataan yksi kurssi kerrallaan. */
+  lisaa(juuri, kurssivalikko());
+  return juuri;
+}
 
+function kurssivalikko() {
   const sisallys = el("div", "rivilista");
   for (const [jarjestys, luku] of matikka.luvut.entries()) {
-    const auki = teoriaAuki.has(luku.otsikko);
     const rivi = el("button", "rivi");
     rivi.type = "button";
     const tunnus = (luku.otsikko.match(/^([A-ZÅÄÖ]*\d+)\s/) || [])[1];
-    /* Kurssitunnus on viisi merkkiä, eikä se mahdu laattaan kutistumatta.
-       Pelkkä värillinen teksti lukee paremmin ja pitää rivin kevyempänä. */
     const merkki = el("span", "lukutunnus pitka", tunnus || "·");
     merkki.style.setProperty("--laatanvari", kurssiVari(jarjestys));
     lisaa(rivi, merkki);
     const kasvaa = el("div", "kasvaa");
     lisaa(kasvaa, el("div", "t-vali", tunnus ? luku.otsikko.slice(tunnus.length + 1) : luku.otsikko));
-    lisaa(rivi, kasvaa);
+    /* Kurssirivi avaa ja sulkee alalukulistan; kurssin sivulle mennään
+       alaluvusta. Näin hakemisto pysyy lyhyenä mutta sisällön näkee
+       halutessaan avaamatta kurssia. */
+    const auki = teoriaAuki.has(luku.otsikko);
     const nuoli = ikoni('<path d="m9 6 6 6-6 6"/>', 18);
     nuoli.classList.add("sisallysnuoli");
     nuoli.dataset.auki = auki ? "kylla" : "ei";
-    lisaa(rivi, nuoli);
+    lisaa(rivi, kasvaa, nuoli);
     rivi.setAttribute("aria-expanded", String(auki));
     rivi.addEventListener("click", () => {
       if (auki) teoriaAuki.delete(luku.otsikko); else teoriaAuki.add(luku.otsikko);
@@ -485,49 +506,78 @@ function matikanTeoria() {
     lisaa(sisallys, rivi);
 
     if (auki) {
-      const lista = el("div", "sisallys-alaluvut");
+      const alaluvut = el("div", "sisallys-alaluvut");
       for (const alaluku of luku.alaluvut) {
         const alarivi = el("button", "alalukurivi");
         alarivi.type = "button";
         lisaa(alarivi, osaamismerkki(alaluvunOsaaminen(alaluku.otsikko), alaluku.otsikko));
         lisaa(alarivi, el("span", null, alaluku.otsikko));
-        alarivi.addEventListener("click", () => {
-          /* Suljetaan ennen vieritystä: sisällys kutistuu ja kohteen paikka muuttuu. */
-          teoriaAuki.delete(luku.otsikko);
-          piirraSisalto();
-          vieriKohtaan(lukuTunniste(alaluku.otsikko));
-        });
-        lisaa(lista, alarivi);
+        alarivi.addEventListener("click", () =>
+          avaaKurssi(luku.otsikko, lukuTunniste(alaluku.otsikko)));
+        lisaa(alaluvut, alarivi);
       }
-      lisaa(sisallys, lista);
+      lisaa(sisallys, alaluvut);
     }
+  }
+  return sisallys;
+}
+
+function avaaKurssi(otsikko, kohde) {
+  avoinKurssi = otsikko;
+  piirra();
+  if (kohde) vieriKohtaan(kohde); else window.scrollTo(0, 0);
+}
+
+/* Yhden kurssin sivu: ensin sen oma sisällys, sitten sisältö. */
+function kurssinSivu(luku) {
+  const juuri = document.createDocumentFragment();
+  const vari = lukuVari(luku.otsikko);
+
+  /* Kurssin nimi sivun alkuun: yläpalkissa on haku, joten otsikolle ei ole
+     siellä tilaa, eikä sivulta muuten näkisi mikä kurssi on auki. */
+  const otsikko = el("h2", "luku t-otsikko kurssin-otsikko");
+  otsikko.id = lukuTunniste(luku.otsikko);
+  if (vari) otsikko.style.setProperty("--luokkavari", vari);
+  lisaa(otsikko, varineliö(vari), el("span", "kasvaa", luku.otsikko));
+  lisaa(juuri, otsikko);
+
+  const sisallys = el("div", "kurssin-sisallys");
+  for (const alaluku of luku.alaluvut) {
+    const rivi = el("button", "alalukurivi");
+    rivi.type = "button";
+    lisaa(rivi, osaamismerkki(alaluvunOsaaminen(alaluku.otsikko), alaluku.otsikko));
+    lisaa(rivi, el("span", null, alaluku.otsikko));
+    rivi.addEventListener("click", () => vieriKohtaan(lukuTunniste(alaluku.otsikko)));
+    lisaa(sisallys, rivi);
   }
   lisaa(juuri, sisallys);
 
-  for (const luku of matikka.luvut) {
-    const vari = lukuVari(luku.otsikko);
-    const otsikko = el("h2", "luku t-otsikko");
-    otsikko.id = lukuTunniste(luku.otsikko);
-    if (vari) otsikko.style.setProperty("--luokkavari", vari);
-    lisaa(otsikko, varineliö(vari), el("span", "kasvaa", luku.otsikko));
-    const lukunappi = matikanHarjoitteleNappi(luku.otsikko, luvunTehtavat(luku));
-    if (lukunappi) lisaa(otsikko, lukunappi);
-    lisaa(juuri, otsikko);
+  const lukunappi = matikanHarjoitteleNappi(luku.otsikko, luvunTehtavat(luku));
+  if (lukunappi) {
+    const rivi = el("div", "kurssin-harjoittele");
+    lisaa(rivi, lukunappi);
+    lisaa(juuri, rivi);
+  }
 
-    for (const alaluku of luku.alaluvut) {
-      const rivi = el("h3", "alaluku t-vali");
-      rivi.id = lukuTunniste(alaluku.otsikko);
-      lisaa(rivi, varineliö(vari), el("span", "kasvaa", alaluku.otsikko));
-      const tila = alaluvunOsaaminen(alaluku.otsikko);
-      if (tila) lisaa(rivi, osaamismerkki(tila, alaluku.otsikko));
-      const nappi2 = matikanHarjoitteleNappi(alaluku.otsikko, alaluvunTehtavat(alaluku.otsikko));
-      if (nappi2) lisaa(rivi, nappi2);
-      lisaa(juuri, rivi);
-      for (const kohta of alaluku.sisalto || []) {
-        const solmu = matikanKohta(kohta);
-        if (solmu) lisaa(juuri, solmu);
-      }
+  /* Jokainen alaluku on oma lohkonsa, jotta kiinnitetty otsikko pysyy
+     ylhäällä vain oman osionsa ajan. Ilman lohkoa kaikilla otsikoilla olisi
+     sama vierityskonteksti ja ne kasaantuisivat päällekkäin ruudun ylälaitaan
+     sen sijaan että vaihtuisivat. */
+  for (const alaluku of luku.alaluvut) {
+    const osa = el("section", "alalukuosa");
+    const rivi = el("h3", "alaluku t-vali");
+    rivi.id = lukuTunniste(alaluku.otsikko);
+    lisaa(rivi, varineliö(vari), el("span", "kasvaa", alaluku.otsikko));
+    const tila = alaluvunOsaaminen(alaluku.otsikko);
+    if (tila) lisaa(rivi, osaamismerkki(tila, alaluku.otsikko));
+    const nappi2 = matikanHarjoitteleNappi(alaluku.otsikko, alaluvunTehtavat(alaluku.otsikko));
+    if (nappi2) lisaa(rivi, nappi2);
+    lisaa(osa, rivi);
+    for (const kohta of alaluku.sisalto || []) {
+      const solmu = matikanKohta(kohta);
+      if (solmu) lisaa(osa, solmu);
     }
+    lisaa(juuri, osa);
   }
   return juuri;
 }
@@ -772,6 +822,7 @@ function matikanPalaute(tehtava) {
     lisaa(lohko, nappi("Näytä sääntö teoriassa", "hiljainen leve", () => {
       teoriaHaku = "";
       teoriaKohdistus = tehtava.saanto;
+      avoinKurssi = saannonKurssi(tehtava.saanto);
       vaihdaValilehti("teoria");
     }));
   }
@@ -863,6 +914,10 @@ rekisteroiAine({
   asetukset: matikanAsetukset,
 
   paluuToiminto() {
+    if (valilehti === "teoria") {
+      if (!avoinKurssi) return null;
+      return () => { avoinKurssi = null; piirra(); window.scrollTo(0, 0); };
+    }
     if (valilehti !== "harjoitukset") return null;
     if (matikanIstunto) {
       const lahde = matikanIstunto.lahde;
@@ -879,8 +934,9 @@ rekisteroiAine({
   palkinOtsikko() {
     if (matikanIstunto) return matikanIstunto.otsikko;
     if (matikanValinta) return matikanValinta.otsikko;
+    if (valilehti === "teoria" && avoinKurssi && !teoriaHaku) return avoinKurssi;
     return null;
   },
 
-  nollaaIstunnot() { matikanIstunto = null; matikanValinta = null; },
+  nollaaIstunnot() { matikanIstunto = null; matikanValinta = null; avoinKurssi = null; },
 });

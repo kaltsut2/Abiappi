@@ -532,6 +532,36 @@ h3.alaluku {
   font-family: var(--kirjasin-otsikko); font-weight: 600; letter-spacing: -0.005em;
   color: var(--muste);
 }
+/* Kurssisivulla väliotsikko jää kiinni ruudun ylälaitaan sisällön vierittyessä
+   alleen ja vaihtuu, kun seuraavan lohkon otsikko työntää sen pois. Tämä on
+   selaimen oma sticky eikä vierityskuuntelija: se pysyy sormen mukana eikä
+   nyki. Sääntö on rajattu lohkoon, koska hakutuloksissa ja ruotsin teoriassa
+   samat otsikot eivät ole omissa lohkoissaan – siellä ne kasaantuisivat. */
+.alalukuosa > h3.alaluku {
+  position: sticky; top: calc(var(--ylapalkki) + env(safe-area-inset-top));
+  z-index: 5; margin-top: 1.4rem; padding: 0.5rem 0 0.45rem;
+  scroll-margin-top: calc(var(--ylapalkki) + env(safe-area-inset-top) + 0.5rem);
+  background: var(--tausta);
+}
+/* Pehmeä häivytys alareunaan, jotta alle vierittyvä sisältö ei katkea
+   terävään viivaan vaan liukuu otsikon alle. */
+.alalukuosa > h3.alaluku::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 10px;
+  background: linear-gradient(to bottom, var(--tausta), transparent);
+  pointer-events: none;
+}
+
+/* Alaluvun lohko on kiinnitetyn otsikon vierityskonteksti: otsikko pysyy
+   ylhäällä niin kauan kuin lohkoa riittää ja väistyy seuraavan tieltä. */
+.alalukuosa { position: relative; }
+
+/* Kurssin otsikko on sivun ensimmäinen asia, joten se ei tarvitse yläviivaa
+   eikä väliä yläpuolelle – ne erottavat lukuja toisistaan pitkässä listassa. */
+.kurssin-otsikko { margin-top: 0.2rem; padding-top: 0; border-top: 0; }
+
+/* Kurssin oma sisällys sivun alussa: lyhyt lista, josta pääsee alalukuun. */
+.kurssin-sisallys { display: flex; flex-direction: column; margin-bottom: 0.4rem; }
+.kurssin-harjoittele { display: flex; justify-content: flex-start; margin: 0.2rem 0 0.6rem; }
 h3.alaluku .harjoita {
   flex: none; margin-left: auto; font-size: 0.72rem; font-weight: 600;
   border: 1px solid var(--korostus); color: var(--korostus); background: none;
