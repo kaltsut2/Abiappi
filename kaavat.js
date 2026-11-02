@@ -323,7 +323,8 @@ function komentoAtomi(lukija, nimi) {
          + `<mspace width="0.25em"/>${jasennaRyhma(lukija)}<mo stretchy="false">)</mo>`;
   }
   if (nimi === "bmod") return `<mi>mod</mi>`;
-  if (nimi === "left" || nimi === "right") return suluton(lukija, nimi);
+  if (nimi === "left") return venyvaPari(lukija);
+  if (nimi === "right") return sulkumerkki(lukija, "right");
   if (nimi === "begin") return ymparisto(lukija, otaRaakaRyhma(lukija));
   if (nimi === "end") { otaRaakaRyhma(lukija); return ""; }
 
@@ -363,7 +364,26 @@ function komentoAtomi(lukija, nimi) {
 }
 
 /* \left( ... \right) – sulut venyvät sisältönsä mukaan. */
-function suluton(lukija, nimi) {
+/* \left( ... \right) luetaan yhtenä ryhmänä eikä kahtena irrallisena
+   merkkinä. Syy on venyminen: MathML venyttää sulun sen rinnakkaisten
+   elementtien korkeuteen, joten sulun on oltava samassa mrow:ssa sisuksen
+   kanssa. Jos \right] jää omaksi atomikseen ja sille tulee indeksit – kuten
+   sijoitusmerkinnässä $\left[ F(x) \right]_a^b$ – se päätyy msubsup:n
+   kantaosaksi, jolloin se ei enää venyisi ja pari jäisi eri mittaiseksi.
+   Ryhmänä indeksit osuvat koko ryhmään, ja molemmat sulut venyvät yhdessä. */
+function venyvaPari(lukija) {
+  const avaava = sulkumerkki(lukija, "left");
+  const sisus = kaari(jasennaJono(lukija, ["right"]));
+  const pala = lukija.kurkista();
+  let sulkeva = "";
+  if (pala.laji === "komento" && pala.arvo === "right") {
+    lukija.ota();
+    sulkeva = sulkumerkki(lukija, "right");
+  }
+  return `<mrow>${avaava}${sisus}${sulkeva}</mrow>`;
+}
+
+function sulkumerkki(lukija, nimi) {
   while (!lukija.loppu && /\s/.test(lukija.teksti[lukija.kohta])) lukija.kohta++;
   let merkki = lukija.teksti[lukija.kohta];
   if (merkki === "\\") {

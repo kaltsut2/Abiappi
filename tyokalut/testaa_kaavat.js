@@ -44,6 +44,14 @@ const TESTIT = [
   ["a^{\\frac{m}{n}}",        ["<msup>", "<mfrac>"]],
   ["\\mathbb{Z}_+",           ["<msub><mi>ℤ</mi><mo>+</mo></msub>"]],
   ["\\left(\\frac{a}{b}\\right)^n", ["<msup>", "<mfrac>"]],
+  /* Venyvä sulkupari on yksi ryhmä, jotta molemmat sulut venyvät samaan
+     mittaan ja sijoitusmerkinnän indeksit osuvat koko ryhmään. */
+  ["\\left[ \\frac{x^2}{2} \\right]_0^1",
+   ["<msubsup><mrow><mo fence=\"true\" form=\"prefix\">[</mo>",
+    "form=\"postfix\">]</mo></mrow><mn>0</mn><mn>1</mn></msubsup>"]],
+  ["\\left. \\frac{x^2}{2} \\right|_0^1", ["<msubsup><mrow><mfrac>"]],
+  ["\\left( \\left[ x \\right] \\right)", ["<mrow><mo fence=\"true\" form=\"prefix\">(</mo><mrow>"]],
+  ["\\left( a+b \\right",  ["<mo fence=\"true\" form=\"prefix\">(</mo>"]],
   ["x = \\frac{-b \\pm \\sqrt{b^2-4ac}}{2a}", ["<mfrac>", "<mo>±</mo>", "<msqrt>"]],
   ["a^n = \\underbrace{a \\cdot a \\cdot \\ldots \\cdot a}_{n \\text{ kpl}}", ["<munder>", "⏟", "<mtext> kpl</mtext>"]],
   ["a \\equiv b \\pmod{n}",   ["<mo>≡</mo>", "<mi>mod</mi>", "<mi>n</mi>"]],
