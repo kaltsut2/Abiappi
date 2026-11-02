@@ -557,18 +557,42 @@ h3.alaluku {
 
 /* Kurssin otsikko on sivun ensimmäinen asia, joten se ei tarvitse yläviivaa
    eikä väliä yläpuolelle – ne erottavat lukuja toisistaan pitkässä listassa. */
-.kurssin-otsikko { margin-top: 0.2rem; padding-top: 0; border-top: 0; }
-
-/* Kurssin oma sisällys sivun alussa: lyhyt lista, josta pääsee alalukuun. */
-.kurssin-sisallys { display: flex; flex-direction: column; margin-bottom: 0.4rem; }
-.kurssin-harjoittele { display: flex; justify-content: flex-start; margin: 0.2rem 0 0.6rem; }
-h3.alaluku .harjoita {
-  flex: none; margin-left: auto; font-size: 0.72rem; font-weight: 600;
-  border: 1px solid var(--korostus); color: var(--korostus); background: none;
-  border-radius: 999px; padding: 0.2rem 0.6rem; cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
+/* Kurssin otsikko on sivun ensimmäinen asia, joten se ei tarvitse yläviivaa
+   eikä väliä yläpuolelle. Pitkä nimi kietoutuu usealle riville, joten
+   tunnusväri ja nappi asettuvat ensimmäisen rivin tasalle eivätkä otsikon
+   puoliväliin. */
+.kurssin-otsikko {
+  margin-top: 0.2rem; padding-top: 0; border-top: 0;
+  align-items: flex-start; gap: 0.6rem;
 }
-h3.alaluku .harjoita:active { background: var(--korostus-pehmea); }
+.kurssin-otsikko .luvunvari { margin-top: 0.42em; }
+.kurssin-otsikko .harjoita { margin-top: 0.3em; }
+
+/* Kurssin oma sisällys sivun alussa. Tämä on sivun pääasiallinen navigaatio,
+   ei hakemiston alalista, joten rivit saavat saman väljyyden ja hiusviivan
+   kuin muutkin listat – pinottuina laatikoina ne näyttivät ahtailta. */
+.kurssin-sisallys {
+  display: flex; flex-direction: column;
+  margin: 0.2rem 0 1.4rem; border-top: 1px solid var(--viiva);
+}
+.kurssin-sisallys .alalukurivi {
+  gap: 0.8rem; padding: 0.85rem 0.3rem; border-radius: 10px;
+  background: none; font-size: 1rem;
+  box-shadow: inset 0 -1px 0 var(--viiva);
+}
+.kurssin-sisallys .alalukurivi:active { transform: none; background: var(--pinta-2); }
+
+/* Harjoittele-nappi on sama pilleri kaikkialla; otsikkorivillä vain pienempi. */
+.harjoita {
+  flex: none; font-size: 0.78rem; font-weight: 600;
+  border: 1px solid var(--korostus); color: var(--korostus); background: none;
+  border-radius: 999px; padding: 0.3rem 0.9rem; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 120ms linear;
+}
+.harjoita:active { background: var(--korostus-pehmea); }
+h2.luku .harjoita, h3.alaluku .harjoita { margin-left: auto; }
+h3.alaluku .harjoita { font-size: 0.72rem; padding: 0.2rem 0.6rem; }
 h4.valiotsikko { margin: 1rem 0 0.3rem; color: var(--muste-2); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.02em; }
 p.teksti { margin: 0.4rem 0 0.9rem; color: var(--muste-2); font-size: 0.92rem; }
 
@@ -685,16 +709,21 @@ h3.alaluku .luvunvari { width: 0.45rem; height: 0.45rem; border-radius: 999px; }
 }
 .lukulinkki:hover { text-decoration-style: solid; }
 
-/* Sisällysluettelon avattavat alaluvut. */
-.sisallys-alaluvut { display: grid; gap: 0.25rem; margin: 0.3rem 0 0.5rem 2.6rem; }
+/* Sisällysluettelon avattavat alaluvut. Rivit ovat listaa eivätkä kortteja:
+   pinottuina laatikoina ne näyttivät ahtailta, ja sama hiusviiva kulkee
+   muutenkin kaikkien sovelluksen listojen läpi. */
+.sisallys-alaluvut { display: flex; flex-direction: column; margin: 0 0 0.5rem 2.6rem; }
 .alalukurivi {
-  display: flex; align-items: center; gap: 0.6rem; width: 100%; text-align: left;
-  padding: 0.5rem 0.75rem; border: 0; border-radius: 9px;
-  background: var(--pinta-2); color: var(--muste); font: inherit; font-size: 0.88rem;
+  display: flex; align-items: center; gap: 0.7rem; width: 100%; text-align: left;
+  padding: 0.6rem 0.3rem; border: 0; border-radius: 8px;
+  background: none; color: var(--muste); font: inherit; font-size: 0.9rem;
   cursor: pointer; -webkit-tap-highlight-color: transparent;
-  transition: transform 120ms var(--liike-painallus), background-color 120ms linear;
+  box-shadow: inset 0 -1px 0 var(--viiva);
+  transition: background-color 120ms linear;
 }
-.alalukurivi:active { transform: scale(0.99); }
+.alalukurivi:active { background: var(--pinta-2); }
+/* Viimeiseltä riviltä viiva pois: listan loppu näkyy jo seuraavasta kurssista. */
+.sisallys-alaluvut .alalukurivi:last-child { box-shadow: none; }
 .alalukurivi .maara { margin-left: auto; }
 .sisallysnuoli { transition: transform 180ms var(--liike-ulos); flex: none; color: var(--muste-3); }
 .sisallysnuoli[data-auki="kylla"] { transform: rotate(90deg); }

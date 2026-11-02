@@ -451,6 +451,10 @@ function matikanTeoria() {
             const avaa = () => {
               teoriaHaku = "";
               teoriaKohdistus = kohta.id;
+              /* Haku ulottuu kaikkiin kursseihin, joten osuman kurssi on
+                 avattava – muuten haun tyhjennyttyä näkyisi hakemisto eikä
+                 kohdetta olisi piirretty mihinkään. */
+              avoinKurssi = luku.otsikko;
               piirra();
             };
             solmu.addEventListener("click", avaa);
@@ -484,7 +488,10 @@ function kurssivalikko() {
   for (const [jarjestys, luku] of matikka.luvut.entries()) {
     const rivi = el("button", "rivi");
     rivi.type = "button";
-    const tunnus = (luku.otsikko.match(/^([A-ZÅÄÖ]*\d+)\s/) || [])[1];
+    /* Tunnus on otsikon ensimmäinen sana, jos se on kokonaan versaalein:
+       MAA9, MAY1 tai CAS. Numeroa ei vaadita, koska laskinluvulla ei ole
+       kurssinumeroa vaan tunnus. */
+    const tunnus = (luku.otsikko.match(/^([A-ZÅÄÖ]+\d*)\s/) || [])[1];
     const merkki = el("span", "lukutunnus pitka", tunnus || "·");
     merkki.style.setProperty("--laatanvari", kurssiVari(jarjestys));
     lisaa(rivi, merkki);
@@ -539,6 +546,10 @@ function kurssinSivu(luku) {
   otsikko.id = lukuTunniste(luku.otsikko);
   if (vari) otsikko.style.setProperty("--luokkavari", vari);
   lisaa(otsikko, varineliö(vari), el("span", "kasvaa", luku.otsikko));
+  /* Harjoittele-nappi otsikkoriville, kuten alaluvuissakin: irrallaan se jäi
+     listan alle omaksi asiakseen eikä näyttänyt kuuluvan mihinkään. */
+  const lukunappi = matikanHarjoitteleNappi(luku.otsikko, luvunTehtavat(luku));
+  if (lukunappi) lisaa(otsikko, lukunappi);
   lisaa(juuri, otsikko);
 
   const sisallys = el("div", "kurssin-sisallys");
@@ -551,13 +562,6 @@ function kurssinSivu(luku) {
     lisaa(sisallys, rivi);
   }
   lisaa(juuri, sisallys);
-
-  const lukunappi = matikanHarjoitteleNappi(luku.otsikko, luvunTehtavat(luku));
-  if (lukunappi) {
-    const rivi = el("div", "kurssin-harjoittele");
-    lisaa(rivi, lukunappi);
-    lisaa(juuri, rivi);
-  }
 
   /* Jokainen alaluku on oma lohkonsa, jotta kiinnitetty otsikko pysyy
      ylhäällä vain oman osionsa ajan. Ilman lohkoa kaikilla otsikoilla olisi

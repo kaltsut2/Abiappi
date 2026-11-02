@@ -83,5 +83,7 @@ def _kokoa():
     return alaluvut
 
 
-LUKU = {"otsikko": "Laskinkomennot", "alaluvut": _kokoa()}
+# CAS on luvun "kurssinumero": sovellus lukee tunnuksen otsikon ensimmäisestä
+# sanasta, ja laskinluvulla ei ole kurssinumeroa vaan tunnus.
+LUKU = {"otsikko": "CAS Laskinkomennot", "alaluvut": _kokoa()}
 TEHTAVAT = []
