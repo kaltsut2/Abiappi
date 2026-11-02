@@ -802,6 +802,21 @@ mark {
 .saanto-ylarivi  { display: flex; align-items: center; gap: 0.4rem; }
 .saanto-nimi     { color: var(--muste); font-family: var(--kirjasin-otsikko);
                    font-size: 1.12rem; font-weight: 600; letter-spacing: 0; }
+/* Laskinkomento erottuu säännöstä pinnalla: sitä ei johdeta eikä perustella,
+   se kirjoitetaan laskimeen sellaisenaan. */
+.saanto.laskin   { background: var(--pastelli-beige); }
+.saanto .komento {
+  margin: 0.5rem 0 0; padding: 0.5rem 0.7rem; border-radius: var(--pyoristys-s);
+  background: var(--pinta); color: var(--muste);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.88rem; line-height: 1.45; overflow-x: auto;
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+/* Tulosrivi on sitä mitä ruudulla näkyy – vaaleampi, koska sitä ei kirjoiteta. */
+.saanto .komento.naytto {
+  margin-top: 0.3rem; background: none; color: var(--muste-2);
+  padding: 0.1rem 0.7rem;
+}
 .saanto-ehto     { margin: 0.1rem 0 0; color: var(--muste-2); text-align: center; }
 .saanto-selitys  { margin: 0.35rem 0 0; }
 .lippu.osa {

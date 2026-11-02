@@ -180,6 +180,14 @@ function matikanKohta(kohta) {
     lisaa(ylarivi, el("span", "saanto-nimi t-vali", kohta.nimi || "Sääntö"));
     if (kohta.osa) lisaa(ylarivi, el("span", "lippu osa", kohta.osa));
     lisaa(laatikko, ylarivi);
+    /* Laskinkomento ladotaan tasalevyisellä kirjasimella eikä kaavana: se on
+       kirjoitettava merkki merkiltä oikein, eikä sulkeiden tai isojen
+       kirjainten paikasta saa jäädä epäselvyyttä. */
+    if (kohta.komento) {
+      laatikko.classList.add("laskin");
+      lisaa(laatikko, el("p", "komento", kohta.komento));
+      if (kohta.naytto) lisaa(laatikko, el("p", "komento naytto", kohta.naytto));
+    }
     if (kohta.kaava) lisaa(laatikko, kaavalohko(kohta.kaava));
     if (kohta.ehto) {
       const ehto = el("p", "saanto-ehto t-pieni");
