@@ -700,6 +700,7 @@ function harjoitusNakyma(tehtava, indeksi, kokonais, otsikko, onJatka, onTulos) 
 let teoriaHaku = "";
 const teoriaAuki = new Set();   // sisällysluettelossa avatut luvut
 let teoriaKohdistus = null;
+let asetuksetAuki = false;
 /* Luvun tunnusväri on sen aiheen väri, ei sisällön enemmistön – luvun 6 sanat
    ovat sanaluokaltaan kaikkea, mutta luku on prepositioita. */
 // Järjestys ratkaisee: "adverbit" sisältää merkkijonon "verbi", joten
@@ -1003,6 +1004,7 @@ function piirraAlapalkki() {
 
 /* Mihin paluunuoli vie kustakin tilasta. null = ei paluuta. */
 function paluuToiminto() {
+  if (asetuksetAuki) return suljeAsetukset;
   if (valilehti === "harjoitukset" && harjoitusIstunto) {
     return () => { harjoitusIstunto = null; piirra(); };
   }
@@ -1027,6 +1029,13 @@ function piirraYlapalkki() {
   lisa.textContent = "";
   const asetusNappi = $("#asetukset-nappi");
   asetusNappi.hidden = false;
+
+  if (asetuksetAuki) {
+    nimi.hidden = false;
+    $(".nimi", nimi).textContent = "Asetukset";
+    asetusNappi.hidden = true;
+    return;
+  }
 
   const lehti = aine.valilehdet.find((v) => v.id === valilehti);
   if (lehti && lehti.haku) {
@@ -1067,6 +1076,11 @@ function piirraYlapalkki() {
 }
 
 function piirraSisalto() {
+  if (asetuksetAuki) {
+    naytto.textContent = "";
+    naytto.appendChild(asetustenSivu());
+    return;
+  }
   const lehti = aine.valilehdet.find((v) => v.id === valilehti) || aine.valilehdet[0];
   const sisalto = lehti.piirra();
 
@@ -1103,6 +1117,10 @@ function piirra() {
 }
 
 function vaihdaValilehti(uusi) {
+  /* Alapalkin painallus vie aina sisältöön: jos asetukset ovat auki, ne
+     sulkeutuvat samalla. */
+  if (asetuksetAuki && uusi === valilehti) { suljeAsetukset(); return; }
+  asetuksetAuki = false;
   if (uusi === valilehti) {
     // Jo valitun välilehden painallus kelaa alkuun – pitkässä teoriassa se on
     // nopein tapa palata sisällysluetteloon.
@@ -1185,6 +1203,22 @@ function lippulaatta(tunnus) {
   return solmu;
 }
 
+/* Aineen valintakortti. Sama kortti etusivulla ja asetuksissa: lippu tai
+   tunnuslaatta, nimi ja nuoli. Riittää nimi – kuvaus ja edistyminen toistuvat
+   aineen omassa näkymässä, jossa ne ovat myös ajan tasalla. */
+function ainekortti(moduuli, valittu) {
+  const kortti = el("button", "ainekortti" + (valittu ? " valittu" : ""));
+  kortti.type = "button";
+  kortti.style.setProperty("--laatanvari", moduuli.vari || "var(--korostus-kirkas)");
+  lisaa(kortti, moduuli.lippu ? lippulaatta(moduuli.lippu) : tunnuslaatta(moduuli));
+  lisaa(kortti, el("div", "kasvaa ainekortin-nimi", moduuli.nimi));
+  lisaa(kortti, valittu
+    ? valmisMerkki()
+    : ikoni('<path d="m9 6 6 6-6 6"/>', 20));
+  kortti.addEventListener("click", () => vaihdaAine(moduuli.id));
+  return kortti;
+}
+
 function piirraEtusivu() {
   document.body.classList.add("etusivulla");
   $("#asetukset-nappi").hidden = true;
@@ -1205,20 +1239,7 @@ function piirraEtusivu() {
 
   const sisus = el("div", "etusivu-sisus");
   const lista = el("div", "ainevalinta");
-  for (const moduuli of AINEET) {
-    const kortti = el("button", "ainekortti");
-    kortti.type = "button";
-    kortti.style.setProperty("--laatanvari", moduuli.vari || "var(--korostus-kirkas)");
-    lisaa(kortti, moduuli.lippu
-      ? lippulaatta(moduuli.lippu)
-      : tunnuslaatta(moduuli));
-    /* Etusivulla riittää nimi: kuvaus ja edistyminen toistuvat aineen omassa
-       näkymässä, jossa ne ovat myös ajan tasalla. */
-    lisaa(kortti, el("div", "kasvaa ainekortin-nimi", moduuli.nimi));
-    lisaa(kortti, ikoni('<path d="m9 6 6 6-6 6"/>', 20));
-    kortti.addEventListener("click", () => vaihdaAine(moduuli.id));
-    lisaa(lista, kortti);
-  }
+  for (const moduuli of AINEET) lisaa(lista, ainekortti(moduuli));
   /* Tuleva aine ei ole nappi: siinä ei ole mitään painettavaa, joten se ei
      myöskään ota näppäinkohdistusta eikä lupaa avautuvansa. */
   for (const tuleva of TULEVAT) {
@@ -1239,20 +1260,34 @@ function piirraEtusivu() {
 /* ==========================================================================
    Asetukset – aineen valinta ja versio ympäröivät aineen omia rivejä
    ========================================================================== */
+/* Asetukset on oma sivunsa eikä levy. Aineen vaihto on iso päätös ja
+   aineasetuksia on rivikaupalla; levyn korkeus rajasi ne puolikkaaseen
+   ruutuun ja vieritys jäi levyn sisään. */
 function avaaAsetukset() {
-  avaaLevy("Asetukset", (sisus, sulje) => {
-    if (AINEET.length > 1) {
-      const lohko = osio("Aine", "Jokaisella aineella on oma edistymisensä.");
-      lisaa(lohko, segmenttivalinta(
-        AINEET.map((a) => ({ nimi: a.nimi, arvo: a.id })), aine.id, "Aine", vaihdaAine));
-      lisaa(sisus, lohko);
-    }
-    if (AINEET.length > 1) {
-      lisaa(sisus, nappi("Palaa etusivulle", "hiljainen leve", avaaEtusivu));
-    }
-    if (aine.asetukset) aine.asetukset(sisus, sulje);
-    lisaa(sisus, el("p", "t-nano haalein versiorivi", `Abiappi versio ${VERSIO}`));
-  });
+  asetuksetAuki = true;
+  piirra();
+  window.scrollTo(0, 0);
+}
+
+function suljeAsetukset() {
+  asetuksetAuki = false;
+  piirra();
+  window.scrollTo(0, 0);
+}
+
+function asetustenSivu() {
+  const juuri = el("div", "pino asetussivu");
+  if (AINEET.length > 1) {
+    const lohko = osio("Aine", "Jokaisella aineella on oma edistymisensä.");
+    const lista = el("div", "ainevalinta asetusten-aineet");
+    for (const moduuli of AINEET) lisaa(lista, ainekortti(moduuli, moduuli.id === aine.id));
+    lisaa(lohko, lista);
+    lisaa(juuri, lohko);
+    lisaa(juuri, nappi("Palaa etusivulle", "hiljainen leve", avaaEtusivu));
+  }
+  if (aine.asetukset) aine.asetukset(juuri, suljeAsetukset);
+  lisaa(juuri, el("p", "t-nano haalein versiorivi", `Abiappi versio ${VERSIO}`));
+  return juuri;
 }
 
 /* ==========================================================================

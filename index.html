@@ -1066,6 +1066,24 @@ body.etusivulla { background: var(--etusivu-tausta); color: var(--etusivu-muste)
   stroke: #fff; color: #fff;
 }
 
+/* Asetussivun ainevalinta on sama kortti kuin etusivulla, mutta tavallisella
+   taustalla: siellä muste kääntyy teeman mukana eikä tarvitse omaa sarjaansa. */
+.asetussivu { padding-top: 0.2rem; }
+.asetusten-aineet { margin-top: 0.5rem; }
+.asetusten-aineet .ainekortti {
+  background: var(--pinta); color: var(--muste); box-shadow: var(--varjo);
+}
+.asetusten-aineet .ainekortti .haalea { color: var(--muste-2); }
+.asetusten-aineet .ainekortti svg:last-child { color: var(--muste-3); }
+.asetusten-aineet .ainekortti .laatta {
+  background: color-mix(in srgb, var(--laatanvari) 48%, var(--pinta));
+  color: color-mix(in srgb, var(--laatanvari) 74%, var(--muste));
+}
+/* Valittu aine saa kehyksen ja valmismerkin: kahdesta kortista pitää nähdä
+   kumpi on käytössä ilman että kumpikaan näyttää pois käytöstä olevalta. */
+.asetusten-aineet .ainekortti.valittu { box-shadow: 0 0 0 2px var(--korostus); }
+.asetusten-aineet .ainekortti.valittu svg:last-child { color: var(--oikein); }
+
 /* Tuleva aine: sama rakenne, hiljaisempi pinta. Kortti ei ole painettava,
    joten se ei myöskään saa näyttää siltä – ei nuolta, ei painallusta. */
 .ainekortti.tulossa {
