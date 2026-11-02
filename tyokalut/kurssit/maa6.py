@@ -736,47 +736,173 @@ TEHTAVAT += [
 # ---------------------------------------------------------------------------
 LUKU_INTEGRAALI = {"alaluvut": [
  {"otsikko": "6.12 Integraalifunktio", "sisalto": [
-   K("Integrointi on derivoinnin käänteistoimitus. Integraalifunktio ei ole yksikäsitteinen, koska vakion derivaatta on nolla."),
+   K("Derivointi vie funktiosta sen muutosnopeuteen. Integrointi kulkee samaa "
+     "tietä takaisin: tunnetaan muutosnopeus ja etsitään funktio, jolla se on. "
+     "Siksi integrointia sanotaan derivoinnin käänteistoimitukseksi, ja siksi "
+     "jokainen integroimiskaava on luettavissa derivointikaavasta oikealta "
+     "vasemmalle."),
    S("integraalifunktio", "Integraalifunktio", r"\mathrm{D} F(x) = f(x)",
-     selitys="$F$ on funktion $f$ integraalifunktio.",
+     selitys="$F$ on funktion $f$ integraalifunktio, jos sen derivaatta on "
+             "$f$. Tarkistus on siis aina derivointi: derivoi vastauksesi ja "
+             "katso, tuleeko alkuperäinen.",
+     milloin="Jokaisen integroinnin määritelmä ja samalla sen tarkistuskeino.",
      viittaa=["d-potenssifunktio"]),
-   S("integroimisvakio", "Integroimisvakio", r"\int f(x) \,\mathrm{d}x = F(x) + C",
-     selitys="Vakio $C$ kuuluu aina mukaan määräämättömään integraaliin."),
+   V("Miksi vakio tulee mukaan"),
+   K("Integraalifunktioita ei ole yksi vaan ääretön määrä. Jos $F$ kelpaa, "
+     "kelpaa myös $F + 5$ ja $F - 17$, sillä vakion derivaatta on nolla eikä "
+     "se näy derivaatassa mitenkään. Kaikki integraalifunktiot eroavat "
+     "toisistaan vain vakiolla."),
+   S("integroimisvakio", "Integroimisvakio",
+     r"\int f(x) \,\mathrm{d}x = F(x) + C",
+     selitys="Määräämätön integraali ei ole yksi funktio vaan funktioperhe. "
+             "Vakio $C$ kuuluu vastaukseen aina.",
+     milloin="Joka kerta kun integroidaan ilman rajoja.",
+     viittaa=["integraalifunktio", "d-vakio"]),
+   MIKSI("Kuvaajina koko perhe on sama käyrä siirrettynä pystysuunnassa eri "
+         "korkeuksille. Jokaisessa kohdassa niillä on sama kulmakerroin, koska "
+         "pystysiirto ei muuta jyrkkyyttä. Derivaatta ei siis erota niitä "
+         "toisistaan – ja juuri siksi integrointi ei voi palauttaa yhtä ainoaa "
+         "funktiota ilman lisätietoa. Jos tehtävässä annetaan yksi funktion "
+         "arvo, vakio ratkeaa siitä."),
    S("int-vakiokerroin", "Vakiolla kerrottu funktio",
-     r"\int k f(x) \,\mathrm{d}x = k \int f(x) \,\mathrm{d}x"),
+     r"\int k f(x) \,\mathrm{d}x = k \int f(x) \,\mathrm{d}x",
+     selitys="Vakiokerroin saa kulkea integraalimerkin ohi kumpaankin "
+             "suuntaan.",
+     milloin="Sieventämiseen: kertoimet eteen, jolloin integroitavaksi jää "
+             "pelkkä perusmuoto."),
    S("int-summa", "Funktioiden summa",
-     r"\int (f(x) + g(x)) \,\mathrm{d}x = \int f(x) \,\mathrm{d}x + \int g(x) \,\mathrm{d}x"),
-   H("Unohtunut $+C$ on kokeissa tavallisin yksittäinen pistemenetys integroinnissa."),
+     r"\int (f(x) + g(x)) \,\mathrm{d}x = \int f(x) \,\mathrm{d}x + \int g(x) \,\mathrm{d}x",
+     selitys="Summa integroidaan termi kerrallaan, kuten derivoitaessakin.",
+     milloin="Polynomin integrointi on tämä sääntö ja potenssisääntö yhdessä."),
+   E(tehtava="Määritä funktio $f$, kun $f'(x) = 6x$ ja $f(1) = 10$.",
+     vaiheet=[
+       v("Integroidaan derivaatta. Vakio on mukana, koska sitä ei vielä "
+         "tiedetä.", r"f(x) = \int 6x \,\mathrm{d}x = 3x^2 + C"),
+       v("Käytetään annettua arvoa vakion ratkaisemiseen.",
+         r"f(1) = 3 \cdot 1^2 + C = 10"),
+       v("Vakio ratkeaa.", r"C = 7"),
+       v("Vastaus on yksi funktio, ei perhe.", r"f(x) = 3x^2 + 7"),
+     ],
+     selitys="Annettu arvo on se lisätieto, joka valitsee perheestä yhden "
+             "jäsenen."),
+   H("Unohtunut $+C$ on kokeen tavallisin yksittäinen pistemenetys "
+     "integroinnissa. Määrätyssä integraalissa sitä ei tarvita, koska se "
+     "kumoutuu – mutta määräämättömässä se on osa vastausta."),
  ]},
- {"otsikko": "6.13 Integroimiskaavoja", "sisalto": [
-   S("int-vakio", "Vakio", r"\int k \,\mathrm{d}x = kx + C"),
+
+ {"otsikko": "6.13 Integroimiskaavat", "sisalto": [
+   K("Nämä ovat derivointikaavat luettuna toisinpäin. Sen takia niitä ei "
+     "tarvitse opetella erikseen, jos derivointikaavat ovat hallussa: kysy "
+     "aina, minkä funktion derivaatta integroitava on."),
+   S("int-vakio", "Vakio", r"\int k \,\mathrm{d}x = kx + C",
+     selitys="Vakion integraalifunktio on suora, jonka kulmakerroin on se "
+             "vakio."),
    S("int-potenssi", "Potenssifunktio",
-     r"\int x^n \,\mathrm{d}x = \frac{1}{n+1} \cdot x^{n+1} + C", r"n \neq -1",
-     "Eksponenttia kasvatetaan yhdellä ja jaetaan uudella eksponentilla.",
+     r"\int x^n \,\mathrm{d}x = \frac{x^{n+1}}{n+1} + C", ehto=r"n \neq -1",
+     selitys="Eksponenttia kasvatetaan yhdellä ja jaetaan uudella "
+             "eksponentilla. Täsmälleen päinvastoin kuin derivoitaessa.",
+     milloin="Kurssin eniten käytetty integroimiskaava.",
      viittaa=["d-potenssifunktio", "potenssi-nolla"]),
+   S("int-juuri", "Juurifunktio",
+     r"\int \sqrt{x} \,\mathrm{d}x = \frac{2}{3} x \sqrt{x} + C", ehto=r"x \geq 0",
+     selitys="Ei oma sääntönsä vaan potenssisääntö, kun juuri kirjoitetaan "
+             "murtopotenssiksi $x^{\\frac{1}{2}}$.",
+     milloin="Aina kun integroitavassa on juuri: muuta ensin potenssiksi.",
+     viittaa=["int-potenssi", "murtopotenssi"]),
    S("int-kaanteisluku", "Käänteislukufunktio",
-     r"\int \frac{1}{x} \,\mathrm{d}x = \ln |x| + C", r"x \neq 0",
-     "Tämä on se tapaus, jota potenssisääntö ei kata.",
+     r"\int \frac{1}{x} \,\mathrm{d}x = \ln |x| + C", ehto=r"x \neq 0",
+     selitys="Tämä on se ainoa tapaus, jota potenssisääntö ei kata.",
+     milloin="Kun nimittäjässä on pelkkä $x$.",
      viittaa=["d-ln", "logaritmi"]),
+   MIKSI("Potenssisääntö kaatuu kohdassa $n = -1$, koska silloin $n + 1 = 0$ "
+         "ja jaettaisiin nollalla. Luonto ei jätä tähän aukkoa: juuri siinä "
+         "kohdassa integraalifunktioksi tulee logaritmi. Tämä on sama asia "
+         "kuin se, että $\\mathrm{D} \\ln |x| = \\frac{1}{x}$ – "
+         "logaritmifunktio täyttää potenssisäännön jättämän raon."),
+   V("Trigonometriset ja eksponenttifunktiot"),
    S("int-sin", "Sinifunktio", r"\int \sin x \,\mathrm{d}x = -\cos x + C",
-     selitys="Miinusmerkki tulee tähän – derivoinnissa se on kosinilla.",
+     selitys="Miinusmerkki tulee tähän. Derivoinnissa se on kosinilla – "
+             "käänteistoimituksessa se vaihtaa paikkaa.",
+     milloin="Tarkista merkki derivoimalla: $\\mathrm{D}(-\\cos x) = \\sin x$.",
      viittaa=["d-sin"]),
    S("int-cos", "Kosinifunktio", r"\int \cos x \,\mathrm{d}x = \sin x + C",
+     selitys="Tässä ei ole miinusmerkkiä.",
      viittaa=["d-cos"]),
-   S("int-exp", "Eksponenttifunktio", r"\int e^x \,\mathrm{d}x = e^x + C"),
+   S("int-exp", "Eksponenttifunktio", r"\int e^x \,\mathrm{d}x = e^x + C",
+     selitys="Oma derivaattansa on myös oma integraalifunktionsa.",
+     viittaa=["d-exp"]),
    S("int-exp-yleinen", "Yleinen eksponenttifunktio",
-     r"\int a^x \,\mathrm{d}x = \frac{a^x}{\ln a} + C", r"a > 0,\ a \neq 1"),
+     r"\int a^x \,\mathrm{d}x = \frac{a^x}{\ln a} + C",
+     ehto=r"a > 0,\ a \neq 1",
+     selitys="Derivoinnissa tulee kerroin $\\ln a$, joten integroinnissa "
+             "sillä jaetaan.",
+     viittaa=["d-exp-yleinen"]),
+   V("Yhdistetty funktio"),
+   K("Ketjusäännölle ei ole yleistä käänteissääntöä: mielivaltaista "
+     "yhdistettyä funktiota ei lukiossa osata integroida. Kaksi tapausta "
+     "kuitenkin tunnistetaan, ja molemmissa tunnusmerkki on sama – "
+     "integroitavassa näkyy sisäfunktion derivaatta tekijänä."),
    S("int-yhdistetty-potenssi", "Yhdistetty potenssifunktio",
-     r"\int f'(x)(f(x))^n \,\mathrm{d}x = \frac{(f(x))^{n+1}}{n+1} + C", r"n \neq -1"),
+     r"\int f'(x)(f(x))^n \,\mathrm{d}x = \frac{(f(x))^{n+1}}{n+1} + C",
+     ehto=r"n \neq -1",
+     selitys="Potenssisääntö sisäfunktiolle. Kerroin $f'(x)$ on se, joka "
+             "ketjusäännössä syntyi – nyt se kuluu pois.",
+     milloin="Kun sulkeiden potenssin edessä sattuu olemaan juuri sulkeiden "
+             "derivaatta.",
+     viittaa=["d-potenssi", "d-yhdistetty"]),
    S("int-logaritmimuoto", "Osamäärä, jonka osoittaja on derivaatta",
-     r"\int \frac{f'(x)}{f(x)} \,\mathrm{d}x = \ln |f(x)| + C", r"f(x) \neq 0"),
-   H("Potenssisääntö ei toimi, kun $n = -1$: silloin $n+1 = 0$ ja jaettaisiin nollalla. Siksi $\\frac{1}{x}$ integroituu logaritmiksi."),
+     r"\int \frac{f'(x)}{f(x)} \,\mathrm{d}x = \ln |f(x)| + C",
+     ehto=r"f(x) \neq 0",
+     selitys="Edellisen erikoistapaus eksponentilla $-1$. Tunnistat sen "
+             "siitä, että osoittaja on nimittäjän derivaatta.",
+     milloin="Rationaalifunktion integroinnissa kokeile aina ensin tätä.",
+     viittaa=["int-kaanteisluku"]),
+   E(tehtava="Laske $\\int 2x(x^2+1)^3 \\,\\mathrm{d}x$.",
+     vaiheet=[
+       v("Tunnistetaan sisäfunktio ja sen derivaatta.",
+         r"f(x) = x^2 + 1, \quad f'(x) = 2x"),
+       v("Integroitava on juuri muotoa $f'(x)(f(x))^n$, joten sääntö sopii "
+         "sellaisenaan.", r"\int f'(x)(f(x))^3 \,\mathrm{d}x"),
+       v("Eksponentti yhdellä ylös ja jako uudella eksponentilla.",
+         r"\frac{(x^2+1)^4}{4} + C"),
+     ],
+     selitys="Tarkistus derivoimalla: ketjusääntö tuottaa takaisin kertoimen "
+             "$2x$."),
+   H("Jos sisäfunktion derivaatta ei ole valmiina kertoimena, vakiokertoimen "
+     "voi järjestää itse – mutta vain vakion. Lauseketta ei saa siirtää "
+     "integraalimerkin ohi: $\\int x^2 f(x) \\,\\mathrm{d}x$ ei ole "
+     "$x^2 \\int f(x) \\,\\mathrm{d}x$."),
  ]},
+
  {"otsikko": "6.14 Määrätty integraali", "sisalto": [
+   K("Määräämätön integraali tuotti funktion. Määrätty integraali tuottaa "
+     "luvun: se on käyrän ja vaaka-akselin väliin jäävä merkillinen pinta-ala "
+     "välillä $[a, b]$. Idea syntyy siitä, että ala arvioidaan suorakaiteilla "
+     "ja suorakaiteita kavennetaan."),
+   S("ala-ylasumma", "Ala- ja yläsumma",
+     selitys="Väli jaetaan osiin ja kullekin osalle piirretään suorakaide, "
+             "jonka korkeus on funktion pienin arvo osavälillä (alasumma) tai "
+             "suurin arvo (yläsumma). Oikea ala jää näiden väliin.",
+     milloin="Perustelutehtävissä: tästä määrätty integraali on määritelty.",
+     viittaa=["suorakaidesaanto"]),
+   K("Kun osavälejä lisätään, alasumma kasvaa ja yläsumma pienenee. Ne "
+     "lähestyvät samaa lukua, ja se luku on määrätty integraali. Tämä on "
+     "määritelmä; laskeminen tapahtuu aivan toista reittiä."),
    S("maaratty-integraali", "Määrätty integraali",
      r"\int_a^b f(x) \,\mathrm{d}x = F(b) - F(a)",
-     selitys="Tulos on luku, ei funktio. Integroimisvakio kumoutuu.",
-     viittaa=["epaoleellinen-aareton"]),
+     selitys="Tulos on luku, ei funktio. Integroimisvakio kumoutuu "
+             "vähennyslaskussa, joten sitä ei tarvitse kirjoittaa.",
+     milloin="Aina kun integraalimerkissä on rajat.",
+     viittaa=["epaoleellinen-aareton", "analyysin-peruslause"]),
+   S("analyysin-peruslause", "Analyysin peruslause",
+     r"\int_a^b f(x) \,\mathrm{d}x = F(b) - F(a)",
+     ehto=r"f \text{ jatkuva välillä } [a, b]",
+     selitys="Lause, joka yhdistää kurssin kaksi puoliskoa: pinta-alan "
+             "laskeminen palautuu integraalifunktion löytämiseen. Ilman tätä "
+             "jokainen ala olisi laskettava summien raja-arvona.",
+     milloin="Tämä on syy siihen, miksi derivointi ja integrointi ovat samalla "
+             "kurssilla.",
+     viittaa=["maaratty-integraali", "integraalifunktio"]),
    S("sijoitusmerkinta", "Sijoitusmerkintä",
      r"\int_a^b f(x) \,\mathrm{d}x = \sijoitus{a}{b} F(x) = F(b) - F(a)",
      selitys="Sijoitusviiva on muistilappu: se kertoo, että integraalifunktio "
@@ -786,53 +912,183 @@ LUKU_INTEGRAALI = {"alaluvut": [
              "mutta rajoja ei ole vielä sijoitettu. Kansainvälisissä "
              "lähteissä sama merkitään hakasulkeilla.",
      viittaa=["maaratty-integraali"]),
+   MIKSI("Integroimisvakio kumoutuu, koska se on molemmissa sijoituksissa "
+         "sama: $(F(b) + C) - (F(a) + C) = F(b) - F(a)$. Tämä on syy siihen, "
+         "miksi määrätyssä integraalissa vakiota ei kirjoiteta – ei siksi, "
+         "että se unohdettaisiin, vaan siksi että se häviää joka tapauksessa."),
+   V("Laskusäännöt"),
    S("int-osittaminen", "Integroimisvälin osittaminen",
-     r"\int_a^b f(x) \,\mathrm{d}x = \int_a^c f(x) \,\mathrm{d}x + \int_c^b f(x) \,\mathrm{d}x"),
-   S("int-samat-rajat", "Samat rajat", r"\int_a^a f(x) \,\mathrm{d}x = 0"),
+     r"\int_a^b f(x) \,\mathrm{d}x = \int_a^c f(x) \,\mathrm{d}x"
+     r" + \int_c^b f(x) \,\mathrm{d}x",
+     selitys="Väli saa katkaista mistä tahansa kohdasta.",
+     milloin="Pakollinen silloin, kun lauseke vaihtuu kesken välin tai käyrä "
+             "ylittää akselin.",
+     viittaa=["pinta-ala-itseisarvo"]),
+   S("int-samat-rajat", "Samat rajat", r"\int_a^a f(x) \,\mathrm{d}x = 0",
+     selitys="Nollan levyisellä välillä ei ole alaa."),
    S("int-rajojen-vaihto", "Rajojen vaihtaminen",
-     r"\int_a^b f(x) \,\mathrm{d}x = -\int_b^a f(x) \,\mathrm{d}x"),
+     r"\int_a^b f(x) \,\mathrm{d}x = -\int_b^a f(x) \,\mathrm{d}x",
+     selitys="Rajojen järjestyksen vaihto kääntää merkin."),
    S("int-parillinen", "Parillinen funktio",
-     r"\int_{-a}^{a} f(x) \,\mathrm{d}x = 2\int_0^a f(x) \,\mathrm{d}x", r"f(-x) = f(x)"),
+     r"\int_{-a}^{a} f(x) \,\mathrm{d}x = 2\int_0^a f(x) \,\mathrm{d}x",
+     ehto=r"f(-x) = f(x)",
+     selitys="Symmetrinen kuvaaja antaa yhtä suuret alat akselin molemmin "
+             "puolin, joten riittää laskea toinen ja kaksinkertaistaa.",
+     milloin="Säästää puolet työstä, kun rajat ovat vastalukuja."),
    S("int-pariton", "Pariton funktio",
-     r"\int_{-a}^{a} f(x) \,\mathrm{d}x = 0", r"f(-x) = -f(x)"),
- ]},
- {"otsikko": "6.15 Suorakaidesääntö", "sisalto": [
-   K("Kun integraalifunktiota ei löydy, pinta-ala arvioidaan jakamalla väli kapeisiin suorakaiteisiin."),
+     r"\int_{-a}^{a} f(x) \,\mathrm{d}x = 0", ehto=r"f(-x) = -f(x)",
+     selitys="Puolikkaat ovat yhtä suuret mutta erimerkkiset ja kumoavat "
+             "toisensa. Huomaa: integraali on nolla, mutta pinta-ala ei ole.",
+     milloin="Tarkista symmetria ennen laskemista – vastaus voi olla valmis."),
+   V("Kun integraalifunktiota ei löydy"),
+   K("Kaikilla funktioilla ei ole integraalifunktiota, joka osattaisiin "
+     "kirjoittaa. Silloin palataan alkuperäiseen ideaan ja arvioidaan ala "
+     "suorakaiteilla."),
    S("suorakaidesaanto", "Suorakaidesääntö",
-     r"\int_a^b f(x) \,\mathrm{d}x \approx h \left( f(x_1) + f(x_2) + \ldots + f(x_n) \right) = h \sum_{i=1}^{n} f(x_i)",
-     viittaa=["aritmeettinen-summa"]),
-   S("suorakaide-leveys", "Osavälin leveys", r"h = \frac{b-a}{n}"),
-   H("Mitä suurempi $n$, sitä tarkempi arvio. Suorakaidesääntö on juuri se idea, josta määrätty integraali on alun perin johdettu."),
+     r"\int_a^b f(x) \,\mathrm{d}x \approx h \left( f(x_1) + f(x_2)"
+     r" + \ldots + f(x_n) \right) = h \sum_{i=1}^{n} f(x_i)",
+     selitys="Väli jaetaan $n$ yhtä leveään osaan ja kullekin piirretään "
+             "suorakaide. Mitä suurempi $n$, sitä tarkempi arvio.",
+     milloin="Kun integroitavaa ei osata integroida – kokeessa tyypillisesti "
+             "mittausdatasta tai annetusta taulukosta.",
+     viittaa=["aritmeettinen-summa", "ala-ylasumma"]),
+   S("suorakaide-leveys", "Osavälin leveys", r"h = \frac{b-a}{n}",
+     selitys="Välin pituus jaettuna osien lukumäärällä."),
+   E(tehtava="Laske $\\int_0^2 3x^2 \\,\\mathrm{d}x$.",
+     vaiheet=[
+       v("Etsitään integraalifunktio potenssisäännöllä.",
+         r"\int 3x^2 \,\mathrm{d}x = x^3"),
+       v("Kirjoitetaan sijoitusviiva. Vakiota ei tarvita, koska se kumoutuu.",
+         r"\sijoitus{0}{2} x^3"),
+       v("Sijoitetaan yläraja ja alaraja ja vähennetään.",
+         r"2^3 - 0^3 = 8"),
+     ],
+     selitys="Vastaus on luku: käyrän ja akselin väliin jäävä ala välillä "
+             "$[0, 2]$."),
+   H("Tarkista aina kumpi raja on ylhäällä. Vaihtuneet rajat kääntävät "
+     "vastauksen merkin, ja negatiivinen pinta-ala paljastaa virheen heti."),
  ]},
- {"otsikko": "6.16 Pinta-alan laskeminen", "sisalto": [
+
+ {"otsikko": "6.15 Pinta-ala", "sisalto": [
+   K("Määrätty integraali ei ole pinta-ala vaan merkillinen ala: akselin "
+     "alapuolella se antaa negatiivisia arvoja. Pinta-alatehtävässä on siksi "
+     "aina kaksi vaihetta: selvitä missä käyrä kulkee, ja vasta sitten "
+     "integroi."),
    S("pinta-ala-ylapuoli", "Käyrän ja $x$-akselin väliin jäävä ala",
-     r"A = \int_a^b f(x) \,\mathrm{d}x", r"f(x) \geq 0"),
+     r"A = \int_a^b f(x) \,\mathrm{d}x", ehto=r"f(x) \geq 0",
+     selitys="Kun käyrä on akselin yläpuolella koko välillä, integraali on "
+             "suoraan pinta-ala.",
+     milloin="Yksinkertaisin tapaus – mutta ehto on tarkistettava."),
    S("pinta-ala-alapuoli", "Kun käyrä on akselin alapuolella",
-     r"A = -\int_a^b f(x) \,\mathrm{d}x", r"f(x) \leq 0",
-     "Pinta-ala on positiivinen, joten etumerkki käännetään."),
-   S("pinta-ala-kahden-valissa", "Kahden käyrän väliin jäävä ala",
-     r"A = \int_a^b (f(x) - g(x)) \,\mathrm{d}x", r"f(x) \geq g(x)",
-     "Ylempi miinus alempi."),
+     r"A = -\int_a^b f(x) \,\mathrm{d}x", ehto=r"f(x) \leq 0",
+     selitys="Integraali on negatiivinen, mutta pinta-ala ei voi olla. "
+             "Etumerkki käännetään."),
    S("pinta-ala-itseisarvo", "Kun käyrä vaihtaa merkkiä",
      r"A = \int_a^b |f(x)| \,\mathrm{d}x",
-     selitys="Väli on jaettava nollakohdissa osiin ja laskettava osat erikseen.",
-     viittaa=["merkkikaavio"]),
-   H("Jos funktio vaihtaa merkkiä välillä, pelkkä integraali antaa alojen erotuksen eikä pinta-alaa. Nollakohdat on etsittävä ensin."),
+     selitys="Väli on jaettava funktion nollakohdissa osiin ja osat "
+             "laskettava erikseen. Itseisarvomerkkiä ei integroida "
+             "sellaisenaan.",
+     milloin="Aina kun käyrä ylittää akselin tarkasteluvälillä.",
+     viittaa=["merkkikaavio", "int-osittaminen"]),
+   MIKSI("Jos merkin vaihtumista ei huomaa, integraali antaa alojen erotuksen "
+         "eikä summaa. Pariton funktio välillä $[-a, a]$ on ääritapaus: "
+         "integraali on tasan nolla, vaikka kuvaajan ja akselin väliin jää "
+         "selvästi alaa. Nollakohtien etsiminen ei siis ole varmuuden vuoksi "
+         "tehtävä lisätyö vaan osa ratkaisua."),
+   S("pinta-ala-kahden-valissa", "Kahden käyrän väliin jäävä ala",
+     r"A = \int_a^b (f(x) - g(x)) \,\mathrm{d}x", ehto=r"f(x) \geq g(x)",
+     selitys="Ylempi miinus alempi. Rajat ovat käyrien leikkauspisteiden "
+             "$x$-koordinaatit.",
+     milloin="Kun alue on kahden käyrän välissä. Akselin puoli ei tällöin "
+             "vaikuta mitään: erotus on positiivinen, vaikka molemmat käyrät "
+             "olisivat akselin alapuolella.",
+     viittaa=["pinta-ala-ylapuoli"]),
+   S("pinta-ala-y-akseli", "Käyrän ja $y$-akselin väliin jäävä ala",
+     r"A = \int_c^d g(y) \,\mathrm{d}y",
+     selitys="Käyrä kirjoitetaan muotoon $x = g(y)$ ja integroidaan $y$:n "
+             "suhteen. Rajat luetaan pystyakselilta.",
+     milloin="Kun alue rajautuu pystyakseliin. Sama lasku kierrettynä "
+             "yhdeksänkymmentä astetta.",
+     viittaa=["pinta-ala-ylapuoli"]),
+   E(tehtava="Laske käyrien $y = x^2$ ja $y = x$ väliin jäävä pinta-ala.",
+     vaiheet=[
+       v("Rajat ovat leikkauspisteet, joten ratkaistaan ne ensin.",
+         r"x^2 = x \iff x(x-1) = 0 \iff x = 0 \text{ tai } x = 1"),
+       v("Välillä $]0, 1[$ suora on paraabelin yläpuolella, esimerkiksi "
+         "kohdassa $x = \\frac{1}{2}$.",
+         r"\tfrac{1}{2} > \left( \tfrac{1}{2} \right)^2"),
+       v("Ylempi miinus alempi ja integrointi.",
+         r"A = \int_0^1 (x - x^2) \,\mathrm{d}x"),
+       v("Integraalifunktio ja sijoitus.",
+         r"\sijoitus{0}{1} \left( \frac{x^2}{2} - \frac{x^3}{3} \right)"
+         r" = \frac{1}{2} - \frac{1}{3} = \frac{1}{6}"),
+     ],
+     selitys="Kumpi on ylempänä selviää testaamalla yksi piste väliltä – "
+             "kuvaa ei tarvitse piirtää tarkasti."),
+   H("Rajoja ei anneta pinta-alatehtävässä yleensä valmiina. Ne ovat "
+     "nollakohtia tai leikkauspisteitä, ja ne on ratkaistava ensin."),
  ]},
- {"otsikko": "6.17 Tilavuuden laskeminen", "sisalto": [
-   S("tilavuusintegraali", "Tilavuusintegraali", r"V = \int_a^b A(x) \,\mathrm{d}x",
-     selitys="$A(x)$ on poikkileikkauksen pinta-ala kohdassa $x$."),
+
+ {"otsikko": "6.16 Tilavuus", "sisalto": [
+   K("Pinta-ala saatiin summaamalla äärettömän kapeita suorakaiteita. "
+     "Tilavuus saadaan samalla ajatuksella: kappale viipaloidaan ja "
+     "viipaleiden pinta-alat summataan. Ainoa uusi asia on se, että nyt "
+     "integroidaan pinta-alaa eikä korkeutta."),
+   S("tilavuusintegraali", "Tilavuus poikkileikkauksen avulla",
+     r"V = \int_a^b A(x) \,\mathrm{d}x",
+     selitys="$A(x)$ on poikkileikkauksen pinta-ala kohdassa $x$. Tämä on "
+             "koko luvun ainoa sääntö; loput ovat sen erikoistapauksia.",
+     milloin="Kun poikkileikkaus tunnetaan jokaisessa kohdassa.",
+     viittaa=["pinta-ala-ylapuoli"]),
    S("pyorahdyskappale", "Pyörähdyskappaleen tilavuus",
      r"V = \pi \int_a^b (f(x))^2 \,\mathrm{d}x",
-     selitys="Kun käyrä pyörähtää $x$-akselin ympäri, poikkileikkaus on ympyrä, jonka säde on $f(x)$.",
-     viittaa=["ympyran-ala", "pallon-tilavuus"]),
+     selitys="Kun käyrä pyörähtää $x$-akselin ympäri, poikkileikkaus on "
+             "ympyrä, jonka säde on $f(x)$. Ympyrän alasta $\\pi r^2$ tulee "
+             "$\\pi (f(x))^2$.",
+     milloin="Tavallisin tilavuustehtävä.",
+     viittaa=["ympyran-ala", "pallon-tilavuus", "tilavuusintegraali"]),
+   MIKSI("Pyörähdyskappaleen kaavaa ei tarvitse opetella erikseen. Jos "
+         "muistaa, että tilavuus on poikkileikkauksen alan integraali, riittää "
+         "kysyä: millainen poikkileikkaus tästä kappaleesta tulee? "
+         "Pyörähdyksessä se on ympyrä, jonka säde on käyrän etäisyys "
+         "akselista. Loput on ympyrän pinta-alan kaava. Samasta syystä "
+         "neliön muotoinen poikkileikkaus antaisi $\\int (f(x))^2$ ilman "
+         "piitä."),
+   S("pyorahdys-erotus", "Kahden käyrän rajaama pyörähdyskappale",
+     r"V = \pi \int_a^b \left( (f(x))^2 - (g(x))^2 \right) \,\mathrm{d}x",
+     ehto=r"f(x) \geq g(x) \geq 0",
+     selitys="Poikkileikkaus on rengas: ulompi ympyrä miinus sisempi. Sama "
+             "kuin laskisi kaksi pyörähdyskappaletta ja vähentäisi.",
+     milloin="Kun kahden käyrän välinen alue pyörähtää akselin ympäri.",
+     viittaa=["pyorahdyskappale", "pinta-ala-kahden-valissa"]),
+   H("Erotus otetaan neliöistä, ei ennen neliöintiä. Lauseke "
+     "$(f(x) - g(x))^2$ on eri asia kuin $(f(x))^2 - (g(x))^2$, ja se on "
+     "tämän luvun tavallisin virhe."),
    S("pyorahdys-vaippa", "Pyörähdyspinnan ala",
-     r"A = 2\pi \int_a^b |f(x)| \sqrt{1 + (f'(x))^2} \,\mathrm{d}x"),
+     r"A = 2\pi \int_a^b |f(x)| \sqrt{1 + (f'(x))^2} \,\mathrm{d}x",
+     selitys="Vaipan ala, ei tilavuus. Neliöjuuritermi ottaa huomioon sen, "
+             "että vino pinta on pidempi kuin sen vaakasuora varjo.",
+     milloin="Harvinainen; tarkista taulukkokirjasta."),
+   E(tehtava="Käyrä $y = \\sqrt{x}$ pyörähtää $x$-akselin ympäri välillä "
+             "$[0, 4]$. Laske tilavuus.",
+     vaiheet=[
+       v("Poikkileikkaus on ympyrä, jonka säde on $\\sqrt{x}$.",
+         r"A(x) = \pi (\sqrt{x})^2 = \pi x"),
+       v("Neliöinti siistii juuren pois – tämä on tavallista "
+         "pyörähdystehtävissä.", r"V = \pi \int_0^4 x \,\mathrm{d}x"),
+       v("Integraalifunktio ja sijoitus.",
+         r"V = \pi \sijoitus{0}{4} \frac{x^2}{2} = \pi \cdot 8"),
+       v("Tilavuus.", r"V = 8\pi"),
+     ],
+     selitys="Neliöinti tekee juurifunktioista helppoja juuri "
+             "pyörähdystehtävissä."),
+   H("Säde on käyrän etäisyys pyörähdysakselista. Jos akseli ei ole "
+     "$x$-akseli vaan esimerkiksi suora $y = 1$, säde on $f(x) - 1$."),
  ]},
 ]}
 
 TEHTAVAT_INTEGRAALI = [
- T("maa6-int-saanto-potenssi", "laskusaanto", "6.13 Integroimiskaavoja",
+ T("maa6-int-saanto-potenssi", "laskusaanto", "6.13 Integroimiskaavat",
    "Potenssisäännössä eksponentti kasvaa yhdellä ja jaetaan uudella eksponentilla.",
    [oikea(kaava=r"\frac{1}{n+1} x^{n+1} + C"),
     vaara("Tämä on derivointisääntö, ei integrointi.", kaava=r"n x^{n-1} + C"),
@@ -840,7 +1096,7 @@ TEHTAVAT_INTEGRAALI = [
     vaara("Jakaja on uusi eksponentti $n+1$, ei vanha.", kaava=r"\frac{1}{n} x^{n+1} + C")],
    kysymys="Mikä on integraali?", kaava=r"\int x^n \,\mathrm{d}x", saanto="int-potenssi"),
 
- T("maa6-int-saanto-sin", "laskusaanto", "6.13 Integroimiskaavoja",
+ T("maa6-int-saanto-sin", "laskusaanto", "6.13 Integroimiskaavat",
    "Sinin integraali on miinus kosini.",
    [oikea(kaava=r"-\cos x + C"),
     vaara("Miinusmerkki kuuluu sinin integraaliin, ei kosinin.", kaava=r"\cos x + C"),
@@ -848,7 +1104,7 @@ TEHTAVAT_INTEGRAALI = [
     vaara("Tämä on kosinin derivaatta, ei sinin integraali.", kaava=r"-\sin x + C")],
    kysymys="Mikä on integraali?", kaava=r"\int \sin x \,\mathrm{d}x", saanto="int-sin"),
 
- T("maa6-int-ehto-potenssisaanto", "maarittelyehto", "6.13 Integroimiskaavoja",
+ T("maa6-int-ehto-potenssisaanto", "maarittelyehto", "6.13 Integroimiskaavat",
    "Potenssisäännössä jaetaan luvulla $n+1$, joka ei saa olla nolla.",
    [oikea(kaava=r"n \neq -1"),
     vaara("Nolla kelpaa hyvin: $\\int x^0 \\,\\mathrm{d}x = x + C$.", kaava=r"n \neq 0"),
@@ -857,7 +1113,7 @@ TEHTAVAT_INTEGRAALI = [
    kysymys="Millä ehdolla potenssisääntö pätee?",
    kaava=r"\int x^n \,\mathrm{d}x = \frac{1}{n+1} x^{n+1} + C", saanto="int-potenssi"),
 
- T("maa6-int-valivaihe-pinta-ala", "valivaihe", "6.16 Pinta-alan laskeminen",
+ T("maa6-int-valivaihe-pinta-ala", "valivaihe", "6.15 Pinta-ala",
    "Kun funktio vaihtaa merkkiä, väli on jaettava nollakohdissa.",
    [oikea(kaava=r"A = \left| \int_{-1}^{0} f \,\mathrm{d}x \right| + \int_{0}^{2} f \,\mathrm{d}x"),
     vaara("Suoraan integroimalla alojen erotus kumoaa osan pinta-alasta.", kaava=r"A = \int_{-1}^{2} f(x) \,\mathrm{d}x"),
@@ -902,7 +1158,7 @@ TEHTAVAT_INTEGRAALI = [
 ]
 
 TEHTAVAT_INTEGRAALI += [
- M("maa6-int-miten-pinta-ala", "6.16 Pinta-alan laskeminen",
+ M("maa6-int-miten-pinta-ala", "6.15 Pinta-ala",
    "Laske käyrien $y = x^2$ ja $y = x$ rajaaman alueen pinta-ala.",
    "Kahden käyrän väliin jäävä ala on ylemmän ja alemman erotuksen integraali leikkauskohtien välillä.",
    [oikea(teksti="Ratkaise leikkauskohdat, päättele kumpi käyrä on ylempänä ja integroi erotus niiden välillä."),
@@ -910,7 +1166,7 @@ TEHTAVAT_INTEGRAALI += [
     vaara("Summa ei anna väliin jäävää alaa vaan jotain muuta.", teksti="Integroi funktioiden summa leikkauskohtien välillä."),
     vaara("Erotuksen järjestys ratkaisee merkin: alempi miinus ylempi antaa negatiivisen alan.", teksti="Integroi erotus $x^2 - x$ ja ilmoita tulos sellaisenaan.")],
    saanto="pinta-ala-kahden-valissa"),
- M("maa6-int-miten-tilavuus", "6.17 Tilavuuden laskeminen",
+ M("maa6-int-miten-tilavuus", "6.16 Tilavuus",
    "Käyrä $y = \\sqrt{x}$ pyörähtää $x$-akselin ympäri välillä $[0, 4]$. Määritä syntyvän kappaleen tilavuus.",
    "Pyörähdyskappaleen poikkileikkaus on ympyrä, jonka säde on funktion arvo.",
    [oikea(teksti="Sijoita pyörähdystilavuuden kaavaan $V = \\pi \\int (f(x))^2 \\,\\mathrm{d}x$ ja integroi."),
@@ -918,6 +1174,68 @@ TEHTAVAT_INTEGRAALI += [
     vaara("Kaaren pituuden kaava vastaa eri kysymykseen.", teksti="Käytä kaaren pituuden kaavaa."),
     vaara("Lieriön kaava olettaisi säteen vakioksi, mutta se muuttuu.", teksti="Laske lieriön tilavuus säteellä $\\sqrt{4}$.")],
    saanto="pyorahdyskappale"),
+]
+
+TEHTAVAT_INTEGRAALI += [
+ T("maa6-int-saanto-yhdistetty", "laskusaanto", "6.13 Integroimiskaavat",
+   "Tunnusmerkki on se, että sulkeiden edessä on juuri sulkeiden derivaatta.",
+   [oikea(kaava=r"\frac{(x^2+1)^4}{4} + C"),
+    vaara("Kerroin $2x$ ei jää vastaukseen – se kuluu ketjusäännön käänteisessä.",
+          kaava=r"\frac{2x(x^2+1)^4}{4} + C"),
+    vaara("Sulkeita ei integroida jättämällä sisus ennalleen.",
+          kaava=r"2x \cdot \frac{(x^2+1)^4}{4} + C"),
+    vaara("Tämä on derivaatta, ei integraalifunktio.",
+          kaava=r"6x(x^2+1)^2 + C")],
+   kysymys="Mikä on $\\int 2x(x^2+1)^3 \\,\\mathrm{d}x$?",
+   saanto="int-yhdistetty-potenssi"),
+
+ M("maa6-int-miten-merkinvaihto", "6.15 Pinta-ala",
+   "Laske käyrän $f(x) = x^3 - x$ ja $x$-akselin väliin jäävä pinta-ala "
+   "välillä $[-1, 1]$.",
+   "Funktio on pariton, joten integraali on nolla – mutta pinta-alaa on. "
+   "Käyrä ylittää akselin kesken välin.",
+   [oikea(teksti="Etsi nollakohdat, jaa väli niissä osiin ja laske osien "
+                 "alat erikseen itseisarvoina."),
+    vaara("Integraali välillä on nolla, koska osat kumoavat toisensa – se ei "
+          "ole pinta-ala.",
+          teksti="Integroi suoraan välin yli ja ilmoita tulos."),
+    vaara("Parittoman funktion sääntö koskee integraalia, ei pinta-alaa.",
+          teksti="Totea funktio parittomaksi ja vastaa nolla."),
+    vaara("Kaksinkertaistaminen pätee parilliselle funktiolle, ei "
+          "parittomalle.",
+          teksti="Laske ala välillä $[0,1]$ ja kerro kahdella ilman "
+                 "itseisarvoa.")],
+   saanto="pinta-ala-itseisarvo"),
+
+ T("maa6-int-saanto-y-akseli", "laskusaanto", "6.15 Pinta-ala",
+   "Kun alue rajautuu pystyakseliin, käyrä kirjoitetaan muotoon $x = g(y)$ ja "
+   "integroidaan $y$:n suhteen.",
+   [oikea(kaava=r"A = \int_c^d g(y) \,\mathrm{d}y"),
+    vaara("Tämä laskisi alan vaaka-akselin suhteen, eli väärän alueen.",
+          kaava=r"A = \int_a^b f(x) \,\mathrm{d}x"),
+    vaara("Muuttuja ja integroimisdifferentiaali eivät voi olla eri.",
+          kaava=r"A = \int_c^d g(y) \,\mathrm{d}x"),
+    vaara("Kahden käyrän erotus koskee eri tilannetta.",
+          kaava=r"A = \int_c^d (g(y) - h(y)) \,\mathrm{d}y")],
+   kysymys="Miten lasketaan käyrän ja $y$-akselin väliin jäävä ala?",
+   saanto="pinta-ala-y-akseli"),
+
+ M("maa6-int-miten-rengas", "6.16 Tilavuus",
+   "Käyrien $f(x) = \\sqrt{x} + 1$ ja $g(x) = \\sqrt{x}$ rajaama alue "
+   "pyörähtää $x$-akselin ympäri välillä $[0, 3]$. Määritä tilavuus.",
+   "Poikkileikkaus on rengas, joten erotus otetaan säteiden neliöistä – ei "
+   "säteistä ennen neliöintiä.",
+   [oikea(teksti="Laske $\\pi \\int ((f(x))^2 - (g(x))^2) "
+                 "\\,\\mathrm{d}x$ eli ulomman ja sisemmän "
+                 "pyörähdyskappaleen erotus."),
+    vaara("Erotus on otettava neliöistä: $(f-g)^2$ ei ole $f^2 - g^2$.",
+          teksti="Laske $\\pi \\int (f(x) - g(x))^2 \\,\\mathrm{d}x$."),
+    vaara("Tämä antaisi pinta-alan, ei tilavuutta.",
+          teksti="Laske $\\int (f(x) - g(x)) \\,\\mathrm{d}x$."),
+    vaara("Pelkkä ulompi kappale sisältää myös sisemmän, joka ei kuulu "
+          "alueeseen.",
+          teksti="Laske $\\pi \\int (f(x))^2 \\,\\mathrm{d}x$.")],
+   saanto="pyorahdys-erotus"),
 ]
 
 LUKU["alaluvut"] += LUKU_INTEGRAALI["alaluvut"]
