@@ -777,6 +777,15 @@ LUKU_INTEGRAALI = {"alaluvut": [
      r"\int_a^b f(x) \,\mathrm{d}x = F(b) - F(a)",
      selitys="Tulos on luku, ei funktio. Integroimisvakio kumoutuu.",
      viittaa=["epaoleellinen-aareton"]),
+   S("sijoitusmerkinta", "Sijoitusmerkintä",
+     r"\int_a^b f(x) \,\mathrm{d}x = \sijoitus{a}{b} F(x) = F(b) - F(a)",
+     selitys="Sijoitusviiva on muistilappu: se kertoo, että integraalifunktio "
+             "on löydetty ja rajat sijoitetaan seuraavaksi. Alaraja tulee "
+             "viivan vasempaan alakulmaan ja yläraja oikeaan yläkulmaan.",
+     milloin="Laskun keskivaiheilla, kun integraalifunktio on kirjoitettu "
+             "mutta rajoja ei ole vielä sijoitettu. Kansainvälisissä "
+             "lähteissä sama merkitään hakasulkeilla.",
+     viittaa=["maaratty-integraali"]),
    S("int-osittaminen", "Integroimisvälin osittaminen",
      r"\int_a^b f(x) \,\mathrm{d}x = \int_a^c f(x) \,\mathrm{d}x + \int_c^b f(x) \,\mathrm{d}x"),
    S("int-samat-rajat", "Samat rajat", r"\int_a^a f(x) \,\mathrm{d}x = 0"),

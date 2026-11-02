@@ -508,9 +508,9 @@ LUKU = {"otsikko": "MAA11 Analyysi ja jatkuva jakauma", "alaluvut": [
        v("Liitoskohta on $x = 1$, joten väli jaetaan siinä.",
          r"\int_0^1 x \,\mathrm{d}x + \int_1^3 2 \,\mathrm{d}x"),
        v("Ensimmäinen osa potenssisäännöllä.",
-         r"\left[ \frac{x^2}{2} \right]_0^1 = \frac{1}{2}"),
+         r"\sijoitus{0}{1} \frac{x^2}{2} = \frac{1}{2}"),
        v("Toinen osa on suorakaide: vakio kertaa välin pituus.",
-         r"\left[ 2x \right]_1^3 = 6 - 2 = 4"),
+         r"\sijoitus{1}{3} 2x = 6 - 2 = 4"),
        v("Osat lasketaan yhteen.", r"\frac{1}{2} + 4 = \frac{9}{2}"),
      ],
      selitys="Jakokohta on aina siellä, missä lauseke vaihtuu – ei siellä, missä "
@@ -593,7 +593,7 @@ LUKU = {"otsikko": "MAA11 Analyysi ja jatkuva jakauma", "alaluvut": [
        v("Korvataan ääretön yläraja muuttujalla.",
          r"\lim_{b \to \infty} \int_1^b x^{-2} \,\mathrm{d}x"),
        v("Integroidaan potenssisäännöllä ja sijoitetaan rajat.",
-         r"\lim_{b \to \infty} \left[ -\frac{1}{x} \right]_1^b = \lim_{b \to \infty} \left( -\frac{1}{b} + 1 \right)"),
+         r"\lim_{b \to \infty} \sijoitus{1}{b} \left( -\frac{1}{x} \right) = \lim_{b \to \infty} \left( -\frac{1}{b} + 1 \right)"),
        v("Kun $b$ kasvaa rajatta, $\\frac{1}{b}$ lähestyy nollaa.", r"= 0 + 1 = 1"),
      ],
      selitys="Raja-arvo on äärellinen, joten integraali suppenee ja sen arvo on 1. "
@@ -649,7 +649,7 @@ LUKU = {"otsikko": "MAA11 Analyysi ja jatkuva jakauma", "alaluvut": [
        v("Tiheysfunktion kokonaisintegraalin on oltava yksi.",
          r"\int_0^2 cx \,\mathrm{d}x = 1"),
        v("Integroidaan ja sijoitetaan rajat.",
-         r"\left[ \frac{cx^2}{2} \right]_0^2 = 2c"),
+         r"\sijoitus{0}{2} \frac{cx^2}{2} = 2c"),
        v("Ratkaistaan vakio yhtälöstä $2c = 1$.", r"c = \frac{1}{2}"),
      ],
      selitys="Lisäksi on tarkistettava, ettei funktio saa negatiivisia arvoja – "

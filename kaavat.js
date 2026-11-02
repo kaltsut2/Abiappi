@@ -308,6 +308,16 @@ function komentoAtomi(lukija, nimi) {
     }
     return kaari;
   }
+  /* Sijoitusviiva on suomalaisen lukion merkintä määrätyn integraalin
+     sijoitukselle: alaraja viivan vasemmassa alakulmassa, yläraja oikeassa
+     yläkulmassa. mmultiscripts on ainoa MathML-elementti, joka osaa
+     etuindeksin – msubsup asettaisi molemmat oikealle. */
+  if (nimi === "sijoitus") {
+    const ala = jasennaRyhma(lukija);
+    const yla = jasennaRyhma(lukija);
+    return '<mmultiscripts><mo class="sijoitusviiva" lspace="0.1em" rspace="0.2em">/</mo>'
+         + `<none/>${yla}<mprescripts/>${ala}<none/></mmultiscripts>`;
+  }
   if (nimi === "hat") return `<mover accent="true">${jasennaRyhma(lukija)}<mo>^</mo></mover>`;
   if (nimi === "abs") return `<mrow>${viiva("|")}${jasennaRyhma(lukija)}${viiva("|")}</mrow>`;
 

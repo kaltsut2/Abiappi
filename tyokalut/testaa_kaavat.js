@@ -52,6 +52,11 @@ const TESTIT = [
   ["\\left. \\frac{x^2}{2} \\right|_0^1", ["<msubsup><mrow><mfrac>"]],
   ["\\left( \\left[ x \\right] \\right)", ["<mrow><mo fence=\"true\" form=\"prefix\">(</mo><mrow>"]],
   ["\\left( a+b \\right",  ["<mo fence=\"true\" form=\"prefix\">(</mo>"]],
+  /* Sijoitusviivan alaraja kuuluu etuindeksiin, yläraja jälki-indeksiin. */
+  ["\\sijoitus{0}{1} \\frac{x^2}{2}",
+   ["<mmultiscripts><mo class=\"sijoitusviiva\"",
+    "<none/><mn>1</mn><mprescripts/><mn>0</mn><none/></mmultiscripts>"]],
+  ["\\sijoitus{1}{b} \\left( -\\frac{1}{x} \\right)", ["<mprescripts/><mn>1</mn>"]],
   ["x = \\frac{-b \\pm \\sqrt{b^2-4ac}}{2a}", ["<mfrac>", "<mo>±</mo>", "<msqrt>"]],
   ["a^n = \\underbrace{a \\cdot a \\cdot \\ldots \\cdot a}_{n \\text{ kpl}}", ["<munder>", "⏟", "<mtext> kpl</mtext>"]],
   ["a \\equiv b \\pmod{n}",   ["<mo>≡</mo>", "<mi>mod</mi>", "<mi>n</mi>"]],
