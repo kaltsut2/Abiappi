@@ -6,27 +6,48 @@ const { kaavaMathML } = require("../kaavat.js");
 const data = require("../matikka.json");
 
 const kaavat = [];
+const tekstit = [];
+/* Kentät, joissa kaava merkitään dollarimerkein tekstin seassa. Jos jokin
+   näistä unohtuu sovelluksessa ladottavaksi tekstiKaavoilla-funktiolla, tai
+   jos dollarimerkki jää sulkematta, merkki näkyy käyttäjälle sellaisenaan. */
+const TEKSTIKENTAT = ["selitys", "milloin", "teksti", "perustelu", "miksi",
+                      "kysymys", "tehtavananto", "nimi"];
 function kerää(x, polku) {
   if (Array.isArray(x)) return x.forEach((v, i) => kerää(v, `${polku}[${i}]`));
   if (!x || typeof x !== "object") return;
   for (const [avain, arvo] of Object.entries(x)) {
     if (typeof arvo !== "string") { kerää(arvo, `${polku}/${avain}`); continue; }
     if (avain === "kaava" || avain === "ehto") kaavat.push([`${polku}/${avain}`, arvo]);
-    else if (["selitys", "teksti", "perustelu", "miksi", "kysymys"].includes(avain)) {
+    else if (TEKSTIKENTAT.includes(avain)) {
+      tekstit.push([`${polku}/${avain}`, arvo]);
       arvo.split("$").forEach((osa, i) => {
         if (i % 2) kaavat.push([`${polku}/${avain}`, osa]);
       });
     }
   }
   if (Array.isArray(x.rivit)) {
-    x.rivit.forEach((r, i) => r.split("$").forEach((osa, j) => {
-      if (j % 2) kaavat.push([`${polku}/rivit[${i}]`, osa]);
-    }));
+    x.rivit.forEach((r, i) => {
+      tekstit.push([`${polku}/rivit[${i}]`, r]);
+      r.split("$").forEach((osa, j) => {
+        if (j % 2) kaavat.push([`${polku}/rivit[${i}]`, osa]);
+      });
+    });
   }
 }
 kerää(data, "");
 
-let virheita = 0;
+/* Pariton dollarimerkkien määrä tarkoittaa, että kaava jää sulkematta ja
+   dollarimerkki päätyy ruudulle sellaisenaan. Tätä ei huomaa kaavatestissä,
+   koska pariton puolikas ei ole kaava vaan tavallista tekstiä. */
+let parittomia = 0;
+for (const [polku, teksti] of tekstit) {
+  const osumat = (teksti.match(/\$/g) || []).length;
+  if (osumat % 2 === 0) continue;
+  parittomia++;
+  console.log(`✗ ${polku}\n    pariton määrä dollarimerkkejä: ${teksti.slice(0, 80)}`);
+}
+
+let virheita = parittomia;
 for (const [polku, latex] of kaavat) {
   const tulos = kaavaMathML(latex);
   if (!tulos.includes("kaavavirhe")) continue;
@@ -35,6 +56,7 @@ for (const [polku, latex] of kaavat) {
   console.log(`✗ ${polku}\n    ${latex}\n    tuntematon: ${syy}`);
 }
 console.log(virheita
-  ? `\n${virheita} kaavavirhettä / ${kaavat.length} kaavaa`
-  : `kaikki ${kaavat.length} aineiston kaavaa kääntyi puhtaasti`);
+  ? `\n${virheita} virhettä / ${kaavat.length} kaavaa ja ${tekstit.length} tekstiä`
+  : `kaikki ${kaavat.length} aineiston kaavaa kääntyi puhtaasti`
+    + ` ja ${tekstit.length} tekstin dollarimerkit ovat pareittain`);
 process.exit(virheita ? 1 : 0);

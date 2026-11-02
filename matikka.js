@@ -641,7 +641,18 @@ function matikanIstuntoNakyma() {
     lisaa(kortti, anto);
   }
   const kysymys = el("div", "kysymys");
-  lisaa(kysymys, el("p", "kehote t-nano haalein", (tehtava.kysymys || laji.kehote)));
+  /* Tehtävän oma kysymys on sisältöä ja sisältää usein kaavan, joten se
+     ladotaan kuten muukin teksti. Lajin yleinen kehote ("Miten etenet?") on
+     pelkkä tarra eikä sisällä koskaan kaavoja. Aiemmin molemmat menivät samaan
+     pieneen tarratyyliin suoraan tekstinä, jolloin kaavan dollarimerkit jäivät
+     näkyviin 43 tehtävässä. */
+  if (tehtava.kysymys) {
+    const p = el("p", "tehtavakysymys");
+    lisaa(p, tekstiKaavoilla(tehtava.kysymys));
+    lisaa(kysymys, p);
+  } else {
+    lisaa(kysymys, el("p", "kehote t-nano haalein", laji.kehote));
+  }
   if (tehtava.kaava) lisaa(kysymys, kaavalohko(tehtava.kaava, "iso"));
   if (tehtava.teksti) {
     const p = el("p", "vihje t-pieni haalea");

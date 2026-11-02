@@ -351,6 +351,9 @@ textarea.laatikko {
 .kysymys .kehote { margin: 0 0 0.6rem; color: var(--huomio-teksti);
   display: flex; align-items: center; justify-content: center; }
 .kysymys .sana { margin: 0; overflow-wrap: anywhere; }
+/* Tehtävän oma kysymys luetaan, joten se on leipätekstin kokoinen – toisin
+   kuin lajin kehote, joka on tarra otsikkorivillä. */
+.tehtavakysymys { margin: 0 0 0.3rem; text-align: left; line-height: 1.55; }
 .kysymys .vihje { margin: 0.5rem 0 0; }
 .kysymys .kaannos { margin: 0.65rem 0 0.9rem; }
 .kysymys .vihje + .vihje { margin-top: 0.15rem; }
