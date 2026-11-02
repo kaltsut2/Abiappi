@@ -11,7 +11,7 @@ Ruotsin oma kuvaus on `README.md`:ssä, matikan aineisto `matikka/`-kansiossa.
 | `index.html` | 3576 riviä: HTML, CSS ja koko sovelluslogiikka |
 | Aineisto | `sanasto.json`, generoitu `lahde/sanasto.txt`:stä |
 | Tallennus | `localStorage`, yksi avain: `ruotsi.edistyminen.v1` |
-| Julkaistu | <https://kaltsut2.github.io/Abisanakirja/>, Pages haarasta `main` |
+| Julkaistu | <https://kaltsut2.github.io/Abiappi/>, Pages haarasta `main` |
 | Turvaverkko | tagi `v1.6` – ruotsi sellaisena kuin se oli kokeessa |
 
 Reunaehdot, jotka eivät jousta:
