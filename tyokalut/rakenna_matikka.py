@@ -16,7 +16,10 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 # Koulun oma kurssijako: MAA6 yhdistää derivaatan ja integraalilaskennan, joten
 # numerointi eroaa valtakunnallisesta perusteasiakirjasta MAA7:stä alkaen.
 KURSSIT = ["may1", "maa2", "maa3", "maa4", "maa5", "maa6",
-           "maa7", "maa8", "maa9", "maa10", "maa11"]
+           "maa7", "maa8", "maa9", "maa10", "maa11",
+           # Kokoava luku viimeisenä: se lukee komennot muista kursseista,
+           # joten se on tuotava vasta niiden jälkeen.
+           "laskin"]
 
 luvut, tehtavat, puuttuu = [], [], []
 for nimi in KURSSIT:

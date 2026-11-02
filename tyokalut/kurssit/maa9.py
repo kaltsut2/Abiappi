@@ -5,7 +5,7 @@ Alalukujen jako ja järjestys noudattavat Kallen oppimateriaalin
 sisällysluetteloa (kirjan luvut 2–5). Vektorimerkintä on materiaalin oma:
 yläviiva, ei lihavointia eikä nuolta. Tekstit ja esimerkit on kirjoitettu itse.
 """
-from .apu import S, N, K, V, H, L, E, T, M, MIKSI, v, oikea, vaara
+from .apu import S, N, R, K, V, H, L, E, T, M, MIKSI, v, oikea, vaara
 
 LUKU = {"otsikko": "MAA9 3D-geometria", "alaluvut": [
 
@@ -83,8 +83,9 @@ LUKU = {"otsikko": "MAA9 3D-geometria", "alaluvut": [
      "$\\overline{i} + 2\\overline{k}$. Sekaannus näkyy heti siinä, että "
      "pisteelle yritetään laskea pituus."),
    N("nspire-vektori", "Vektorin kirjoittaminen laskimeen",
-     "nimi := [k₁  k₂  k₃]",
-     naytto="a := [2  -1  3]  ▸  [2  -1  3]",
+     r"\mathrm{nimi} \mathrm{:=} \begin{bmatrix} k_1 & k_2 & k_3 \end{bmatrix}",
+     naytto=[R(r"a \mathrm{:=} \begin{bmatrix} 2 & -1 & 3 \end{bmatrix}",
+               r"\begin{bmatrix} 2 & -1 & 3 \end{bmatrix}")],
      selitys="Vektorille ei ole omaa pohjaa, vaan käytetään matriisia: valitse "
              "$n \\times n$-matriisi, vaihda rivien määräksi yksi ja kirjoita "
              "ruutuihin kantavektoreiden kertoimet samassa järjestyksessä. "
@@ -92,21 +93,24 @@ LUKU = {"otsikko": "MAA9 3D-geometria", "alaluvut": [
              "uudestaan joka komentoon.",
      milloin="Ensimmäinen askel jokaisessa laskimella tehtävässä "
              "vektoritehtävässä.",
-     viittaa=["avaruusvektori", "laskinkomennot-vektorit"]),
-   N("nspire-norm", "Vektorin pituus", "norm(vektori)",
-     naytto="norm(a)  ▸  √14",
+     viittaa=["avaruusvektori"]),
+   N("nspire-norm", "Vektorin pituus", r"\mathrm{norm}(\text{vektori})",
+     naytto=[R(r"\mathrm{norm}(a)", r"\sqrt{14}"),
+             R(r"\mathrm{norm}(b)", r"\sqrt{42}")],
      selitys="Sulkeisiin joko vektorin lauseke tai tallennetun vektorin nimi. "
              "Tulos tulee tarkkana arvona, ei desimaalilukuna.",
      milloin="Pituus, etäisyys ja kulmakaavan nimittäjä.",
-     viittaa=["avaruusvektori-pituus", "laskinkomennot-vektorit"]),
-   N("nspire-unitv", "Yksikkövektori", "unitV(vektori)",
-     naytto="unitV(a)  ▸  [√14/7   -√14/14   3·√14/14]",
+     viittaa=["avaruusvektori-pituus"]),
+   N("nspire-unitv", "Yksikkövektori", r"\mathrm{unitV}(\text{vektori})",
+     naytto=[R(r"\mathrm{unitV}(a)",
+               r"\begin{bmatrix} \frac{\sqrt{14}}{7} & -\frac{\sqrt{14}}{14}"
+               r" & \frac{3\sqrt{14}}{14} \end{bmatrix}")],
      selitys="Antaa samansuuntaisen vektorin, jonka pituus on yksi. Sama kuin "
              "jakaisi vektorin sen pituudella, mutta laskin sieventää juuret "
              "valmiiksi.",
      milloin="Kun tarvitaan pelkkä suunta, esimerkiksi normaalivektoria "
              "siistittäessä.",
-     viittaa=["yksikkovektori-3d", "laskinkomennot-vektorit"]),
+     viittaa=["yksikkovektori-3d"]),
  ]},
 
  {"otsikko": "9.3 Pistetulo ja vektorien välinen kulma", "sisalto": [
@@ -159,21 +163,24 @@ LUKU = {"otsikko": "MAA9 3D-geometria", "alaluvut": [
              "helposti."),
    H("Kulma on aina väliltä $0^{\\circ}$–$180^{\\circ}$. Jos laskin antaa "
      "negatiivisen kosinin, kulma on tylppä eikä laskussa ole vikaa."),
-   N("nspire-dotp", "Pistetulo", "dotP(vektori1, vektori2)",
-     naytto="dotP(a,b)  ▸  9",
+   N("nspire-dotp", "Pistetulo",
+     r"\mathrm{dotP}(\text{vektori1}, \text{vektori2})",
+     naytto=[R(r"\mathrm{dotP}(a,b)", r"9")],
      selitys="Tulos on luku. Jos laskin antaa virheilmoituksen, vektoreissa on "
              "eri määrä komponentteja.",
      milloin="Pistetulo, kohtisuoruuden tarkistus ja kulmakaavan osoittaja.",
-     viittaa=["avaruus-pistetulo", "laskinkomennot-vektorit"]),
+     viittaa=["avaruus-pistetulo"]),
    N("nspire-kulma", "Vektorien välinen kulma",
-     "cos⁻¹( dotP(vektori1,vektori2) / (norm(vektori1)·norm(vektori2)) )",
-     naytto="dotP(a,b)/(norm(a)·norm(b))  ▸  3·√3/14\n"
-            "cos⁻¹(3·√3/14)  ▸  1.19055",
+     r"\cos^{-1}\left( \frac{\mathrm{dotP}(\text{v1}, \text{v2})}"
+     r"{\mathrm{norm}(\text{v1}) \cdot \mathrm{norm}(\text{v2})} \right)",
+     naytto=[R(r"\frac{\mathrm{dotP}(a,b)}{\mathrm{norm}(a) \cdot \mathrm{norm}(b)}",
+               r"\frac{3\sqrt{3}}{14}"),
+             R(r"\cos^{-1}\left( \frac{3\sqrt{3}}{14} \right)", r"1{,}19055")],
      selitys="Kulmakaavalle ei ole omaa komentoa, vaan se rakennetaan: "
              "murtolausekkeen osoittajaan dotP ja nimittäjään norm-komentojen "
              "tulo, ja koko lauseke arkuskosinin sisään.",
      milloin="Vektorien, suorien ja särmien välinen kulma.",
-     viittaa=["vektoreiden-kulma-3d", "laskinkomennot-vektorit"]),
+     viittaa=["vektoreiden-kulma-3d"]),
    H("Yllä oleva $1{,}19055$ on radiaaneja, ei asteita. Tarkista laskimen "
      "kulmayksikkö ennen kuin kirjoitat vastauksen – asteina kulma on noin "
      "$68{,}2^{\\circ}$. Tämä on vektoritehtävien tavallisin "
@@ -242,13 +249,15 @@ LUKU = {"otsikko": "MAA9 3D-geometria", "alaluvut": [
      ],
      selitys="Molemmat vektorit olivat $xy$-tasossa, joten ristitulon on "
              "oltava $z$-akselin suuntainen."),
-   N("nspire-crossp", "Ristitulo", "crossP(vektori1, vektori2)",
-     naytto="crossP(a,b)  ▸  [-13  13  13]",
+   N("nspire-crossp", "Ristitulo",
+     r"\mathrm{crossP}(\text{vektori1}, \text{vektori2})",
+     naytto=[R(r"\mathrm{crossP}(a,b)",
+               r"\begin{bmatrix} -13 & 13 & 13 \end{bmatrix}")],
      selitys="Tulos on vektori, ja se tulee samassa muodossa kuin syöte eli "
              "yhden rivin matriisina. Järjestys ratkaisee: crossP(b,a) antaa "
              "vastavektorin.",
      milloin="Normaalivektori, suunnikkaan ala ja kahden tason leikkaussuunta.",
-     viittaa=["ristitulo", "laskinkomennot-vektorit"]),
+     viittaa=["ristitulo"]),
    H("Ristitulo ei ole vaihdannainen: järjestyksen vaihto kääntää suunnan, "
      "eli $\\overline{b} \\times \\overline{a} = -(\\overline{a} \\times "
      "\\overline{b})$. Pituus ja siten pinta-ala pysyvät samana."),
@@ -663,39 +672,6 @@ LUKU = {"otsikko": "MAA9 3D-geometria", "alaluvut": [
    H("Kummankin osittaisderivaatan on oltava nolla samassa pisteessä. "
      "Pelkästään toisen häviäminen ei riitä: silloin pinta on vaakasuora vain "
      "yhteen suuntaan."),
- ]},
-
- {"otsikko": "9.14 Laskinkomennot", "sisalto": [
-   K("Kokeen B-osassa laskin tekee vektorilaskut, eikä niitä kannata tehdä "
-     "käsin. Tässä ovat kurssin komennot yhdessä paikassa; kukin niistä on "
-     "selitetty myös oman aiheensa kohdalla."),
-   K("Kaikki komennot ottavat vektorin joko nimenä tai suoraan hakasulkeissa. "
-     "Nimeäminen kannattaa: $a \\mathrm{:=} [2\\ {-1}\\ 3]$ kirjoitetaan kerran, ja "
-     "sen jälkeen riittää $a$."),
-   S("laskinkomennot-vektorit", "Vektorikomennot yhdellä silmäyksellä",
-     selitys="Laskimessa ei ole omaa vektoripohjaa: vektori kirjoitetaan "
-             "yhden rivin matriisina. Pistetulolle, ristitulolle, pituudelle "
-             "ja yksikkövektorille on omat komentonsa, mutta kulmalle ei – se "
-             "rakennetaan kahdesta muusta.",
-     milloin="Tähän lukuun kannattaa palata ennen koetta ja tarkistaa, että "
-             "jokainen komento on sormissa.",
-     viittaa=["nspire-vektori", "nspire-norm", "nspire-unitv",
-              "nspire-dotp", "nspire-crossp", "nspire-kulma"]),
-   L("$a \\mathrm{:=} [2\\ {-1}\\ 3]$ – vektori yhden rivin matriisina",
-     "$\\mathrm{dotP}(a,b)$ – pistetulo, tulos on luku",
-     "$\\mathrm{crossP}(a,b)$ – ristitulo, tulos on vektori",
-     "$\\mathrm{norm}(a)$ – pituus",
-     "$\\mathrm{unitV}(a)$ – yksikkövektori",
-     "$\\cos^{-1}(\\mathrm{dotP}(a,b) / (\\mathrm{norm}(a) \\cdot "
-     "\\mathrm{norm}(b)))$ – vektorien välinen kulma"),
-   MIKSI("Komennoista kolme on sellaisia, joita ei voi johtaa muista: "
-         "pistetulo, ristitulo ja pituus. Yksikkövektori on pituusjako ja "
-         "kulma on kahden edellisen yhdistelmä. Jos muistaa vain kolme "
-         "ensimmäistä, loput saa rakennettua itse – ja juuri siksi kulmalle "
-         "ei ole omaa komentoa."),
-   H("Tarkista kulmayksikkö. Laskin antaa arkuskosinin radiaaneina, jos sitä "
-     "ei ole asetettu asteisiin, ja $1{,}19$ näyttää uskottavalta vastaukselta "
-     "vaikka se tarkoittaa $68{,}2^{\\circ}$."),
  ]},
 ]}
 TEHTAVAT = [

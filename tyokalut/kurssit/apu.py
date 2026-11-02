@@ -16,14 +16,21 @@ def S(id, nimi, kaava=None, ehto=None, selitys=None, milloin=None, viittaa=None)
                               ("milloin", milloin), ("viittaa", viittaa))
             if x is not None}
 
+def R(syote, tulos=None):
+    """Yksi rivi laskimen ruudulla: mita kirjoitetaan ja mita tulee ulos.
+
+    Molemmat ovat LaTeXia, koska laskin latoo nekin kaavoina – jakolasku
+    nakyy paallekkaisena jakoviivana eika kauttaviivana."""
+    return {k: v for k, v in (("syote", syote), ("tulos", tulos)) if v is not None}
+
 def N(id, nimi, komento, naytto=None, selitys=None, milloin=None, viittaa=None):
     """TI-Nspiren laskinkomento.
 
     Palauttaa saannon, jotta tunnukset, ristiviittaukset ja haku toimivat
     samoin kuin muillakin saannoilla – vain ilme on oma.
 
-    komento: syntaksi sellaisena kuin se kirjoitetaan.
-    naytto:  mita ruudulla nakyy, kun komento on ajettu."""
+    komento: syntaksi LaTeXina, sellaisena kuin se ruudulla nakyy.
+    naytto:  lista R()-riveja."""
     return {k: x for k, x in (("tyyppi", "saanto"), ("id", id), ("nimi", nimi),
                               ("komento", komento), ("naytto", naytto),
                               ("selitys", selitys), ("milloin", milloin),

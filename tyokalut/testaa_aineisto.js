@@ -17,7 +17,11 @@ function kerää(x, polku) {
   if (!x || typeof x !== "object") return;
   for (const [avain, arvo] of Object.entries(x)) {
     if (typeof arvo !== "string") { kerää(arvo, `${polku}/${avain}`); continue; }
-    if (avain === "kaava" || avain === "ehto") kaavat.push([`${polku}/${avain}`, arvo]);
+    /* komento, syote ja tulos ovat laskinkomentojen LaTeXia: ne ladotaan
+       kaavoina, joten ne on tarkistettava samoin kuin muutkin kaavat. */
+    if (["kaava", "ehto", "komento", "syote", "tulos"].includes(avain)) {
+      kaavat.push([`${polku}/${avain}`, arvo]);
+    }
     else if (TEKSTIKENTAT.includes(avain)) {
       tekstit.push([`${polku}/${avain}`, arvo]);
       arvo.split("$").forEach((osa, i) => {

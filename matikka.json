@@ -3321,39 +3321,58 @@
        "tyyppi": "saanto",
        "id": "nspire-vektori",
        "nimi": "Vektorin kirjoittaminen laskimeen",
-       "komento": "nimi := [k₁  k₂  k₃]",
-       "naytto": "a := [2  -1  3]  ▸  [2  -1  3]",
+       "komento": "\\mathrm{nimi} \\mathrm{:=} \\begin{bmatrix} k_1 & k_2 & k_3 \\end{bmatrix}",
+       "naytto": [
+        {
+         "syote": "a \\mathrm{:=} \\begin{bmatrix} 2 & -1 & 3 \\end{bmatrix}",
+         "tulos": "\\begin{bmatrix} 2 & -1 & 3 \\end{bmatrix}"
+        }
+       ],
        "selitys": "Vektorille ei ole omaa pohjaa, vaan käytetään matriisia: valitse $n \\times n$-matriisi, vaihda rivien määräksi yksi ja kirjoita ruutuihin kantavektoreiden kertoimet samassa järjestyksessä. Nimeäminen kannattaa aina – muuten koko vektori on kirjoitettava uudestaan joka komentoon.",
        "milloin": "Ensimmäinen askel jokaisessa laskimella tehtävässä vektoritehtävässä.",
        "viittaa": [
         "avaruusvektori",
-        "laskinkomennot-vektorit"
+        "laskin-nspire-vektori"
        ]
       },
       {
        "tyyppi": "saanto",
        "id": "nspire-norm",
        "nimi": "Vektorin pituus",
-       "komento": "norm(vektori)",
-       "naytto": "norm(a)  ▸  √14",
+       "komento": "\\mathrm{norm}(\\text{vektori})",
+       "naytto": [
+        {
+         "syote": "\\mathrm{norm}(a)",
+         "tulos": "\\sqrt{14}"
+        },
+        {
+         "syote": "\\mathrm{norm}(b)",
+         "tulos": "\\sqrt{42}"
+        }
+       ],
        "selitys": "Sulkeisiin joko vektorin lauseke tai tallennetun vektorin nimi. Tulos tulee tarkkana arvona, ei desimaalilukuna.",
        "milloin": "Pituus, etäisyys ja kulmakaavan nimittäjä.",
        "viittaa": [
         "avaruusvektori-pituus",
-        "laskinkomennot-vektorit"
+        "laskin-nspire-norm"
        ]
       },
       {
        "tyyppi": "saanto",
        "id": "nspire-unitv",
        "nimi": "Yksikkövektori",
-       "komento": "unitV(vektori)",
-       "naytto": "unitV(a)  ▸  [√14/7   -√14/14   3·√14/14]",
+       "komento": "\\mathrm{unitV}(\\text{vektori})",
+       "naytto": [
+        {
+         "syote": "\\mathrm{unitV}(a)",
+         "tulos": "\\begin{bmatrix} \\frac{\\sqrt{14}}{7} & -\\frac{\\sqrt{14}}{14} & \\frac{3\\sqrt{14}}{14} \\end{bmatrix}"
+        }
+       ],
        "selitys": "Antaa samansuuntaisen vektorin, jonka pituus on yksi. Sama kuin jakaisi vektorin sen pituudella, mutta laskin sieventää juuret valmiiksi.",
        "milloin": "Kun tarvitaan pelkkä suunta, esimerkiksi normaalivektoria siistittäessä.",
        "viittaa": [
         "yksikkovektori-3d",
-        "laskinkomennot-vektorit"
+        "laskin-nspire-unitv"
        ]
       }
      ]
@@ -3442,26 +3461,40 @@
        "tyyppi": "saanto",
        "id": "nspire-dotp",
        "nimi": "Pistetulo",
-       "komento": "dotP(vektori1, vektori2)",
-       "naytto": "dotP(a,b)  ▸  9",
+       "komento": "\\mathrm{dotP}(\\text{vektori1}, \\text{vektori2})",
+       "naytto": [
+        {
+         "syote": "\\mathrm{dotP}(a,b)",
+         "tulos": "9"
+        }
+       ],
        "selitys": "Tulos on luku. Jos laskin antaa virheilmoituksen, vektoreissa on eri määrä komponentteja.",
        "milloin": "Pistetulo, kohtisuoruuden tarkistus ja kulmakaavan osoittaja.",
        "viittaa": [
         "avaruus-pistetulo",
-        "laskinkomennot-vektorit"
+        "laskin-nspire-dotp"
        ]
       },
       {
        "tyyppi": "saanto",
        "id": "nspire-kulma",
        "nimi": "Vektorien välinen kulma",
-       "komento": "cos⁻¹( dotP(vektori1,vektori2) / (norm(vektori1)·norm(vektori2)) )",
-       "naytto": "dotP(a,b)/(norm(a)·norm(b))  ▸  3·√3/14\ncos⁻¹(3·√3/14)  ▸  1.19055",
+       "komento": "\\cos^{-1}\\left( \\frac{\\mathrm{dotP}(\\text{v1}, \\text{v2})}{\\mathrm{norm}(\\text{v1}) \\cdot \\mathrm{norm}(\\text{v2})} \\right)",
+       "naytto": [
+        {
+         "syote": "\\frac{\\mathrm{dotP}(a,b)}{\\mathrm{norm}(a) \\cdot \\mathrm{norm}(b)}",
+         "tulos": "\\frac{3\\sqrt{3}}{14}"
+        },
+        {
+         "syote": "\\cos^{-1}\\left( \\frac{3\\sqrt{3}}{14} \\right)",
+         "tulos": "1{,}19055"
+        }
+       ],
        "selitys": "Kulmakaavalle ei ole omaa komentoa, vaan se rakennetaan: murtolausekkeen osoittajaan dotP ja nimittäjään norm-komentojen tulo, ja koko lauseke arkuskosinin sisään.",
        "milloin": "Vektorien, suorien ja särmien välinen kulma.",
        "viittaa": [
         "vektoreiden-kulma-3d",
-        "laskinkomennot-vektorit"
+        "laskin-nspire-kulma"
        ]
       },
       {
@@ -3562,13 +3595,18 @@
        "tyyppi": "saanto",
        "id": "nspire-crossp",
        "nimi": "Ristitulo",
-       "komento": "crossP(vektori1, vektori2)",
-       "naytto": "crossP(a,b)  ▸  [-13  13  13]",
+       "komento": "\\mathrm{crossP}(\\text{vektori1}, \\text{vektori2})",
+       "naytto": [
+        {
+         "syote": "\\mathrm{crossP}(a,b)",
+         "tulos": "\\begin{bmatrix} -13 & 13 & 13 \\end{bmatrix}"
+        }
+       ],
        "selitys": "Tulos on vektori, ja se tulee samassa muodossa kuin syöte eli yhden rivin matriisina. Järjestys ratkaisee: crossP(b,a) antaa vastavektorin.",
        "milloin": "Normaalivektori, suunnikkaan ala ja kahden tason leikkaussuunta.",
        "viittaa": [
         "ristitulo",
-        "laskinkomennot-vektorit"
+        "laskin-nspire-crossp"
        ]
       },
       {
@@ -4209,53 +4247,6 @@
       {
        "tyyppi": "huomio",
        "teksti": "Kummankin osittaisderivaatan on oltava nolla samassa pisteessä. Pelkästään toisen häviäminen ei riitä: silloin pinta on vaakasuora vain yhteen suuntaan."
-      }
-     ]
-    },
-    {
-     "otsikko": "9.14 Laskinkomennot",
-     "sisalto": [
-      {
-       "tyyppi": "kappale",
-       "teksti": "Kokeen B-osassa laskin tekee vektorilaskut, eikä niitä kannata tehdä käsin. Tässä ovat kurssin komennot yhdessä paikassa; kukin niistä on selitetty myös oman aiheensa kohdalla."
-      },
-      {
-       "tyyppi": "kappale",
-       "teksti": "Kaikki komennot ottavat vektorin joko nimenä tai suoraan hakasulkeissa. Nimeäminen kannattaa: $a \\mathrm{:=} [2\\ {-1}\\ 3]$ kirjoitetaan kerran, ja sen jälkeen riittää $a$."
-      },
-      {
-       "tyyppi": "saanto",
-       "id": "laskinkomennot-vektorit",
-       "nimi": "Vektorikomennot yhdellä silmäyksellä",
-       "selitys": "Laskimessa ei ole omaa vektoripohjaa: vektori kirjoitetaan yhden rivin matriisina. Pistetulolle, ristitulolle, pituudelle ja yksikkövektorille on omat komentonsa, mutta kulmalle ei – se rakennetaan kahdesta muusta.",
-       "milloin": "Tähän lukuun kannattaa palata ennen koetta ja tarkistaa, että jokainen komento on sormissa.",
-       "viittaa": [
-        "nspire-vektori",
-        "nspire-norm",
-        "nspire-unitv",
-        "nspire-dotp",
-        "nspire-crossp",
-        "nspire-kulma"
-       ]
-      },
-      {
-       "tyyppi": "lista",
-       "rivit": [
-        "$a \\mathrm{:=} [2\\ {-1}\\ 3]$ – vektori yhden rivin matriisina",
-        "$\\mathrm{dotP}(a,b)$ – pistetulo, tulos on luku",
-        "$\\mathrm{crossP}(a,b)$ – ristitulo, tulos on vektori",
-        "$\\mathrm{norm}(a)$ – pituus",
-        "$\\mathrm{unitV}(a)$ – yksikkövektori",
-        "$\\cos^{-1}(\\mathrm{dotP}(a,b) / (\\mathrm{norm}(a) \\cdot \\mathrm{norm}(b)))$ – vektorien välinen kulma"
-       ]
-      },
-      {
-       "tyyppi": "miksi",
-       "teksti": "Komennoista kolme on sellaisia, joita ei voi johtaa muista: pistetulo, ristitulo ja pituus. Yksikkövektori on pituusjako ja kulma on kahden edellisen yhdistelmä. Jos muistaa vain kolme ensimmäistä, loput saa rakennettua itse – ja juuri siksi kulmalle ei ole omaa komentoa."
-      },
-      {
-       "tyyppi": "huomio",
-       "teksti": "Tarkista kulmayksikkö. Laskin antaa arkuskosinin radiaaneina, jos sitä ei ole asetettu asteisiin, ja $1{,}19$ näyttää uskottavalta vastaukselta vaikka se tarkoittaa $68{,}2^{\\circ}$."
       }
      ]
     }
@@ -5855,6 +5846,144 @@
       {
        "tyyppi": "huomio",
        "teksti": "Kaksi tavallista virhettä: taulukon arvo luetaan normittamattomalle luvulle, tai unohdetaan vähentää ykkösestä, kun kysytään ”yli”. Piirrä kellokäyrä ja varjosta haluttu alue – se estää molemmat."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "otsikko": "Laskinkomennot",
+   "alaluvut": [
+    {
+     "otsikko": "Vektorikomennot (MAA9)",
+     "sisalto": [
+      {
+       "tyyppi": "kappale",
+       "teksti": "Kokeen B-osassa laskin tekee vektorilaskut, eikä niitä kannata tehdä käsin. Komennot ottavat vektorin joko nimenä tai suoraan hakasulkeissa; nimeäminen kannattaa, koska sama vektori esiintyy yleensä useassa komennossa."
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "laskin-nspire-vektori",
+       "nimi": "Vektorin kirjoittaminen laskimeen",
+       "komento": "\\mathrm{nimi} \\mathrm{:=} \\begin{bmatrix} k_1 & k_2 & k_3 \\end{bmatrix}",
+       "naytto": [
+        {
+         "syote": "a \\mathrm{:=} \\begin{bmatrix} 2 & -1 & 3 \\end{bmatrix}",
+         "tulos": "\\begin{bmatrix} 2 & -1 & 3 \\end{bmatrix}"
+        }
+       ],
+       "selitys": "Vektorille ei ole omaa pohjaa, vaan käytetään matriisia: valitse $n \\times n$-matriisi, vaihda rivien määräksi yksi ja kirjoita ruutuihin kantavektoreiden kertoimet samassa järjestyksessä. Nimeäminen kannattaa aina – muuten koko vektori on kirjoitettava uudestaan joka komentoon.",
+       "milloin": "Ensimmäinen askel jokaisessa laskimella tehtävässä vektoritehtävässä.",
+       "viittaa": [
+        "nspire-vektori",
+        "avaruusvektori"
+       ]
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "laskin-nspire-norm",
+       "nimi": "Vektorin pituus",
+       "komento": "\\mathrm{norm}(\\text{vektori})",
+       "naytto": [
+        {
+         "syote": "\\mathrm{norm}(a)",
+         "tulos": "\\sqrt{14}"
+        },
+        {
+         "syote": "\\mathrm{norm}(b)",
+         "tulos": "\\sqrt{42}"
+        }
+       ],
+       "selitys": "Sulkeisiin joko vektorin lauseke tai tallennetun vektorin nimi. Tulos tulee tarkkana arvona, ei desimaalilukuna.",
+       "milloin": "Pituus, etäisyys ja kulmakaavan nimittäjä.",
+       "viittaa": [
+        "nspire-norm",
+        "avaruusvektori-pituus"
+       ]
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "laskin-nspire-unitv",
+       "nimi": "Yksikkövektori",
+       "komento": "\\mathrm{unitV}(\\text{vektori})",
+       "naytto": [
+        {
+         "syote": "\\mathrm{unitV}(a)",
+         "tulos": "\\begin{bmatrix} \\frac{\\sqrt{14}}{7} & -\\frac{\\sqrt{14}}{14} & \\frac{3\\sqrt{14}}{14} \\end{bmatrix}"
+        }
+       ],
+       "selitys": "Antaa samansuuntaisen vektorin, jonka pituus on yksi. Sama kuin jakaisi vektorin sen pituudella, mutta laskin sieventää juuret valmiiksi.",
+       "milloin": "Kun tarvitaan pelkkä suunta, esimerkiksi normaalivektoria siistittäessä.",
+       "viittaa": [
+        "nspire-unitv",
+        "yksikkovektori-3d"
+       ]
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "laskin-nspire-dotp",
+       "nimi": "Pistetulo",
+       "komento": "\\mathrm{dotP}(\\text{vektori1}, \\text{vektori2})",
+       "naytto": [
+        {
+         "syote": "\\mathrm{dotP}(a,b)",
+         "tulos": "9"
+        }
+       ],
+       "selitys": "Tulos on luku. Jos laskin antaa virheilmoituksen, vektoreissa on eri määrä komponentteja.",
+       "milloin": "Pistetulo, kohtisuoruuden tarkistus ja kulmakaavan osoittaja.",
+       "viittaa": [
+        "nspire-dotp",
+        "avaruus-pistetulo"
+       ]
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "laskin-nspire-kulma",
+       "nimi": "Vektorien välinen kulma",
+       "komento": "\\cos^{-1}\\left( \\frac{\\mathrm{dotP}(\\text{v1}, \\text{v2})}{\\mathrm{norm}(\\text{v1}) \\cdot \\mathrm{norm}(\\text{v2})} \\right)",
+       "naytto": [
+        {
+         "syote": "\\frac{\\mathrm{dotP}(a,b)}{\\mathrm{norm}(a) \\cdot \\mathrm{norm}(b)}",
+         "tulos": "\\frac{3\\sqrt{3}}{14}"
+        },
+        {
+         "syote": "\\cos^{-1}\\left( \\frac{3\\sqrt{3}}{14} \\right)",
+         "tulos": "1{,}19055"
+        }
+       ],
+       "selitys": "Kulmakaavalle ei ole omaa komentoa, vaan se rakennetaan: murtolausekkeen osoittajaan dotP ja nimittäjään norm-komentojen tulo, ja koko lauseke arkuskosinin sisään.",
+       "milloin": "Vektorien, suorien ja särmien välinen kulma.",
+       "viittaa": [
+        "nspire-kulma",
+        "vektoreiden-kulma-3d"
+       ]
+      },
+      {
+       "tyyppi": "saanto",
+       "id": "laskin-nspire-crossp",
+       "nimi": "Ristitulo",
+       "komento": "\\mathrm{crossP}(\\text{vektori1}, \\text{vektori2})",
+       "naytto": [
+        {
+         "syote": "\\mathrm{crossP}(a,b)",
+         "tulos": "\\begin{bmatrix} -13 & 13 & 13 \\end{bmatrix}"
+        }
+       ],
+       "selitys": "Tulos on vektori, ja se tulee samassa muodossa kuin syöte eli yhden rivin matriisina. Järjestys ratkaisee: crossP(b,a) antaa vastavektorin.",
+       "milloin": "Normaalivektori, suunnikkaan ala ja kahden tason leikkaussuunta.",
+       "viittaa": [
+        "nspire-crossp",
+        "ristitulo"
+       ]
+      },
+      {
+       "tyyppi": "miksi",
+       "teksti": "Komennoista kolme on sellaisia, joita ei voi johtaa muista: pistetulo, ristitulo ja pituus. Yksikkövektori on pituusjako ja kulma on kahden edellisen yhdistelmä. Jos muistaa vain kolme ensimmäistä, loput saa rakennettua itse – ja juuri siksi kulmalle ei ole omaa komentoa."
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Tarkista kulmayksikkö. Laskin antaa arkuskosinin radiaaneina, jos sitä ei ole asetettu asteisiin, ja $1{,}19$ näyttää uskottavalta vastaukselta vaikka se tarkoittaa $68{,}2^{\\circ}$."
       }
      ]
     }

@@ -166,19 +166,21 @@ function kurssiVari(jarjestys) {
   return KURSSIVARIT[jarjestys % KURSSIVARIT.length];
 }
 
-/* Laskimen ruutu. Rivit erotetaan rivinvaihdolla ja syöte tuloksesta
-   kolmiomerkillä ▸ – sama merkki jolla laskin itse erottaa ne. */
-function laskinruutu(naytto) {
+/* Laskimen ruutu. Rivit ladotaan kaavoina eikä tekstinä, jotta ne näyttävät
+   samalta kuin laskimen omalla ruudulla: jakolasku päällekkäisellä
+   jakoviivalla, juuret juurimerkin alla ja vektorit hakasulkeissa. Syöte ja
+   tulos erottaa kolmiomerkki ▸, sama jolla laskin itse erottaa ne. */
+function laskinruutu(rivit) {
   const ruutu = el("div", "laskinruutu");
-  for (const rivi of String(naytto).split("\n")) {
-    const kohdalla = rivi.indexOf("▸");
+  for (const rivi of rivit) {
     const p = el("p", "laskinrivi");
-    if (kohdalla === -1) {
-      lisaa(p, el("code", "syote", rivi.trim()));
-    } else {
-      lisaa(p, el("code", "syote", rivi.slice(0, kohdalla).trim()),
-               el("span", "nuoli", "▸"),
-               el("code", "tulos", rivi.slice(kohdalla + 1).trim()));
+    const syote = kaava(rivi.syote);
+    syote.classList.add("syote");
+    lisaa(p, syote);
+    if (rivi.tulos) {
+      const tulos = kaava(rivi.tulos);
+      tulos.classList.add("tulos");
+      lisaa(p, el("span", "nuoli", "▸"), tulos);
     }
     lisaa(ruutu, p);
   }
@@ -209,7 +211,9 @@ function matikanKohta(kohta) {
        laskimessa itsessään. */
     if (kohta.komento) {
       laatikko.classList.add("laskin");
-      lisaa(laatikko, el("code", "komento-syntaksi", kohta.komento));
+      const syntaksi = kaava(kohta.komento);
+      syntaksi.classList.add("komento-syntaksi");
+      lisaa(laatikko, syntaksi);
       if (kohta.naytto) lisaa(laatikko, laskinruutu(kohta.naytto));
     }
     if (kohta.kaava) lisaa(laatikko, kaavalohko(kohta.kaava));
