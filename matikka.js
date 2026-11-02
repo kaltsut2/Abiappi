@@ -166,6 +166,25 @@ function kurssiVari(jarjestys) {
   return KURSSIVARIT[jarjestys % KURSSIVARIT.length];
 }
 
+/* Laskimen ruutu. Rivit erotetaan rivinvaihdolla ja syöte tuloksesta
+   kolmiomerkillä ▸ – sama merkki jolla laskin itse erottaa ne. */
+function laskinruutu(naytto) {
+  const ruutu = el("div", "laskinruutu");
+  for (const rivi of String(naytto).split("\n")) {
+    const kohdalla = rivi.indexOf("▸");
+    const p = el("p", "laskinrivi");
+    if (kohdalla === -1) {
+      lisaa(p, el("code", "syote", rivi.trim()));
+    } else {
+      lisaa(p, el("code", "syote", rivi.slice(0, kohdalla).trim()),
+               el("span", "nuoli", "▸"),
+               el("code", "tulos", rivi.slice(kohdalla + 1).trim()));
+    }
+    lisaa(ruutu, p);
+  }
+  return ruutu;
+}
+
 function matikanKohta(kohta) {
   if (kohta.tyyppi === "kappale") {
     const p = el("p", "teoriakappale");
@@ -182,11 +201,16 @@ function matikanKohta(kohta) {
     lisaa(laatikko, ylarivi);
     /* Laskinkomento ladotaan tasalevyisellä kirjasimella eikä kaavana: se on
        kirjoitettava merkki merkiltä oikein, eikä sulkeiden tai isojen
-       kirjainten paikasta saa jäädä epäselvyyttä. */
+       kirjainten paikasta saa jäädä epäselvyyttä.
+
+       Kahtiajako seuraa muistiinpanojen omaa tapaa: ensin syntaksi eli se
+       mitä kirjoitetaan, sitten laskimen ruutu eli se mitä siellä näkyy.
+       Ruudulla syöte on sinisellä ja tulos kolmiomerkin jälkeen, kuten
+       laskimessa itsessään. */
     if (kohta.komento) {
       laatikko.classList.add("laskin");
-      lisaa(laatikko, el("p", "komento", kohta.komento));
-      if (kohta.naytto) lisaa(laatikko, el("p", "komento naytto", kohta.naytto));
+      lisaa(laatikko, el("code", "komento-syntaksi", kohta.komento));
+      if (kohta.naytto) lisaa(laatikko, laskinruutu(kohta.naytto));
     }
     if (kohta.kaava) lisaa(laatikko, kaavalohko(kohta.kaava));
     if (kohta.ehto) {

@@ -83,7 +83,7 @@ LUKU = {"otsikko": "MAA9 3D-geometria", "alaluvut": [
      "$\\overline{i} + 2\\overline{k}$. Sekaannus näkyy heti siinä, että "
      "pisteelle yritetään laskea pituus."),
    N("nspire-vektori", "Vektorin kirjoittaminen laskimeen",
-     "a := [2  -1  3]",
+     "nimi := [k₁  k₂  k₃]",
      naytto="a := [2  -1  3]  ▸  [2  -1  3]",
      selitys="Vektorille ei ole omaa pohjaa, vaan käytetään matriisia: valitse "
              "$n \\times n$-matriisi, vaihda rivien määräksi yksi ja kirjoita "
@@ -166,7 +166,7 @@ LUKU = {"otsikko": "MAA9 3D-geometria", "alaluvut": [
      milloin="Pistetulo, kohtisuoruuden tarkistus ja kulmakaavan osoittaja.",
      viittaa=["avaruus-pistetulo", "laskinkomennot-vektorit"]),
    N("nspire-kulma", "Vektorien välinen kulma",
-     "cos⁻¹( dotP(a,b) / (norm(a)·norm(b)) )",
+     "cos⁻¹( dotP(vektori1,vektori2) / (norm(vektori1)·norm(vektori2)) )",
      naytto="dotP(a,b)/(norm(a)·norm(b))  ▸  3·√3/14\n"
             "cos⁻¹(3·√3/14)  ▸  1.19055",
      selitys="Kulmakaavalle ei ole omaa komentoa, vaan se rakennetaan: "

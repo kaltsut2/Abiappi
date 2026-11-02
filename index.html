@@ -95,6 +95,8 @@
               "Segoe UI", Roboto, sans-serif;
   --kirjasin-otsikko: "Literata", ui-serif, "Iowan Old Style",
                       Palatino, Georgia, serif;
+  /* Laskinkomennot: tasalevyinen, jotta sulkeet ja isot kirjaimet erottuvat. */
+  --kirjasin-koodi: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Etusivun sininen on sama sävy kuin korostus, vain syvempi: kansi ja
      sisältö ovat samaa kirjaa, eivät kahta eri sovellusta. */
@@ -803,20 +805,33 @@ mark {
 .saanto-nimi     { color: var(--muste); font-family: var(--kirjasin-otsikko);
                    font-size: 1.12rem; font-weight: 600; letter-spacing: 0; }
 /* Laskinkomento erottuu säännöstä pinnalla: sitä ei johdeta eikä perustella,
-   se kirjoitetaan laskimeen sellaisenaan. */
+   se kirjoitetaan laskimeen sellaisenaan. Kortti noudattaa muistiinpanojen
+   omaa jäsennystä: nimi, syntaksi, ja sitten laskimen ruutu. */
 .saanto.laskin   { background: var(--pastelli-beige); }
-.saanto .komento {
-  margin: 0.5rem 0 0; padding: 0.5rem 0.7rem; border-radius: var(--pyoristys-s);
-  background: var(--pinta); color: var(--muste);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.88rem; line-height: 1.45; overflow-x: auto;
-  white-space: pre-wrap; overflow-wrap: anywhere;
+/* Syntaksi on se mitä kirjoitetaan. Ei laatikkoa – laatikko on varattu
+   ruudulle, jotta nämä kaksi eivät sekoitu toisiinsa. */
+.komento-syntaksi {
+  display: block; margin: 0.2rem 0 0.65rem;
+  font-family: var(--kirjasin-koodi); font-size: 0.92rem; line-height: 1.5;
+  color: var(--muste); overflow-wrap: anywhere;
 }
-/* Tulosrivi on sitä mitä ruudulla näkyy – vaaleampi, koska sitä ei kirjoiteta. */
-.saanto .komento.naytto {
-  margin-top: 0.3rem; background: none; color: var(--muste-2);
-  padding: 0.1rem 0.7rem;
+/* Laskimen ruutu: syöte sinisellä ja tulos kolmiomerkin jälkeen, kuten
+   laskimessa. Tämä on sitä mitä näkee, ei sitä mitä kirjoittaa. */
+.laskinruutu {
+  background: var(--pinta); border-radius: var(--pyoristys-s);
+  padding: 0.6rem 0.75rem; overflow-x: auto;
 }
+.laskinrivi {
+  margin: 0; display: flex; align-items: baseline; gap: 0.6rem;
+  font-family: var(--kirjasin-koodi); font-size: 0.9rem; line-height: 1.8;
+  white-space: nowrap;
+}
+.laskinrivi + .laskinrivi { margin-top: 0.1rem; }
+/* Syöte sinisellä ja vastaus vihreällä, kuten muistiinpanojen laskinkuvissa:
+   väri kertoo silmäyksellä, kumpi rivillä on kirjoitettu ja kumpi laskettu. */
+.laskinrivi .syote { color: var(--korostus); }
+.laskinrivi .nuoli { color: var(--muste-3); flex: none; font-size: 0.8em; }
+.laskinrivi .tulos { color: var(--oikein); }
 .saanto-ehto     { margin: 0.1rem 0 0; color: var(--muste-2); text-align: center; }
 .saanto-selitys  { margin: 0.35rem 0 0; }
 .lippu.osa {
