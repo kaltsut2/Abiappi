@@ -62,6 +62,7 @@ const TESTIT = [
   ["a \\equiv b \\pmod{n}",   ["<mo>≡</mo>", "<mi>mod</mi>", "<mi>n</mi>"]],
   ["3 \\not\\equiv 8",        ["<mo>≢</mo>"]],
   ["a \\mid b",               ["<mo>∣</mo>"]],
+  ["\\overline{u} \\nparallel \\overline{v}", ["<mo>∦</mo>"]],
   ["\\operatorname{syt}(a,b)", ["<mi mathvariant=\"normal\">syt</mi>"]],
   ["\\neg(a \\land b) \\Leftrightarrow (\\neg a) \\lor (\\neg b)", ["<mo>¬</mo>", "<mo>∧</mo>", "<mo>∨</mo>", "<mo>⇔</mo>"]],
   ["\\forall x \\exists y",   ["<mo>∀</mo>", "<mo>∃</mo>"]],
@@ -85,6 +86,10 @@ const TESTIT = [
   ["a - b",                  ["<mi>a</mi><mo>−</mo><mi>b</mi>"]],
   ["\\ln |x| + C",            ["|</mo><mo>+</mo><mi>C</mi>"]],
   ["(a + b) - c",            [")</mo><mo>−</mo><mi>c</mi>"]],
+  /* <mover> alkaa kirjaimilla "<mo", joten vektorin jälkeinen miinus on
+     vähennyslasku eikä etumerkki. */
+  ["\\overline{a} - \\overline{b}", ["</mover><mo>−</mo><mover"]],
+  ["\\overline{i} \\ln x",  ["</mover><mspace width=\"0.17em\"/><mrow class=\"funktio\">"]],
   ["x = 0{,}5",              ["<mn>0</mn><mo lspace=\"0em\" rspace=\"0em\">,</mo><mn>5</mn>"]],
   ["= \\ln x",               ["<mo>=</mo><mrow class=\"funktio\">"]],
   ["\\tuntematon",            ["kaavavirhe"]],

@@ -37,6 +37,7 @@ const OPERAATTORIT = {
   therefore: "∴", because: "∵", mid: "∣", colon: ":", prime: "′",
   leqslant: "⩽", geqslant: "⩾", ll: "≪", gg: "≫",
   nmid: "∤", nleq: "≰", ngeq: "≱", nsubset: "⊄", ncong: "≇",
+  nparallel: "∦",
 };
 
 /* \not kääntää seuraavan merkin. Valmis kieltomerkki on luettavampi kuin
@@ -54,7 +55,11 @@ const FUNKTIOKUORI = '<mrow class="funktio">';
 const OHUT_VALI = '<mspace width="0.17em"/>';
 /* Sulkeva sulku ja itseisarvoviiva päättävät lausekkeen: niiden jäljessä
    miinus on taas vähennyslasku, vaikka edellä onkin <mo>. */
-const SULKEVA = /^<mo[^>]*>[)\]}|‖⟩]<\/mo>$/;
+const SULKEVA = /^<mo[ >][^>]*>[)\]}|‖⟩]<\/mo>$/;
+/* Tarkistus on <mo> eikä pelkkä alkuosa "<mo": muuten se osuisi myös
+   <mover>-elementtiin, jolloin yläviivallisen vektorin jälkeinen miinus
+   luettaisiin etumerkiksi ja menettäisi välinsä. */
+const ON_OPERAATTORI = /^<mo[ >]/;
 const ETUMERKIT = {
   "<mo>−</mo>": '<mo form="prefix">−</mo>',
   "<mo>+</mo>": '<mo form="prefix">+</mo>',
@@ -154,9 +159,9 @@ function jasennaJono(lukija, lopettajat) {
     /* Lausekkeen alussa tai operaattorin jäljessä miinus on etumerkki eikä
        vähennyslasku. Ilman tätä selain väljentää sen molemmin puolin ja
        lopputulos on "n ≠ − 1". */
-    if (ETUMERKIT[osa] && (!edella || (edella.startsWith("<mo") && !SULKEVA.test(edella)))) {
+    if (ETUMERKIT[osa] && (!edella || (ON_OPERAATTORI.test(edella) && !SULKEVA.test(edella)))) {
       osa = ETUMERKIT[osa];
-    } else if (osa.startsWith(FUNKTIOKUORI) && edella && !edella.startsWith("<mo")) {
+    } else if (osa.startsWith(FUNKTIOKUORI) && edella && !ON_OPERAATTORI.test(edella)) {
       /* Funktionimen edestä väli tulee vasta tässä, koska vasta tässä tiedetään
          mitä sen edellä on: x \ln a on "x ln a", mutta = \ln a ei ole
          "=  ln a" – operaattori väljentää jo itse. */
