@@ -32074,7 +32074,7 @@
        "alakategoria": "6.1 Rektiot",
        "valiotsikko": null,
        "vastakohta": null,
-       "rektio": null,
+       "rektio": "between",
        "esimerkit": [],
        "muistiinpano": null,
        "paallekkainen": false,
@@ -34192,6 +34192,1826 @@
        "tyyppi": "huomio",
        "teksti": "Esiintymiä: 1",
        "liittyy": "well-away-from"
+      }
+     ]
+    },
+    {
+     "otsikko": "6.4 Substantiivi + prepositio",
+     "sisalto": [
+      {
+       "tyyppi": "teksti",
+       "teksti": "Vakiintuneet substantiivin rektiot koulun listasta. Ei tähteä: nämä eivät ole yo-kokeiden poiminnasta vaan erillinen lista."
+      },
+      {
+       "tyyppi": "sana",
+       "id": "access-to",
+       "sanaluokka": "substantiivi",
+       "englanti": "access to",
+       "suomi": [
+        "pääsy johonkin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "to",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "addiction-to",
+       "sanaluokka": "substantiivi",
+       "englanti": "addiction to",
+       "suomi": [
+        "riippuvuus jostakin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "to",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "admiration-for",
+       "sanaluokka": "substantiivi",
+       "englanti": "admiration for",
+       "suomi": [
+        "jonkin ihailu"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "for",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "advantage-of",
+       "sanaluokka": "substantiivi",
+       "englanti": "advantage of",
+       "suomi": [
+        "jonkin etu"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "advice-on",
+       "sanaluokka": "substantiivi",
+       "englanti": "advice on",
+       "suomi": [
+        "neuvo jostakin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "on",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "anger-at-with",
+       "sanaluokka": "substantiivi",
+       "englanti": "anger at/with",
+       "suomi": [
+        "jonkin viha"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "at/with",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "answer-to",
+       "sanaluokka": "substantiivi",
+       "englanti": "answer to",
+       "suomi": [
+        "vastaus johonkin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "to",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "approach-to",
+       "sanaluokka": "substantiivi",
+       "englanti": "approach to",
+       "suomi": [
+        "lähestymistapa johonkin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "to",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "arrival-at",
+       "sanaluokka": "substantiivi",
+       "englanti": "arrival at",
+       "suomi": [
+        "saapuminen johonkin",
+        "pieni paikka"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "at",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "arrival-in",
+       "sanaluokka": "substantiivi",
+       "englanti": "arrival in",
+       "suomi": [
+        "saapuminen johonkin",
+        "iso paikka"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "in",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "attack-on",
+       "sanaluokka": "substantiivi",
+       "englanti": "attack on",
+       "suomi": [
+        "hyökkäys jotakin kohtaan"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "on",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "attempt-at",
+       "sanaluokka": "substantiivi",
+       "englanti": "attempt at",
+       "suomi": [
+        "jonkin yritys"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "at",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "attitude-to-towards",
+       "sanaluokka": "substantiivi",
+       "englanti": "attitude to/towards",
+       "suomi": [
+        "asenne jotakin kohtaan"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "to/towards",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "awareness-of",
+       "sanaluokka": "substantiivi",
+       "englanti": "awareness of",
+       "suomi": [
+        "tietoisuus jostakin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "ban-on",
+       "sanaluokka": "substantiivi",
+       "englanti": "ban on",
+       "suomi": [
+        "jonkin kielto"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "on",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "belief-in",
+       "sanaluokka": "substantiivi",
+       "englanti": "belief in",
+       "suomi": [
+        "usko johonkin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "in",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "cause-of",
+       "sanaluokka": "substantiivi",
+       "englanti": "cause of",
+       "suomi": [
+        "jonkin syy",
+        "aiheuttaja"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "cause-for",
+       "sanaluokka": "substantiivi",
+       "englanti": "cause for",
+       "suomi": [
+        "aihetta johonkin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "for",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "chance-of",
+       "sanaluokka": "substantiivi",
+       "englanti": "chance of",
+       "suomi": [
+        "jonkin mahdollisuus"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "change-in",
+       "sanaluokka": "substantiivi",
+       "englanti": "change in",
+       "suomi": [
+        "muutos jossakin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "in",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "change-of",
+       "sanaluokka": "substantiivi",
+       "englanti": "change of",
+       "suomi": [
+        "jonkin vaihdos"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "comment-about-on",
+       "sanaluokka": "substantiivi",
+       "englanti": "comment about/on",
+       "suomi": [
+        "kommentti jostakin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "about/on",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "comparison-with-to",
+       "sanaluokka": "substantiivi",
+       "englanti": "comparison with/to",
+       "suomi": [
+        "vertailu johonkin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "with/to",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "complaint-about",
+       "sanaluokka": "substantiivi",
+       "englanti": "complaint about",
+       "suomi": [
+        "valitus jostakin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "about",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "confidence-in",
+       "sanaluokka": "substantiivi",
+       "englanti": "confidence in",
+       "suomi": [
+        "luottamus johonkin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "in",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "congratulations-on",
+       "sanaluokka": "substantiivi",
+       "englanti": "congratulations on",
+       "suomi": [
+        "onnittelut jostakin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "on",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "consideration-for",
+       "sanaluokka": "substantiivi",
+       "englanti": "consideration for",
+       "suomi": [
+        "huomaavaisuus jotakin kohtaan"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "for",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "cure-for",
+       "sanaluokka": "substantiivi",
+       "englanti": "cure for",
+       "suomi": [
+        "jonkin parannus",
+        "lääke"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "for",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "damage-to",
+       "sanaluokka": "substantiivi",
+       "englanti": "damage to",
+       "suomi": [
+        "vahinko",
+        "tuho jollekin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "to",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "danger-to",
+       "sanaluokka": "substantiivi",
+       "englanti": "danger to",
+       "suomi": [
+        "vaara jollekin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "to",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "debate-about",
+       "sanaluokka": "substantiivi",
+       "englanti": "debate about",
+       "suomi": [
+        "väittely jostakin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "about",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "decrease-in",
+       "sanaluokka": "substantiivi",
+       "englanti": "decrease in",
+       "suomi": [
+        "jonkin väheneminen"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "in",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "dedication-to",
+       "sanaluokka": "substantiivi",
+       "englanti": "dedication to",
+       "suomi": [
+        "omistautuminen jollekin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "to",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "demand-for-2",
+       "sanaluokka": "substantiivi",
+       "englanti": "demand for",
+       "suomi": [
+        "jonkin kysyntä",
+        "tarve"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "for",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": true,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "desire-for",
+       "sanaluokka": "substantiivi",
+       "englanti": "desire for",
+       "suomi": [
+        "jonkin halu"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "for",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "devotion-to",
+       "sanaluokka": "substantiivi",
+       "englanti": "devotion to",
+       "suomi": [
+        "omistautuminen johonkin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "to",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "difference-between-in",
+       "sanaluokka": "substantiivi",
+       "englanti": "difference between/in",
+       "suomi": [
+        "jonkin ero"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "between/in",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "difficulty-in-with",
+       "sanaluokka": "substantiivi",
+       "englanti": "difficulty in/with",
+       "suomi": [
+        "jonkin vaikeus"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "in/with",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "disadvantage-of",
+       "sanaluokka": "substantiivi",
+       "englanti": "disadvantage of",
+       "suomi": [
+        "jonkin haitta"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "dislike-of",
+       "sanaluokka": "substantiivi",
+       "englanti": "dislike of",
+       "suomi": [
+        "jonkin vastenmielisyys"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "example-of",
+       "sanaluokka": "substantiivi",
+       "englanti": "example of",
+       "suomi": [
+        "esimerkki jostakin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "effect-on",
+       "sanaluokka": "substantiivi",
+       "englanti": "effect on",
+       "suomi": [
+        "vaikutus johonkin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "on",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "exception-to",
+       "sanaluokka": "substantiivi",
+       "englanti": "exception to",
+       "suomi": [
+        "poikkeus johonkin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "to",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "excuse-for",
+       "sanaluokka": "substantiivi",
+       "englanti": "excuse for",
+       "suomi": [
+        "tekosyy jollekin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "for",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "experience-in",
+       "sanaluokka": "substantiivi",
+       "englanti": "experience in",
+       "suomi": [
+        "kokemus jostakin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "in",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "expert-at-in-on",
+       "sanaluokka": "substantiivi",
+       "englanti": "expert at/in/on",
+       "suomi": [
+        "asiantuntija jossakin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "at/in/on",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "faith-in",
+       "sanaluokka": "substantiivi",
+       "englanti": "faith in",
+       "suomi": [
+        "usko",
+        "luottamus johonkin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "in",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "fear-of",
+       "sanaluokka": "substantiivi",
+       "englanti": "fear of",
+       "suomi": [
+        "jonkin pelko"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "guarantee-of",
+       "sanaluokka": "substantiivi",
+       "englanti": "guarantee of",
+       "suomi": [
+        "takuu jostakin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "habit-of",
+       "sanaluokka": "substantiivi",
+       "englanti": "habit of",
+       "suomi": [
+        "tapa tehdä jotakin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "hatred-of",
+       "sanaluokka": "substantiivi",
+       "englanti": "hatred of",
+       "suomi": [
+        "jonkin viha"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "ignorance-of",
+       "sanaluokka": "substantiivi",
+       "englanti": "ignorance of",
+       "suomi": [
+        "tietämättömyys jostakin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "impact-on",
+       "sanaluokka": "substantiivi",
+       "englanti": "impact on",
+       "suomi": [
+        "vaikutus johonkin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "on",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "impression-on",
+       "sanaluokka": "substantiivi",
+       "englanti": "impression on",
+       "suomi": [
+        "vaikutus johonkuhun"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "on",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "increase-in",
+       "sanaluokka": "substantiivi",
+       "englanti": "increase in",
+       "suomi": [
+        "jonkin lisääntyminen"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "in",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "influence-on",
+       "sanaluokka": "substantiivi",
+       "englanti": "influence on",
+       "suomi": [
+        "vaikutus johonkin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "on",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "information-on-about",
+       "sanaluokka": "substantiivi",
+       "englanti": "information on/about",
+       "suomi": [
+        "tieto",
+        "informaatio jostakin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "on/about",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "insight-into-2",
+       "sanaluokka": "substantiivi",
+       "englanti": "insight into",
+       "suomi": [
+        "oivallus",
+        "ymmärrys jostakin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "into",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": true,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "inspiration-for-to",
+       "sanaluokka": "substantiivi",
+       "englanti": "inspiration for/to",
+       "suomi": [
+        "inspiraation lähde"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "for/to",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "intention-of",
+       "sanaluokka": "substantiivi",
+       "englanti": "intention of",
+       "suomi": [
+        "jonkin aikomus"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "interest-in",
+       "sanaluokka": "substantiivi",
+       "englanti": "interest in",
+       "suomi": [
+        "kiinnostus jotakin kohtaan"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "in",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "invitation-to",
+       "sanaluokka": "substantiivi",
+       "englanti": "invitation to",
+       "suomi": [
+        "kutsu johonkin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "to",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "knowledge-of",
+       "sanaluokka": "substantiivi",
+       "englanti": "knowledge of",
+       "suomi": [
+        "tieto",
+        "tietämys jostakin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "lack-of",
+       "sanaluokka": "substantiivi",
+       "englanti": "lack of",
+       "suomi": [
+        "jonkin puute"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "love-for",
+       "sanaluokka": "substantiivi",
+       "englanti": "love for",
+       "suomi": [
+        "rakkaus johonkuhun ihmiseen"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "for",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "love-of",
+       "sanaluokka": "substantiivi",
+       "englanti": "love of",
+       "suomi": [
+        "rakkaus johonkin asiaan"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "member-of",
+       "sanaluokka": "substantiivi",
+       "englanti": "member of",
+       "suomi": [
+        "jonkin jäsen"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "need-for-of",
+       "sanaluokka": "substantiivi",
+       "englanti": "need for/of",
+       "suomi": [
+        "jonkin tarve"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "for/of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "opinion-on-of-about",
+       "sanaluokka": "substantiivi",
+       "englanti": "opinion on/of/about",
+       "suomi": [
+        "mielipide jostakin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "on/of/about",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "passion-for",
+       "sanaluokka": "substantiivi",
+       "englanti": "passion for",
+       "suomi": [
+        "intohimo jotakin kohtaan"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "for",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "possibility-of",
+       "sanaluokka": "substantiivi",
+       "englanti": "possibility of",
+       "suomi": [
+        "jonkin mahdollisuus"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "preparation-for",
+       "sanaluokka": "substantiivi",
+       "englanti": "preparation for",
+       "suomi": [
+        "jonkin valmistelu"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "for",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "reaction-to",
+       "sanaluokka": "substantiivi",
+       "englanti": "reaction to",
+       "suomi": [
+        "reaktio johonkin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "to",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "reason-for",
+       "sanaluokka": "substantiivi",
+       "englanti": "reason for",
+       "suomi": [
+        "syy jollekin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "for",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "research-into-on",
+       "sanaluokka": "substantiivi",
+       "englanti": "research into/on",
+       "suomi": [
+        "tutkimus jostakin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "into/on",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "response-to",
+       "sanaluokka": "substantiivi",
+       "englanti": "response to",
+       "suomi": [
+        "vastaus johonkin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "to",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "respect-for",
+       "sanaluokka": "substantiivi",
+       "englanti": "respect for",
+       "suomi": [
+        "jonkin kunnioitus"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "for",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "responsibility-for",
+       "sanaluokka": "substantiivi",
+       "englanti": "responsibility for",
+       "suomi": [
+        "vastuu jostakin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "for",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "room-for",
+       "sanaluokka": "substantiivi",
+       "englanti": "room for",
+       "suomi": [
+        "tilaa jollekin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "for",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "risk-of",
+       "sanaluokka": "substantiivi",
+       "englanti": "risk of",
+       "suomi": [
+        "riski johonkin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "scarcity-of",
+       "sanaluokka": "substantiivi",
+       "englanti": "scarcity of",
+       "suomi": [
+        "jonkun niukkuus"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "shortage-of",
+       "sanaluokka": "substantiivi",
+       "englanti": "shortage of",
+       "suomi": [
+        "puute",
+        "pula jostakin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "solution-to",
+       "sanaluokka": "substantiivi",
+       "englanti": "solution to",
+       "suomi": [
+        "ratkaisu johonkin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "to",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "talk-on-about",
+       "sanaluokka": "substantiivi",
+       "englanti": "talk on/about",
+       "suomi": [
+        "puhe jostakin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "on/about",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "tax-on",
+       "sanaluokka": "substantiivi",
+       "englanti": "tax on",
+       "suomi": [
+        "jonkin vero"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "on",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "thanks-for",
+       "sanaluokka": "substantiivi",
+       "englanti": "thanks for",
+       "suomi": [
+        "kiitokset jostakin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "for",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "thanks-to",
+       "sanaluokka": "substantiivi",
+       "englanti": "thanks to",
+       "suomi": [
+        "jonkun ansiosta"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "to",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "threat-to",
+       "sanaluokka": "substantiivi",
+       "englanti": "threat to",
+       "suomi": [
+        "uhka jollekin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "to",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "way-of",
+       "sanaluokka": "substantiivi",
+       "englanti": "way of",
+       "suomi": [
+        "tapa tehdä jotakin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "visit-to",
+       "sanaluokka": "substantiivi",
+       "englanti": "visit to",
+       "suomi": [
+        "vierailu johonkin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.4 Substantiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "to",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
       }
      ]
     }

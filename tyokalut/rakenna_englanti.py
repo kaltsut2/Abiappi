@@ -46,10 +46,10 @@ FRAASIVERBI = "fraasiverbi"
 
 # Partikkelit ja prepositiot, jotka voivat olla fraasiverbin tai rektion osa.
 PARTIKKELIT = {
-    "about", "across", "after", "against", "along", "around", "at", "away",
-    "back", "by", "down", "for", "forward", "from", "in", "into", "of", "off",
-    "on", "onto", "out", "over", "round", "through", "to", "together", "towards",
-    "under", "up", "upon", "with", "without",
+    "about", "across", "after", "against", "along", "among", "around", "at",
+    "away", "back", "between", "by", "down", "for", "forward", "from", "in",
+    "into", "of", "off", "on", "onto", "out", "over", "round", "through", "to",
+    "together", "towards", "under", "up", "upon", "with", "within", "without",
 }
 
 # Sisennetyt rivit, jotka alkavat naista, ovat huomioita eivatka esimerkkeja.
@@ -135,8 +135,12 @@ def poimi_partikkeli(perusmuoto):
         if palat and all(p in PARTIKKELIT for p in palat):
             return runko, "/".join(palat)
     osat = perusmuoto.split()
-    if len(osat) >= 2 and osat[-1] in PARTIKKELIT and osat[0] not in PARTIKKELIT:
-        return perusmuoto, osat[-1]
+    if len(osat) >= 2 and osat[0] not in PARTIKKELIT:
+        # Viimeinen sana voi olla vaihtoehtoja: "anger at/with". Kaikkien
+        # vaihtoehtojen on oltava partikkeleita, jotta koko merkintä kelpaa.
+        palat = osat[-1].split("/")
+        if all(pala in PARTIKKELIT for pala in palat):
+            return perusmuoto, osat[-1]
     return perusmuoto, None
 
 
