@@ -268,9 +268,12 @@ const AVAIN = "englanti.edistyminen.v1";
 /* Sama tähti kuin Teoriassa. Harjoituksissa se kertoo kesken suorituksen,
    että juuri tämä sana kannattaa osata – siksi se on kehotteen vieressä,
    samassa paikassa joka tehtävätyypissä. */
-function yoMerkki() {
-  const tahti = el("span", "lippu yo", "★");
-  tahti.title = "Toistuu ylioppilaskokeissa";
+function yoMerkki(sana) {
+  const maara = sana && sana.esiintymia;
+  const tahti = el("span", "lippu yo", maara > 1 ? "★ " + maara : "★");
+  tahti.title = maara > 1
+    ? "Esiintyy ylioppilaskokeissa " + maara + " kertaa"
+    : "Toistuu ylioppilaskokeissa";
   return tahti;
 }
 
@@ -544,7 +547,7 @@ function naytaOpi() {
 function esittelyLohko(sana) {
   const lohko = el("div", "kysymys");
   const kehoterivi = el("p", "kehote t-nano haalein", "Uusi sana");
-  if (sana.yo) lisaa(kehoterivi, yoMerkki());
+  if (sana.yo) lisaa(kehoterivi, yoMerkki(sana));
   lisaa(lohko, kehoterivi);
   lisaa(lohko, el("p", "sana t-nayttava", sana.englanti));
   lisaa(lohko, el("p", "kaannos t-otsikko", sana.suomi.join(", ")));
@@ -1035,6 +1038,30 @@ function fraasiverbiTehtavat() {
   return tulos;
 }
 
+/* Prepositioilmauksessa prepositio on alussa: "at least", "in the long run".
+   Aukko tulee siis eteen, ei loppuun. Ne ilmaukset, joilla on rektio
+   ("according to"), hoituvat Rektioaukoissa eivätkä kuulu tänne. */
+function prepositioilmausTehtavat() {
+  const tulos = [];
+  for (const sana of suodatetutSanat()) {
+    if (sana.sanaluokka !== "prepositioilmaus" || sana.rektio) continue;
+    if (!kelpaaKortiksi(sana)) continue;
+    const koko = ensimmainenVaihtoehto(sana.englanti);
+    const osat = koko.split(" ");
+    if (osat.length < 2) continue;
+    tulos.push({
+      tyyppi: "kirjoita",
+      sana,
+      kehote: "Mikä prepositio?",
+      kysymys: "___ " + osat.slice(1).join(" "),
+      vihje: sana.suomi.join(", "),
+      paikanpitaja: "prepositio",
+      vastaukset: [osat[0]],
+    });
+  }
+  return tulos;
+}
+
 function vastakohtaTehtavat() {
   const tulos = [];
   for (const sana of suodatetutSanat()) {
@@ -1082,6 +1109,8 @@ const HARJOITUKSET = [
     nimi: "Rektioaukot",     kuvaus: "Verbi, adjektiivi tai substantiivi + prepositio", tee: rektioTehtavat },
   { id: "fraasiverbi", osasto: "Prepositiot", vari: "var(--huomio)",            kuvake: KUVAKKEET.muodot,
     nimi: "Fraasiverbit",    kuvaus: "Verbi näkyy, partikkeli puuttuu",               tee: fraasiverbiTehtavat },
+  { id: "prepilmaus",  osasto: "Prepositiot", vari: "var(--luokka-ilmaus)",     kuvake: KUVAKKEET.paikka,
+    nimi: "Prepositioilmaukset", kuvaus: "Vakiintunut ilmaus, prepositio puuttuu alusta", tee: prepositioilmausTehtavat },
   { id: "vastakohta",  osasto: "Merkitys",    vari: "var(--luokka-adjektiivi)", kuvake: KUVAKKEET.vastakohta,
     nimi: "Vastakohtaparit", kuvaus: "Näytä sana, kirjoita sen vastakohta",           tee: vastakohtaTehtavat },
   { id: "lause",       osasto: "Merkitys",    vari: "var(--luokka-verbi)",      kuvake: KUVAKKEET.lause,
@@ -1236,6 +1265,9 @@ const LUOKKAVARIT = {
   ilmaus: "var(--luokka-ilmaus)",
   prepositio: "var(--luokka-prepositio)",
   sidesana: "var(--luokka-prepositio)",
+  /* Koulun rektiolistat ovat oma lajinsa, eivät yo-sanaston sanaluokkia. */
+  rektio: "var(--korostus-kirkas)",
+  prepositioilmaus: "var(--huomio)",
 };
 function luokkaVari(sanaluokka) { return LUOKKAVARIT[sanaluokka] || null; }
 
@@ -1268,7 +1300,7 @@ function piirraSanaRivi(sana, haku) {
   const sisus = el("div", "sisus");
   const otsikko = el("div", "en");
   otsikko.appendChild(korostaOsumat(hakusana(sana), haku));
-  if (sana.yo) lisaa(otsikko, yoMerkki());
+  if (sana.yo) lisaa(otsikko, yoMerkki(sana));
   if (sana.rektio) lisaa(otsikko, el("span", "lippu rektio", sana.rektio));
   if (sana.luokka) {
     const lippu = el("span", "lippu", sana.luokka);
@@ -1925,7 +1957,7 @@ rekisteroiAine({
 
   nollaaIstunnot() { oppiIstunto = kertausIstunto = null; harjoitusValinta = null; },
 
-  sanaMerkki: (sana) => (sana && sana.yo ? yoMerkki() : null),
+  sanaMerkki: (sana) => (sana && sana.yo ? yoMerkki(sana) : null),
   aaninappi: (teksti) => aaninappi(teksti),
   kortitTehtavalle: (tehtava) => kortitSanalla.get(tehtava.sana.id) || [],
   lisatieto: (tehtava) => taivutusMuodot(tehtava.sana),

@@ -16,7 +16,7 @@ englanti voidaan pitää ruotsin rinnalla. Jako on kuvattu
 | `kaavat.js` | LaTeX → MathML, ilman kirjastoa |
 | `piirturi.js` | lausekkeen jäsennys ja kuvaajan piirto SVG:nä |
 | `ruotsi.js` | ruotsin moduuli: sanat, kuusi harjoitustyyppiä, ääntäminen |
-| `englanti.js` | englannin moduuli: sama rakenne, viisi harjoitustyyppiä |
+| `englanti.js` | englannin moduuli: sama rakenne, kuusi harjoitustyyppiä |
 | `matikka.js` | matematiikan moduuli: säännöt, kaavat, viisi tehtävätyyppiä |
 
 Aine valitaan asetuksista. Jokaisella on oma `localStorage`-avaimensa, joten
@@ -43,7 +43,7 @@ osoite, `localStorage`-avain, paluunuolen kohde ja yläpalkin otsikko.
 | `sanasto.json` | Sanasto lukurakenteena. **Generoitu, älä muokkaa käsin** |
 | `lahde/sanasto.txt` | Ruotsin sanaston lähde – muokkaukset tehdään tänne |
 | `englanti.json` | Englannin sanasto lukurakenteena. **Generoitu** |
-| `lahde/englanti.txt` | Englannin sanaston lähde: yo-kokeiden K2020–S2026 sanasto ja koulun rektiolistat |
+| `lahde/englanti.txt` | Englannin sanaston lähde: yo-kokeiden K2020–S2026 sanasto ja koulun prepositiolistat |
 | `lahde/englanti-menetelma.md` | Miten tuo lista kerättiin – koekerrat, lähteet, rajaukset |
 | `lahde/Ruotsin_sanasto.docx` | Sama sisältö Word-muodossa, luettavaksi |
 | `tyokalut/rakenna_sanasto.py` | Muuntaa ruotsin lähteen JSONiksi |
@@ -66,7 +66,7 @@ Sivusto on GitHub Pagesissa, joka pakkaa tekstitiedostot. Siirrossa:
 |---|---|
 | Etusivu ja sovelluksen runko | 165 kt |
 | Ruotsi (`sanasto.json` mukaan) | 254 kt |
-| Englanti (`englanti.json` mukaan) | 65 kt |
+| Englanti (`englanti.json` mukaan) | 63 kt |
 | Matematiikka (`matikka.json` ja matematiikkafontti) | 618 kt |
 
 Fontit ja aineistot jäävät selaimen välimuistiin, joten hinta on kertaluonteinen.
@@ -119,6 +119,27 @@ Muuntimen päättelemät asiat:
 Sisennetty rivi tulkitaan esimerkiksi, jos siinä on yhtäsuuruusmerkki. Jos
 haluat sen huomioksi, aloita rivi sanalla `Huomaa:`, `Vrt.`, `Sääntö:`,
 `Verbi:`, `Muistisääntö:` tai muulla `HUOMION_ALUT`-listan sanalla.
+
+## Englannin prepositiolistat
+
+Luvun 6 alaluvut 6.4–6.7 ovat koulun omia listoja, eivät yo-poimintaa.
+Siksi niillä ei ole tähteä ja siksi ne ovat **omia sanaluokkiaan**:
+
+| Alaluku | Sanaluokka | Harjoitus |
+|---|---|---|
+| 6.4 Substantiivi + prepositio |  | Rektioaukot |
+| 6.5 Verbi + prepositio |  | Rektioaukot |
+| 6.6 Adjektiivi + prepositio |  | Rektioaukot |
+| 6.7 Prepositioilmaukset |  | Prepositioilmaukset |
+
+Jos nämä kantaisivat tavallista sanaluokkaansa, niiden substantiivit ja
+verbit sekoittuisivat yo-sanaston joukkoon sanaluokkasuodattimessa,
+värilegendassa ja muototehtävissä. Siksi  muuntimessa
+täsmää alaluvun otsikkoon **tarkalleen** – yo-sanaston oma alaluku
+*Prepositiot ja prepositioilmaukset* ei saa osua siihen.
+
+Ero harjoituksissa: rektiossa prepositio on lopussa tai keskellä
+(), prepositioilmauksessa alussa ().
 
 ## Skrivtavla – uusien sanojen välivarasto
 

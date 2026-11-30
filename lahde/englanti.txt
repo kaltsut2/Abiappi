@@ -3999,6 +3999,124 @@ worried about  –  huolissaan
 wrong about  –  väärässä
 wrong with  –  vikana
 
+6.7 Prepositioilmaukset
+Vakiintuneet prepositioilmaukset koulun listasta. Näissä prepositio on alussa, joten aukko tulee siihen. Ei tähteä: nämä eivät ole yo-kokeiden poiminnasta.
+
+according to  –  jonkun mukaan
+along with  –  jonkin mukana, jonkin ohella
+apart from  –  paitsi, lukuun ottamatta
+as for/to  –  mitä tulee
+at any rate  –  joka tapauksessa
+at first sight  –  ensi näkemältä
+at full speed  –  täyttä vauhtia
+at hand  –  käsillä, käytettävissä
+at last  –  viimein
+at least  –  ainakin
+at once  –  heti
+at present  –  nykyisin
+at random  –  sattumanvaraisesti
+because of  –  jonkin vuoksi, jonkin takia
+by accident  –  vahingossa, sattumalta
+by all means  –  kaikin mokomin
+by and by  –  ennen pitkää, vähitellen
+by and large  –  yleisesti ottaen
+by the book  –  sääntöjen mukaan
+by bus  –  bussilla
+by credit  –  luotolla
+by e-mail / via e-mail  –  sähköpostilla
+by heart  –  ulkomuistista, ulkoa
+by means of  –  jonkin avulla
+by mistake  –  erehdyksessä, vahingossa
+by nature  –  luonteeltaan
+by no means  –  ei mitenkään, ei suinkaan
+by the way  –  muuten, ohimennen sanoen
+due to  –  jostakin johtuen
+for ages  –  pitkään aikaan, iät ja ajat
+for all that  –  kaikesta huolimatta
+for certain  –  varmasti
+for a change  –  vaihteeksi
+for ever  –  ikuisesti
+for example  –  esimerkiksi
+for free  –  ilmaiseksi
+for fun  –  huvin vuoksi
+for good  –  lopullisesti
+for instance  –  esimerkiksi
+for nothing  –  ilmaiseksi, ilman syytä, turhaan
+for sale  –  myytävänä, myynnissä
+for once  –  kerrankin
+for the sake of  –  jonkin tähden, jonkin vuoksi
+from my point of view  –  näkökulmastani
+from time to time  –  aika ajoin
+in black and white  –  mustaa valkoisella, kirjallisena
+in advance  –  etukäteen
+in brief  –  lyhyesti
+in cash  –  käteisellä
+in charge of  –  vastuussa jostakin
+in collaboration with  –  yhteistyössä
+in common  –  yhteistä
+in comparison with  –  verrattuna
+in detail  –  yksityiskohtaisesti
+in fact  –  itse asiassa
+in force  –  voimassa
+in general  –  yleensä
+in a hurry  –  kiire, kiirehtiä, kiireessä
+in the long run  –  pitkällä tähtäimellä
+in a loud voice  –  kovalla äänellä
+in love  –  rakastunut
+in one's opinion  –  omasta mielestä
+in person  –  henkilökohtaisesti, kasvotusten
+in the paper  –  lehdessä, lehdestä
+in practice  –  käytännössä
+in private  –  yksityisesti
+in public  –  julkisesti
+in relation with  –  suhteessa johonkin
+in sight  –  näköpiirissä
+in spite of  –  jostakin huolimatta
+in terms of  –  mitä johonkin tulee, suhteessa, liittyen
+in time  –  ajoissa
+in vain  –  turhaan
+in a way  –  tavallaan
+in writing  –  kirjallisesti
+instead of  –  sen sijaan, että
+on account of  –  jonkin vuoksi, jonkin perusteella
+on and on  –  loputtomiin
+on average  –  keskimäärin
+on behalf of  –  jonkun puolesta
+on business  –  työasioissa
+on the contrary  –  päinvastoin
+on foot  –  jalkaisin
+on hold  –  jäissä, pysäytetty
+on holiday  –  lomalla
+on the internet  –  internetissä, internetistä
+on no account  –  ei missään tapauksessa
+on one's own  –  omillaan
+on offer  –  tarjouksessa
+on the other hand  –  toisaalta
+on purpose  –  tarkoituksella
+on the radio  –  radiossa, radiosta
+on sale  –  alennusmyynnissä
+on strike  –  lakossa
+on second thought  –  tarkemmin ajatellen
+on time  –  ajallaan, aikataulun mukaan
+on TV  –  televisiossa, televisiosta
+on the whole  –  kaiken kaikkiaan
+out of the blue  –  odottamatta, yllättäen
+out of date  –  vanhentunut, vanhanaikainen
+out of my mind  –  järjiltäni
+out of order  –  epäkunnossa, rikki
+out of place  –  sopimaton
+out of the question  –  ei tule kuuloonkaan
+out of work  –  työtön
+owing to  –  jonkin johdosta
+to my annoyance  –  harmikseni
+to my delight  –  ilokseni
+to my mind  –  mielestäni
+to my taste  –  makuuni
+to my surprise  –  hämmästyksekseni
+up to date  –  ajan tasalla, ajankohtainen
+with regard to  –  jonkin suhteen
+with the exception of  –  lukuun ottamatta, poikkeuksena
+
 9 Monivalintojen vastausvaihtoehdot
 
 9.1 Tunne ja mieliala

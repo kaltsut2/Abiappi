@@ -68,6 +68,14 @@ PAIKANPITAJAT = {"sb", "sth", "sb's", "sth's", "oneself", "somebody", "something
 HUOMION_ALUT = ("Koevuodet", "Esiintymiä", "Esiintymia", "Vrt.", "Huom.",
                 "Huomaa", "Muistisääntö", "Sääntö", "Vastakohtapari")
 
+# Kallen omat prepositiolistat. Avain on alaluvun otsikko ilman numeroa.
+KOULUN_LISTAT = {
+    "substantiivi + prepositio": "rektio",
+    "verbi + prepositio": "rektio",
+    "adjektiivi + prepositio": "rektio",
+    "prepositioilmaukset": "prepositioilmaus",
+}
+
 varoitukset = []
 
 
@@ -183,6 +191,15 @@ def paattele_sanaluokka(luokka, ctx):
     if luokka in SIDESANALUOKAT:
         return "sidesana"
     otsikko = (ctx["alaluku"] or "").lower()
+    # Koulun rektiolistat pidetaan omana sanaluokkanaan. Muuten niiden
+    # substantiivit ja verbit sekoittuisivat yo-sanaston joukkoon
+    # sanaluokkasuodattimessa, varilegendassa ja muototehtavissa.
+    #
+    # Tasmays on tasmallinen eika osittainen: yo-sanaston oma alaluku
+    # "Prepositiot ja prepositioilmaukset" ei saa osua tahan.
+    nimi = re.sub(r"^\d+\.\d+\s+", "", otsikko).strip()
+    if nimi in KOULUN_LISTAT:
+        return KOULUN_LISTAT[nimi]
     # Jarjestys ratkaisee. "adverbit" sisaltaa merkkijonon "verbi", joten
     # adverbi on tutkittava ensin; sama koskee fraasiverbia. "prepositio" on
     # viimeisena, jotta "Verbi + prepositio" luokittuu verbiksi.
@@ -220,8 +237,13 @@ def tee_sana(englanti_raaka, luokka, suomi_raaka, ctx, kaytetyt):
     # Luvun 6 verbilistat on kirjoitettu infinitiivin kanssa ("to depend on").
     # Infinitiivin merkki ei kuulu rektioon, joten se riisutaan tassa – niin
     # listan voi liittaa lahteeseen sellaisenaan.
-    if ctx["luku_nro"] == 6 and perusmuoto.startswith("to ") and len(perusmuoto.split()) > 2:
-        perusmuoto = perusmuoto[3:]
+    #
+    # Ehto "jaljelle jaa viela prepositio" erottaa verbin prepositioilmauksesta:
+    # "to depend on" -> "depend on", mutta "to my mind" jaa ennalleen.
+    if ctx["luku_nro"] == 6 and perusmuoto.startswith("to "):
+        loppu = perusmuoto[3:].split()
+        if len(loppu) > 1 and any(kaikki_joukossa(o, PREPOSITIOT) for o in loppu):
+            perusmuoto = " ".join(loppu)
     perusmuoto, rektio = poimi_partikkeli(perusmuoto, ctx["luku_nro"])
     sanaluokka = paattele_sanaluokka(luokka, ctx)
     # Luku 6 on prepositioita ja fraasiverbejä sekaisin. Monisanainen merkintä,
@@ -245,6 +267,7 @@ def tee_sana(englanti_raaka, luokka, suomi_raaka, ctx, kaytetyt):
         "vastakohta": None,
         "rektio": rektio,
         "esimerkit": [],
+        "esiintymia": None,
         "muistiinpano": None,
         "paallekkainen": False,
         "yo": ctx["yo"],
@@ -308,6 +331,12 @@ def rakenna():
                 else:
                     sisalto().append({"tyyppi": "esimerkki", "esimerkit": esimerkit})
             else:
+                # "Esiintymiä: 4" ei ole huomio vaan luku, joka nakyy
+                # tahtimerkinnan vieressa. Siksi se ei paady tekstiksi.
+                maara = re.fullmatch(r"Esiintymi[aä]:\s*(\d+)", teksti)
+                if maara and viime_sana is not None:
+                    viime_sana["esiintymia"] = int(maara.group(1))
+                    continue
                 sisalto().append({"tyyppi": "huomio", "teksti": teksti,
                                   "liittyy": viime_sana["id"] if viime_sana else None})
             continue
