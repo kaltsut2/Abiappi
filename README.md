@@ -317,6 +317,10 @@ Yhdistämisen periaatteet:
 - **Lisähuomautukset** säilyivät sanoilla, joilla niitä oli: koevuodet,
   vastausvaihtoehtojen sävy (`Sävy: ystävällinen.`) ja esiintymistiheys.
 
+Miten lista tuotettiin, ei ole tallessa: lähde oli docx, jota ei säilytetty.
+`tyokalut/yo-sanaston-keruu.md` sisältää promptin, jolla sama tutkimus tehdään
+uudelleen – ja ohjeen säilyttää tuloslista ja menetelmäkuvaus tällä kertaa.
+
 ## Kehitys
 
 `fetch` ei toimi `file://`-osoitteesta, joten sivu avataan palvelimen kautta:
