@@ -205,6 +205,15 @@ function teeKortit(sanat) {
   return tulos;
 }
 
+/* Rektiolistat on kirjoitettu täydennyksineen: "accuse sb of sth". Hahmo on
+   se, joka pitää osata, mutta paikanpitäjien kirjoittaminen on näpyttelyä,
+   joten riisuttu muoto ("accuse of") kelpaa myös. */
+const PAIKANPITAJA = /\b(sb|sth|sb's|sth's|oneself|somebody|something)\b/g;
+
+function ilmanPaikanpitajia(teksti) {
+  return teksti.replace(PAIKANPITAJA, " ").replace(/\s+/g, " ").trim();
+}
+
 function hyvaksytytVastaukset(sana, suunta) {
   const joukko = new Set();
   const lisaaMuoto = (teksti) => {
@@ -214,6 +223,7 @@ function hyvaksytytVastaukset(sana, suunta) {
   if (suunta === SUUNNAT.FIEN) {
     for (const osa of sana.englanti.split(" / ")) {
       lisaaMuoto(osa);
+      lisaaMuoto(ilmanPaikanpitajia(osa));
     }
     // Koko taivutus pilkuilla eroteltuna kelpaa myös, ei vain perusmuoto:
     // "go, went, gone" hyväksytään "go":n rinnalla. Pilkku

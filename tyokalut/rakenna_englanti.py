@@ -52,6 +52,15 @@ PARTIKKELIT = {
     "together", "towards", "under", "up", "upon", "with", "within", "without",
 }
 
+# Naista voi alkaa rektio keskella ilmausta ("accuse sb of sth"). Mukana eivat
+# ole puhtaat adverbipartikkelit (back, up, out), jotka eivat ota taydennysta:
+# muuten "think back to" antaisi rektioksi "back".
+PREPOSITIOT = (PARTIKKELIT - {"away", "back", "down", "forward", "out", "round",
+                              "together", "up"}) | {"as"}
+
+# Paikanpitajat, jotka merkitsevat taydennysta: "accuse sb of sth".
+PAIKANPITAJAT = {"sb", "sth", "sb's", "sth's", "oneself", "somebody", "something"}
+
 # Sisennetyt rivit, jotka alkavat naista, ovat huomioita eivatka esimerkkeja.
 HUOMION_ALUT = ("Koevuodet", "Esiintymiä", "Esiintymia", "Vrt.", "Huom.",
                 "Huomaa", "Muistisääntö", "Sääntö", "Vastakohtapari")
@@ -127,7 +136,13 @@ def jaa_muodot(raaka):
     return osat[0], osat[1:]
 
 
-def poimi_partikkeli(perusmuoto):
+def kaikki_joukossa(merkinta, joukko):
+    """Onko "at/with" kokonaan joukossa? Vaihtoehdot erotetaan kauttaviivalla."""
+    palat = merkinta.split("/")
+    return bool(palat) and all(pala in joukko for pala in palat)
+
+
+def poimi_partikkeli(perusmuoto, luku_nro=0):
     """Fraasiverbin tai rektion partikkeli: depend on -> "on"."""
     runko, sulut = irrota_loppusulut(perusmuoto)
     if sulut is not None:
@@ -135,12 +150,19 @@ def poimi_partikkeli(perusmuoto):
         if palat and all(p in PARTIKKELIT for p in palat):
             return runko, "/".join(palat)
     osat = perusmuoto.split()
-    if len(osat) >= 2 and osat[0] not in PARTIKKELIT:
-        # Viimeinen sana voi olla vaihtoehtoja: "anger at/with". Kaikkien
-        # vaihtoehtojen on oltava partikkeleita, jotta koko merkintä kelpaa.
-        palat = osat[-1].split("/")
-        if all(pala in PARTIKKELIT for pala in palat):
-            return perusmuoto, osat[-1]
+    if len(osat) < 2 or osat[0] in PARTIKKELIT:
+        return perusmuoto, None
+    # Viimeinen sana voi olla vaihtoehtoja: "anger at/with". Kaikkien
+    # vaihtoehtojen on oltava partikkeleita, jotta koko merkinta kelpaa.
+    if kaikki_joukossa(osat[-1], PARTIKKELIT):
+        return perusmuoto, osat[-1]
+    # Luvussa 6 rektio voi olla keskella: "accuse sb of sth" -> "of".
+    # Ensimmainen prepositio on se, jonka ymparille aukko rakennetaan; muut
+    # jaavat nakyviin, joten tehtava pysyy yksiselitteisena.
+    if luku_nro == 6:
+        for osa in osat[1:]:
+            if kaikki_joukossa(osa, PREPOSITIOT):
+                return perusmuoto, osa
     return perusmuoto, None
 
 
@@ -158,11 +180,12 @@ def paattele_sanaluokka(luokka, ctx):
     if luokka in SIDESANALUOKAT:
         return "sidesana"
     otsikko = (ctx["alaluku"] or "").lower()
-    # Jarjestys ratkaisee: "adverbit" sisaltaa merkkijonon "verbi", joten
-    # adverbi on tutkittava ensin. Sama koskee fraasiverbia.
+    # Jarjestys ratkaisee. "adverbit" sisaltaa merkkijonon "verbi", joten
+    # adverbi on tutkittava ensin; sama koskee fraasiverbia. "prepositio" on
+    # viimeisena, jotta "Verbi + prepositio" luokittuu verbiksi.
     for avain, arvo in (("adverbi", "adverbi"), ("fraasiverbi", "verbi"),
                         ("substantiivi", "substantiivi"), ("adjektiivi", "adjektiivi"),
-                        ("prepositio", "prepositio"), ("verbi", "verbi")):
+                        ("verbi", "verbi"), ("prepositio", "prepositio")):
         if avain in otsikko:
             return arvo
     return LUVUN_SANALUOKKA.get(ctx["luku_nro"], "ilmaus")
@@ -191,7 +214,12 @@ def irrota_yo(teksti):
 
 def tee_sana(englanti_raaka, luokka, suomi_raaka, ctx, kaytetyt):
     perusmuoto, taivutus = jaa_muodot(englanti_raaka)
-    perusmuoto, rektio = poimi_partikkeli(perusmuoto)
+    # Luvun 6 verbilistat on kirjoitettu infinitiivin kanssa ("to depend on").
+    # Infinitiivin merkki ei kuulu rektioon, joten se riisutaan tassa – niin
+    # listan voi liittaa lahteeseen sellaisenaan.
+    if ctx["luku_nro"] == 6 and perusmuoto.startswith("to ") and len(perusmuoto.split()) > 2:
+        perusmuoto = perusmuoto[3:]
+    perusmuoto, rektio = poimi_partikkeli(perusmuoto, ctx["luku_nro"])
     sanaluokka = paattele_sanaluokka(luokka, ctx)
     # Luku 6 on prepositioita ja fraasiverbejä sekaisin. Monisanainen merkintä,
     # jonka ensimmäinen sana ei ole partikkeli, on rektio tai fraasiverbi –
