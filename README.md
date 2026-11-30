@@ -127,19 +127,19 @@ Siksi niillä ei ole tähteä ja siksi ne ovat **omia sanaluokkiaan**:
 
 | Alaluku | Sanaluokka | Harjoitus |
 |---|---|---|
-| 6.4 Substantiivi + prepositio |  | Rektioaukot |
-| 6.5 Verbi + prepositio |  | Rektioaukot |
-| 6.6 Adjektiivi + prepositio |  | Rektioaukot |
-| 6.7 Prepositioilmaukset |  | Prepositioilmaukset |
+| 6.4 Substantiivi + prepositio | `rektio` | Rektioaukot |
+| 6.5 Verbi + prepositio | `rektio` | Rektioaukot |
+| 6.6 Adjektiivi + prepositio | `rektio` | Rektioaukot |
+| 6.7 Prepositioilmaukset | `prepositioilmaus` | Prepositioilmaukset |
 
 Jos nämä kantaisivat tavallista sanaluokkaansa, niiden substantiivit ja
 verbit sekoittuisivat yo-sanaston joukkoon sanaluokkasuodattimessa,
-värilegendassa ja muototehtävissä. Siksi  muuntimessa
+värilegendassa ja muototehtävissä. Siksi `KOULUN_LISTAT` muuntimessa
 täsmää alaluvun otsikkoon **tarkalleen** – yo-sanaston oma alaluku
 *Prepositiot ja prepositioilmaukset* ei saa osua siihen.
 
 Ero harjoituksissa: rektiossa prepositio on lopussa tai keskellä
-(), prepositioilmauksessa alussa ().
+(`accuse sb ___ sth`), prepositioilmauksessa alussa (`___ least`).
 
 ## Skrivtavla – uusien sanojen välivarasto
 
