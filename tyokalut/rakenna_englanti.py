@@ -50,6 +50,9 @@ PARTIKKELIT = {
     "away", "back", "between", "by", "down", "for", "forward", "from", "in",
     "into", "of", "off", "on", "onto", "out", "over", "round", "through", "to",
     "together", "towards", "under", "up", "upon", "with", "within", "without",
+    # "than" ei ole prepositio, mutta se esiintyy rektion vaihtoehtona:
+    # "different from/to/than".
+    "than",
 }
 
 # Naista voi alkaa rektio keskella ilmausta ("accuse sb of sth"). Mukana eivat

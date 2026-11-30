@@ -38479,6 +38479,2142 @@
        "yo": false
       }
      ]
+    },
+    {
+     "otsikko": "6.6 Adjektiivi + prepositio",
+     "sisalto": [
+      {
+       "tyyppi": "teksti",
+       "teksti": "Vakiintuneet adjektiivin rektiot koulun listasta. Ei tähteä: nämä eivät ole yo-kokeiden poiminnasta vaan erillinen lista."
+      },
+      {
+       "tyyppi": "sana",
+       "id": "accustomed-to",
+       "sanaluokka": "adjektiivi",
+       "englanti": "accustomed to",
+       "suomi": [
+        "tottunut"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "to",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "acquainted-with",
+       "sanaluokka": "adjektiivi",
+       "englanti": "acquainted with",
+       "suomi": [
+        "tutustunut"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "with",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "addicted-to",
+       "sanaluokka": "adjektiivi",
+       "englanti": "addicted to",
+       "suomi": [
+        "riippuvainen"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "to",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "afraid-of",
+       "sanaluokka": "adjektiivi",
+       "englanti": "afraid of",
+       "suomi": [
+        "peloissaan"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "ahead-of",
+       "sanaluokka": "adjektiivi",
+       "englanti": "ahead of",
+       "suomi": [
+        "edellä"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "allergic-to",
+       "sanaluokka": "adjektiivi",
+       "englanti": "allergic to",
+       "suomi": [
+        "allerginen"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "to",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "amazed-at",
+       "sanaluokka": "adjektiivi",
+       "englanti": "amazed at",
+       "suomi": [
+        "ällistynyt"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "at",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "angry-about",
+       "sanaluokka": "adjektiivi",
+       "englanti": "angry about",
+       "suomi": [
+        "vihainen jostakin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "about",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "angry-at-with",
+       "sanaluokka": "adjektiivi",
+       "englanti": "angry at/with",
+       "suomi": [
+        "vihainen jollekin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "at/with",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "annoyed-about-at",
+       "sanaluokka": "adjektiivi",
+       "englanti": "annoyed about/at",
+       "suomi": [
+        "ärsyyntynyt jostakin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "about/at",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "annoyed-with",
+       "sanaluokka": "adjektiivi",
+       "englanti": "annoyed with",
+       "suomi": [
+        "ärsyyntynyt jollekin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "with",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "anxious-about",
+       "sanaluokka": "adjektiivi",
+       "englanti": "anxious about",
+       "suomi": [
+        "huolissaan",
+        "innoissaan"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "about",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "ashamed-of",
+       "sanaluokka": "adjektiivi",
+       "englanti": "ashamed of",
+       "suomi": [
+        "häpeissään"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "astonished-at-by",
+       "sanaluokka": "adjektiivi",
+       "englanti": "astonished at/by",
+       "suomi": [
+        "hämmästynyt"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "at/by",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "aware-of",
+       "sanaluokka": "adjektiivi",
+       "englanti": "aware of",
+       "suomi": [
+        "tietoinen"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "bad-at",
+       "sanaluokka": "adjektiivi",
+       "englanti": "bad at",
+       "suomi": [
+        "huono"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "at",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "bored-with",
+       "sanaluokka": "adjektiivi",
+       "englanti": "bored with",
+       "suomi": [
+        "kyllästynyt"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "with",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "bound-for",
+       "sanaluokka": "adjektiivi",
+       "englanti": "bound for",
+       "suomi": [
+        "matkalla jonnekin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "for",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "busy-at-with",
+       "sanaluokka": "adjektiivi",
+       "englanti": "busy at/with",
+       "suomi": [
+        "kiireinen"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "at/with",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "capable-of-2",
+       "sanaluokka": "adjektiivi",
+       "englanti": "capable of",
+       "suomi": [
+        "kykenevä"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": true,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "careful-with-of",
+       "sanaluokka": "adjektiivi",
+       "englanti": "careful with/of",
+       "suomi": [
+        "varovainen"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "with/of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "certain-of",
+       "sanaluokka": "adjektiivi",
+       "englanti": "certain of",
+       "suomi": [
+        "varma"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "characteristic-of-2",
+       "sanaluokka": "adjektiivi",
+       "englanti": "characteristic of",
+       "suomi": [
+        "luonteenomainen"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": true,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "committed-to",
+       "sanaluokka": "adjektiivi",
+       "englanti": "committed to",
+       "suomi": [
+        "sitoutunut"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "to",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "concerned-about",
+       "sanaluokka": "adjektiivi",
+       "englanti": "concerned about",
+       "suomi": [
+        "huolissaan"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "about",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "confused-about",
+       "sanaluokka": "adjektiivi",
+       "englanti": "confused about",
+       "suomi": [
+        "hämmentynyt"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "about",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "conscious-of",
+       "sanaluokka": "adjektiivi",
+       "englanti": "conscious of",
+       "suomi": [
+        "tietoinen"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "content-with",
+       "sanaluokka": "adjektiivi",
+       "englanti": "content with",
+       "suomi": [
+        "tyytyväinen"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "with",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "contrary-to",
+       "sanaluokka": "adjektiivi",
+       "englanti": "contrary to",
+       "suomi": [
+        "päinvastainen",
+        "vastoin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "to",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "crazy-about-for",
+       "sanaluokka": "adjektiivi",
+       "englanti": "crazy about/for",
+       "suomi": [
+        "hulluna"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "about/for",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "curious-about-2",
+       "sanaluokka": "adjektiivi",
+       "englanti": "curious about",
+       "suomi": [
+        "utelias"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "about",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": true,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "dedicated-to",
+       "sanaluokka": "adjektiivi",
+       "englanti": "dedicated to",
+       "suomi": [
+        "omistautunut"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "to",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "dependent-on",
+       "sanaluokka": "adjektiivi",
+       "englanti": "dependent on",
+       "suomi": [
+        "riippuvainen"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "on",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "devoted-to",
+       "sanaluokka": "adjektiivi",
+       "englanti": "devoted to",
+       "suomi": [
+        "omistautunut jollekin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "to",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "different-from-to-than",
+       "sanaluokka": "adjektiivi",
+       "englanti": "different from/to/than",
+       "suomi": [
+        "erilainen"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "from/to/than",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "disappointed-at-with",
+       "sanaluokka": "adjektiivi",
+       "englanti": "disappointed at/with",
+       "suomi": [
+        "pettynyt johonkin asiaan"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "at/with",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "disappointed-in-with",
+       "sanaluokka": "adjektiivi",
+       "englanti": "disappointed in/with",
+       "suomi": [
+        "pettynyt johonkuhun"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "in/with",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "doubtful-of",
+       "sanaluokka": "adjektiivi",
+       "englanti": "doubtful of",
+       "suomi": [
+        "epäileväinen"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "eager-for",
+       "sanaluokka": "adjektiivi",
+       "englanti": "eager for",
+       "suomi": [
+        "innokas jostakin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "for",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "engaged-to",
+       "sanaluokka": "adjektiivi",
+       "englanti": "engaged to",
+       "suomi": [
+        "kihloissa"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "to",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "enthusiastic-about",
+       "sanaluokka": "adjektiivi",
+       "englanti": "enthusiastic about",
+       "suomi": [
+        "innostunut"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "about",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "envious-of",
+       "sanaluokka": "adjektiivi",
+       "englanti": "envious of",
+       "suomi": [
+        "kateellinen"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "equivalent-to",
+       "sanaluokka": "adjektiivi",
+       "englanti": "equivalent to",
+       "suomi": [
+        "vastaava",
+        "samanarvoinen"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "to",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "excited-about",
+       "sanaluokka": "adjektiivi",
+       "englanti": "excited about",
+       "suomi": [
+        "innoissaan"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "about",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "experienced-in",
+       "sanaluokka": "adjektiivi",
+       "englanti": "experienced in",
+       "suomi": [
+        "kokenut"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "in",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "faithful-to",
+       "sanaluokka": "adjektiivi",
+       "englanti": "faithful to",
+       "suomi": [
+        "uskollinen"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "to",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "familiar-to",
+       "sanaluokka": "adjektiivi",
+       "englanti": "familiar to",
+       "suomi": [
+        "tuttu"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "to",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "familiar-with",
+       "sanaluokka": "adjektiivi",
+       "englanti": "familiar with",
+       "suomi": [
+        "perehtynyt"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "with",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "famous-for",
+       "sanaluokka": "adjektiivi",
+       "englanti": "famous for",
+       "suomi": [
+        "kuuluisa"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "for",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "fed-up-with",
+       "sanaluokka": "adjektiivi",
+       "englanti": "fed up with",
+       "suomi": [
+        "kyllästynyt"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "with",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "fond-of",
+       "sanaluokka": "adjektiivi",
+       "englanti": "fond of",
+       "suomi": [
+        "ihastunut"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "foolish-of",
+       "sanaluokka": "adjektiivi",
+       "englanti": "foolish of",
+       "suomi": [
+        "hölmöä"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "free-from-of",
+       "sanaluokka": "adjektiivi",
+       "englanti": "free from/of",
+       "suomi": [
+        "vapaa"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "from/of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "full-of",
+       "sanaluokka": "adjektiivi",
+       "englanti": "full of",
+       "suomi": [
+        "täynnä"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "glad-about",
+       "sanaluokka": "adjektiivi",
+       "englanti": "glad about",
+       "suomi": [
+        "iloinen"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "about",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "good-at",
+       "sanaluokka": "adjektiivi",
+       "englanti": "good at",
+       "suomi": [
+        "hyvä jossakin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "at",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "good-for",
+       "sanaluokka": "adjektiivi",
+       "englanti": "good for",
+       "suomi": [
+        "hyväksi"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "for",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "good-to",
+       "sanaluokka": "adjektiivi",
+       "englanti": "good to",
+       "suomi": [
+        "hyvä jotakin kohtaan"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "to",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "grateful-to-sb-for-sth",
+       "sanaluokka": "adjektiivi",
+       "englanti": "grateful to sb for sth",
+       "suomi": [
+        "kiitollinen jollekin jostakin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "to",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "guilty-of",
+       "sanaluokka": "adjektiivi",
+       "englanti": "guilty of",
+       "suomi": [
+        "syyllinen"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "happy-with",
+       "sanaluokka": "adjektiivi",
+       "englanti": "happy with",
+       "suomi": [
+        "tyytyväinen"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "with",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "hopeless-at",
+       "sanaluokka": "adjektiivi",
+       "englanti": "hopeless at",
+       "suomi": [
+        "toivoton"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "at",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "independent-of",
+       "sanaluokka": "adjektiivi",
+       "englanti": "independent of",
+       "suomi": [
+        "riippumaton"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "inferior-to",
+       "sanaluokka": "adjektiivi",
+       "englanti": "inferior to",
+       "suomi": [
+        "huonompi"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "to",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "innocent-of",
+       "sanaluokka": "adjektiivi",
+       "englanti": "innocent of",
+       "suomi": [
+        "syytön"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "interested-in",
+       "sanaluokka": "adjektiivi",
+       "englanti": "interested in",
+       "suomi": [
+        "kiinnostunut"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "in",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "involved-in",
+       "sanaluokka": "adjektiivi",
+       "englanti": "involved in",
+       "suomi": [
+        "sekaantunut"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "in",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "jealous-of",
+       "sanaluokka": "adjektiivi",
+       "englanti": "jealous of",
+       "suomi": [
+        "mustasukkainen"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "keen-on-2",
+       "sanaluokka": "adjektiivi",
+       "englanti": "keen on",
+       "suomi": [
+        "innostunut"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "on",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": true,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "kind-to",
+       "sanaluokka": "adjektiivi",
+       "englanti": "kind to",
+       "suomi": [
+        "ystävällinen"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "to",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "known-for",
+       "sanaluokka": "adjektiivi",
+       "englanti": "known for",
+       "suomi": [
+        "tunnettu",
+        "kuuluisa"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "for",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "late-for",
+       "sanaluokka": "adjektiivi",
+       "englanti": "late for",
+       "suomi": [
+        "myöhässä"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "for",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "married-to",
+       "sanaluokka": "adjektiivi",
+       "englanti": "married to",
+       "suomi": [
+        "naimisissa"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "to",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "nervous-about-of",
+       "sanaluokka": "adjektiivi",
+       "englanti": "nervous about/of",
+       "suomi": [
+        "hermostunut"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "about/of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "opposed-to",
+       "sanaluokka": "adjektiivi",
+       "englanti": "opposed to",
+       "suomi": [
+        "vastaan"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "to",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "patient-with",
+       "sanaluokka": "adjektiivi",
+       "englanti": "patient with",
+       "suomi": [
+        "kärsivällinen"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "with",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "pleased-about",
+       "sanaluokka": "adjektiivi",
+       "englanti": "pleased about",
+       "suomi": [
+        "mielissään"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "about",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "pleased-with",
+       "sanaluokka": "adjektiivi",
+       "englanti": "pleased with",
+       "suomi": [
+        "tyytyväinen"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "with",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "prepared-for",
+       "sanaluokka": "adjektiivi",
+       "englanti": "prepared for",
+       "suomi": [
+        "valmistautunut"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "for",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "proud-of",
+       "sanaluokka": "adjektiivi",
+       "englanti": "proud of",
+       "suomi": [
+        "ylpeä"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "ready-for",
+       "sanaluokka": "adjektiivi",
+       "englanti": "ready for",
+       "suomi": [
+        "valmis"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "for",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "responsible-for",
+       "sanaluokka": "adjektiivi",
+       "englanti": "responsible for",
+       "suomi": [
+        "vastuussa"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "for",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "right-about",
+       "sanaluokka": "adjektiivi",
+       "englanti": "right about",
+       "suomi": [
+        "oikeassa"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "about",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "sad-about",
+       "sanaluokka": "adjektiivi",
+       "englanti": "sad about",
+       "suomi": [
+        "surullinen"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "about",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "safe-from",
+       "sanaluokka": "adjektiivi",
+       "englanti": "safe from",
+       "suomi": [
+        "turvassa"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "from",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "satisfied-with",
+       "sanaluokka": "adjektiivi",
+       "englanti": "satisfied with",
+       "suomi": [
+        "tyytyväinen"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "with",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "sensitive-to",
+       "sanaluokka": "adjektiivi",
+       "englanti": "sensitive to",
+       "suomi": [
+        "herkkä"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "to",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "separate-from",
+       "sanaluokka": "adjektiivi",
+       "englanti": "separate from",
+       "suomi": [
+        "erillinen",
+        "erillään"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "from",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "short-of",
+       "sanaluokka": "adjektiivi",
+       "englanti": "short of",
+       "suomi": [
+        "vailla",
+        "ilman"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "sick-of",
+       "sanaluokka": "adjektiivi",
+       "englanti": "sick of",
+       "suomi": [
+        "kyllästynyt"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "similar-to",
+       "sanaluokka": "adjektiivi",
+       "englanti": "similar to",
+       "suomi": [
+        "samanlainen"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "to",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "slow-at",
+       "sanaluokka": "adjektiivi",
+       "englanti": "slow at",
+       "suomi": [
+        "hidas"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "at",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "sorry-about",
+       "sanaluokka": "adjektiivi",
+       "englanti": "sorry about",
+       "suomi": [
+        "pahoillaan jostakin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "about",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "sorry-for",
+       "sanaluokka": "adjektiivi",
+       "englanti": "sorry for",
+       "suomi": [
+        "pahoillaan jonkun puolesta"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "for",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "suitable-for",
+       "sanaluokka": "adjektiivi",
+       "englanti": "suitable for",
+       "suomi": [
+        "sopiva"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "for",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "superior-to",
+       "sanaluokka": "adjektiivi",
+       "englanti": "superior to",
+       "suomi": [
+        "parempi"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "to",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "surprised-at-about",
+       "sanaluokka": "adjektiivi",
+       "englanti": "surprised at/about",
+       "suomi": [
+        "yllättynyt"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "at/about",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "suspicious-of",
+       "sanaluokka": "adjektiivi",
+       "englanti": "suspicious of",
+       "suomi": [
+        "epäilevä"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "thankful-to-sb-for-sth",
+       "sanaluokka": "adjektiivi",
+       "englanti": "thankful to sb for sth",
+       "suomi": [
+        "kiitollinen jollekin jostakin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "to",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "tired-from",
+       "sanaluokka": "adjektiivi",
+       "englanti": "tired from",
+       "suomi": [
+        "väsynyt jostakin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "from",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "tired-of",
+       "sanaluokka": "adjektiivi",
+       "englanti": "tired of",
+       "suomi": [
+        "väsynyt",
+        "kyllästynyt johonkin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "typical-of",
+       "sanaluokka": "adjektiivi",
+       "englanti": "typical of",
+       "suomi": [
+        "tyypillinen"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "used-to",
+       "sanaluokka": "adjektiivi",
+       "englanti": "used to",
+       "suomi": [
+        "tottunut"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "to",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "worried-about",
+       "sanaluokka": "adjektiivi",
+       "englanti": "worried about",
+       "suomi": [
+        "huolissaan"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "about",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "wrong-about",
+       "sanaluokka": "adjektiivi",
+       "englanti": "wrong about",
+       "suomi": [
+        "väärässä"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "about",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "wrong-with",
+       "sanaluokka": "adjektiivi",
+       "englanti": "wrong with",
+       "suomi": [
+        "vikana"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.6 Adjektiivi + prepositio",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "with",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      }
+     ]
     }
    ]
   },
