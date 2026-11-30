@@ -43,7 +43,8 @@ osoite, `localStorage`-avain, paluunuolen kohde ja yläpalkin otsikko.
 | `sanasto.json` | Sanasto lukurakenteena. **Generoitu, älä muokkaa käsin** |
 | `lahde/sanasto.txt` | Ruotsin sanaston lähde – muokkaukset tehdään tänne |
 | `englanti.json` | Englannin sanasto lukurakenteena. **Generoitu** |
-| `lahde/englanti.txt` | Englannin sanaston lähde. Nyt vain runko; yo-sanasto tuodaan tähän |
+| `lahde/englanti.txt` | Englannin sanaston lähde: yo-kokeiden K2020–S2026 sanasto |
+| `lahde/englanti-menetelma.md` | Miten tuo lista kerättiin – koekerrat, lähteet, rajaukset |
 | `lahde/Ruotsin_sanasto.docx` | Sama sisältö Word-muodossa, luettavaksi |
 | `tyokalut/rakenna_sanasto.py` | Muuntaa ruotsin lähteen JSONiksi |
 | `tyokalut/rakenna_englanti.py` | Muuntaa englannin lähteen JSONiksi |
@@ -65,6 +66,7 @@ Sivusto on GitHub Pagesissa, joka pakkaa tekstitiedostot. Siirrossa:
 |---|---|
 | Etusivu ja sovelluksen runko | 165 kt |
 | Ruotsi (`sanasto.json` mukaan) | 254 kt |
+| Englanti (`englanti.json` mukaan) | 59 kt |
 | Matematiikka (`matikka.json` ja matematiikkafontti) | 618 kt |
 
 Fontit ja aineistot jäävät selaimen välimuistiin, joten hinta on kertaluonteinen.

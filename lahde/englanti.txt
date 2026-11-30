@@ -1,70 +1,3870 @@
-Tämä on englannin sanaston lähdetiedosto. Muoto on sama kuin ruotsissa ja se on kuvattu tiedostossa tyokalut/yo-sanaston-keruu.md. Alla olevat sanat ovat vain runko, jolla sovellus pyörii – varsinainen yo-sanasto tuodaan tähän, kun tutkimus on tehty.
+Englanti, pitkä oppimäärä – ylioppilaskokeiden sanasto K2020–S2026
+★ = esiintynyt ylioppilaskokeessa. Koevuodet: K = kevät, S = syksy.
 
 1 Verbit
 
 1.1 Ajattelu ja mielipide
-assume  –  olettaa
-	We assume you are right. = Oletamme, että olet oikeassa.
-consider  –  harkita, pitää jonakin
-point out  (fraasiverbi)  –  huomauttaa
-	She pointed out the mistake. = Hän huomautti virheestä.
+distinguish  –  erottaa (toisistaan) ★
+    Koevuodet: K2021, S2026
+    Esiintymiä: 2
+    distinguish between A and B / A from B
+appear to  –  näyttää, vaikuttaa (olevan) ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+    appear to + inf.
+assume  –  olettaa ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+    myös: ottaa (vastuu, rooli)
+deem  –  pitää jonakin, katsoa joksikin ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+    be deemed (to be) sth
+differentiate  –  erottaa, tehdä ero ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+    differentiate between A and B
+grasp  –  käsittää, tajuta ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+    myös: tarttua
+interpret  –  tulkita ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+misinterpret  –  tulkita väärin ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+misjudge  –  arvioida väärin ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+misunderstand, misunderstood, misunderstood  (epäsäänn.)  –  ymmärtää väärin ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+perceive  –  nähdä jonakin, kokea, havaita ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+    be perceived as / to be sth
+re-evaluate  –  arvioida uudelleen ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+realise  –  tajuta, ymmärtää ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+    myös: toteuttaa (realise a dream); AmE realize
+recognise  –  tunnustaa, tunnistaa ★
+    Koevuodet: S2021
+    Esiintymiä: 2
+    synonyymitehtävä: hail ≈ recognise
+tell, told, told  (epäsäänn.)  –  erottaa (toisistaan) ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+    erikoismerkitys: tell A from B / tell apart
 
-1.2 Muutos ja kehitys
-grow, grew, grown  (epäsäänn.)  –  kasvaa
-decline  –  vähentyä, heiketä
-rise ↔ fall  –  nousta ↔ laskea
+1.2 Viestintä ja vuorovaikutus
+summarise  –  tiivistää, summata ★
+    Koevuodet: K2020, K2022, K2025, K2026, S2026
+    Esiintymiä: 13
+    AmE summarize
+    Can you summarise the main points? = Voitko tiivistää pääkohdat?
+address  –  puuttua (ongelmaan), käsitellä ★
+    Koevuodet: K2021, K2023, K2026
+    Esiintymiä: 3
+    erikoismerkitys: address a problem (ei 'osoite')
+    The government must address the problem. = Hallituksen on puututtava ongelmaan.
+characterise  –  luonnehtia, kuvailla ★
+    Koevuodet: K2020, S2023, K2026
+    Esiintymiä: 5
+    AmE characterize
+    How would you characterise the main character? = Miten luonnehtisit päähenkilöä?
+illustrate  –  havainnollistaa, kuvittaa ★
+    Koevuodet: K2023, K2024, S2024
+    Esiintymiä: 3
+    This example illustrates the problem well. = Tämä esimerkki havainnollistaa ongelmaa hyvin.
+reveal  –  paljastaa ★
+    Koevuodet: K2020, K2022, S2024
+    Esiintymiä: 4
+    The study revealed some surprising results. = Tutkimus paljasti yllättäviä tuloksia.
+challenge  –  haastaa, kyseenalaistaa ★
+    Koevuodet: K2024, S2025
+    Esiintymiä: 3
+    be challenged by sth
+emphasise  –  korostaa ★
+    Koevuodet: K2022, S2024
+    Esiintymiä: 2
+    AmE emphasize
+highlight  –  korostaa, tuoda esiin ★
+    Koevuodet: K2020, K2026
+    Esiintymiä: 2
+    myös: merkitä korostuskynällä
+urge  –  kehottaa, patistaa ★
+    Koevuodet: S2020, S2021
+    Esiintymiä: 2
+    urge sb to do sth; subst. urge ≈ impulse
+belly-ache  –  valittaa, nurista ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+    arkikieltä; synonyymitehtävä: belly-ache ≈ agitated (vastausavaimen mukaan)
+consult  –  kysyä neuvoa, konsultoida ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+    consult with sb = neuvotella jonkun kanssa
+convey  –  välittää, ilmaista ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+criticise  –  arvostella, kritisoida ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+    AmE criticize
+discuss  –  keskustella jostakin ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+    ei prepositiota: discuss sth (ei discuss about)
+encourage  –  kannustaa, rohkaista ★
+    Koevuodet: S2024
+    Esiintymiä: 2
+    encourage sb to do sth
+hail  –  ylistää, julistaa joksikin ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+    be hailed as sth; synonyymitehtävä: hail ≈ recognise
+mail  –  postittaa ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+    AmE (BrE post)
+misdirect  –  ohjata väärin, johtaa harhaan ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+mislead, misled, misled  (epäsäänn.)  –  johtaa harhaan ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+portray  –  kuvata, esittää ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+pose  –  esittää (kysymys), aiheuttaa (uhka) ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+    erikoismerkitys: pose a question/threat
+refuse  –  kieltäytyä ★
+    Koevuodet: K2021
+    Esiintymiä: 2
+    refuse to do sth
+tag  –  merkitä, tägätä (somessa) ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+
+1.3 Muutos ja kehitys
+alter  –  muuttaa ★
+    Koevuodet: K2020, K2021, S2022, S2024, S2026
+    Esiintymiä: 5
+    synonyymitehtävä: upend ≈ alter; labile ≈ easily altered
+    The new law will alter the way we work. = Uusi laki muuttaa tapaamme tehdä työtä.
+impact  –  vaikutus; vaikuttaa johonkin ★
+    Koevuodet: K2020, S2022, K2023, S2024
+    Esiintymiä: 4
+    esiintyy sekä substantiivina että verbinä; have an impact on = vaikuttaa johonkin
+    Social media has a big impact on teenagers. = Sosiaalisella medialla on suuri vaikutus nuoriin.
+collapse  –  romahtaa, sortua ★
+    Koevuodet: K2021, S2022, S2023
+    Esiintymiä: 3
+    synonyymitehtävä: plummeted ≈ collapsed
+    The old bridge collapsed in the storm. = Vanha silta romahti myrskyssä.
+affect  –  vaikuttaa johonkin ★
+    Koevuodet: S2023, K2024
+    Esiintymiä: 3
+    affect (verbi) vs. effect (subst.); ei prepositiota
+boost  –  parantaa, nostaa, vauhdittaa ★
+    Koevuodet: S2022, K2025
+    Esiintymiä: 2
+decline  –  vähentyä, laskea, kieltäytyä ★
+    Koevuodet: K2021, S2024
+    Esiintymiä: 2
+    myös: kieltäytyä (kohteliaasti)
+evolve  –  kehittyä ★
+    Koevuodet: K2023, S2024
+    Esiintymiä: 2
+    evolve over time
+influence  –  vaikuttaa johonkin ★
+    Koevuodet: S2021, K2025
+    Esiintymiä: 2
+    ei prepositiota: influence sb; be influenced by
+plummet  –  romahtaa, syöksyä alas ★
+    Koevuodet: S2022, S2023
+    Esiintymiä: 2
+    synonyymitehtävä: plummeted ≈ collapsed
+reinforce  –  vahvistaa ★
+    Koevuodet: K2021, S2022
+    Esiintymiä: 2
+transform  –  muuttaa, muuntaa ★
+    Koevuodet: S2023, K2024
+    Esiintymiä: 2
+    synonyymitehtävä: convert ≈ transform
+accelerate  –  kiihdyttää, nopeuttaa ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+    synonyymitehtävä: expedite ≈ accelerate
+adjust  –  säätää, mukauttaa, sopeutua ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+cease  –  lakata, lopettaa ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+convert  –  muuntaa, muuttaa ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+    synonyymitehtävä: convert ≈ transform; convert sth into sth
+decrease  –  vähentää, vähentyä, laskea ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+deteriorate  –  heiketä, huonontua, rappeutua ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+diminish  –  vähentää, heikentää, vähentyä ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+enhance  –  parantaa, tehostaa ★
+    Koevuodet: K2026
+    Esiintymiä: 3
+expedite  –  jouduttaa, nopeuttaa ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+    synonyymitehtävä: expedite ≈ accelerate
+flourish  –  kukoistaa ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+hasten  –  jouduttaa, kiirehtiä ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+    synonyymitehtävä: precipitate ≈ hasten
+lower  –  laskea, alentaa ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+modify  –  muokata, muuttaa ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+precipitate  –  jouduttaa, laukaista ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+    synonyymitehtävä: precipitate ≈ hasten
+proliferate  –  levitä, lisääntyä nopeasti ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+reduce  –  vähentää, pienentää ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+restore  –  palauttaa, ennallistaa, kunnostaa ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+rise, rose, risen  (epäsäänn.)  –  nousta ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+    vrt. raise (säänn.) = nostaa
+soar  –  kohota, nousta jyrkästi ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+thrive  –  kukoistaa, menestyä ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+upend  –  mullistaa, kääntää ylösalaisin ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+    synonyymitehtävä: upend ≈ alter
+vary  –  vaihdella ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+
+1.4 Työ, talous ja toiminta
+hire  –  palkata, vuokrata ★
+    Koevuodet: S2022, S2023, K2024, S2025
+    Esiintymiä: 9
+    BrE myös: vuokrata (hire a car)
+    The company plans to hire ten new workers. = Yritys aikoo palkata kymmenen uutta työntekijää.
+approach  –  lähestymistapa; lähestyä ★
+    Koevuodet: K2022, K2024, K2026
+    Esiintymiä: 3
+    esiintyy sekä substantiivina että verbinä
+    We need a new approach to the issue. = Tarvitsemme asiaan uuden lähestymistavan.
+acquire  –  hankkia, omaksua (taito) ★
+    Koevuodet: S2021, S2022
+    Esiintymiä: 2
+    tyylinnosto: get → acquire
+award  –  palkita, myöntää (palkinto) ★
+    Koevuodet: S2024, K2026
+    Esiintymiä: 2
+    award sb a prize; subst. award = palkinto
+distribute  –  jakaa, levittää ★
+    Koevuodet: S2020, S2025
+    Esiintymiä: 3
+establish  –  perustaa, vakiinnuttaa, selvittää ★
+    Koevuodet: S2023, K2026
+    Esiintymiä: 2
+    erikoismerkitys: selvittää, todeta (establish the facts)
+facilitate  –  helpottaa, edistää, mahdollistaa ★
+    Koevuodet: K2020, K2025
+    Esiintymiä: 2
+found  –  perustaa ★
+    Koevuodet: S2022, S2023
+    Esiintymiä: 2
+    säännöllinen: found, founded, founded (≠ find, found, found)
+gain  –  saada, hankkia, saavuttaa ★
+    Koevuodet: S2021, K2024
+    Esiintymiä: 2
+    tyylinnosto: get → gain
+gather  –  kerätä, koota, kokoontua ★
+    Koevuodet: S2023, K2024
+    Esiintymiä: 3
+generate  –  tuottaa, synnyttää ★
+    Koevuodet: K2023, S2023
+    Esiintymiä: 3
+    generate income = tuottaa tuloja
+implement  –  toteuttaa, panna täytäntöön ★
+    Koevuodet: S2021, K2024
+    Esiintymiä: 2
+manage  –  pärjätä, selviytyä, hoitaa ★
+    Koevuodet: S2022, S2023
+    Esiintymiä: 2
+    erikoismerkitys: ilman objektia 'pärjätä'; manage one's money
+obtain  –  saada, hankkia ★
+    Koevuodet: S2020, S2021
+    Esiintymiä: 2
+    tyylinnosto: get → obtain
+promote  –  mainostaa, edistää ★
+    Koevuodet: K2020, S2023
+    Esiintymiä: 3
+    myös: ylentää
+refund  –  hyvittää, palauttaa (rahat) ★
+    Koevuodet: S2020, S2021
+    Esiintymiä: 2
+reward  –  palkita ★
+    Koevuodet: S2021, K2025
+    Esiintymiä: 2
+run, ran, run  (epäsäänn.)  –  johtaa, pyörittää (yritystä) ★
+    Koevuodet: S2022, S2023
+    Esiintymiä: 3
+    erikoismerkitys: run a bar/business
+schedule  –  aikatauluttaa, sovittaa aikatauluun ★
+    Koevuodet: S2021, K2024
+    Esiintymiä: 2
+    schedule sth around sth; synonyymitehtävä: roster ≈ schedule
+utilise  –  hyödyntää, käyttää ★
+    Koevuodet: S2023, S2025
+    Esiintymiä: 2
+    AmE utilize; synonyymitehtävä: harnessing ≈ utilising
+accomplish  –  saavuttaa, saada aikaan ★
+    Koevuodet: S2021
+    Esiintymiä: 2
+achieve  –  saavuttaa ★
+    Koevuodet: S2021
+    Esiintymiä: 3
+    tyylinnosto: get → achieve
+attain  –  saavuttaa ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+    tyylinnosto: get → attain
+attend  –  osallistua, olla läsnä ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+    ei prepositiota: attend a meeting
+construct  –  rakentaa ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+contribute  –  antaa panoksensa, lahjoittaa, myötävaikuttaa ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+    contribute to sth
+cooperate  –  tehdä yhteistyötä ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+curate  –  kuratoida, valikoida ja järjestää ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+    synonyymitehtävä: curated ≈ organised
+customise  –  räätälöidä, muokata ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+    AmE customize
+deliver  –  toimittaa, kuljettaa ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+    myös: deliver a speech = pitää puhe
+edit  –  muokata, editoida ★
+    Koevuodet: K2025
+    Esiintymiä: 2
+educate  –  kouluttaa, opettaa ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+enable  –  mahdollistaa ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+execute  –  toteuttaa, panna täytäntöön ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+    myös: teloittaa
+handle  –  käsitellä, hoitaa ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+harness  –  valjastaa, hyödyntää ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+    synonyymitehtävä: harnessing ≈ utilising
+hone  –  hioa, terävöittää (taitoja) ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+    synonyymitehtävä: hone ≈ bring out
+manufacture  –  valmistaa ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+marshal  –  koota, järjestää (argumentit, voimavarat) ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+    synonyymitehtävä: marshal ≈ come up with
+organise  –  järjestää ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+    AmE organize; synonyymitehtävä: curated ≈ organised
+outperform  –  päihittää, menestyä paremmin kuin ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+perform  –  suorittaa, esiintyä ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+prosper  –  vaurastua, menestyä ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+purchase  –  ostaa, hankkia ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+    muodollinen
+require  –  vaatia, edellyttää ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+substitute  –  tuurata, korvata ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+    substitute for sb = toimia jonkun sijaisena
+succeed  –  onnistua, menestyä ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+    succeed in doing sth
+
+1.5 Liike ja fyysinen toiminta
+float  –  leijua, kellua ★
+    Koevuodet: S2022, K2025
+    Esiintymiä: 3
+lurk  –  vaania, piileskellä ★
+    Koevuodet: S2022, S2025
+    Esiintymiä: 2
+    synonyymitehtävä: lurk ≈ hide
+scatter  –  hajottaa, ripotella, hajaantua ★
+    Koevuodet: K2022, K2025
+    Esiintymiä: 2
+shuttle  –  kuljettaa (edestakaisin) ★
+    Koevuodet: S2023, K2024
+    Esiintymiä: 2
+airdrop  –  pudottaa ilmasta (laskuvarjolla) ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+attach  –  kiinnittää ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+    attach sth to sth; synonyymitehtävä: tethered ≈ attached
+circuit  –  kiertää (ympyrää) ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+    synonyymitehtävä: looping ≈ circuiting
+converge  –  yhtyä, kohdata, lähentyä ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+    synonyymitehtävä: converge ≈ mingle
+disperse  –  hajaantua, levittäytyä, hajottaa ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+dive, dived/dove, dived  (epäsäänn.)  –  sukeltaa ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+    synonyymitehtävä: plunge ≈ dive; dove AmE
+extricate oneself  –  irrottautua, päästä irti jostakin ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+    synonyymitehtävä: extricate ≈ remove
+freeze, froze, frozen  (epäsäänn.)  –  jäätyä, jähmettyä ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+loop  –  kiertää silmukkaa, kaartaa ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+    synonyymitehtävä: looping ≈ circuiting
+mingle  –  sekoittua, seurustella ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+    synonyymitehtävä: converge ≈ mingle
+near  –  lähestyä ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+    erikoismerkitys: verbinä
+overnight  –  yöpyä ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+    erikoismerkitys: verbinä (yleensä adv./adj.)
+plunge  –  syöksyä, sukeltaa ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+    synonyymitehtävä: plunge ≈ dive
+roll  –  heittää (noppaa), vierittää ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+    erikoismerkitys: roll the dice
+swarm  –  parveilla ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+    subst. swarm = parvi
+tether  –  kiinnittää (köydellä), panna liekaan ★
+    Koevuodet: S2023
+    Esiintymiä: 2
+    synonyymitehtävä: tethered ≈ attached; subst. tether = lieka
+
+1.6 Tunteet ja asenteet
+intrigue  –  kiehtoa, herättää uteliaisuutta ★
+    Koevuodet: S2020, K2024
+    Esiintymiä: 2
+    be intrigued by sth
+amuse  –  huvittaa, viihdyttää ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+anger  –  suututtaa ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+    erikoismerkitys: verbinä (yleensä subst. 'viha')
+aspire  –  pyrkiä, tavoitella ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+    aspire to sth; tyylinnosto: want → aspire
+grieve  –  surra ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+    synonyymitehtävä: lament ≈ grieve
+intimidate  –  pelotella, uhkailla ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+lament  –  valittaa, surra ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+    synonyymitehtävä: lament ≈ grieve
+relish  –  nauttia täysin siemauksin, odottaa innolla ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+respect  –  kunnioittaa ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+
+1.7 Tiede, tutkimus ja havainnointi
+capture  –  tavoittaa, vangita (olemus), ottaa talteen ★
+    Koevuodet: S2021, K2022, S2022, S2023
+    Esiintymiä: 4
+    erikoismerkitys: capture the idea, capture energy
+    The photo captures the mood perfectly. = Valokuva tavoittaa tunnelman täydellisesti.
+observe  –  havaita, tarkkailla ★
+    Koevuodet: K2020, S2023, K2024, S2026
+    Esiintymiä: 4
+    myös: noudattaa (sääntöä)
+    Scientists observed the birds for a year. = Tutkijat tarkkailivat lintuja vuoden ajan.
+absorb  –  imeä, omaksua ★
+    Koevuodet: K2021, K2022
+    Esiintymiä: 2
+determine  –  määrittää, ratkaista, selvittää ★
+    Koevuodet: K2023, K2026
+    Esiintymiä: 2
+map  –  kartoittaa ★
+    Koevuodet: S2021, S2024
+    Esiintymiä: 2
+    erikoismerkitys: verbinä
+simulate  –  jäljitellä, simuloida ★
+    Koevuodet: S2022, K2024
+    Esiintymiä: 2
+analyze  –  analysoida ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+    AmE; BrE analyse
+calculate  –  laskea, arvioida ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+catalogue  –  luetteloida ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+    AmE catalog
+decipher  –  tulkita, selvittää (koodi, käsiala) ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+    synonyymitehtävä: decipher ≈ decode
+decode  –  purkaa (koodi), tulkita ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+    synonyymitehtävä: decipher ≈ decode
+demonstrate  –  osoittaa, näyttää, havainnollistaa ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+    myös: osoittaa mieltään
+discover  –  löytää, havaita ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+document  –  dokumentoida, tallentaa ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+forecast, forecast, forecast  (epäsäänn.)  –  ennustaa ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+    myös säänn. forecasted
+log  –  kirjata, merkitä muistiin ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+reflect  –  heijastua, näkyä ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+    be reflected in sth; reflect on = pohtia
+
+1.8 Yhteiskunta, valta ja laki
+threaten  –  uhata ★
+    Koevuodet: S2023, K2025, K2026
+    Esiintymiä: 3
+    Rising sea levels threaten coastal cities. = Nouseva merenpinta uhkaa rannikkokaupunkeja.
+ban  –  kieltää ★
+    Koevuodet: S2022, K2023
+    Esiintymiä: 3
+breach  –  rikkoa (sääntöä, sopimusta) ★
+    Koevuodet: K2020, K2022
+    Esiintymiä: 2
+    subst. breach of sth = jonkin rikkominen
+invade  –  vallata, tunkeutua ★
+    Koevuodet: S2021, S2022
+    Esiintymiä: 2
+    synonyymitehtävä: permeate ≈ invade
+accuse  –  syyttää ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+    accuse sb of sth
+boycott  –  boikotoida ★
+    Koevuodet: K2022
+    Esiintymiä: 2
+cancel  –  boikotoida julkisesti, 'cancelloida' ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+    erikoismerkitys: cancel culture (tav. 'peruuttaa')
+conquer  –  valloittaa, voittaa ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+elect  –  valita (vaaleilla) ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+govern  –  hallita, ohjata ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+seize  –  takavarikoida, kaapata, tarttua ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+unite  –  yhdistää, yhdistyä ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+violate  –  rikkoa, loukata ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+    violation of sth = jonkin rikkominen
+
+1.9 Muut verbit
+cheat  –  huijata, pettää ★
+    Koevuodet: S2020, K2024, K2026
+    Esiintymiä: 6
+    subst. cheat = huijari; cheat on sb = pettää kumppaniaan
+    He was caught cheating in the exam. = Hän jäi kiinni lunttaamisesta kokeessa.
+lack  –  puute; puuttua, olla vailla jotakin ★
+    Koevuodet: K2020, K2025, S2025
+    Esiintymiä: 3
+    esiintyy sekä substantiivina että verbinä; lack sth (ei prepositiota) = olla vailla jotakin
+    The project failed due to a lack of money. = Projekti epäonnistui rahan puutteen vuoksi.
+rescue  –  pelastaa ★
+    Koevuodet: K2020, S2021, S2023
+    Esiintymiä: 3
+    synonyymitehtävä: salvage ≈ rescue
+    Firefighters rescued the family from the fire. = Palomiehet pelastivat perheen tulipalosta.
+resemble  –  muistuttaa jotakin ★
+    Koevuodet: S2021, S2022, K2023
+    Esiintymiä: 3
+    ei prepositiota: resemble sth
+    She closely resembles her mother. = Hän muistuttaa kovasti äitiään.
+aid  –  auttaa, avustaa ★
+    Koevuodet: S2021, S2023
+    Esiintymiä: 2
+    muodollinen: helped → aided
+muddy  –  sotkea, hämärtää ★
+    Koevuodet: S2024, K2026
+    Esiintymiä: 2
+    synonyymitehtävä: muddy ≈ distort; muddy the waters = hämärtää asiaa
+assist  –  avustaa, auttaa ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+    muodollinen: helped → assisted
+avoid  –  välttää ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+    avoid doing sth
+bag  –  napata, saada saaliiksi ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+    erikoismerkitys (arkikieli)
+be situated  –  sijaita ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+behave  –  käyttäytyä ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+clothe, clothed/clad, clothed/clad  (epäsäänn.)  –  pukea, vaatettaa ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+    be clothed in sth = olla puettu johonkin
+complement  –  täydentää ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+    vrt. compliment = kehua
+compose  –  säveltää, laatia ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+    erikoismerkitys: säveltää; be composed of = koostua jostakin
+conceal  –  piilottaa, kätkeä, salata ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+cull  –  karsia, harventaa (eläinkantaa) ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+    synonyymitehtävä: culling ≈ destroying
+discharge  –  kotiuttaa (sairaalasta), päästää ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+    be discharged = päästä pois sairaalasta
+distort  –  vääristää ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+    synonyymitehtävä: muddies ≈ distorts
+disturb  –  häiritä, rikkoa (tyyneys) ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+    synonyymitehtävä: ruffle ≈ disturb
+embed  –  upottaa, juurruttaa ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+    be embedded in sth = olla juurtunut johonkin
+embody  –  ilmentää, olla jonkin ruumiillistuma ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+face  –  kohdata, olla jonkin edessä ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+    erikoismerkitys: verbinä 'kohdata (vaikea asia)'
+guide  –  ohjata, opastaa ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+hamper  –  haitata, vaikeuttaa ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+heal  –  parantaa, parantua ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+ignore  –  sivuuttaa, jättää huomiotta ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+    synonyymitehtävä: pass over ≈ ignore
+incorporate  –  sisällyttää, yhdistää ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+isolate  –  eristää ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+    synonyymitehtävä: isolate ≈ separate
+match  –  vastata jotakin, sopia yhteen ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+occur  –  tapahtua, esiintyä ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+    occurred (rr); occur to sb = juolahtaa mieleen
+overdo, overdid, overdone  (epäsäänn.)  –  liioitella, tehdä liikaa ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+    overdo things
+permeate  –  läpäistä, levitä kaikkialle ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+preserve  –  säilyttää, suojella ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+prime  –  valmistaa, virittää (valmiiksi) ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+    erikoismerkitys; synonyymitehtävä: prime ≈ prepare
+refrigerate  –  säilyttää jääkaapissa, jäähdyttää ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+regain  –  saada takaisin ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+remove  –  poistaa, viedä pois ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+    synonyymitehtävä: extricate ≈ remove
+ruffle  –  pörröttää, saada väreilemään, järkyttää ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+    synonyymitehtävä: ruffle ≈ disturb
+salvage  –  pelastaa, ottaa talteen ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+    synonyymitehtävä: salvage ≈ rescue
+seek, sought, sought  (epäsäänn.)  –  etsiä, pyrkiä ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+    synonyymitehtävä: forage ≈ seek
+select  –  valita, valikoida ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+separate  –  erottaa ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+    synonyymitehtävä: isolate ≈ separate
 
 2 Substantiivit
 
-2.1 Yhteiskunta
-authority  –  viranomainen, auktoriteetti
-policy  –  linjaus, politiikka
-	The new policy takes effect in June. = Uusi linjaus astuu voimaan kesäkuussa.
+2.1 Yhteiskunta, politiikka ja laki
+debate  –  väittely, keskustelu; väitellä ★
+    Koevuodet: K2020, K2024, S2024, S2026
+    Esiintymiä: 7
+    inner debate = sisäinen pohdinta; debate club = väittelykerho
+    The plan sparked a heated debate. = Suunnitelma herätti kiivaan väittelyn.
+threat  –  uhka ★
+    Koevuodet: S2023, S2024, K2026, S2026
+    Esiintymiä: 5
+    threat to sth
+    Climate change is a serious threat. = Ilmastonmuutos on vakava uhka.
+protest  –  mielenosoitus, vastalause; protestoida ★
+    Koevuodet: S2020, S2024, K2026
+    Esiintymiä: 8
+    myös verbi: protest against sth
+    Thousands joined the protest. = Tuhannet liittyivät mielenosoitukseen.
+campaign  –  kampanja ★
+    Koevuodet: S2021, K2024
+    Esiintymiä: 2
+criminal  –  rikollinen ★
+    Koevuodet: K2024, K2025
+    Esiintymiä: 2
+    myös adj: rikos-, rikollinen
+provision  –  tarjoaminen, järjestäminen ★
+    Koevuodet: K2022, S2023
+    Esiintymiä: 2
+    the provision of sth; provisions for sb = jklle järjestetyt palvelut
+victim  –  uhri ★
+    Koevuodet: K2025, S2025
+    Esiintymiä: 2
+volunteer  –  vapaaehtoinen ★
+    Koevuodet: K2020, K2025
+    Esiintymiä: 2
+    myös verbi: tarjoutua vapaaehtoiseksi
+activism  –  aktivismi ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+agreement  –  sopimus, yksimielisyys ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+allegation  –  syytös, (todistamaton) väite ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+backwardness  –  takapajuisuus, jälkeenjääneisyys ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+casualty  –  (onnettomuuden, sodan) uhri ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+    kuvainnollisesti: a casualty of sth = jonkin kärsijä
+consensus  –  yksimielisyys, konsensus ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+conservative  –  konservatiivi, vanhoillinen (henkilö) ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+decision-maker  –  päättäjä ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+evasion  –  välttely, väistäminen ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+    tax evasion = veronkierto; verbi evade
+food fraud  –  elintarvikepetos ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+humanitarian aid  –  humanitaarinen apu ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+independence  –  itsenäisyys, riippumattomuus ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+infrastructure  –  infrastruktuuri ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+instability  –  epävakaus ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+interests  –  edut ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+    erikoismerkitys: Western interests = lännen edut
+law enforcement  –  lainvalvonta(viranomaiset), poliisi ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+local government  –  paikallishallinto ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+majority  –  enemmistö ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+measure  –  toimenpide ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+    erikoismerkitys: take measures = ryhtyä toimenpiteisiin
+poverty  –  köyhyys ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+privacy  –  yksityisyys ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+region  –  alue ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+social status  –  yhteiskunnallinen asema ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+the rich  –  rikkaat ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+    the + adj = ihmisryhmä (monikollinen)
+world order  –  maailmanjärjestys ★
+    Koevuodet: K2020
+    Esiintymiä: 1
 
-2.2 Ympäristö
-drought  –  kuivuus
-waste  –  jäte, hukka
+2.2 Talous ja työelämä
+applicant  –  hakija ★
+    Koevuodet: S2023, S2025, K2026
+    Esiintymiä: 3
+    muodollisuustehtävä: seeker → applicant
+    Each applicant must send a CV. = Jokaisen hakijan on lähetettävä ansioluettelo.
+candidate  –  ehdokas, hakija ★
+    Koevuodet: S2023, K2024
+    Esiintymiä: 2
+    muodollisuustehtävä: seeker → candidate
+competitor  –  kilpailija ★
+    Koevuodet: K2020, S2026
+    Esiintymiä: 4
+demand  –  kysyntä, vaatimus ★
+    Koevuodet: S2022, S2023
+    Esiintymiä: 3
+    electricity demand = sähkön kysyntä
+duty  –  tehtävä, velvollisuus, vuoro ★
+    Koevuodet: S2021, K2024
+    Esiintymiä: 2
+    guard duty = vartiovuoro
+employment  –  työ, työllisyys, työsuhde ★
+    Koevuodet: S2022, S2023
+    Esiintymiä: 3
+    muodollisuustehtävä: work → employment
+enterprise  –  yritys, yrittäjyys ★
+    Koevuodet: K2023, K2026
+    Esiintymiä: 2
+fee  –  maksu ★
+    Koevuodet: K2021, S2023
+    Esiintymiä: 2
+investor  –  sijoittaja ★
+    Koevuodet: S2025, K2026
+    Esiintymiä: 2
+profit  –  voitto, tuotto ★
+    Koevuodet: S2023, S2026
+    Esiintymiä: 3
+prospect  –  näkymä, mahdollisuus ★
+    Koevuodet: K2022, K2026
+    Esiintymiä: 2
+    yl. monikossa prospects; job prospects = työllistymisnäkymät
+transportation  –  kuljetus, liikenne ★
+    Koevuodet: K2024, S2025
+    Esiintymiä: 2
+    ≈ transport, delivery
+car dealer  –  autokauppias ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+card payment  –  korttimaksu ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+cargo  –  rahti, lasti ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+commodity  –  hyödyke, kauppatavara ★
+    Koevuodet: K2025
+    Esiintymiä: 2
+currency  –  valuutta ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+curriculum vitae  –  ansioluettelo ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+    Epäsäänn. verbi: curriculum vitae, curricula vitae
+    lyh. CV; AmE résumé
+customer experience  –  asiakaskokemus ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+employee  –  työntekijä ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+end product  –  lopputuote ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+expertise  –  asiantuntemus ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+    domain of expertise = asiantuntemusalue
+funds  –  varat, rahat ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+    yl. monikossa (fund = rahasto)
+globalisation  –  globalisaatio ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+    AmE globalization
+goods  –  tavarat, hyödykkeet ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+    aina monikossa
+incentive  –  kannustin ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+    financial incentive = taloudellinen kannustin
+insurance  –  vakuutus ★
+    Koevuodet: S2021
+    Esiintymiä: 2
+overworking  –  liiallinen työnteko, ylikuormitus ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+performance  –  suoritus, suorituskyky, työsuoritus ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+perk  –  etu, (työsuhde-)etu ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+    perks and perils = hyvät ja huonot puolet
+portfolio  –  valikoima, salkku ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+    erikoismerkitys: (tuote- tai sijoitus)valikoima; myös näytekansio
+position  –  työpaikka, virka, asema ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+    muodollisuustehtävä: job → position/post
+post  –  virka, toimi ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+    erikoismerkitys; muodollisuustehtävä: job → post
+postal rate  –  postimaksu ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+resource  –  resurssi, voimavara ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+    natural resources = luonnonvarat
+roster  –  vuorolista, työvuorolista ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+    synonyymitehtävä: roster ≈ schedule
+résumé  –  ansioluettelo ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+    AmE; BrE CV, curriculum vitae
+scam  –  huijaus ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+scarcity  –  niukkuus, puute ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+    scarcity principle = niukkuusperiaate
+seeker  –  etsijä, hakija ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+    job seeker = työnhakija; muodollisuustehtävä: seeker → candidate/applicant
+shutdown  –  sulkeminen, pysähtyminen, alasajo ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+skillset  –  osaaminen, taitovalikoima ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+    myös skill set
+supply chain  –  toimitusketju ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+time off  –  vapaa, vapaa-aika (töistä) ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+    take time off = pitää vapaata
+vendor  –  myyjä, kauppias ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+vessel  –  alus ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+    erikoismerkitys (myös astia, verisuoni)
+yield  –  sato, tuotto ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+    erikoismerkitys; verbi yield = tuottaa, antaa periksi
+
+2.3 Ympäristö, luonto ja eläimet
+species, species  (epäsäänn.)  –  laji ★
+    Koevuodet: K2022, S2023, K2024, K2026
+    Esiintymiä: 4
+    sama muoto yksikössä ja monikossa
+    Many species are in danger of extinction. = Monet lajit ovat sukupuuton vaarassa.
+conservation  –  suojelu, säästäminen ★
+    Koevuodet: K2023, K2024, S2026
+    Esiintymiä: 3
+    nature conservation = luonnonsuojelu
+    The group works for nature conservation. = Ryhmä tekee työtä luonnonsuojelun hyväksi.
+creature  –  olento, otus ★
+    Koevuodet: S2022, S2023, S2025
+    Esiintymiä: 3
+    The deep sea is full of strange creatures. = Syvämeri on täynnä outoja olentoja.
+emission  –  päästö ★
+    Koevuodet: S2022, S2025, K2026
+    Esiintymiä: 4
+    reduce emissions = vähentää päästöjä
+    Cars are a major source of emissions. = Autot ovat merkittävä päästöjen lähde.
+variety  –  lajike, valikoima, vaihtelu ★
+    Koevuodet: K2023, S2023, K2025
+    Esiintymiä: 3
+    a variety of = monenlaisia
+    The shop sells a wide variety of apples. = Kaupassa myydään monia eri omenalajikkeita.
+beehive  –  mehiläispesä ★
+    Koevuodet: K2022, K2026
+    Esiintymiä: 2
+biodiversity  –  luonnon monimuotoisuus ★
+    Koevuodet: S2023, K2026
+    Esiintymiä: 4
+    loss of biodiversity = luontokato
+ecosystem  –  ekosysteemi ★
+    Koevuodet: K2024, K2026
+    Esiintymiä: 2
+harvest  –  sato, sadonkorjuu ★
+    Koevuodet: K2025, K2026
+    Esiintymiä: 2
+landscape  –  maisema, maasto ★
+    Koevuodet: S2024, K2025
+    Esiintymiä: 2
+adaptation  –  sopeutuminen, mukautuminen ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+    myös: sovitus (esim. elokuvasovitus)
+back-boned animal  –  selkärankainen eläin ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+    synonyymitehtävä: vertebrate ≈ back-boned animal
+bloom  –  kukka, kukinta ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+    in bloom = kukassa; synonyymitehtävä: bloom ≈ floret
+breed  –  rotu, kanta ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+    verbi breed, bred, bred = kasvattaa, lisääntyä
+clump  –  tupsu, möykky, rykelmä ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+coal  –  hiili, kivihiili ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+crop  –  viljelykasvi, sato ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+current  –  virtaus, (meri)virta ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+    erikoismerkitys: virtaus (adj. current = nykyinen)
+de-extinction  –  sukupuuttoon kuolleen lajin palauttaminen ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+energy mix  –  energiarakenne, energiavalikoima ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+evaporation  –  haihtuminen ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+feather  –  höyhen, sulka ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+flood-risk area  –  tulvariskialue ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+floret  –  pieni kukka, kukkanen ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+    synonyymitehtävä: bloom ≈ floret
+forager  –  ravinnonetsijä, keräilijä ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+    forage = etsiä ravintoa
+fossil  –  fossiili ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+    fossil fuels = fossiiliset polttoaineet
+green energy  –  vihreä energia ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+horizon  –  horisontti, taivaanranta ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+    broaden one's horizons = laajentaa näköalojaan
+Ice Age  –  jääkausi ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+lifeform  –  elämänmuoto, eliö ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+    myös life form
+mule  –  muuli ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+predator  –  saalistaja, peto ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+quake  –  maanjäristys ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+    lyh. earthquake
+rainfall  –  sademäärä, sade ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+seabed  –  merenpohja ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+vegetation  –  kasvillisuus ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+vertebrate  –  selkärankainen ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+    synonyymitehtävä: vertebrate ≈ back-boned animal
+wildlife  –  eläimistö, villieläimet ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+
+2.4 Tiede ja teknologia
+artificial intelligence  –  tekoäly ★
+    Koevuodet: K2020, S2024, K2025
+    Esiintymiä: 4
+    lyh. AI
+    Artificial intelligence is changing many jobs. = Tekoäly muuttaa monia työtehtäviä.
+component  –  osa, komponentti ★
+    Koevuodet: S2024, S2025
+    Esiintymiä: 2
+evidence  –  todisteet, näyttö ★
+    Koevuodet: K2020, S2024
+    Esiintymiä: 2
+    ei monikkoa: a piece of evidence
+finding  –  löydös, tulos ★
+    Koevuodet: K2020, K2024
+    Esiintymiä: 2
+    yl. monikossa findings = tutkimustulokset
+participant  –  osallistuja, (tutkimukseen) osallistuja ★
+    Koevuodet: K2020, S2023
+    Esiintymiä: 3
+respondent  –  vastaaja (kyselyssä) ★
+    Koevuodet: K2020, K2024
+    Esiintymiä: 3
+survey  –  kysely, tutkimus ★
+    Koevuodet: K2020, K2024
+    Esiintymiä: 3
+    follow-up survey = jatkokysely
+astronomy  –  tähtitiede ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+breakdown  –  vika, hajoaminen, romahdus ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+    nervous breakdown = hermoromahdus
+circulation  –  kierto, verenkierto, levikki ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+detection  –  havaitseminen, tunnistaminen ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+digital native  –  diginatiivi ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+gene  –  geeni ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+genome  –  genomi, perimä ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+grid  –  sähköverkko ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+    erikoismerkitys (myös ruudukko); power grid
+innovation  –  innovaatio, uudistus ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+invention  –  keksintö, keksiminen ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+lead  –  lyijy ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+    erikoismerkitys; ääntäminen /led/ (vrt. lead /li:d/ = johtaa)
+mass  –  massa ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+    masses of earth = maamassat
+mere-exposure effect  –  pelkän altistumisen vaikutus ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+    psykologian termi; mere = pelkkä
+microbe  –  mikrobi ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+mode  –  tila, toimintatila, tapa ★
+    Koevuodet: S2022
+    Esiintymiä: 2
+    mode of transport = kulkumuoto
+orbit  –  kiertorata ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+    myös verbi: kiertää (rataa)
+power outage  –  sähkökatko ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+sample  –  näyte ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+    take samples = ottaa näytteitä
+subject  –  koehenkilö ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+    erikoismerkitys (tavallisesti 'aihe, oppiaine')
+transmission  –  siirto, välitys, tartunta ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+    power transmission = sähkönsiirto
+vehicle  –  ajoneuvo ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+
+2.5 Terveys ja keho
+diet  –  ruokavalio ★
+    Koevuodet: K2022, S2022, S2023
+    Esiintymiä: 3
+    A healthy diet includes plenty of vegetables. = Terveelliseen ruokavalioon kuuluu runsaasti kasviksia.
+anxiety  –  ahdistus, huoli ★
+    Koevuodet: K2020, S2023
+    Esiintymiä: 2
+treatment  –  hoito, kohtelu ★
+    Koevuodet: S2021, S2024
+    Esiintymiä: 2
+well-being  –  hyvinvointi ★
+    Koevuodet: S2022, S2026
+    Esiintymiä: 2
+    myös wellbeing
+amnesia  –  muistinmenetys ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+    synonyymitehtävä: amnesia ≈ forgetfulness
+forceps, forceps  (epäsäänn.)  –  pihdit, atulat ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+    monikkosana; synonyymitehtävä: forceps ≈ tweezers
+GP  –  yleislääkäri ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+    lyh. general practitioner; ≈ doctor, physician
+health benefit  –  terveyshyöty ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+hormone  –  hormoni ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+injection  –  pistos, ruiske ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+life-span  –  elinikä ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+    myös lifespan
+mindfulness  –  tietoinen läsnäolo ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+neuron  –  hermosolu, neuroni ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+nourishment  –  ravinto, ravitsemus ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+physician  –  lääkäri ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+symptom  –  oire ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+
+2.6 Ihminen, tunteet ja ihmissuhteet
+encounter  –  kohtaaminen ★
+    Koevuodet: K2021, S2021, K2022, S2026
+    Esiintymiä: 4
+    myös verbi: kohdata
+    It was my first encounter with a wild bear. = Se oli ensimmäinen kohtaamiseni villin karhun kanssa.
+attitude  –  asenne ★
+    Koevuodet: K2020, S2025, S2026
+    Esiintymiä: 6
+    attitude towards sth = asenne jotakin kohtaan
+    Her attitude towards work has changed. = Hänen asenteensa työtä kohtaan on muuttunut.
+identity  –  identiteetti, henkilöllisyys ★
+    Koevuodet: S2022, S2023, S2026
+    Esiintymiä: 3
+    Language is part of our identity. = Kieli on osa identiteettiämme.
+appearance  –  ulkonäkö, ilmestyminen ★
+    Koevuodet: S2023, S2025
+    Esiintymiä: 2
+mate  –  kumppani, puoliso ★
+    Koevuodet: K2024, K2025
+    Esiintymiä: 2
+    erikoismerkitys: (eläimen) pari, elämänkumppani; BrE puhek. kaveri
+misunderstanding  –  väärinkäsitys ★
+    Koevuodet: K2022, S2023
+    Esiintymiä: 2
+openness  –  avoimuus ★
+    Koevuodet: S2020, K2023
+    Esiintymiä: 2
+resilience  –  sitkeys, palautumiskyky ★
+    Koevuodet: K2020, K2021
+    Esiintymiä: 2
+    synonyymitehtävä: resilience ≈ flexibility
+calmness  –  rauhallisuus, tyyneys ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+    synonyymitehtävä: lull ≈ calmness
+common humanity  –  yhteinen ihmisyys ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+company  –  seura ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+    erikoismerkitys: in sb's company = jonkun seurassa (tavallisesti 'yritys')
+confidence  –  itsevarmuus, luottamus ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+    käännöstehtävä: varmuutta ≈ confidence
+confusion  –  sekaannus, hämmennys ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+    synonyymitehtävä: obfuscation ≈ confusion
+contact  –  kontakti, yhteys, yhteyshenkilö ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+defence mechanism  –  puolustusmekanismi ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+    BrE defence, AmE defense
+detractor  –  arvostelija, vähättelijä ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+    synonyymitehtävä: detractor ≈ critic
+dingbat  –  hölmö, tolvana ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+    puhek.; synonyymitehtävä: dingbat ≈ weirdo
+distrust  –  epäluottamus ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+emotional bond  –  tunneside ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+    form a bond = muodostaa side
+endowment  –  (luonnon)lahja, ominaisuus ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+    myös lahjoitusrahasto; synonyymitehtävä: endowment ≈ quality
+fallibility  –  erehtyväisyys ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+    synonyymitehtävä: fallibility ≈ a liability to make mistakes
+forgetfulness  –  muistamattomuus, unohtelu ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+    synonyymitehtävä: amnesia ≈ forgetfulness
+friendliness  –  ystävällisyys ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+giver  –  antaja ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+hardship  –  vastoinkäyminen, vaikeus, puute ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+imagination  –  mielikuvitus ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+impulse  –  mielijohde, impulssi ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+    synonyymitehtävä: urge ≈ impulse
+indifference  –  välinpitämättömyys ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+    indifference to/towards sb
+instinct  –  vaisto ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+inventiveness  –  kekseliäisyys ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+kindness  –  ystävällisyys, hyväntahtoisuus ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+panache  –  tyylikkyys, itsevarmuus, eleganssi ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+    synonyymitehtävä: panache ≈ style
+quirk  –  omituisuus, erikoisuus, oikku ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+    synonyymitehtävä: quirk ≈ peculiarity
+reminiscence  –  muistelu, muisto ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+    synonyymitehtävä: reminiscence ≈ memories
+sacrifice  –  uhraus ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+self-compassion  –  itsemyötätunto ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+self-confidence  –  itsevarmuus ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+    käännöstehtävä: varmuutta ≈ self-confidence
+self-kindness  –  ystävällisyys itseä kohtaan ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+selfishness  –  itsekkyys ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+way of life  –  elämäntapa ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+weariness  –  väsymys, kyllästyneisyys ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+weirdo  –  outolintu, kummajainen ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+    puhek.; synonyymitehtävä: dingbat ≈ weirdo
+youth  –  nuoruus, nuoriso ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+
+2.7 Kulttuuri, media ja kieli
+extract  –  ote, katkelma; uute ★
+    Koevuodet: K2021, S2022, S2024, S2025, S2026
+    Esiintymiä: 7
+    tehtävänannoissa: "Read the extract" = lue katkelma
+    Read the extract and answer the questions. = Lue katkelma ja vastaa kysymyksiin.
+narrator  –  kertoja ★
+    Koevuodet: S2022, S2025, S2026
+    Esiintymiä: 4
+    The narrator never tells us her name. = Kertoja ei koskaan kerro meille nimeään.
+platform  –  foorumi, vaikutuskanava, alusta ★
+    Koevuodet: S2022, K2024, K2025
+    Esiintymiä: 3
+    erikoismerkitys: julkinen foorumi, mediakanava
+    The app is a platform for young artists. = Sovellus on nuorten taiteilijoiden foorumi.
+advert  –  mainos ★
+    Koevuodet: K2022, S2023
+    Esiintymiä: 4
+    BrE; myös advertisement, ad (AmE ad)
+art form  –  taidemuoto ★
+    Koevuodet: K2023, K2026
+    Esiintymiä: 4
+excerpt  –  ote, katkelma ★
+    Koevuodet: S2024, K2025
+    Esiintymiä: 2
+paragraph  –  kappale ★
+    Koevuodet: K2023, S2024
+    Esiintymiä: 6
+review  –  arvio, arvostelu ★
+    Koevuodet: K2022, K2025
+    Esiintymiä: 2
+ritual  –  rituaali, riitti ★
+    Koevuodet: S2020, K2025
+    Esiintymiä: 2
+saying  –  sanonta ★
+    Koevuodet: S2022, S2026
+    Esiintymiä: 2
+tone  –  sävy ★
+    Koevuodet: S2020, S2022
+    Esiintymiä: 2
+audience  –  yleisö ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+church service  –  jumalanpalvelus ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+critic  –  arvostelija, kriitikko ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+    synonyymitehtävä: detractor ≈ critic
+folklore  –  kansanperinne ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+ideal of beauty  –  kauneusihanne ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+image  –  julkisuuskuva, imago ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+    erikoismerkitys (tavallisesti 'kuva')
+intelligibility  –  ymmärrettävyys ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+intended audience  –  kohdeyleisö ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+obfuscation  –  hämärtäminen, asian sekoittaminen ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+    synonyymitehtävä: obfuscation ≈ confusion
+philosopher  –  filosofi ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+popularity  –  suosio ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+portrait  –  muotokuva ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+prehistory  –  esihistoria ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+rumour  –  huhu ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+    BrE; AmE rumor
+settlement  –  asutus, asuinpaikka, siirtokunta ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+    myös: sovinto, sopimus
+strawman  –  olkiukko, olkiukkoargumentti ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+    myös straw man
+suspense  –  jännitys ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+thinker  –  ajattelija ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+vernacular  –  kansankieli, puhekieli ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+
+2.8 Koulutus ja oppiminen
+graduate  –  valmistunut (opiskelija), entinen opiskelija ★
+    Koevuodet: S2020, K2023
+    Esiintymiä: 3
+    verbi graduate = valmistua
+field  –  ala, tieteenala ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+    erikoismerkitys: tieteenala (tavallisesti 'pelto, kenttä')
+memory cue  –  muistivihje ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+
+2.9 Abstraktit käsitteet
+contribution  –  panos, myötävaikutus ★
+    Koevuodet: K2022, S2022, K2023, K2024, S2024
+    Esiintymiä: 7
+    erikoismerkitys: (lehti)kirjoitus; invite contributions = pyytää kirjoituksia
+    Her contribution to the project was huge. = Hänen panoksensa projektiin oli valtava.
+opportunity  –  tilaisuus, mahdollisuus ★
+    Koevuodet: S2023, S2024, S2025, S2026
+    Esiintymiä: 7
+    muodollisuustehtävä: chance → opportunity
+    Studying abroad is a great opportunity. = Ulkomailla opiskelu on loistava tilaisuus.
+origin  –  alkuperä ★
+    Koevuodet: K2022, K2023, K2025, S2025
+    Esiintymiä: 4
+    usein mon. origins; geographic origins = maantieteellinen alkuperä
+    The origin of the word is unknown. = Sanan alkuperä on tuntematon.
+aspect  –  näkökohta, puoli ★
+    Koevuodet: S2020, S2021, S2024
+    Esiintymiä: 4
+    tyylinnostotehtävä: things → aspects
+    Money is only one aspect of the problem. = Raha on vain yksi ongelman puoli.
+benefit  –  hyöty, etu; hyötyä ★
+    Koevuodet: K2020, S2023, S2026
+    Esiintymiä: 6
+    esiintyy sekä substantiivina että verbinä
+    Regular exercise has many benefits. = Säännöllisellä liikunnalla on monia hyötyjä.
+feature  –  piirre, ominaisuus ★
+    Koevuodet: K2020, S2023, S2024
+    Esiintymiä: 3
+    myös verbi: esiintyä, sisältää (jtk)
+    The phone has several new features. = Puhelimessa on useita uusia ominaisuuksia.
+phenomenon, phenomena  (epäsäänn.)  –  ilmiö ★
+    Koevuodet: S2020, S2021, K2025
+    Esiintymiä: 4
+    tyylinnostotehtävä
+    Northern lights are a natural phenomenon. = Revontulet ovat luonnonilmiö.
+awareness  –  tietoisuus ★
+    Koevuodet: S2024, S2026
+    Esiintymiä: 2
+    raise awareness = lisätä tietoisuutta
+claim  –  väite, vaatimus ★
+    Koevuodet: K2025, S2026
+    Esiintymiä: 2
+    myös verbi: väittää, vaatia
+consequence  –  seuraus ★
+    Koevuodet: S2022, S2024
+    Esiintymiä: 2
+domain  –  ala, alue ★
+    Koevuodet: S2022, K2024
+    Esiintymiä: 2
+    erikoismerkitys: (tieto)ala, osaamisalue (myös verkkotunnus)
+era  –  aikakausi ★
+    Koevuodet: S2024, S2025
+    Esiintymiä: 2
+fraction  –  murto-osa ★
+    Koevuodet: S2023, S2025
+    Esiintymiä: 2
+    synonyymitehtävä: fraction ≈ proportion
+instance  –  esimerkki, tapaus ★
+    Koevuodet: S2020, S2025
+    Esiintymiä: 2
+    for instance = esimerkiksi; an instance of sth
+objective  –  tavoite, päämäärä ★
+    Koevuodet: S2021, K2025
+    Esiintymiä: 2
+    myös adj: objektiivinen
+outcome  –  lopputulos ★
+    Koevuodet: K2020, K2026
+    Esiintymiä: 3
+paradox  –  paradoksi ★
+    Koevuodet: K2020, K2026
+    Esiintymiä: 2
+perspective  –  näkökulma ★
+    Koevuodet: S2023, S2025
+    Esiintymiä: 2
+    from the perspective of sb
+realization  –  oivallus, tajuaminen ★
+    Koevuodet: S2020, K2021
+    Esiintymiä: 2
+    BrE myös realisation
+site  –  paikka, alue ★
+    Koevuodet: S2020, S2024
+    Esiintymiä: 2
+uncertainty  –  epävarmuus ★
+    Koevuodet: S2023, K2024
+    Esiintymiä: 2
+ad hominem  –  henkilöön käyvä (argumentti) ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+    argumentaatiovirhe
+advisability  –  järkevyys, suositeltavuus ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+appeal to authority  –  vetoaminen auktoriteettiin ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+    argumentaatiovirhe; appeal to = vedota johonkin
+appeal to ignorance  –  vetoaminen tietämättömyyteen ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+    argumentaatiovirhe
+assistance  –  apu, avustus ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+belief  –  uskomus, käsitys ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+bias  –  puolueellisuus, ennakkoasenne, vinouma ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+blunder  –  kömmähdys, moka ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+boon  –  siunaus, etu ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+    synonyymitehtävä: boon ≈ benefit
+capacity  –  kapasiteetti, kyky, kantokyky ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+category  –  luokka, kategoria ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+certainty  –  varmuus ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+    käännöstehtävä: varmuutta ≈ certainty / confidence
+composition  –  koostumus, kokoonpano ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+    myös: sävellys, sommitelma
+condition  –  olosuhde, kunto, ehto ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+    monikossa conditions = olosuhteet
+context  –  asiayhteys, konteksti, tilanne ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+credibility  –  uskottavuus ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+cue  –  vihje, merkki ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+    synonyymitehtävä: prompt ≈ cue
+damage  –  vahinko, vahingot ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+    flood damage = tulvavahingot; ei monikkoa tässä merkityksessä (damages = vahingonkorvaus)
+degree  –  aste, määrä ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+    some degree of = jonkinasteinen (myös 'tutkinto')
+deliberation  –  harkinta, pohdinta ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+demise  –  tuho, loppu, kuolema ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+depth  –  syvyys ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+    in its depths = sen syvyyksissä
+deterioration  –  rappeutuminen, heikkeneminen ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+determinant  –  määräävä tekijä ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+distortion  –  vääristymä ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+    synonyymitehtävä: distortion ≈ false meaning
+downward trend  –  laskusuunta, laskeva trendi ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+driver  –  tekijä, liikkeellepaneva voima ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+    erikoismerkitys (tavallisesti 'kuljettaja'); synonyymitehtävä: driver ≈ cause
+ease  –  helppous, vaivattomuus ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+    with ease = helposti
+effect  –  vaikutus ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+    vrt. affect (verbi) = vaikuttaa
+element of uncertainty  –  epävarmuustekijä ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+enigma  –  arvoitus ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+essence  –  olemus, ydin ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+evil  –  paha, pahuus ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+existence  –  olemassaolo ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+    sananmuodostus: exist → existence
+factor  –  tekijä ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+    tyylinnostotehtävä: things → factors
+false dichotomy  –  väärä kahtiajako ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+    argumentaatiovirhe
+figure  –  luku, lukumäärä ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+    erikoismerkitys: luku, numero (myös 'hahmo')
+flexibility  –  joustavuus ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+    synonyymitehtävä: resilience ≈ flexibility
+free flow  –  vapaa virtaus, vapaa liikkuvuus ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+frontier  –  raja, rajaseutu, eturintama ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+    kuvainnollisesti: uusi (tutkimus)alue
+humankind  –  ihmiskunta ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+    myös mankind, humanity
+illusion  –  harhakuva, illuusio ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+imprint  –  jälki, painauma ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+    mental imprint = mieleen painunut jälki
+insight  –  näkemys, oivallus ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+    insight into/on sth
+involvement  –  osallistuminen, mukanaolo ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+issue  –  asia, kysymys, ongelma ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+    tyylinnostotehtävä: things → issues
+jeopardy  –  vaara ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+    in jeopardy = vaarassa; synonyymitehtävä: jeopardy ≈ danger
+legacy  –  perintö, jälkimaine ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+liability  –  taipumus, alttius ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+    erikoismerkitys (tavallisesti 'vastuu, rasite'); a liability to make mistakes
+lull  –  tyyntyminen, suvantovaihe ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+    synonyymitehtävä: lull ≈ calmness
+mankind  –  ihmiskunta ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+    myös humankind, humanity
+manner  –  tapa ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+    in a ... manner = jollakin tavalla
+milestone  –  virstanpylväs ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+millennium, millennia  (epäsäänn.)  –  vuosituhat ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+missing link  –  puuttuva lenkki ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+MO  –  toimintatapa ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+    lyh. modus operandi
+pattern  –  kaava, säännönmukaisuus, malli ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+peculiarity  –  erikoisuus, omituisuus ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+    synonyymitehtävä: quirk ≈ peculiarity
+peril  –  vaara, riski ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+    perks and perils = hyvät ja huonot puolet
+practice  –  käytäntö, toimintatapa ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+    BrE subst. practice, verbi practise
+prerequisite  –  edellytys ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+    prerequisite for sth
+prevalence  –  yleisyys, esiintyvyys ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+    synonyymitehtävä: ubiquity ≈ prevalence
+prompt  –  kehote, muistutus, vihje ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+    synonyymitehtävä: prompt ≈ cue
+proportion  –  osuus, suhde ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+    synonyymitehtävä: fraction ≈ proportion
+quality  –  ominaisuus ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+    erikoismerkitys: ominaisuus (ei 'laatu'); synonyymitehtävä: endowment ≈ quality
+recipient  –  vastaanottaja ★
+    Koevuodet: K2024
+    Esiintymiä: 2
+remains  –  jäänteet ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+    aina monikossa
+root cause  –  perimmäinen syy ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+spell  –  jakso, (lyhyt) ajanjakso ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+    erikoismerkitys (tavallisesti 'loitsu'); synonyymitehtävä: spell ≈ period
+stage  –  vaihe ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+    erikoismerkitys: vaihe (ei 'näyttämö')
+succession  –  sarja, peräkkäisyys ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+    a succession of = sarja jotakin; myös vallanperimys
+surface  –  pinta ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+target  –  kohde, tavoite ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+tendency  –  taipumus ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+ubiquity  –  kaikkialla läsnäolo, yleisyys ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+    synonyymitehtävä: ubiquity ≈ prevalence
+
+2.10 Arki, ruoka ja vapaa-aika
+ingredient  –  ainesosa, raaka-aine ★
+    Koevuodet: S2020, K2025, K2026, S2026
+    Esiintymiä: 4
+    The recipe only needs three ingredients. = Reseptiin tarvitaan vain kolme ainesosaa.
+equipment  –  välineet, varusteet ★
+    Koevuodet: S2021, S2023, K2024
+    Esiintymiä: 3
+    ei monikkoa: a piece of equipment
+    Hiking equipment can be expensive. = Retkeilyvarusteet voivat olla kalliita.
+housing  –  asunnot, asuminen ★
+    Koevuodet: K2022, K2026
+    Esiintymiä: 2
+    student housing = opiskelija-asunnot
+venue  –  tapahtumapaikka, tilat ★
+    Koevuodet: S2023, K2025
+    Esiintymiä: 2
+    party venue = juhlatila
+birthplace  –  syntymäpaikka, synnyinseutu ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+boarding pass  –  tarkastuskortti, maihinnousukortti ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+cookbook  –  keittokirja ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+course  –  (kilpa)reitti, rata ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+    erikoismerkitys: reitti, rata (tavallisesti 'kurssi')
+domestic appliance  –  kodinkone ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+food supply  –  ruoan saatavuus, ruokahuolto ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+needle  –  neula ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+outskirts  –  laitamat, laitaosat ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+    aina monikossa: on/in the outskirts of
+points of the compass  –  ilmansuunnat ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+queue  –  jono ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+    BrE; AmE line
+referee  –  erotuomari ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+routine  –  rutiini, tottumus ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+seafood  –  merenelävät, äyriäiset ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+snowshoe  –  lumikenkä ★
+    Koevuodet: K2025
+    Esiintymiä: 2
+spice  –  mauste ★
+    Koevuodet: K2026
+    Esiintymiä: 4
+supplies  –  tarvikkeet, varusteet ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+    yl. monikossa
+surroundings  –  ympäristö ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+    aina monikossa
+texture  –  rakenne, koostumus, (pinnan) tuntu ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+turmeric  –  kurkuma ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+tweezers  –  pinsetit ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+    monikkosana; synonyymitehtävä: forceps ≈ tweezers
+veganism  –  veganismi ★
+    Koevuodet: S2020
+    Esiintymiä: 2
+wrapping  –  pakkaus, kääre ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+    wrapping paper = lahjapaperi
+zoo-goer  –  eläintarhassa kävijä ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+    -goer = kävijä (vrt. cinema-goer)
 
 3 Adjektiivit ja adverbit
 
-3.1 Arviointi
-significant  –  merkittävä
-good, better, best  (adj. (epäsäänn.))  –  hyvä
-likely ↔ unlikely  –  todennäköinen ↔ epätodennäköinen
+3.1 Arvioivat adjektiivit
+core  –  keskeinen, ydin- ★
+    Koevuodet: K2023, K2024
+    Esiintymiä: 2
+crucial  –  ratkaiseva, olennainen ★
+    Koevuodet: S2021, S2023
+    Esiintymiä: 2
+distinct  –  erillinen, selvästi erottuva ★
+    Koevuodet: K2022, S2026
+    Esiintymiä: 2
+    vrt. distinctive = omaleimainen
+dominant  –  hallitseva ★
+    Koevuodet: S2021, S2026
+    Esiintymiä: 2
+essential  –  olennainen, välttämätön ★
+    Koevuodet: K2020, S2022
+    Esiintymiä: 2
+extraordinary  –  poikkeuksellinen ★
+    Koevuodet: K2020, S2021
+    Esiintymiä: 2
+    synonyymitehtävä: arresting ≈ extraordinary
+fundamental  –  perustavanlaatuinen ★
+    Koevuodet: S2021, S2025
+    Esiintymiä: 2
+harmful  –  haitallinen ★
+    Koevuodet: S2022, S2023
+    Esiintymiä: 2
+notable  –  merkittävä, huomattava ★
+    Koevuodet: K2021, S2024
+    Esiintymiä: 2
+numerous  –  lukuisa ★
+    Koevuodet: S2021, K2025
+    Esiintymiä: 2
+    tyylinnosto: a lot of → numerous
+prominent  –  huomattava, näkyvä, merkittävä ★
+    Koevuodet: K2021, S2025
+    Esiintymiä: 2
+remarkable  –  merkittävä, huomattava ★
+    Koevuodet: K2021, K2025
+    Esiintymiä: 2
+significant  –  merkittävä ★
+    Koevuodet: S2021, S2022
+    Esiintymiä: 3
+    tyylinnosto: big → significant
+striking  –  silmiinpistävä, huomiota herättävä ★
+    Koevuodet: K2022, S2024
+    Esiintymiä: 2
+    visually striking = näyttävä
+substantial  –  huomattava, merkittävä ★
+    Koevuodet: S2021, S2026
+    Esiintymiä: 3
+    tyylinnosto: big → substantial
+surplus  –  ylimääräinen, yli- ★
+    Koevuodet: S2020, S2023
+    Esiintymiä: 2
+    subst. a surplus of sth = ylijäämä
+unique  –  ainutlaatuinen ★
+    Koevuodet: S2023, K2025
+    Esiintymiä: 3
+versatile  –  monipuolinen ★
+    Koevuodet: S2020, S2023
+    Esiintymiä: 2
+additional  –  lisä-, ylimääräinen ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+adverse  –  epäsuotuisa, haitallinen ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+    adverse weather = huono sää; adverse effects = haittavaikutukset
+all-encompassing  –  kaiken kattava ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+apparent  –  ilmeinen, näennäinen ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+arresting  –  vaikuttava, huomiota herättävä ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+    erikoismerkitys (ei 'pidättävä'); synonyymitehtävä: arresting ≈ extraordinary
+boundless  –  rajaton, ääretön ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+bumpy  –  kuoppainen; (kuv.) vaikea, kivinen ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+    synonyymitehtävä: bumpy ≈ difficult
+calamitous  –  tuhoisa, katastrofaalinen ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+catastrophic  –  tuhoisa, katastrofaalinen ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+challenging  –  haastava ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+comparable  –  verrattavissa oleva ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+    comparable to/with sth
+considerable  –  huomattava ★
+    Koevuodet: S2021
+    Esiintymiä: 2
+    tyylinnosto: big → considerable; a considerable number of
+credible  –  uskottava, luotettava ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+dependable  –  luotettava ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+destructive  –  tuhoisa, tuhoava ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+durable  –  kestävä ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+excessive  –  liiallinen ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+exhausting  –  uuvuttava ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+    synonyymitehtävä: grueling ≈ exhausting
+extensive  –  laaja ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+groundbreaking  –  uraauurtava, mullistava ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+grueling  –  uuvuttava, raskas ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+    BrE gruelling; synonyymitehtävä: grueling ≈ exhausting
+impactful  –  vaikuttava, tehokas ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+impractical  –  epäkäytännöllinen ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+infinite  –  ääretön, loputon ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+    ≈ limitless, boundless, endless
+invaluable  –  korvaamaton, erittäin arvokas ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+    ei 'arvoton'!; synonyymitehtävä: invaluable ≈ precious
+irrelevant  –  merkityksetön, epäolennainen ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+    irrelevant to sth
+laborious  –  työläs ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+limited  –  rajallinen, suppea ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+limitless  –  rajaton ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+major  –  suuri, merkittävä ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+    tyylinnosto: big → major
+massive  –  valtava, massiivinen ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+    synonyymitehtävä: whopping ≈ massive
+minor  –  pieni, vähäinen ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+moderate  –  kohtuullinen, maltillinen ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+multiple  –  useat, moninkertainen ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+noteworthy  –  huomionarvoinen ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+noticeable  –  huomattava, havaittava ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+obvious  –  ilmeinen, selvä ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+    synonyymitehtävä: palpable ≈ obvious
+palpable  –  selvä, käsin kosketeltava ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+    synonyymitehtävä: palpable ≈ obvious
+pivotal  –  keskeinen, ratkaiseva ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+    tyylinnosto: big → pivotal
+practical  –  käytännöllinen ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+precious  –  arvokas, kallisarvoinen ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+    synonyymitehtävä: invaluable ≈ precious
+reductive  –  liiaksi yksinkertaistava ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+robust  –  vankka, kestävä ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+sophisticated  –  kehittynyt, hienostunut ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+stimulating  –  virikkeellinen, innostava ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+taxing  –  raskas, kuluttava ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+uncomplicated  –  mutkaton, yksinkertainen ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+whopping  –  valtava, peräti ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+    puhekieltä; synonyymitehtävä: whopping ≈ massive
 
-3.2 Tapa
-barely  (adv.)  –  tuskin
-thoroughly  (adv.)  –  perusteellisesti
+3.2 Yhteiskunta, tiede ja ympäristö
+diverse  –  monimuotoinen, moninainen ★
+    Koevuodet: K2021, S2021, K2026
+    Esiintymiä: 3
+    Finland is becoming more diverse. = Suomesta on tulossa monimuotoisempi.
+sustainable  –  kestävä ★
+    Koevuodet: K2021, S2022, S2024
+    Esiintymiä: 5
+    sustainable development/travel = kestävä kehitys/matkailu
+    We must find more sustainable ways to travel. = Meidän täytyy löytää kestävämpiä tapoja matkustaa.
+controversial  –  kiistanalainen ★
+    Koevuodet: K2023, K2026
+    Esiintymiä: 2
+extinct  –  sukupuuttoon kuollut ★
+    Koevuodet: K2024, S2025
+    Esiintymiä: 2
+    become extinct = kuolla sukupuuttoon
+aboriginal  –  alkuperäis-, alkuperäiskansaan kuuluva ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+    aboriginal people = alkuperäiskansa
+correlated  –  korreloiva, yhteydessä (jhk) ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+    correlated with
+cost-effective  –  kustannustehokas ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+energy-efficient  –  energiatehokas ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+environmental  –  ympäristö- ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+    environmental group = ympäristöjärjestö
+ethnic  –  etninen ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+    ethnic group = etninen ryhmä
+green  –  ympäristöystävällinen, vihreä ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+    erikoismerkitys: green energy/sources = uusiutuva
+long-term  –  pitkäaikainen, pitkän aikavälin ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+mechanical  –  mekaaninen, koneellinen ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+salaried  –  kuukausipalkkainen, palkallinen ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+underprivileged  –  vähäosainen ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+underrepresented  –  aliedustettu ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+underserved  –  palveluiden ulkopuolelle jäävä ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+    the underserved = palveluja vaille jäävät
+wartime  –  sota-ajan ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+wealthy  –  varakas ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+well off  –  varakas, hyvin toimeentuleva ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+
+3.3 Muut adjektiivit
+vulnerable  –  haavoittuvainen ★
+    Koevuodet: K2020, S2021, K2023, S2026
+    Esiintymiä: 4
+    vulnerable to = altis jollekin
+    Older people are more vulnerable to the heat. = Vanhemmat ihmiset ovat alttiimpia kuumuudelle.
+alternative  –  vaihtoehtoinen ★
+    Koevuodet: K2020, S2020, S2023
+    Esiintymiä: 3
+    We need an alternative plan. = Tarvitsemme vaihtoehtoisen suunnitelman.
+accessible  –  helposti saatavilla, saavutettava ★
+    Koevuodet: S2022, K2024
+    Esiintymiä: 2
+    synonyymitehtävä: convenient ≈ accessible
+mythological  –  mytologinen, myyttinen ★
+    Koevuodet: S2022, S2025
+    Esiintymiä: 2
+peculiar  –  omituinen, erikoinen ★
+    Koevuodet: K2021, K2022
+    Esiintymiä: 2
+potential  –  mahdollinen, potentiaalinen ★
+    Koevuodet: S2021, K2026
+    Esiintymiä: 3
+    myös subst. potential = potentiaali; potential bias = mahdollinen vinouma
+surrounding  –  ympäröivä ★
+    Koevuodet: K2020, K2024
+    Esiintymiä: 2
+acting  –  virkaatekevä, vt. ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+    erikoismerkitys: virkaatekevä (acting director)
+actual  –  todellinen, varsinainen ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+    väärä ystävä: ei 'ajankohtainen'
+aged  –  -vuotias, ikäinen ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+    aged 12 = 12-vuotias(na)
+authentic  –  aito ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+beginning  –  alkava, alku- ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+    synonyymitehtävä: nascent ≈ beginning
+budget-friendly  –  edullinen, budjettiystävällinen ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+conscious  –  tietoinen ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+constant  –  jatkuva, muuttumaton, pysyvä ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+controlled  –  hallittu, säädelty ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+convenient  –  kätevä, sopiva ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+    synonyymitehtävä: convenient ≈ accessible
+conventional  –  tavanomainen, perinteinen ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+defined  –  määritelty, selvärajainen ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+desired  –  toivottu, haluttu ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+diversified  –  monipuolinen, monipuolistettu ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+easternmost  –  itäisin ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+    myös the most eastern
+enjoyable  –  nautinnollinen, mukava ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+established  –  vakiintunut ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+even  –  tasainen ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+    erikoismerkitys: tasainen (even ground = tasainen maasto)
+existing  –  olemassa oleva, nykyinen ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+freakish  –  oudon poikkeava, kummallinen ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+generic  –  geneerinen, yleinen, merkitön ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+high-class  –  hienostunut, laadukas ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+    synonyymitehtävä: upscale ≈ high-class
+hulking  –  massiivinen, järkälemäinen ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+    synonyymitehtävä: hulking ≈ towering
+humbling  –  nöyräksi tekevä ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+inborn  –  synnynnäinen ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+    synonyymitehtävä: innate ≈ inborn
+individual  –  yksittäinen, yksilöllinen ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+innate  –  synnynnäinen ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+    synonyymitehtävä: innate ≈ inborn
+inner  –  sisäinen, sisä- ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+inoperable  –  käyttökelvoton, toimintakyvytön ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+    lääk. myös 'leikkauskelvoton'
+intellectual  –  älyllinen ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+labile  –  epävakaa, helposti muuttuva ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+    synonyymitehtävä: labile ≈ easily altered
+latter  –  jälkimmäinen ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+    the latter ↔ the former
+muffled  –  vaimea, tukahtunut ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+mundane  –  arkinen, tylsä ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+mysterious  –  salaperäinen ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+nascent  –  alkuvaiheessa oleva, orastava ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+    synonyymitehtävä: nascent ≈ beginning
+ominous  –  pahaenteinen, uhkaava ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+    synonyymitehtävä: sinister ≈ ominous
+ordinary  –  tavallinen ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+outlying  –  syrjäinen, ulompi ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+packed  –  tupaten täynnä ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+permanent  –  pysyvä ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+previous  –  aiempi, edellinen ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+real-life  –  tosielämän ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+rustic  –  maalaismainen, rustiikki ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+savoury  –  suolainen (ruoka) ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+    AmE savory
+scruffy  –  nuhjuinen, ränsistynyt ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+seasonal  –  kausiluonteinen, kausi- ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+seated  –  istumassa, istuva ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+    be seated = istua
+semi-permanent  –  puolipysyvä ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+shared  –  yhteinen, jaettu ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+sinister  –  pahaenteinen, synkkä ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+    synonyymitehtävä: sinister ≈ ominous
+skewed  –  vääristynyt, vino ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+spiritual  –  hengellinen ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+store-bought  –  kaupasta ostettu ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+    vrt. homemade
+strict  –  tiukka, ankara ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+towering  –  korkealle kohoava ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+    synonyymitehtävä: hulking ≈ towering
+tranquil  –  rauhallinen, tyyni ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+unconscious  –  tiedostamaton; tajuton ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+unnoticeable  –  huomaamaton ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+unpredictable  –  arvaamaton, ennalta-arvaamaton ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+untypical  –  epätyypillinen ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+    myös atypical
+up-to-date  –  ajantasainen, ajan tasalla ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+upscale  –  hieno, ylellinen ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+    synonyymitehtävä: upscale ≈ high-class
+varied  –  vaihteleva, monipuolinen ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+various  –  erilaiset, useat ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+well-run  –  hyvin hoidettu, hyvin järjestetty ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+well-versed  –  perehtynyt, hyvin perillä ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+    well-versed in sth
+wholesome  –  terveellinen, terve ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+year-old  –  -vuotias ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+    attribuuttina yhdysviivoin ja yksikössä: a 1,800-year-old temple
+
+3.4 Adverbit
+somewhat  –  jokseenkin, hieman ★
+    Koevuodet: S2021, K2025, S2026
+    Esiintymiä: 4
+    tyylinnosto: a bit → somewhat
+    The results were somewhat disappointing. = Tulokset olivat jokseenkin pettymys.
+abroad  –  ulkomailla, ulkomaille ★
+    Koevuodet: K2024, S2026
+    Esiintymiä: 2
+    ei prepositiota: work/go abroad; älä sekoita: aboard = kyydissä
+altogether  –  kaikkiaan, yhteensä; kokonaan ★
+    Koevuodet: K2020, S2026
+    Esiintymiä: 2
+    oikeinkirjoitus: ei *alltogether
+extraordinarily  –  poikkeuksellisen ★
+    Koevuodet: S2020, S2022
+    Esiintymiä: 2
+increasingly  –  yhä enemmän, yhä ★
+    Koevuodet: K2020, S2023
+    Esiintymiä: 2
+likely  –  todennäköisesti ★
+    Koevuodet: K2025, S2025
+    Esiintymiä: 2
+    yleensä adj (be likely to); is likely not ≈ probably not
+primarily  –  ensisijaisesti ★
+    Koevuodet: K2024, S2024
+    Esiintymiä: 2
+abruptly  –  äkillisesti, yhtäkkiä ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+    synonyymitehtävä: abruptly ≈ unexpectedly
+apparently  –  ilmeisesti, näköjään ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+beforehand  –  etukäteen ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+    ≈ in advance, ahead of time, upfront
+collectively  –  yhteisesti, kollektiivisesti ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+commonly  –  yleisesti ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+crosswise  –  poikittain, ristikkäin ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+definitely  –  ehdottomasti, varmasti ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+    oikeinkirjoitus: ei *definately
+exceedingly  –  erittäin, äärimmäisen ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+exceptionally  –  poikkeuksellisen ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+fairly  –  melko, kohtalaisen ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+formerly  –  aiemmin, ennen ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+geographically  –  maantieteellisesti ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+independently  –  itsenäisesti, riippumattomasti ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+    independently of/from
+jointly  –  yhdessä, yhteisesti ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+justifiably  –  perustellusti, oikeutetusti ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+largely  –  suurelta osin ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+literally  –  kirjaimellisesti ★
+    Koevuodet: S2022
+    Esiintymiä: 2
+nearby  –  lähellä ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+officially  –  virallisesti ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+openly  –  avoimesti ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+partially  –  osittain ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+partly  –  osittain ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+    ≈ in part
+previously  –  aiemmin ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+readily  –  helposti, vaivatta, auliisti ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+    readily available = helposti saatavilla
+recognizably  –  tunnistettavasti ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+    BrE recognisably
+relatively  –  suhteellisen ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+remarkably  –  huomattavan, poikkeuksellisen ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+responsibly  –  vastuullisesti ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+scarcely  –  tuskin, hädin tuskin ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+seemingly  –  näennäisesti, näköjään ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+simultaneously  –  samanaikaisesti ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+slightly  –  hieman, vähän ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+sporadically  –  satunnaisesti, ajoittain ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+strictly  –  tiukasti; pelkästään ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+    strictly speaking = tarkkaan ottaen
+substantially  –  huomattavasti ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+swiftly  –  nopeasti, ripeästi ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+ultimately  –  viime kädessä, lopulta ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+unexpectedly  –  odottamatta ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+    synonyymitehtävä: abruptly ≈ unexpectedly
+upfront  –  etukäteen; suoraan, avoimesti ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+    pay upfront = maksaa etukäteen
+
+3.5 Epäsäännölliset vertailumuodot
+far, further/farther, furthest  (epäsäänn.)  –  paljon, huomattavasti ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+    erikoismerkitys: vahvistaa komparatiivia (far more = paljon enemmän)
 
 4 Ilmaukset ja sanonnat
 
-4.1 Kirjoitelman vakiofraasit
-on the other hand  (fraasi)  –  toisaalta
-take something for granted  (idiomi)  –  pitää jotakin itsestäänselvyytenä
+4.1 Idiomit ja sanonnat
+don't judge a book by its cover  (idiomi)  –  älä arvioi kirjaa kansien perusteella ★
+    Koevuodet: K2021, K2025
+    Esiintymiä: 2
+    ulkonäkö voi pettää
+in a nutshell  (idiomi)  –  lyhyesti sanottuna, pähkinänkuoressa ★
+    Koevuodet: K2023, K2026
+    Esiintymiä: 2
+across the board  (idiomi)  –  kauttaaltaan, joka osa-alueella ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+back in the day  (idiomi)  –  ennen vanhaan, aikoinaan ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+be in safe hands  (idiomi)  –  olla hyvissä käsissä ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+bear fruit  (idiomi)  –  kantaa hedelmää, tuottaa tulosta ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+    synonyymitehtävä: bear fruit ≈ pay off; bear – bore – borne
+better late than never  (idiomi)  –  parempi myöhään kuin ei milloinkaan ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+birds of a feather flock together  (idiomi)  –  vakka kantensa valitsee ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+butterflies  (idiomi)  –  jännitys, perhosia vatsassa ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+    have butterflies (in one's stomach)
+forge one's own path  (idiomi)  –  kulkea omaa tietään ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+it's never too late  (idiomi)  –  koskaan ei ole liian myöhäistä ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+keep tabs on  (idiomi)  –  pitää silmällä, seurata ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+    synonyymitehtävä: keep tabs on ≈ look after
+live off the land  (idiomi)  –  elää luonnon antimilla ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+    live off sth = elää jonkin varassa
+not look a day over  (idiomi)  –  ei näyttää päivääkään vanhemmalta kuin ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+    not look a day over 40
+out with the old and in with the new  (idiomi)  –  vanha pois, uusi tilalle ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+play in a different league  (idiomi)  –  olla eri sarjassa, eri tasolla ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+put your best foot forward  (idiomi)  –  näyttää parhaat puolensa, yrittää parhaansa ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+shoulder to shoulder  (idiomi)  –  rinta rinnan, vierekkäin ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+slippery slope  (idiomi)  –  kalteva pinta ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+    argumentaatiovirhe: kalteva pinta -päättely
+spell sb's demise  (idiomi)  –  koitua jonkin tuhoksi ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+    erikoismerkitys: spell = merkitä, ennustaa
+steer clear of  (idiomi)  –  välttää, pysyä kaukana jostakin ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+
+4.2 Vakiintuneet ilmaukset ja kollokaatiot
+in advance  –  etukäteen ★
+    Koevuodet: K2020, K2024
+    Esiintymiä: 2
+    ≈ beforehand, ahead of time
+in the long run  –  pitkällä aikavälillä, ajan mittaan ★
+    Koevuodet: S2023, S2026
+    Esiintymiä: 2
+tend to  –  olla taipumus, yleensä tehdä ★
+    Koevuodet: K2021, S2025
+    Esiintymiä: 2
+ahead of time  –  etukäteen, ajoissa ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+    ≈ in advance, beforehand
+along the way  –  matkan varrella ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+be considered  –  pidetään jonakin ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+    be considered (to be / as) sth
+be due to  –  olla määrä (tehdä) ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+    vrt. due to = jonkin takia; ≈ be scheduled to, be set to, be supposed to
+be encouraged to  –  saada kannustusta (tekemään) ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+be into sth  –  olla kiinnostunut jostakin, tykätä ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+    puhekieltä
+be keen to  –  olla innokas tekemään ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+    tyylinnosto: want → be keen to
+be scheduled to  –  olla aikataulun mukaan määrä ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+be seen and heard  –  näkyä ja kuulua ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+be summoned  –  tulla kutsutuksi, saada haaste (oikeuteen) ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+    summon = kutsua, haastaa
+be supposed to  –  olla määrä; pitäisi ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+build connections  –  luoda suhteita, verkostoitua ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+catch the attention of  –  herättää jonkun huomio ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+    catch – caught – caught
+claim to have done  –  väittää tehneensä ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+    perfektin infinitiivi: claim to have seen
+come at a cost  –  olla hintansa, vaatia uhrauksia ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+    at great personal cost = suurin henkilökohtaisin uhrauksin
+come summer  –  kun kesä koittaa, kesällä ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+    come + vuodenaika/aika = kun … koittaa
+come to be  –  tulla joksikin, alkaa olla ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+do harm  –  aiheuttaa vahinkoa ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+    do more harm than good = tehdä enemmän haittaa kuin hyötyä
+fit the needs of  –  vastata jonkin tarpeisiin ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+follow one's dreams  –  seurata unelmiaan ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+for centuries  –  vuosisatojen ajan ★
+    Koevuodet: S2021
+    Esiintymiä: 2
+from view  –  näkyviltä ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+    conceal/hide sth from view
+go electric  –  siirtyä sähköön ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+    go + adj = muuttua joksikin (go green, go viral)
+grow used to  –  tottua johonkin ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+    to + -ing: grow used to having
+had better  –  olisi parasta ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+    we'd better + perusmuoto (ilman to)
+have a hold on sb  –  pitää otteessaan ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+hold sb/sth in high esteem  –  arvostaa suuresti ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+    myös in great esteem
+in late + vuosi  –  vuoden lopulla ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+    in late 2022 / in early 2021
+in parallel  –  rinnakkain, samanaikaisesti ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+in public  –  julkisesti ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+in the widest sense  –  laajimmassa merkityksessä ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+lead nowhere  –  ei johtaa mihinkään ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+    lead – led – led
+make a statement  –  ottaa kantaa, viestiä jotakin ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+make one's presence known  –  tehdä läsnäolonsa tiettäväksi ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+more recently  –  viime aikoina, myöhemmin ★
+    Koevuodet: K2020
+    Esiintymiä: 2
+of its kind  –  lajiaan ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+    myös of its type
+on display  –  näytteillä ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+    myös on show
+on sale  –  myynnissä; alennuksessa ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+    vrt. for sale = myytävänä
+once and for all  –  lopullisesti, kerta kaikkiaan ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+play a part  –  olla osuutta, vaikuttaa ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+    play a (greater) part in sth
+play a role in  –  olla osuutta jossakin ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+put an end to  –  tehdä loppu jostakin ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+put things in perspective  –  suhteuttaa asiat ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+seek advice  –  hakea neuvoa ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+    seek – sought – sought; ≈ ask for advice
+seek to do sth  –  pyrkiä tekemään ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+    seek – sought – sought
+set in motion  –  panna alulle, käynnistää ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+show no sign of  –  ei näytä merkkejä jostakin ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+    show no sign(s) of slowing down
+side by side  –  rinnakkain, vierekkäin ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+sit an exam  –  osallistua kokeeseen, tehdä koe ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+    BrE; sit – sat – sat
+speak from experience  –  puhua kokemuksesta ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+take different forms  –  esiintyä eri muodoissa ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+think again  –  harkita uudelleen, muuttaa mieltään ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+too big to ignore  –  liian suuri sivuutettavaksi ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+
+4.3 Kirjoitelman vakiofraasit
+for inspiration  –  inspiraatioksi, innoituksena ★
+    Koevuodet: K2021, K2025
+    Esiintymiä: 2
+at a convenient time  –  sopivana aikana ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+    muodollinen
+at your convenience  –  teille sopivana aikana ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+    muodollisuustehtävä: whenever you like → at your convenience
+first and foremost  –  ennen kaikkea, ensisijaisesti ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+in sb's experience  –  jonkun kokemuksen mukaan ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+    in my experience = kokemukseni mukaan
+Kind regards  –  Ystävällisin terveisin ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+    muodollisuustehtävä: Best → Kind regards
+to some extent  –  jossain määrin ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+    tyylinnosto: a bit → to some extent
+whenever you like  –  milloin vain haluat ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+    epämuodollinen; muodollisesti at your convenience
+Yours faithfully  –  Kunnioittavasti ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+    kirjeen lopetus, kun vastaanottajan nimi ei tiedossa (BrE)
+Yours sincerely  –  Ystävällisin terveisin ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+    kirjeen lopetus, kun vastaanottaja tiedossa nimeltä (BrE)
 
 5 Sidesanat ja pikkusanat
 
 5.1 Konnektorit
-however  (konnektori)  –  kuitenkin
-nevertheless  (konnektori)  –  siitä huolimatta
-therefore  (konnektori)  –  siksi
+despite  –  huolimatta ★
+    Koevuodet: K2020, K2025, S2025
+    Esiintymiä: 3
+    ei *despite of; despite + subst/-ing
+    Despite the rain, the match went ahead. = Sateesta huolimatta ottelu pelattiin.
+moreover  –  lisäksi, sitä paitsi ★
+    Koevuodet: S2021, K2024
+    Esiintymiä: 2
+    tyylinnosto: and → moreover
+additionally  –  lisäksi ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+as such  –  sellaisenaan, sinänsä ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+as well as  –  sekä, kuin myös ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+even though  –  vaikka ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+    vrt. although, though, even if
+furthermore  –  lisäksi, edelleen ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+    tyylinnosto: and → furthermore
+in addition  –  lisäksi ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+    in addition to sth = jonkin lisäksi
+in turn  –  puolestaan, vuorostaan ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+in view of the fact that  –  koska, ottaen huomioon että ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+    synonyymitehtävä: seeing as ≈ in view of the fact that
+not only ... but also  –  ei pelkästään ... vaan myös ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+    käänteinen sanajärjestys alussa: Not only did he …
+not to mention  –  puhumattakaan ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+once  –  kun, heti kun ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+    erikoismerkitys: konjunktiona (ei 'kerran')
+otherwise  –  muuten, muutoin ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+seeing as  –  koska, kun kerran ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+    synonyymitehtävä: seeing as ≈ in view of the fact that
+such as  –  kuten, esimerkiksi ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+    tyylinnosto: like → such as
+that is  –  eli, toisin sanoen ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+    lyh. i.e.
+
+5.2 Määrän ilmaukset
+a multitude of  –  suuri joukko, lukuisia ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+    tyylinnosto: many → a multitude of
+a range of  –  joukko erilaisia ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+a variety of  –  monenlaisia, erilaisia ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+a vast array of  –  laaja kirjo, suuri määrä ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+a wide range of  –  laaja valikoima, monenlaisia ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+    myös a broad range of
+an array of  –  joukko, kirjo, valikoima ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+in ever increasing numbers  –  yhä suurempina määrinä ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+plenty of  –  runsaasti, paljon ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+
+5.3 Muut pikkusanat
+a knowledge of  –  (jonkin) tuntemus ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+    knowledge saa a-artikkelin, kun perässä of + määrite
+in which  –  jossa, jonka aikana ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+    prepositio + which (relatiivi)
+more of a  –  pikemminkin, enemmänkin (jotakin) ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+    more of a sth than sth
+some of which  –  joista jotkut ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+    relatiivirakenne
+something of a  –  jonkinlainen, melkoinen ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+    something of an enigma
+with one another  –  toistensa kanssa ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+    ≈ with each other
 
 6 Prepositiot ja fraasiverbit
 
 6.1 Rektiot
-depend on  –  riippua jostakin
-	It depends on the weather. = Se riippuu säästä.
-consist of  –  koostua jostakin
-apply for  –  hakea jotakin
+adapt to  –  sopeutua johonkin ★
+    Koevuodet: K2020, K2023, S2023
+    Esiintymiä: 3
+    It took me a while to adapt to the new school. = Minulta kesti hetki sopeutua uuteen kouluun.
+fail to  –  jättää tekemättä, epäonnistua jossakin ★
+    Koevuodet: K2021, K2023, K2025
+    Esiintymiä: 3
+    fail to do sth
+    He failed to notice the warning. = Hän ei huomannut varoitusta.
+originate from  –  olla peräisin jostakin, saada alkunsa jostakin ★
+    Koevuodet: K2020, S2024, K2025
+    Esiintymiä: 3
+    originate from/in; synonyymitehtävä: emanate ≈ originate
+    The tradition originates from Ireland. = Perinne on peräisin Irlannista.
+refer to  –  viitata johonkin ★
+    Koevuodet: K2021, K2022, S2022
+    Esiintymiä: 3
+    be referred to as = jota kutsutaan joksikin
+    What does "it" refer to in this sentence? = Mihin "it" viittaa tässä lauseessa?
+be suited for  –  sopia johonkin, soveltua johonkin ★
+    Koevuodet: S2022, K2023
+    Esiintymiä: 2
+    myös: be suited to
+benefit from  –  hyötyä jostakin ★
+    Koevuodet: K2025, S2026
+    Esiintymiä: 3
+emanate from  –  lähteä jostakin, olla peräisin jostakin ★
+    Koevuodet: K2020, K2025
+    Esiintymiä: 2
+    synonyymitehtävä: emanate ≈ originate
+participate in  –  osallistua johonkin ★
+    Koevuodet: K2020, K2024
+    Esiintymiä: 2
+result in  –  johtaa johonkin, aiheuttaa ★
+    Koevuodet: K2020, S2025
+    Esiintymiä: 2
+    vrt. result from = johtua jostakin
+suffer from  –  kärsiä jostakin ★
+    Koevuodet: S2025, K2026
+    Esiintymiä: 2
+aid in  –  auttaa jossakin ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+    aid in doing sth
+akin to  –  jonkin kaltainen, samankaltainen kuin ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+    tyylinnosto: like → akin to
+allude to  –  viitata epäsuorasti johonkin, vihjata johonkin ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+be associated with  –  liittyä johonkin, yhdistyä johonkin ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+be attracted to  –  tuntea vetoa johonkin ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+be charged with  –  tulla syytetyksi jostakin ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+    myös: olla vastuussa jostakin
+be dominated by  –  olla jonkin hallitsema ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+be held accountable for  –  joutua vastuuseen jostakin ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+    Epäsäänn. verbi: hold, held, held
+be involved in  –  olla mukana jossakin, olla osallisena jossakin ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+be lacking in  –  olla puutteellinen jonkin suhteen ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+be struck by  –  hämmästyä jostakin, vaikuttua jostakin ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+    Epäsäänn. verbi: strike, struck, struck
+beneficial to  –  hyödyllinen jollekin ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+boast about  –  ylpeillä jollakin, kehuskella jollakin ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+    ≈ brag about
+brag about  –  kerskailla jollakin, leveillä jollakin ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+    ≈ boast about
+brimming with  –  täynnä jotakin, pursuava jotakin ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+capable of  –  kykenevä johonkin ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+    capable of + -ing
+characteristic of  –  tyypillinen jollekin, ominainen jollekin ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+characterized by  –  jolle on ominaista jokin ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+    BrE characterised by
+collide with  –  törmätä johonkin, olla ristiriidassa jonkin kanssa ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+contribute to  –  edistää jotakin, myötävaikuttaa johonkin ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+curious about  –  utelias jonkin suhteen ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+demand for  –  kysyntä jollekin ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+depend on  –  riippua jostakin ★
+    Koevuodet: S2022
+    Esiintymiä: 2
+derive from  –  olla peräisin jostakin, johtua jostakin ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+    myös: be derived from
+disagree with  –  olla eri mieltä jonkun kanssa ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+expose sb to sth  –  altistaa joku jollekin, tutustuttaa joku johonkin ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+focus on  –  keskittyä johonkin, kohdistaa johonkin ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+forage for  –  etsiä (ravintoa), penkoa ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+    synonyymitehtävä: forage ≈ seek
+get involved with, got involved with, got/gotten involved with  (epäsäänn.)  –  osallistua johonkin, olla tekemisissä jonkun kanssa ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+growth in  –  kasvu jossakin ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+have access to, had access to, had access to  (epäsäänn.)  –  olla pääsy johonkin, päästä käsiksi johonkin ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+have an impact on, had an impact on, had an impact on  (epäsäänn.)  –  vaikuttaa johonkin ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+ignorant of  –  tietämätön jostakin ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+insight into  –  näkemys jostakin, käsitys jostakin ★
+    Koevuodet: K2025
+    Esiintymiä: 2
+intrigued by  –  jonkin kiehtoma, kiinnostunut jostakin ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+keen on  –  innostunut jostakin, pitää jostakin ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+keep sb from doing sth, kept sb from doing sth, kept sb from doing sth  (epäsäänn.)  –  estää jotakuta tekemästä jotakin ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+link between  –  yhteys jonkin välillä ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+make friends with, made friends with, made friends with  (epäsäänn.)  –  ystävystyä jonkun kanssa ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+oblivious to  –  autuaan tietämätön jostakin, huomaamaton ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+partake in, partook in, partaken in  (epäsäänn.)  –  osallistua johonkin ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+    muodollinen
+relate to  –  liittyä johonkin, samaistua johonkin ★
+    Koevuodet: K2020
+    Esiintymiä: 2
+rise above, rose above, risen above  (epäsäänn.)  –  kohota jonkin yläpuolelle ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+serve as  –  toimia jonakin ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+stem from  –  johtua jostakin, juontaa juurensa jostakin ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+synonymous with  –  synonyymi jollekin, sama asia kuin ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+take part in, took part in, taken part in  (epäsäänn.)  –  osallistua johonkin ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+welcome sb to  –  toivottaa joku tervetulleeksi johonkin ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+wonder about  –  ihmetellä jotakin, pohtia jotakin ★
+    Koevuodet: S2024
+    Esiintymiä: 1
 
 6.2 Fraasiverbit
-give up  (fraasiverbi)  –  luovuttaa
-look after  (fraasiverbi)  –  pitää huolta
-	Who looks after the dog? = Kuka pitää huolta koirasta?
+end up  (fraasiverbi)  –  päätyä johonkin ★
+    Koevuodet: K2020, S2020, K2024
+    Esiintymiä: 3
+    end up doing sth = päätyä tekemään jotakin; end up being sth = päätyä joksikin
+    We ended up staying at home. = Päädyimme jäämään kotiin.
+bring up, brought up, brought up  (fraasiverbi, epäsäänn.)  –  ottaa puheeksi, kasvattaa (lasta) ★
+    Koevuodet: S2021, S2024
+    Esiintymiä: 2
+    erikoismerkitys: ottaa puheeksi
+come up with, came up with, come up with  (fraasiverbi, epäsäänn.)  –  keksiä, tuottaa (idea) ★
+    Koevuodet: K2020, K2024
+    Esiintymiä: 2
+    synonyymitehtävä: marshal ≈ come up with
+figure out  (fraasiverbi)  –  keksiä, selvittää, ymmärtää ★
+    Koevuodet: S2021, K2024
+    Esiintymiä: 2
+give up, gave up, given up  (fraasiverbi, epäsäänn.)  –  luopua jostakin, lopettaa ★
+    Koevuodet: K2020, S2021
+    Esiintymiä: 2
+go for, went for, gone for  (fraasiverbi, epäsäänn.)  –  valita, tavoitella, koskea jotakin ★
+    Koevuodet: K2021, S2024
+    Esiintymiä: 2
+    erikoismerkitys: this goes for sb = tämä pätee johonkuhun
+look forward to  (fraasiverbi)  –  odottaa innolla jotakin ★
+    Koevuodet: S2020, S2023
+    Esiintymiä: 2
+    to on prepositio → -ing: look forward to doing sth; muodollinen (vrt. am waiting to …)
+play out  (fraasiverbi)  –  kehittyä, edetä (tilanne) ★
+    Koevuodet: K2026, S2026
+    Esiintymiä: 2
+put together, put together, put together  (fraasiverbi, epäsäänn.)  –  koota, yhdistää ★
+    Koevuodet: K2024, S2025
+    Esiintymiä: 2
+take up, took up, taken up  (fraasiverbi, epäsäänn.)  –  viedä (tilaa, aikaa), aloittaa (harrastus) ★
+    Koevuodet: K2023, K2025
+    Esiintymiä: 2
+    erikoismerkitys: viedä tilaa
+break down, broke down, broken down  (fraasiverbi, epäsäänn.)  –  hajota, mennä rikki ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+    myös: murtua (henkisesti)
+break into, broke into, broken into  (fraasiverbi, epäsäänn.)  –  murtautua johonkin ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+bring about, brought about, brought about  (fraasiverbi, epäsäänn.)  –  saada aikaan, aiheuttaa ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+bring back, brought back, brought back  (fraasiverbi, epäsäänn.)  –  tuoda takaisin, herättää henkiin ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+bring out, brought out, brought out  (fraasiverbi, epäsäänn.)  –  tuoda esiin, korostaa ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+    synonyymitehtävä: hone ≈ bring out
+call for  (fraasiverbi)  –  vaatia, edellyttää ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+catch up with, caught up with, caught up with  (fraasiverbi, epäsäänn.)  –  saada joku kiinni, kuroa ero umpeen ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+clear away  (fraasiverbi)  –  siivota pois, raivata ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+come off as, came off as, come off as  (fraasiverbi, epäsäänn.)  –  vaikuttaa joltakin, antaa itsestään jonkinlainen kuva ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+come out, came out, come out  (fraasiverbi, epäsäänn.)  –  ilmestyä, tulla julki ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+    erikoismerkitys: (kirja) ilmestyä
+cool down  (fraasiverbi)  –  rauhoittua, jäähtyä ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+    erikoismerkitys: tilanteen rauhoittuminen
+cut down, cut down, cut down  (fraasiverbi, epäsäänn.)  –  vähentää ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+    cut down on sth = vähentää jotakin
+eat out, ate out, eaten out  (fraasiverbi, epäsäänn.)  –  syödä ulkona (ravintolassa) ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+get along with, got along with, got/gotten along with  (fraasiverbi, epäsäänn.)  –  tulla toimeen jonkun kanssa ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+leave behind, left behind, left behind  (fraasiverbi, epäsäänn.)  –  jättää jälkeensä, jättää taakseen ★
+    Koevuodet: S2026
+    Esiintymiä: 2
+look after  (fraasiverbi)  –  huolehtia jostakin, pitää huolta jostakin ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+    synonyymitehtävä: keep tabs on ≈ look after
+pass out  (fraasiverbi)  –  pyörtyä ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+    kirjoitusasu: passed out (ei past)
+pass over  (fraasiverbi)  –  ohittaa, sivuuttaa ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+    synonyymitehtävä: pass over ≈ ignore; be passed over for sth = jäädä ilman (ylennystä tms.)
+pay off, paid off, paid off  (fraasiverbi, epäsäänn.)  –  kannattaa, tuottaa tulosta ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+    synonyymitehtävä: bear fruit ≈ pay off; myös: maksaa (velka) pois
+put aside, put aside, put aside  (fraasiverbi, epäsäänn.)  –  säästää, panna syrjään, jättää sikseen ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+put up with, put up with, put up with  (fraasiverbi, epäsäänn.)  –  sietää, kestää ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+show off, showed off, shown off  (fraasiverbi, epäsäänn.)  –  leveillä, esitellä ylpeänä ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+slow up  (fraasiverbi)  –  hidastua, hidastaa ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+sort out  (fraasiverbi)  –  selvittää, hoitaa kuntoon, järjestää ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+spread out, spread out, spread out  (fraasiverbi, epäsäänn.)  –  levittäytyä, levittää ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+take away from, took away from, taken away from  (fraasiverbi, epäsäänn.)  –  viedä pois jostakin, vähentää jonkin arvoa ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+    take resources away from sth
+throw away, threw away, thrown away  (fraasiverbi, epäsäänn.)  –  heittää pois ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+wander about  (fraasiverbi)  –  kuljeskella, vaellella ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+wind down, wound down, wound down  (fraasiverbi, epäsäänn.)  –  ajaa alas, lopetella, rentoutua ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+
+6.3 Prepositiot ja prepositioilmaukset
+by  –  mennessä ★
+    Koevuodet: S2020, S2022
+    Esiintymiä: 2
+    erikoismerkitys: by + aika = mennessä (by summer = kesään mennessä)
+in reference to  –  viitaten johonkin ★
+    Koevuodet: K2022, S2024
+    Esiintymiä: 2
+    myös with reference to
+regarding  –  koskien, liittyen ★
+    Koevuodet: S2024, K2025
+    Esiintymiä: 3
+alongside  –  rinnalla, ohella ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+aside from  –  lukuun ottamatta; jonkin lisäksi ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+following  –  jonkin jälkeen, seurauksena ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+    erikoismerkitys: prepositiona = after
+in favour of  –  jonkin puolesta, kannalla ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+    be in favour of sth; AmE favor
+judging by  –  jonkin perusteella ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+    myös judging from
+regardless of  –  riippumatta jostakin ★
+    Koevuodet: K2026
+    Esiintymiä: 2
+    regardless (adv) = siitä huolimatta
+throughout  –  koko (ajan), läpi, kaikkialla ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+    throughout the year/country
+well away from  –  reilusti kaukana jostakin ★
+    Koevuodet: K2026
+    Esiintymiä: 1
 
 9 Monivalintojen vastausvaihtoehdot
 
-9.1 Tunne ja sävy
-reluctant  –  vastahakoinen
-sarcastic  –  sarkastinen
-sympathetic  –  myötätuntoinen
+9.1 Tunne ja mieliala
+emotional  –  tunteellinen, tunne- ★
+    Koevuodet: K2020, K2026
+    Esiintymiä: 2
+puzzled  –  ymmällään, hämmentynyt ★
+    Koevuodet: K2020, K2021
+    Esiintymiä: 2
+agitated  –  kiihtynyt, levoton ★
+    Koevuodet: S2022
+    Esiintymiä: 1
+    synonyymitehtävä: belly-ache ≈ agitated
+alert  –  valpas, virkeä ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+annoyed  –  ärtynyt, harmistunut ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+concerned  –  huolestunut; asianomainen ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+    concerned about (huolissaan) vs. concerned with (koskee)
+confused  –  hämmentynyt ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+famished  –  nääntyvän nälkäinen ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+focused  –  keskittynyt ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+frustrated  –  turhautunut ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+    frustrated by/with sth
+guilty  –  syyllinen ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+    feel guilty = tuntea syyllisyyttä
+irritated  –  ärtynyt, ärsyyntynyt ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+nervous  –  hermostunut ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+overwhelmed  –  ylikuormittunut, (jonkin) valtaama ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+    become overwhelmed by sth
+stunned  –  tyrmistynyt, ällistynyt ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+    synonyymitehtävä: stunned ≈ surprised
+surprised  –  yllättynyt ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+    synonyymitehtävä: stunned ≈ surprised
+uneasy  –  levoton, huolestunut ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+unsettled  –  levoton, epävakaa; ratkaisematon ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+
+9.2 Luonne ja käytös
+ardent  –  kiihkeä, palava, innokas ★
+    Koevuodet: K2024, K2025
+    Esiintymiä: 2
+    synonyymitehtävä: vigorous ≈ ardent; ardent supporter = innokas kannattaja
+conscientious  –  tunnollinen, tunnontarkka ★
+    Koevuodet: K2020, S2020
+    Esiintymiä: 2
+curious  –  utelias; omituinen ★
+    Koevuodet: K2020, S2021
+    Esiintymiä: 2
+    myös 'omituinen' (≈ peculiar)
+avid  –  innokas, intohimoinen ★
+    Koevuodet: S2023
+    Esiintymiä: 1
+    avid reader/fan
+discerning  –  tarkkanäköinen, valikoiva ★
+    Koevuodet: K2026
+    Esiintymiä: 1
+    verbi discern = erottaa, havaita
+extroverted  –  ulospäinsuuntautunut ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+frank  –  suora, suorapuheinen, avoin ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+    be frank about sth
+gentle  –  lempeä, hellävarainen ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+hypocritical  –  tekopyhä ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+malevolent  –  pahantahtoinen ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+neurotic  –  neuroottinen ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+proficient  –  taitava, pätevä ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+    proficient in sth
+purposeful  –  määrätietoinen, päämäärähakuinen ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+resolute  –  päättäväinen, horjumaton ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+self-satisfied  –  itsetyytyväinen ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+understanding  –  ymmärtäväinen ★
+    Koevuodet: K2023
+    Esiintymiä: 1
+    erikoismerkitys: adjektiivina
+unprofessional  –  epäammattimainen ★
+    Koevuodet: S2025
+    Esiintymiä: 1
+vigorous  –  tarmokas, kiivas ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+    synonyymitehtävä: vigorous ≈ ardent
+vocal  –  äänekäs, näkyvästi kantaa ottava ★
+    Koevuodet: K2024
+    Esiintymiä: 1
+    erikoismerkitys: be vocal about sth = tuoda äänekkäästi esiin
+welcoming  –  vieraanvarainen, lämmin ★
+    Koevuodet: K2022
+    Esiintymiä: 1
+
+9.3 Sävy ja asenne
+sarcastic  –  sarkastinen, piikittelevä ★
+    Koevuodet: S2020, S2022
+    Esiintymiä: 2
+ambivalent  –  kaksijakoinen, ristiriitainen ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+    synonyymitehtävä: ambivalent ≈ undecided
+backhanded  –  piikikäs, kaksimielinen ★
+    Koevuodet: S2026
+    Esiintymiä: 1
+    backhanded compliment = piikikäs kohteliaisuus
+disbelieving  –  epäuskoinen ★
+    Koevuodet: K2020
+    Esiintymiä: 1
+humorous  –  humoristinen ★
+    Koevuodet: S2020
+    Esiintymiä: 1
+indifferent  –  välinpitämätön ★
+    Koevuodet: K2020
+    Esiintymiä: 2
+    indifferent to sth
+playful  –  leikkisä ★
+    Koevuodet: S2024
+    Esiintymiä: 1
+reassuringly  –  rauhoittavasti ★
+    Koevuodet: S2021
+    Esiintymiä: 1
+reluctant  –  haluton, vastahakoinen ★
+    Koevuodet: K2025
+    Esiintymiä: 1
+    be reluctant to do sth
+undecided  –  epävarma, kahden vaiheilla ★
+    Koevuodet: K2021
+    Esiintymiä: 2
+    synonyymitehtävä: ambivalent ≈ undecided
+
+9.4 Repliikit ja kohteliaisuus
+polite  –  kohtelias ★
+    Koevuodet: S2021, K2022, S2022, K2023, K2025, S2025
+    Esiintymiä: 22
+    tehtävänannon sana: "the most polite response" = kohteliain vastaus
+    It would be more polite to ask first. = Olisi kohteliaampaa kysyä ensin.
+I did try  –  kyllä minä yritin ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+    korostava do
+I'm afraid  –  valitettavasti, pelkäänpä että ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+    pehmentävä ilmaus
+is there any chance you could  –  olisiko mitenkään mahdollista, että voisit ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+    kohtelias pyyntö
+that's fine, thanks  –  kiitos, ei tarvitse; hyvä näin ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+    kohtelias kieltäytyminen
+what about  –  entä, mitä jos ★
+    Koevuodet: K2021
+    Esiintymiä: 1
+    ehdotus: what about + -ing

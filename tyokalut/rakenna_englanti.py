@@ -154,9 +154,11 @@ def paattele_sanaluokka(luokka, ctx):
     if luokka in SIDESANALUOKAT:
         return "sidesana"
     otsikko = (ctx["alaluku"] or "").lower()
-    for avain, arvo in (("verbi", "verbi"), ("substantiivi", "substantiivi"),
-                        ("adjektiivi", "adjektiivi"), ("adverbi", "adverbi"),
-                        ("prepositio", "prepositio"), ("fraasiverbi", "verbi")):
+    # Jarjestys ratkaisee: "adverbit" sisaltaa merkkijonon "verbi", joten
+    # adverbi on tutkittava ensin. Sama koskee fraasiverbia.
+    for avain, arvo in (("adverbi", "adverbi"), ("fraasiverbi", "verbi"),
+                        ("substantiivi", "substantiivi"), ("adjektiivi", "adjektiivi"),
+                        ("prepositio", "prepositio"), ("verbi", "verbi")):
         if avain in otsikko:
             return arvo
     return LUVUN_SANALUOKKA.get(ctx["luku_nro"], "ilmaus")
@@ -259,7 +261,12 @@ def rakenna():
         teksti = rivi.strip()
 
         if sisennetty:
-            if " = " in teksti and not teksti.startswith(HUOMION_ALUT):
+            # Esimerkkilause alkaa isolla kirjaimella. Sisennetyt rivit, joissa
+            # on yhtasuuruusmerkki mutta jotka alkavat pienella ("consult with
+            # sb = neuvotella jonkun kanssa"), ovat kollokaatioselityksia:
+            # ne ovat huomioita, eivat kaannettavia lauseita.
+            if (" = " in teksti and not teksti.startswith(HUOMION_ALUT)
+                    and teksti[:1].isupper()):
                 esimerkit = jasenna_esimerkki(teksti)
                 if viime_sana is not None:
                     viime_sana["esimerkit"].extend(esimerkit)
