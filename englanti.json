@@ -1,16 +1,7 @@
 {
  "otsikko": "Englannin sanasto",
  "alaotsikko": "Ylioppilaskokeissa toistuva sanasto – sanaluokittain ja aihepiireittäin",
- "johdanto": [
-  {
-   "tyyppi": "teksti",
-   "teksti": "Englanti, pitkä oppimäärä – ylioppilaskokeiden sanasto K2020–S2026"
-  },
-  {
-   "tyyppi": "teksti",
-   "teksti": "★ = esiintynyt ylioppilaskokeessa. Koevuodet: K = kevät, S = syksy."
-  }
- ],
+ "johdanto": [],
  "luvut": [
   {
    "otsikko": "1 Verbit",
