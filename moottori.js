@@ -1175,9 +1175,7 @@ const LIPUN_RAJAUS = { ruotsi: "0 0 16 10", uk: "0 0 60 30" };
 
 /* Aineet, joita ei vielä ole. Etusivu näyttää ne harmaina, jotta näkee mitä
    on tulossa – ja jottei puuttuva aine näytä unohdukselta. */
-const TULEVAT = [
-  { nimi: "Englanti", lippu: "uk" },
-];
+const TULEVAT = [];
 
 /* Etusivun tunnus aineelle, jolla ei ole lippua: täytetty laatta valkoisella
    kuvakkeella. Sävy tulee moduulin tunnusvarista, ei sanaluokkaväristä –

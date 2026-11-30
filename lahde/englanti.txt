@@ -1,0 +1,70 @@
+Tämä on englannin sanaston lähdetiedosto. Muoto on sama kuin ruotsissa ja se on kuvattu tiedostossa tyokalut/yo-sanaston-keruu.md. Alla olevat sanat ovat vain runko, jolla sovellus pyörii – varsinainen yo-sanasto tuodaan tähän, kun tutkimus on tehty.
+
+1 Verbit
+
+1.1 Ajattelu ja mielipide
+assume  –  olettaa
+	We assume you are right. = Oletamme, että olet oikeassa.
+consider  –  harkita, pitää jonakin
+point out  (fraasiverbi)  –  huomauttaa
+	She pointed out the mistake. = Hän huomautti virheestä.
+
+1.2 Muutos ja kehitys
+grow, grew, grown  (epäsäänn.)  –  kasvaa
+decline  –  vähentyä, heiketä
+rise ↔ fall  –  nousta ↔ laskea
+
+2 Substantiivit
+
+2.1 Yhteiskunta
+authority  –  viranomainen, auktoriteetti
+policy  –  linjaus, politiikka
+	The new policy takes effect in June. = Uusi linjaus astuu voimaan kesäkuussa.
+
+2.2 Ympäristö
+drought  –  kuivuus
+waste  –  jäte, hukka
+
+3 Adjektiivit ja adverbit
+
+3.1 Arviointi
+significant  –  merkittävä
+good, better, best  (adj. (epäsäänn.))  –  hyvä
+likely ↔ unlikely  –  todennäköinen ↔ epätodennäköinen
+
+3.2 Tapa
+barely  (adv.)  –  tuskin
+thoroughly  (adv.)  –  perusteellisesti
+
+4 Ilmaukset ja sanonnat
+
+4.1 Kirjoitelman vakiofraasit
+on the other hand  (fraasi)  –  toisaalta
+take something for granted  (idiomi)  –  pitää jotakin itsestäänselvyytenä
+
+5 Sidesanat ja pikkusanat
+
+5.1 Konnektorit
+however  (konnektori)  –  kuitenkin
+nevertheless  (konnektori)  –  siitä huolimatta
+therefore  (konnektori)  –  siksi
+
+6 Prepositiot ja fraasiverbit
+
+6.1 Rektiot
+depend on  –  riippua jostakin
+	It depends on the weather. = Se riippuu säästä.
+consist of  –  koostua jostakin
+apply for  –  hakea jotakin
+
+6.2 Fraasiverbit
+give up  (fraasiverbi)  –  luovuttaa
+look after  (fraasiverbi)  –  pitää huolta
+	Who looks after the dog? = Kuka pitää huolta koirasta?
+
+9 Monivalintojen vastausvaihtoehdot
+
+9.1 Tunne ja sävy
+reluctant  –  vastahakoinen
+sarcastic  –  sarkastinen
+sympathetic  –  myötätuntoinen

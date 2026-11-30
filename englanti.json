@@ -1,0 +1,738 @@
+{
+ "otsikko": "Englannin sanasto",
+ "alaotsikko": "Ylioppilaskokeissa toistuva sanasto – sanaluokittain ja aihepiireittäin",
+ "johdanto": [
+  {
+   "tyyppi": "teksti",
+   "teksti": "Tämä on englannin sanaston lähdetiedosto. Muoto on sama kuin ruotsissa ja se on kuvattu tiedostossa tyokalut/yo-sanaston-keruu.md. Alla olevat sanat ovat vain runko, jolla sovellus pyörii – varsinainen yo-sanasto tuodaan tähän, kun tutkimus on tehty."
+  }
+ ],
+ "luvut": [
+  {
+   "otsikko": "1 Verbit",
+   "alaluvut": [
+    {
+     "otsikko": "1.1 Ajattelu ja mielipide",
+     "sisalto": [
+      {
+       "tyyppi": "sana",
+       "id": "assume",
+       "sanaluokka": "verbi",
+       "englanti": "assume",
+       "suomi": [
+        "olettaa"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "1 Verbit",
+       "alakategoria": "1.1 Ajattelu ja mielipide",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [
+        {
+         "en": "We assume you are right.",
+         "fi": "Oletamme, että olet oikeassa."
+        }
+       ],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "consider",
+       "sanaluokka": "verbi",
+       "englanti": "consider",
+       "suomi": [
+        "harkita",
+        "pitää jonakin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "1 Verbit",
+       "alakategoria": "1.1 Ajattelu ja mielipide",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "point-out",
+       "sanaluokka": "verbi",
+       "englanti": "point out",
+       "suomi": [
+        "huomauttaa"
+       ],
+       "taivutus": [],
+       "luokka": "fraasiverbi",
+       "kategoria": "1 Verbit",
+       "alakategoria": "1.1 Ajattelu ja mielipide",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "out",
+       "esimerkit": [
+        {
+         "en": "She pointed out the mistake.",
+         "fi": "Hän huomautti virheestä."
+        }
+       ],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      }
+     ]
+    },
+    {
+     "otsikko": "1.2 Muutos ja kehitys",
+     "sisalto": [
+      {
+       "tyyppi": "sana",
+       "id": "grow",
+       "sanaluokka": "verbi",
+       "englanti": "grow",
+       "suomi": [
+        "kasvaa"
+       ],
+       "taivutus": [
+        "grew",
+        "grown"
+       ],
+       "luokka": "epäsäänn.",
+       "kategoria": "1 Verbit",
+       "alakategoria": "1.2 Muutos ja kehitys",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "decline",
+       "sanaluokka": "verbi",
+       "englanti": "decline",
+       "suomi": [
+        "vähentyä",
+        "heiketä"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "1 Verbit",
+       "alakategoria": "1.2 Muutos ja kehitys",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "rise",
+       "sanaluokka": "verbi",
+       "englanti": "rise",
+       "suomi": [
+        "nousta"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "1 Verbit",
+       "alakategoria": "1.2 Muutos ja kehitys",
+       "valiotsikko": null,
+       "vastakohta": "fall",
+       "rektio": null,
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "fall",
+       "sanaluokka": "verbi",
+       "englanti": "fall",
+       "suomi": [
+        "laskea"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "1 Verbit",
+       "alakategoria": "1.2 Muutos ja kehitys",
+       "valiotsikko": null,
+       "vastakohta": "rise",
+       "rektio": null,
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "otsikko": "2 Substantiivit",
+   "alaluvut": [
+    {
+     "otsikko": "2.1 Yhteiskunta",
+     "sisalto": [
+      {
+       "tyyppi": "sana",
+       "id": "authority",
+       "sanaluokka": "substantiivi",
+       "englanti": "authority",
+       "suomi": [
+        "viranomainen",
+        "auktoriteetti"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "2 Substantiivit",
+       "alakategoria": "2.1 Yhteiskunta",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "policy",
+       "sanaluokka": "substantiivi",
+       "englanti": "policy",
+       "suomi": [
+        "linjaus",
+        "politiikka"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "2 Substantiivit",
+       "alakategoria": "2.1 Yhteiskunta",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [
+        {
+         "en": "The new policy takes effect in June.",
+         "fi": "Uusi linjaus astuu voimaan kesäkuussa."
+        }
+       ],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      }
+     ]
+    },
+    {
+     "otsikko": "2.2 Ympäristö",
+     "sisalto": [
+      {
+       "tyyppi": "sana",
+       "id": "drought",
+       "sanaluokka": "substantiivi",
+       "englanti": "drought",
+       "suomi": [
+        "kuivuus"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "2 Substantiivit",
+       "alakategoria": "2.2 Ympäristö",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "waste",
+       "sanaluokka": "substantiivi",
+       "englanti": "waste",
+       "suomi": [
+        "jäte",
+        "hukka"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "2 Substantiivit",
+       "alakategoria": "2.2 Ympäristö",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "otsikko": "3 Adjektiivit ja adverbit",
+   "alaluvut": [
+    {
+     "otsikko": "3.1 Arviointi",
+     "sisalto": [
+      {
+       "tyyppi": "sana",
+       "id": "significant",
+       "sanaluokka": "adjektiivi",
+       "englanti": "significant",
+       "suomi": [
+        "merkittävä"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "3 Adjektiivit ja adverbit",
+       "alakategoria": "3.1 Arviointi",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "good",
+       "sanaluokka": "adjektiivi",
+       "englanti": "good",
+       "suomi": [
+        "hyvä"
+       ],
+       "taivutus": [
+        "better",
+        "best"
+       ],
+       "luokka": "adj. (epäsäänn.)",
+       "kategoria": "3 Adjektiivit ja adverbit",
+       "alakategoria": "3.1 Arviointi",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "likely",
+       "sanaluokka": "adjektiivi",
+       "englanti": "likely",
+       "suomi": [
+        "todennäköinen"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "3 Adjektiivit ja adverbit",
+       "alakategoria": "3.1 Arviointi",
+       "valiotsikko": null,
+       "vastakohta": "unlikely",
+       "rektio": null,
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "unlikely",
+       "sanaluokka": "adjektiivi",
+       "englanti": "unlikely",
+       "suomi": [
+        "epätodennäköinen"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "3 Adjektiivit ja adverbit",
+       "alakategoria": "3.1 Arviointi",
+       "valiotsikko": null,
+       "vastakohta": "likely",
+       "rektio": null,
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      }
+     ]
+    },
+    {
+     "otsikko": "3.2 Tapa",
+     "sisalto": [
+      {
+       "tyyppi": "sana",
+       "id": "barely",
+       "sanaluokka": "adverbi",
+       "englanti": "barely",
+       "suomi": [
+        "tuskin"
+       ],
+       "taivutus": [],
+       "luokka": "adv.",
+       "kategoria": "3 Adjektiivit ja adverbit",
+       "alakategoria": "3.2 Tapa",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "thoroughly",
+       "sanaluokka": "adverbi",
+       "englanti": "thoroughly",
+       "suomi": [
+        "perusteellisesti"
+       ],
+       "taivutus": [],
+       "luokka": "adv.",
+       "kategoria": "3 Adjektiivit ja adverbit",
+       "alakategoria": "3.2 Tapa",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "otsikko": "4 Ilmaukset ja sanonnat",
+   "alaluvut": [
+    {
+     "otsikko": "4.1 Kirjoitelman vakiofraasit",
+     "sisalto": [
+      {
+       "tyyppi": "sana",
+       "id": "on-the-other-hand",
+       "sanaluokka": "ilmaus",
+       "englanti": "on the other hand",
+       "suomi": [
+        "toisaalta"
+       ],
+       "taivutus": [],
+       "luokka": "fraasi",
+       "kategoria": "4 Ilmaukset ja sanonnat",
+       "alakategoria": "4.1 Kirjoitelman vakiofraasit",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "take-something-for-granted",
+       "sanaluokka": "ilmaus",
+       "englanti": "take something for granted",
+       "suomi": [
+        "pitää jotakin itsestäänselvyytenä"
+       ],
+       "taivutus": [],
+       "luokka": "idiomi",
+       "kategoria": "4 Ilmaukset ja sanonnat",
+       "alakategoria": "4.1 Kirjoitelman vakiofraasit",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "otsikko": "5 Sidesanat ja pikkusanat",
+   "alaluvut": [
+    {
+     "otsikko": "5.1 Konnektorit",
+     "sisalto": [
+      {
+       "tyyppi": "sana",
+       "id": "however",
+       "sanaluokka": "sidesana",
+       "englanti": "however",
+       "suomi": [
+        "kuitenkin"
+       ],
+       "taivutus": [],
+       "luokka": "konnektori",
+       "kategoria": "5 Sidesanat ja pikkusanat",
+       "alakategoria": "5.1 Konnektorit",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "nevertheless",
+       "sanaluokka": "sidesana",
+       "englanti": "nevertheless",
+       "suomi": [
+        "siitä huolimatta"
+       ],
+       "taivutus": [],
+       "luokka": "konnektori",
+       "kategoria": "5 Sidesanat ja pikkusanat",
+       "alakategoria": "5.1 Konnektorit",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "therefore",
+       "sanaluokka": "sidesana",
+       "englanti": "therefore",
+       "suomi": [
+        "siksi"
+       ],
+       "taivutus": [],
+       "luokka": "konnektori",
+       "kategoria": "5 Sidesanat ja pikkusanat",
+       "alakategoria": "5.1 Konnektorit",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "otsikko": "6 Prepositiot ja fraasiverbit",
+   "alaluvut": [
+    {
+     "otsikko": "6.1 Rektiot",
+     "sisalto": [
+      {
+       "tyyppi": "sana",
+       "id": "depend-on",
+       "sanaluokka": "verbi",
+       "englanti": "depend on",
+       "suomi": [
+        "riippua jostakin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.1 Rektiot",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "on",
+       "esimerkit": [
+        {
+         "en": "It depends on the weather.",
+         "fi": "Se riippuu säästä."
+        }
+       ],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "consist-of",
+       "sanaluokka": "verbi",
+       "englanti": "consist of",
+       "suomi": [
+        "koostua jostakin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.1 Rektiot",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "of",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "apply-for",
+       "sanaluokka": "verbi",
+       "englanti": "apply for",
+       "suomi": [
+        "hakea jotakin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.1 Rektiot",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "for",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      }
+     ]
+    },
+    {
+     "otsikko": "6.2 Fraasiverbit",
+     "sisalto": [
+      {
+       "tyyppi": "sana",
+       "id": "give-up",
+       "sanaluokka": "verbi",
+       "englanti": "give up",
+       "suomi": [
+        "luovuttaa"
+       ],
+       "taivutus": [],
+       "luokka": "fraasiverbi",
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.2 Fraasiverbit",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "up",
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "look-after",
+       "sanaluokka": "verbi",
+       "englanti": "look after",
+       "suomi": [
+        "pitää huolta"
+       ],
+       "taivutus": [],
+       "luokka": "fraasiverbi",
+       "kategoria": "6 Prepositiot ja fraasiverbit",
+       "alakategoria": "6.2 Fraasiverbit",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": "after",
+       "esimerkit": [
+        {
+         "en": "Who looks after the dog?",
+         "fi": "Kuka pitää huolta koirasta?"
+        }
+       ],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "otsikko": "9 Monivalintojen vastausvaihtoehdot",
+   "alaluvut": [
+    {
+     "otsikko": "9.1 Tunne ja sävy",
+     "sisalto": [
+      {
+       "tyyppi": "sana",
+       "id": "reluctant",
+       "sanaluokka": "ilmaus",
+       "englanti": "reluctant",
+       "suomi": [
+        "vastahakoinen"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "9 Monivalintojen vastausvaihtoehdot",
+       "alakategoria": "9.1 Tunne ja sävy",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "sarcastic",
+       "sanaluokka": "ilmaus",
+       "englanti": "sarcastic",
+       "suomi": [
+        "sarkastinen"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "9 Monivalintojen vastausvaihtoehdot",
+       "alakategoria": "9.1 Tunne ja sävy",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "sympathetic",
+       "sanaluokka": "ilmaus",
+       "englanti": "sympathetic",
+       "suomi": [
+        "myötätuntoinen"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "9 Monivalintojen vastausvaihtoehdot",
+       "alakategoria": "9.1 Tunne ja sävy",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

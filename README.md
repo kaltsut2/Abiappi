@@ -6,7 +6,7 @@ Rakennetaan `SPEC.md`:n mukaan. Ei palvelinta, ei tunnuksia, ei build-vaihetta.
 ## Rakenne
 
 Sovellus on jaettu moottoriin ja ainemoduuleihin, jotta matematiikka ja
-myöhemmin englanti voidaan lisätä ruotsin rinnalle. Jako on kuvattu
+englanti voidaan pitää ruotsin rinnalla. Jako on kuvattu
 `SUUNNITELMA.md`:ssä.
 
 | Tiedosto | Sisältö |
@@ -16,6 +16,7 @@ myöhemmin englanti voidaan lisätä ruotsin rinnalle. Jako on kuvattu
 | `kaavat.js` | LaTeX → MathML, ilman kirjastoa |
 | `piirturi.js` | lausekkeen jäsennys ja kuvaajan piirto SVG:nä |
 | `ruotsi.js` | ruotsin moduuli: sanat, kuusi harjoitustyyppiä, ääntäminen |
+| `englanti.js` | englannin moduuli: sama rakenne, viisi harjoitustyyppiä |
 | `matikka.js` | matematiikan moduuli: säännöt, kaavat, viisi tehtävätyyppiä |
 
 Aine valitaan asetuksista. Jokaisella on oma `localStorage`-avaimensa, joten
@@ -24,6 +25,11 @@ edistymiset eivät sekoitu. Testit ajetaan komennolla `sh tyokalut/testaa.sh`.
 Tiedostot ovat tavallisia skriptejä eivätkä moduuleja, joten ne jakavat saman
 globaalin näkyvyysalueen. Siksi koodi voitiin siirtää tiedostosta toiseen
 sellaisenaan – **moottori on silti ladattava ensin**.
+
+`englanti.js` on kokonaan funktiolausekkeen sisällä, koska se käyttää samoja
+nimiä kuin `ruotsi.js` (`sanasto`, `kortit`, `naytaOpi`, …). Ilman kuorta
+kahden saman `const`-nimen lataaminen kaataisi sivun. Moottorin nimet näkyvät
+kuoren sisään normaalisti.
 
 Moottori ei tunne sanoja. Kaikki mitä se tarvitsee aineesta tulee
 `rekisteroiAine`-sopimuksen kautta: välilehdet piirtäjineen, aineiston
@@ -35,9 +41,13 @@ osoite, `localStorage`-avain, paluunuolen kohde ja yläpalkin otsikko.
 |---|---|
 | `index.html` | Koko sovellus – ainoa koodi |
 | `sanasto.json` | Sanasto lukurakenteena. **Generoitu, älä muokkaa käsin** |
-| `lahde/sanasto.txt` | Sanaston alkuperäinen lähde – muokkaukset tehdään tänne |
+| `lahde/sanasto.txt` | Ruotsin sanaston lähde – muokkaukset tehdään tänne |
+| `englanti.json` | Englannin sanasto lukurakenteena. **Generoitu** |
+| `lahde/englanti.txt` | Englannin sanaston lähde. Nyt vain runko; yo-sanasto tuodaan tähän |
 | `lahde/Ruotsin_sanasto.docx` | Sama sisältö Word-muodossa, luettavaksi |
-| `tyokalut/rakenna_sanasto.py` | Muuntaa lähteen JSONiksi |
+| `tyokalut/rakenna_sanasto.py` | Muuntaa ruotsin lähteen JSONiksi |
+| `tyokalut/rakenna_englanti.py` | Muuntaa englannin lähteen JSONiksi |
+| `tyokalut/yo-sanaston-keruu.md` | Prompti, jolla yo-sanasto kerätään (ja `.json` koneluettavana) |
 | `tyokalut/tee_ikonit.sh` | Tekee kotinäytön ikonit `ikoni-lahde.png`:stä |
 | `fontit/SchibstedGrotesk-vaihteleva.woff2` | Käyttöliittymän groteski, 46 kt. Yksi muuttuva tiedosto kattaa lihavuudet 400–800 |
 | `fontit/Literata-vaihteleva.woff2` | Luettavan tekstin antiikva, 51 kt. Piirretty näytöltä lukemiseen, joten se kantaa teorian kappaleet |
