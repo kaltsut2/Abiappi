@@ -9,6 +9,10 @@ Tämä tiedosto on olemassa, jottei niin käy toista kertaa. Alla on prompti,
 jolla saman tutkimuksen saa tehtyä mille tahansa kielelle. Kun tutkimus on
 tehty, **säilytä tuloslista `lahde/`-kansiossa** – älä sulauta ja heitä pois.
 
+Prompti on kahdessa muodossa. `yo-sanaston-keruu.json` on sama asia
+koneluettavana; siinä erotin on kentässä `muoto.erotin` merkki merkiltä, joten
+kaksi välilyöntiä ei katoa kopioitaessa.
+
 ---
 
 ## Prompti

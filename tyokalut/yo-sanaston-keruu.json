@@ -1,0 +1,84 @@
+{
+  "tehtava": "Kokoa suomalaisen ylioppilaskokeen englannin pitkän oppimäärän (A-taso) kokeissa toistuva sanasto yhdeksi sanalistaksi.",
+  "kieli": {
+    "lahde": "englanti",
+    "kohde": "suomi",
+    "taso": "pitkä oppimäärä (A)"
+  },
+  "lahteet": {
+    "vuodet": "2020–2026",
+    "koekertoja": 14,
+    "ensisijainen": "Yle Abitreenit (yle.fi/abitreenit) – kokeet ja vastaukset koepäivän jälkeen",
+    "varmistus": "ylioppilastutkinto.fi",
+    "osiot": [
+      "kuullun ymmärtäminen",
+      "luetun ymmärtäminen",
+      "sanaston ja rakenteiden hallinta",
+      "kirjoitelmatehtävien ohjeistukset"
+    ],
+    "vaatimus": "Kirjaa ylös mitkä koekerrat sait käsiisi ja mitkä jäivät puuttumaan.",
+    "rajoitus": "Älä kopioi koetekstejä. Tuotos on sanalista, ei koemateriaalia."
+  },
+  "poiminta": {
+    "ota_mukaan": [
+      "esiintyy vähintään kahdessa eri koekerrassa",
+      "esiintyy kerran mutta on tehtävän ratkaisun kannalta ratkaiseva: monivalinnan vastausvaihtoehto, aukkotehtävän kohta, sanastotehtävän kysytty sana"
+    ],
+    "jata_pois": [
+      "1000 yleisintä englannin sanaa",
+      "erisnimet",
+      "numerot"
+    ],
+    "poikkeus": "Jos sana on yleinen mutta sen merkitys kokeessa on erikoinen (esim. fraasiverbin osa), ota se mukaan ja merkitse huomautuksella."
+  },
+  "ryhmittely": {
+    "periaate": "Sanaluokka ensin, sen sisällä aihepiiri.",
+    "alaluvun_numerointi": "1.1, 1.2, …",
+    "luvut": {
+      "1": "Verbit – aihepiireittäin (ajattelu, muutos, viestintä, …)",
+      "2": "Substantiivit – aihepiireittäin (yhteiskunta, ympäristö, teknologia, …)",
+      "3": "Adjektiivit ja adverbit – myös vertailumuodot jos epäsäännölliset",
+      "4": "Ilmaukset ja sanonnat – idiomit, kirjoitelman vakiofraasit",
+      "5": "Sidesanat ja pikkusanat – konnektorit, määrän ilmaukset",
+      "6": "Prepositiot ja fraasiverbit – rektiot ja partikkeliverbit omina alalukuinaan",
+      "9": "Monivalintojen vastausvaihtoehdot – tunne, luonne, sävy, repliikit"
+    }
+  },
+  "muoto": {
+    "tiedosto": "englanti.txt",
+    "merkisto": "UTF-8",
+    "sanarivi": "sana, taivutusmuodot  (luokka)  –  suomennos ★",
+    "erotin": "  –  ",
+    "erotin_selite": "Kaksi välilyöntiä, ajatusviiva (U+2013), kaksi välilyöntiä. Yksi välilyönti ei riitä: ajatusviiva esiintyy myös sanojen sisällä.",
+    "taivutusmuodot": "Vain kun ne eivät ole säännölliset: epäsäännölliset verbit kolmena muotona (go, went, gone), epäsäännölliset vertailumuodot (good, better, best). Muuten pelkkä perusmuoto.",
+    "luokka": "Sulkeissa vain kun se tuo tietoa: (fraasiverbi), (idiomi), (epäsäänn.). Muuten jätä pois sulkeineen.",
+    "kokonaiset_ilmaukset": "Fraasiverbit ja rektiot kokonaisina: depend on  –  riippua jostakin",
+    "yo_merkinta": {
+      "merkki": "★",
+      "paikka": "rivin lopussa",
+      "ohje": "Merkitse kaikki poimimasi sanat tähdellä."
+    },
+    "otsikot": "Luvun ja alaluvun otsikot omille riveilleen ilman erotinta.",
+    "lisatiedot": {
+      "muoto": "Sisennetty rivi sanan alle, yksi tieto per rivi.",
+      "kentat": [
+        "Koevuodet: K2021, S2023, K2026",
+        "Esiintymiä: 4",
+        "vapaa huomautus"
+      ],
+      "esimerkkilause": "Sisennetty rivi yhtäsuuruusmerkillä: We assume you are right. = Oletamme että olet oikeassa."
+    },
+    "malli": "1 Verbit\n\n1.1 Ajattelu ja mielipide\nassume  –  olettaa ★\n    Koevuodet: K2021, S2023, K2026\n    Esiintymiä: 4\n    We assume you are right. = Oletamme että olet oikeassa.\nbelieve  –  uskoa, luulla ★"
+  },
+  "tuotokset": [
+    {
+      "nimi": "englanti.txt",
+      "sisalto": "Sanalista kentän muoto mukaisesti."
+    },
+    {
+      "nimi": "menetelma.md",
+      "sisalto": "Mitkä koekerrat käytiin läpi, mistä ne saatiin, miten esiintymät laskettiin ja mitä rajattiin pois.",
+      "miksi": "Juuri tämä osa katosi ruotsin kohdalla – älä jätä sitä pois."
+    }
+  ]
+}
