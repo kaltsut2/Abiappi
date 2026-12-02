@@ -37,18 +37,6 @@ function avaaEtusivu() {
   location.reload();
 }
 
-/* Montako korttia tai tehtävää aineessa on aloitettu. Luetaan suoraan
-   tallennuksesta, jottei etusivu joudu lataamaan kumpaakin aineistoa. */
-function aineenEdistyminen(moduuli) {
-  try {
-    const raaka = localStorage.getItem(moduuli.tallennusavain);
-    if (!raaka) return 0;
-    const tiedot = JSON.parse(raaka);
-    return Object.keys(tiedot.kortit || {}).length;
-  } catch (virhe) {
-    return 0;
-  }
-}
 
 /* Harjoitusnäkymä näyttää vastauksen alla aineen oman lisätiedon – ruotsissa
    taivutusmuodot, matematiikassa säännön nimen. */
@@ -1276,22 +1264,6 @@ function lippulaatta(tunnus) {
   return solmu;
 }
 
-/* Aineen valintakortti. Sama kortti etusivulla ja asetuksissa: lippu tai
-   tunnuslaatta, nimi ja nuoli. Riittää nimi – kuvaus ja edistyminen toistuvat
-   aineen omassa näkymässä, jossa ne ovat myös ajan tasalla. */
-function ainekortti(moduuli, valittu) {
-  const kortti = el("button", "ainekortti" + (valittu ? " valittu" : ""));
-  kortti.type = "button";
-  kortti.style.setProperty("--laatanvari", moduuli.vari || "var(--korostus-kirkas)");
-  lisaa(kortti, moduuli.lippu ? lippulaatta(moduuli.lippu) : tunnuslaatta(moduuli));
-  lisaa(kortti, el("div", "kasvaa ainekortin-nimi", moduuli.nimi));
-  lisaa(kortti, valittu
-    ? valmisMerkki()
-    : ikoni('<path d="m9 6 6 6-6 6"/>', 20));
-  kortti.addEventListener("click", () => vaihdaAine(moduuli.id));
-  return kortti;
-}
-
 /* Etusivulla valittu aine. Ei tallennu: etusivu on paikka, jossa valitaan
    mihin mennään, ei tila jota muistetaan. */
 let etusivunValinta = null;
@@ -1304,6 +1276,9 @@ function piirraEtusivu() {
   if (!AINEET.some((a) => a.id === etusivunValinta)) {
     etusivunValinta = (AINEET.find((a) => a.id === tallennettuAine()) || AINEET[0]).id;
   }
+  /* Maa seuraa valintaa jo ennen kuin aine avataan: valinta tuntuu
+     siirtymältä, ei vain napin korostukselta. */
+  document.body.dataset.etusivuAine = etusivunValinta;
 
   const juuri = el("div", "etusivu");
   /* Aallot ovat kulmatiedostoina, koska ne pysyvät silloin kulmissa näytön
@@ -1357,21 +1332,16 @@ function piirraEtusivu() {
    ruutuun ja vieritys jäi levyn sisään. */
 function asetustenSivu() {
   const juuri = el("div", "pino asetussivu");
-  /* Ainekortit puhuvat puolestaan: otsikko ja selite kertoisivat sen, minkä
-     valittu kortti näyttää. Paluu etusivulle on yläkulmassa. */
-  if (AINEET.length > 1) {
-    const lista = el("div", "ainevalinta asetusten-aineet");
-    for (const moduuli of AINEET) lisaa(lista, ainekortti(moduuli, moduuli.id === aine.id));
-    lisaa(juuri, lista);
-  }
-  /* Toinen parametri oli ennen "sulje asetukset". Asetukset on nyt oma
-     välilehtensä eikä sitä suljeta, mutta moduulit kutsuvat sitä ennen
-     levyn avaamista, joten se jää paikalleen tyhjänä. */
+  /* Aine valitaan etusivulta, ei täältä: valinta on reitin alku, ei asetus.
+     Etusivulle pääsee yläkulman kotikuvakkeesta. */
   const teema = el("div", "pino-tiivis");
   lisaa(teema, el("p", "t-nano haalein", "Ulkoasu"));
   lisaa(teema, sirurivi(TEEMAT, teemavalinta(), asetaTeema));
   lisaa(juuri, teema);
 
+  /* Toinen parametri oli ennen "sulje asetukset". Asetukset on nyt oma
+     välilehtensä eikä sitä suljeta, mutta moduulit kutsuvat sitä ennen
+     levyn avaamista, joten se jää paikalleen tyhjänä. */
   if (aine.asetukset) aine.asetukset(juuri, () => {});
   lisaa(juuri, el("p", "t-nano haalein versiorivi", `Abiappi versio ${VERSIO}`));
   return juuri;

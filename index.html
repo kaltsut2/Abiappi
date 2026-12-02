@@ -1119,7 +1119,23 @@ mark {
 /* Etusivu on sovelluksen kansilehti eikä sivu muiden joukossa: tasainen
    sininen, valkoinen lava ja hahmot. Siksi se saa oman värimaailmansa, joka ei
    vuoda aineisiin – ne alkavat vasta kortin takaa. */
-body.etusivulla { background: var(--etusivu-tausta); color: var(--etusivu-muste); }
+body.etusivulla {
+  background: var(--etusivu-tausta); color: var(--etusivu-muste);
+  transition: background-color 450ms ease;
+}
+/* Etusivun maa seuraa alustavaa valintaa: englanti punainen, matematiikka
+   liitutaulunvihreä, ruotsi laivastonsininen. Aallot kääntyvät mukana
+   sävykierrolla, koska ne on piirretty sinisiksi – sininen aalto punaisella
+   pohjalla riitelisi. Kierto on laskettu pohjavärien sävykulmista
+   (221° -> 347° ja 221° -> 160°). */
+body.etusivulla[data-etusivu-aine="englanti"] { --etusivu-tausta: #7a0f26; }
+body.etusivulla[data-etusivu-aine="matikka"]  { --etusivu-tausta: #0b4a35; }
+.aalto { transition: filter 450ms ease; }
+body.etusivulla[data-etusivu-aine="englanti"] .aalto { filter: hue-rotate(126deg); }
+body.etusivulla[data-etusivu-aine="matikka"]  .aalto { filter: hue-rotate(-61deg); }
+/* Häivytys maalataan currentColorilla, jotta sekin liukuu mukana: gradientti
+   ei siirry pehmeästi, mutta sen väri siirtyy. */
+.aaltojen-haivytys { color: var(--etusivu-tausta); transition: color 450ms ease; }
 
 /* Aineen oma maa. Sävy on valittu suoraan eikä johdettu tunnusvärin ja
    taustan sekoituksesta: tumma kylläinen sinivihreä lämpimään kermaan
@@ -1161,7 +1177,7 @@ body[data-aine="matikka"]:not(.etusivulla)  { --tausta: #e7efe7; }
 .aalto--vasen { bottom: 0; left: 0; }
 .aaltojen-haivytys {
   position: absolute; left: 0; right: 0; bottom: 0; height: 140px;
-  background: linear-gradient(to bottom, transparent, var(--etusivu-tausta));
+  background: linear-gradient(to bottom, transparent, currentColor);
   pointer-events: none;
 }
 .etusivu-sisus {
@@ -1203,27 +1219,18 @@ body[data-aine="matikka"]:not(.etusivulla)  { --tausta: #e7efe7; }
 .aineruutu[aria-checked="true"] .laatta {
   box-shadow: 0 0 0 2.5px var(--etusivu-tausta), 0 0 0 5px #fff;
 }
+/* Täytetyllä tunnuksella on oma sisäreunansa samassa ominaisuudessa, joten
+   kehä on kirjoitettava sen rinnalle – muuten tunnus jää ilman kehää. */
+.aineruutu[aria-checked="true"] .laatta.tayte {
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14),
+              0 0 0 2.5px var(--etusivu-tausta), 0 0 0 5px #fff;
+}
 /* Aloita on sivun ainoa toiminto: valkoinen pilleri sinisellä tekstillä. */
 .etusivu .nappi.ensisijainen {
   background: #fff; color: var(--etusivu-tausta); box-shadow: none;
 }
 .etusivu .nappi.ensisijainen:active { filter: none; background: #eef2fb; }
 
-.ainevalinta { display: flex; flex-direction: column; gap: 0.7rem; }
-.ainekortti {
-  display: flex; align-items: center; gap: 0.9rem; width: 100%; text-align: left;
-  padding: 0.8rem 1.1rem; border: 0; border-radius: var(--pyoristys); cursor: pointer;
-  background: var(--etusivu-lava); color: var(--lava-muste);
-  transition: transform 140ms var(--liike-painallus);
-}
-/* Vaalean lavan oma mustesarja – yleiset .haalea ja .haalein kääntyisivät
-   tummassa tilassa vaaleiksi ja katoaisivat kortin pintaan. */
-.lava, .lava .tunnuslause { color: var(--lava-muste); }
-.lava .tunnuslause,
-.ainekortti .haalea { color: var(--lava-muste-2); }
-.ainekortti .haalein,
-.ainekortti svg:last-child { color: var(--lava-muste-3); }
-.ainekortti .laatta { color: color-mix(in srgb, var(--laatanvari) 74%, var(--lava-muste)); }
 /* Lippulaatassa väri tulee lipusta, ei sävytetystä pohjasta. Hiusviiva pitää
    valkoiset kentät erillään vaaleasta kortista. */
 .laatta.maalippu {
@@ -1236,85 +1243,28 @@ body[data-aine="matikka"]:not(.etusivulla)  { --tausta: #e7efe7; }
    aineilla on etusivulla täytetty tunnus: sama koko, sama reuna, sama paino.
    Matematiikan sävy on liitutaulun tummanvihreä – se ei ole minkään maan
    lippu eikä kilpaile sinisten kanssa. */
-/* Tarkkuus on oltava sama kuin .ainekortti .laatta -säännöllä, joka sävyttäisi
+/* Tarkkuus on oltava sama kuin .aineruutu .laatta -säännöllä, joka sävyttäisi
    tunnuksen muuten valkoiseen 48-prosenttisesti. */
-.ainekortti .laatta.tayte {
+.aineruutu .laatta.tayte {
   background: var(--laatanvari); color: #fff;
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14);
 }
 /* Ohut viiva katoaa tummalta pohjalta: reunojen pehmennys sekoittaa sen
    taustaan, jolloin valkoinen lukee harmaana. Isompi merkki ja paksumpi viiva
    korjaavat sen – väri on sama #fff, mutta nyt sitä on tarpeeksi. */
-.ainekortti .laatta.tayte svg {
+.aineruutu .laatta.tayte svg {
   width: 2.15rem; height: 2.15rem; stroke-width: 2.3;
   stroke: #fff; color: #fff;
 }
 
-/* Asetussivun ainevalinta on sama kortti kuin etusivulla, mutta tavallisella
-   taustalla: siellä muste kääntyy teeman mukana eikä tarvitse omaa sarjaansa. */
 .asetussivu { padding-top: 0.2rem; }
-/* Aineet ovat lista, eivät kolme leijuvaa korttia. Laatat ja nimet pysyvät
-   isoina, mutta rivit ovat samalla taustalla kuin sivu ja erottuvat
-   hiusviivasta. */
-.asetusten-aineet { margin: 0 -1rem 0.4rem; gap: 0; }
-.asetusten-aineet .ainekortti {
-  background: none; color: var(--muste);
-  border-radius: 0; padding: 0.85rem 1rem;
-  box-shadow: inset 0 -1px 0 var(--viiva);
-}
-.asetusten-aineet .ainekortti:last-child { box-shadow: none; }
-.asetusten-aineet .ainekortti:active { background: var(--pinta-2); }
-.asetusten-aineet .ainekortti .haalea { color: var(--muste-2); }
-.asetusten-aineet .ainekortti svg:last-child { color: var(--muste-3); }
-.asetusten-aineet .ainekortti .laatta {
-  background: color-mix(in srgb, var(--laatanvari) 48%, var(--pinta));
-  color: color-mix(in srgb, var(--laatanvari) 74%, var(--muste));
-}
-/* Valittu aine saa kehyksen ja valmismerkin: kahdesta kortista pitää nähdä
-   kumpi on käytössä ilman että kumpikaan näyttää pois käytöstä olevalta. */
-/* Valittu rivi erottuu reunapalkista ja valmismerkistä, ei omasta
-   taustastaan: kolmas sävy lyhyellä matkalla on kirjavuutta. */
-.asetusten-aineet .ainekortti.valittu {
-  box-shadow: inset 3px 0 0 var(--korostus), inset 0 -1px 0 var(--viiva);
-}
-.asetusten-aineet .ainekortti.valittu svg:last-child { color: var(--oikein); }
-
-/* Tuleva aine: sama rakenne, hiljaisempi pinta. Kortti ei ole painettava,
-   joten se ei myöskään saa näyttää siltä – ei nuolta, ei painallusta. */
-.ainekortti.tulossa {
-  background: color-mix(in srgb, var(--etusivu-lava) 55%, transparent);
-  cursor: default;
-}
-.ainekortti.tulossa .laatta.maalippu { opacity: 0.8; }
-.ainekortti.tulossa .ainekortin-nimi { color: var(--lava-muste-2); }
-/* Merkki on kortin ainoa lisätieto, joten se saa olla luettava eikä kuiskaus. */
-.tulossa-merkki {
-  flex: none; color: var(--lava-muste-2); font-weight: 500;
-  border: 1px solid color-mix(in srgb, var(--lava-muste-3) 45%, transparent);
-  border-radius: var(--pyoristys-pilleri); padding: 0.14rem 0.55rem;
-}
-.ainekortti:active { transform: scale(0.975); }
-/* .kasvaa on muualla rivin sisäinen apuluokka; etusivun kortti ei ole rivi,
-   joten venytys on määriteltävä tässä. Ilman sitä nuoli kiilaa nimen viereen. */
-.ainekortti .kasvaa { flex: 1; min-width: 0; }
-.ainekortin-nimi {
-  font-family: var(--kirjasin-otsikko);
-  font-size: 1.4rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.016em;
-}
-/* Etusivulla laattoja on vain kaksi, joten sävy saa olla selvempi kuin
-   pitkissä listoissa, joissa sama kylläisyys kävisi levottomaksi. */
-.ainekortti .laatta {
-  width: 3.1rem; height: 3.1rem;
-  background: color-mix(in srgb, var(--laatanvari) 48%, #fff);
-}
-.ainekortti svg:last-child { flex: none; }
-.ainekortti .t-nano { margin-top: 0.25rem; }
 .etusivu .versiorivi {
   margin-top: 1.5rem; text-align: center; color: var(--etusivu-haalea);
 }
 @media (prefers-reduced-motion: reduce) {
-  .ainekortti { transition: none; }
-  .ainekortti:active { transform: none; }
+  .aineruutu { transition: none; }
+  .aineruutu:active { transform: none; }
+  body.etusivulla, .aalto, .aaltojen-haivytys { transition: none; }
 }
 
 .vain-ruudunlukijalle {

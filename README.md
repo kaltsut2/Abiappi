@@ -390,7 +390,15 @@ ruutu on matala. Vähimmäiskorkeudella laatikko vain kasvaisi eikä mikään
 antaisi periksi.
 
 Alakolmanneksessa on valikko: kolme ainetta vieri vieressä, joista valitaan
-yksi, ja **Aloita** avaa sen.
+yksi, ja **Aloita** avaa sen. **Aine valitaan vain täältä** – asetuksissa ei
+ole ainevalintaa, koska valinta on reitin alku eikä asetus. Asetuksista
+etusivulle pääsee yläkulman kotikuvakkeesta.
+
+Valinta värjää maan häivyttäen: englanti `#7a0f26`, matematiikka `#0b4a35`,
+ruotsi laivastonsininen. Aallot kääntyvät mukana `hue-rotate`-suodattimella
+(+126° ja −61°, laskettu pohjavärien sävykulmista 221° → 347° ja 221° → 160°),
+koska ne on piirretty sinisiksi. Häivytys maalataan `currentColor`illa, jotta
+sekin liukuu mukana.
 
 **Aineen maa.** Jokaisella aineella on oma taustasävynsä: ruotsi `#e6edf6`,
 englanti `#f7e9e4`, matematiikka `#e7efe7` (tummassa `#141a24`, `#221614`,
