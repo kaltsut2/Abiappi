@@ -376,13 +376,21 @@ eikä se kulje edistymisen varmuuskopiossa. Tumma tila on attribuutin
 voi ohittaa järjestelmän. `index.html`:n alussa on pieni skripti, joka ratkaisee
 teeman ennen tyylien soveltamista – ilman sitä tumma tila välähtäisi vaaleana.
 
-**Etusivu** on laivastonsininen kenttä, jossa on kaksi ryhmää vaaleita
-S-nauhoja: oikea tulee ruudun yläpuolelta ja poistuu oikeasta laidasta, vasen
-vasemmasta laidasta takaisin vasempaan. Nauha on paksu *viiva* käyrän päällä
-eikä täytetty alue – viivanleveys antaa tasaisen paksuuden. Päätteet jäävät
-kankaan ulkopuolelle, joten pyöreitä päitä ei näy keskellä ruutua. Ryhmien
-alle jää tyhjää, ja siellä on valikko: kolme ainetta vieri vieressä, joista
-valitaan yksi, ja **Aloita** avaa sen.
+**Etusivu** on laivastonsininen (`#0b2e7a`) kenttä, jonka yläkahdella
+kolmanneksella on aallot: `kuvat/aallot-oikea-yla.svg` oikeassa yläkulmassa ja
+`kuvat/aallot-vasen-ala.svg` vasemmassa alakulmassa, kumpikin 54 % leveydestä
+(aineiston mitta 210 / 390). Kulmatiedostot eivät veny: ne pysyvät kulmissa
+näytön koosta riippumatta. Yläalueen pohjalla on 140 px häivytys, joka
+sulauttaa vasemman alakulman aallot taustaan – sen loppuväri on
+`var(--etusivu-tausta)`, joten taustan sävyä vaihtaessa häivytys seuraa mukana.
+
+Yläalueen korkeus on `flex: 0 1 64svh`, ja `.etusivu` saa **määrätyn**
+korkeuden eikä vähimmäiskorkeutta: niin yläalue kutistuu sisällön alta, kun
+ruutu on matala. Vähimmäiskorkeudella laatikko vain kasvaisi eikä mikään
+antaisi periksi.
+
+Alakolmanneksessa on valikko: kolme ainetta vieri vieressä, joista valitaan
+yksi, ja **Aloita** avaa sen.
 
 **Aineen maa.** Jokaisella aineella on oma taustasävynsä: ruotsi `#e6edf6`,
 englanti `#f7e9e4`, matematiikka `#e7efe7` (tummassa `#141a24`, `#221614`,

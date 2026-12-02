@@ -1292,45 +1292,6 @@ function ainekortti(moduuli, valittu) {
   return kortti;
 }
 
-/* Etusivun aallot. Kaista on paksu viiva S-käyrän päällä, ei täytetty alue:
-   viivanleveys antaa nauhalle tasaisen paksuuden. Kummassakin ryhmässä neljä
-   kaistaa sisäkkäin, uloin vaalein. Ryhmät pysyvät omissa laidoissaan ja
-   loppuvat ennen ruudun alaosaa – siellä on valikko, ja sen takana on tyhjää. */
-const AALLOT = [
-  /* Oikea ryhmä tulee ruudun yläpuolelta ja poistuu oikeasta laidasta,
-     vasen vasemmasta laidasta takaisin vasempaan: päätteet jäävät kankaan
-     ulkopuolelle, joten pyöreitä päitä ei näy keskellä ruutua. */
-  { d: "M352 -150 C352 26, 226 66, 226 196 C226 326, 330 350, 470 358", suunta: -1 },
-  { d: "M-80 206 C-80 330, 54 356, 54 452 C54 548, -60 572, -80 640", suunta: 1 },
-];
-const AALLON_KAISTAT = [[0, 0.88], [1, 0.54], [2, 0.31], [3, 0.16]];
-const KAISTAN_VALI = 46;
-
-function aaltokentta() {
-  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  svg.setAttribute("class", "aallot");
-  svg.setAttribute("viewBox", "0 0 390 844");
-  svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
-  svg.setAttribute("aria-hidden", "true");
-  /* Liukuväri kaistan suuntaisesti: valo on siinä päässä, josta nauha tulee
-     ruutuun, ja toinen pää sulaa taustaan. Ilman tätä nauhat ovat tasaisia
-     kaistaleita eivätkä valon taitteita. */
-  svg.innerHTML =
-    '<defs>'
-    + '<linearGradient id="aalto-a" x1="0.7" y1="0" x2="0.2" y2="1">'
-    + '<stop offset="0" stop-color="#d4e0ff"/>'
-    + '<stop offset="1" stop-color="#9db4ea"/></linearGradient>'
-    + '<linearGradient id="aalto-b" x1="0" y1="0.1" x2="0.8" y2="1">'
-    + '<stop offset="0" stop-color="#d4e0ff"/>'
-    + '<stop offset="1" stop-color="#9db4ea"/></linearGradient>'
-    + '</defs>'
-    + AALLOT.map((ryhma, i) => AALLON_KAISTAT.map(([n, a]) =>
-        `<path d="${ryhma.d}" transform="translate(${n * KAISTAN_VALI * ryhma.suunta} 0)"`
-        + ` stroke="url(#aalto-${i ? "b" : "a"})" stroke-width="56" stroke-linecap="butt"`
-        + ` fill="none" opacity="${a}"/>`).join("")).join("");
-  return svg;
-}
-
 /* Etusivulla valittu aine. Ei tallennu: etusivu on paikka, jossa valitaan
    mihin mennään, ei tila jota muistetaan. */
 let etusivunValinta = null;
@@ -1345,7 +1306,20 @@ function piirraEtusivu() {
   }
 
   const juuri = el("div", "etusivu");
-  lisaa(juuri, aaltokentta());
+  /* Aallot ovat kulmatiedostoina, koska ne pysyvät silloin kulmissa näytön
+     koosta riippumatta. Yläalueen pohjalla on häivytys, joka sulauttaa
+     vasemman alakulman aallot taustaan. */
+  const aallot = el("div", "aaltoalue");
+  for (const [tiedosto, luokka] of [["aallot-oikea-yla", "oikea"],
+                                    ["aallot-vasen-ala", "vasen"]]) {
+    const kuva = el("img", "aalto aalto--" + luokka);
+    kuva.src = `kuvat/${tiedosto}.svg`;
+    kuva.alt = "";
+    kuva.setAttribute("aria-hidden", "true");
+    lisaa(aallot, kuva);
+  }
+  lisaa(aallot, el("div", "aaltojen-haivytys"));
+  lisaa(juuri, aallot);
 
   /* Valikko on aaltojen alle jäävässä tyhjässä tilassa, vieri vieressä: kolme
      ainetta mahtuu riviin eikä yksikään ole toista tärkeämpi. Aloita avaa

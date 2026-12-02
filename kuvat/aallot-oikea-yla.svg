@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="332" viewBox="180 0 210 332" aria-hidden="true">
+  <defs>
+    <linearGradient id="trA" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#DCE7FF"/>
+      <stop offset="1" stop-color="#2A5BC9"/>
+    </linearGradient>
+    <linearGradient id="trB" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#E6EEFF"/>
+      <stop offset="1" stop-color="#3567D2"/>
+    </linearGradient>
+    <linearGradient id="trC" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#F0F5FF"/>
+      <stop offset="1" stop-color="#4677DB"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#trA)" d="M190,0 C182,70 205,125 250,150 C290,172 322,185 340,225 C356,262 348,300 372,320 C380,327 385,330 390,332 L390,0 Z"/>
+  <path fill="url(#trB)" d="M240,0 C236,50 252,88 285,100 C315,111 342,116 357,145 C370,172 368,205 390,225 L390,0 Z"/>
+  <path fill="url(#trC)" d="M290,0 C288,32 302,50 326,54 C350,58 368,66 377,88 C383,104 385,118 390,125 L390,0 Z"/>
+</svg>

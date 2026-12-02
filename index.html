@@ -122,7 +122,7 @@
 
   /* Etusivun sininen on sama sävy kuin korostus, vain syvempi: kansi ja
      sisältö ovat samaa kirjaa, eivät kahta eri sovellusta. */
-  --etusivu-tausta: #13296d;
+  --etusivu-tausta: #0b2e7a;
   --etusivu-muste:  #ffffff;
   --etusivu-haalea: rgba(255, 255, 255, 0.76);
   --etusivu-lava:   #ffffff;
@@ -191,7 +191,7 @@
 
     /* Sama sininen hehkuisi pimeässä huoneessa, joten se syvenee. Lava ei
        mene valkoisesta – kaari on etusivun tunnistettavin muoto. */
-    --etusivu-tausta: #0e1d4e;
+    --etusivu-tausta: #0b2e7a;
     --etusivu-lava:   #f3f1ec;
 
     --varjo:      0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -12px rgba(0, 0, 0, 0.7);
@@ -1142,18 +1142,32 @@ body[data-aine="matikka"]:not(.etusivulla)  { --tausta: #e7efe7; }
 
 /* Etusivu on yksi kenttä: aallot täyttävät taustan, ja valinta asettuu
    niiden alle jäävään tyhjään tilaan. */
+/* Määrätty korkeus eikä vähimmäiskorkeus: niin yläalue osaa kutistua
+   sisällön alta. Vähimmäiskorkeudella laatikko vain kasvaisi, eikä mikään
+   antaisi periksi. */
 .etusivu {
   position: relative; display: flex; flex-direction: column;
-  min-height: calc(100svh - env(safe-area-inset-bottom) - 2rem);
+  height: calc(100svh - env(safe-area-inset-bottom) - 2rem);
 }
-.aallot {
-  position: absolute; inset: 0; width: 100%; height: 100%;
+/* Yläalue on kaksi kolmasosaa ruudusta: aallot kulmissa ja häivytys pohjalla.
+   Leveys 54 % vastaa aineiston mittoja (210 / 390). */
+/* Korkeus on kaksi kolmasosaa ruudusta, mutta joustaa sisällön alta: jos
+   sisältö ei mahdu, yläalue kutistuu ennen kuin mitään leikkautuu. */
+.aaltoalue {
+  position: relative; flex: 0 1 64svh; min-height: 38svh; overflow: hidden;
+}
+.aalto { position: absolute; width: 54%; height: auto; pointer-events: none; }
+.aalto--oikea { top: 0; right: 0; }
+.aalto--vasen { bottom: 0; left: 0; }
+.aaltojen-haivytys {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 140px;
+  background: linear-gradient(to bottom, transparent, var(--etusivu-tausta));
   pointer-events: none;
 }
 .etusivu-sisus {
-  position: relative; margin-top: auto;
-  padding: 2rem 1.25rem 0;
-  display: flex; flex-direction: column; gap: 1.3rem;
+  position: relative; flex: none;
+  padding: 1.4rem 1.25rem 0;
+  display: flex; flex-direction: column; gap: 1.1rem;
 }
 .tunnus {
   margin: 0; text-align: center;
