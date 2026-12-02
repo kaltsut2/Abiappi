@@ -304,7 +304,7 @@ function opinAloitus() {
   }
 
   if (eraantyvat.length) {
-    const kortti = el("div", "kortti pino");
+    const kortti = el("div", "levealohko pino");
     lisaa(kortti, el("p", "t-nano haalein", "Erääntynyt"));
     lisaa(kortti, el("p", "t-nayttava", String(eraantyvat.length)));
     lisaa(kortti, el("p", "t-pieni haalea",
@@ -319,7 +319,7 @@ function opinAloitus() {
   }
 
   if (uudet.length) {
-    const kortti = el("div", "kortti pino");
+    const kortti = el("div", "levealohko pino");
     lisaa(kortti, el("p", "t-nano haalein", "Uusia sanoja"));
     lisaa(kortti, el("p", "t-nayttava", String(uudet.length)));
     lisaa(kortti, el("p", "t-pieni haalea",

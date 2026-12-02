@@ -37,6 +37,12 @@
   --pinta-2:      #ebe6db;
   --lasi:         rgba(244, 241, 234, 0.78);
   --lasi-reuna:   rgba(255, 255, 255, 0.6);
+  /* Alapalkin lasi: läpäisevä pinta, kirkas ylävalo ja vaimea alareuna.
+     Kolme arvoa, koska lasin tunnistaa juuri reunoista – pelkkä sumennus
+     on vain harmaa laatikko. */
+  --lasi-palkki:  rgba(255, 255, 255, 0.55);
+  --lasi-kiilto:  rgba(255, 255, 255, 0.85);
+  --lasi-pohja:   rgba(255, 255, 255, 0.25);
   --viiva:        #e4dfd3;
   --viiva-vahva:  #d2cabb;
 
@@ -137,6 +143,9 @@
     --pinta-2:    #2e2821;
     --lasi:       rgba(26, 23, 19, 0.8);
     --lasi-reuna: rgba(255, 245, 225, 0.1);
+    --lasi-palkki: rgba(58, 51, 42, 0.52);
+    --lasi-kiilto: rgba(255, 248, 235, 0.18);
+    --lasi-pohja:  rgba(255, 248, 235, 0.05);
     --viiva:      #332c24;
     --viiva-vahva: #463d32;
 
@@ -249,6 +258,9 @@ body {
   pointer-events: none;
 }
 .ylapalkki h1 { margin: 0; flex: 1; min-width: 0; }
+/* Kun sivun nimi on sisällössä, palkin h1 on piilossa eikä venytä riviä.
+   Oikean laidan nappi pysyy silti oikeassa laidassa. */
+.ylapalkki #palkin-lisa { margin-left: auto; }
 .ylapalkki .nimi { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Alapalkki kelluu sisällön päällä omana pilleripalkkinaan: itse nav on
@@ -258,9 +270,12 @@ body {
   display: flex; pointer-events: none;
   padding: 0 0.7rem calc(env(safe-area-inset-bottom) + 0.6rem);
 }
+/* Häivytys peittää vain palkin alapuolisen kaistan. Jos se ulottuisi palkin
+   taakse, lasin läpi ei näkyisi mitään ja sumennus olisi turha. */
 .alapalkki::before {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 0; top: -1.4rem;
-  background: linear-gradient(to top, var(--tausta) 55%, transparent);
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+  height: calc(env(safe-area-inset-bottom) + 0.75rem);
+  background: linear-gradient(to top, var(--tausta) 45%, transparent);
   pointer-events: none;
 }
 /* Leveällä ruudulla palkki ei veny yli sisällön leveyden. */
@@ -268,8 +283,33 @@ body {
   position: relative; display: flex; gap: 0.15rem;
   width: 100%; max-width: var(--leveys); margin: 0 auto;
   pointer-events: auto; padding: 0.3rem;
-  background: var(--pinta); border-radius: var(--pyoristys-pilleri);
-  box-shadow: var(--varjo-nostettu);
+  border-radius: var(--pyoristys-pilleri);
+  background: var(--lasi-palkki);
+  -webkit-backdrop-filter: blur(26px) saturate(200%);
+  backdrop-filter: blur(26px) saturate(200%);
+  /* Ylävalo sisään, vaimea alareuna sisään, varjo ulos. */
+  box-shadow:
+    inset 0 1px 0 var(--lasi-kiilto),
+    inset 0 -1px 0 var(--lasi-pohja),
+    0 1px 2px rgba(60, 50, 35, 0.05),
+    0 16px 36px -16px rgba(60, 50, 35, 0.38);
+}
+/* Heijastus: kirkas kaari yläreunassa, joka hiipuu puoliväliin. Tämä tekee
+   pinnasta lasia eikä sumennettua muovia. */
+.alapalkki > .valilehdet::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(to bottom,
+    color-mix(in srgb, var(--lasi-kiilto) 55%, transparent) 0,
+    transparent 46%, transparent 74%,
+    color-mix(in srgb, var(--lasi-pohja) 70%, transparent) 100%);
+}
+/* Välilehdet lasin päälle, ei sen alle. */
+.alapalkki > .valilehdet > .valilehti { position: relative; z-index: 1; }
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .alapalkki > .valilehdet { background: var(--pinta); box-shadow: var(--varjo-nostettu); }
+  .alapalkki > .valilehdet::before { display: none; }
 }
 .valilehti {
   flex: 1; min-height: var(--alapalkki); border: 0; background: none;
@@ -355,11 +395,22 @@ textarea.laatikko {
 /* ==========================================================================
    4. Kortit ja tehtävänäkymät
    ========================================================================== */
+/* Kortti erottuu pinnasta, ei leijumisesta: ei varjoa. Varjo erottaisi
+   kortin taustasta, mutta kun koko sivu on kortteja, varjo on vain kohinaa. */
 .kortti {
   background: var(--pinta); border: none;
-  border-radius: var(--pyoristys); box-shadow: var(--varjo);
-  padding: 1.5rem 1.35rem;
+  border-radius: var(--pyoristys); padding: 1.5rem 1.35rem;
 }
+
+/* Täysleveä lohko. Sisältö on taustalla, ei sen päällä: erottelu syntyy
+   hiusviivasta, joka kulkee reunasta reunaan. Oma pinta tekisi taustaan
+   kaistan, ja kaistoja peräkkäin on vain kirjavuutta. */
+.levealohko {
+  margin-inline: -1rem; padding: 1.3rem 1rem; border-radius: 0;
+  background: none;
+}
+.pino > .levealohko + .levealohko { margin-top: 0; border-top: 1px solid var(--viiva); }
+
 .kysymys { text-align: center; padding: 1.5rem 0.5rem 1.75rem; }
 .kysymys .kehote { margin: 0 0 0.6rem; color: var(--huomio-teksti);
   display: flex; align-items: center; justify-content: center; }
@@ -824,6 +875,12 @@ mark {
   .ylapalkki { background: var(--tausta); -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 1px solid var(--viiva); }
   .ylapalkki::after { display: none; }
   .himmennys { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .alapalkki > .valilehdet {
+    background: var(--pinta); -webkit-backdrop-filter: none; backdrop-filter: none;
+    box-shadow: var(--varjo-nostettu);
+  }
+  .alapalkki > .valilehdet::before { display: none; }
+  .alapalkki::before { height: 100%; top: -1.4rem; }
 }
 @media (prefers-contrast: more) {
   :root { --viiva: var(--muste-3); --viiva-vahva: var(--muste-2); }
@@ -1128,10 +1185,17 @@ body[data-aine]:not(.etusivulla) {
 /* Asetussivun ainevalinta on sama kortti kuin etusivulla, mutta tavallisella
    taustalla: siellä muste kääntyy teeman mukana eikä tarvitse omaa sarjaansa. */
 .asetussivu { padding-top: 0.2rem; }
-.asetusten-aineet { margin-top: 0.5rem; }
+/* Aineet ovat lista, eivät kolme leijuvaa korttia. Laatat ja nimet pysyvät
+   isoina, mutta rivit ovat samalla taustalla kuin sivu ja erottuvat
+   hiusviivasta. */
+.asetusten-aineet { margin: 0 -1rem 0.4rem; gap: 0; }
 .asetusten-aineet .ainekortti {
-  background: var(--pinta); color: var(--muste); box-shadow: var(--varjo);
+  background: none; color: var(--muste);
+  border-radius: 0; padding: 0.85rem 1rem;
+  box-shadow: inset 0 -1px 0 var(--viiva);
 }
+.asetusten-aineet .ainekortti:last-child { box-shadow: none; }
+.asetusten-aineet .ainekortti:active { background: var(--pinta-2); }
 .asetusten-aineet .ainekortti .haalea { color: var(--muste-2); }
 .asetusten-aineet .ainekortti svg:last-child { color: var(--muste-3); }
 .asetusten-aineet .ainekortti .laatta {
@@ -1140,7 +1204,11 @@ body[data-aine]:not(.etusivulla) {
 }
 /* Valittu aine saa kehyksen ja valmismerkin: kahdesta kortista pitää nähdä
    kumpi on käytössä ilman että kumpikaan näyttää pois käytöstä olevalta. */
-.asetusten-aineet .ainekortti.valittu { box-shadow: 0 0 0 2px var(--korostus); }
+/* Valittu rivi erottuu reunapalkista ja valmismerkistä, ei omasta
+   taustastaan: kolmas sävy lyhyellä matkalla on kirjavuutta. */
+.asetusten-aineet .ainekortti.valittu {
+  box-shadow: inset 3px 0 0 var(--korostus), inset 0 -1px 0 var(--viiva);
+}
 .asetusten-aineet .ainekortti.valittu svg:last-child { color: var(--oikein); }
 
 /* Tuleva aine: sama rakenne, hiljaisempi pinta. Kortti ei ole painettava,
