@@ -367,8 +367,14 @@ python3 -m http.server 8777 --directory "/Users/kalletaskinen/Kallen paikallinen
 
 ## Ulkoasu
 
-Yksi ainoa tiedosto, ei riippuvuuksia, ei build-vaihetta. Tumma ja vaalea teema
-seuraavat järjestelmän asetusta.
+Yksi ainoa tiedosto, ei riippuvuuksia, ei build-vaihetta.
+
+**Teema** valitaan asetuksista: *Järjestelmä*, *Vaalea* tai *Tumma*. Valinta on
+sovelluksen tasolla (`localStorage`-avain `abiappi.teema`), ei aineen sisällä,
+eikä se kulje edistymisen varmuuskopiossa. Tumma tila on attribuutin
+`:root[data-teema="tumma"]` takana eikä media-kyselyssä, jotta käyttäjän valinta
+voi ohittaa järjestelmän. `index.html`:n alussa on pieni skripti, joka ratkaisee
+teeman ennen tyylien soveltamista – ilman sitä tumma tila välähtäisi vaaleana.
 
 **Siniset** kantavat käyttöliittymän. Kirkas `#1e96fc` on pintaa – edistyspalkki,
 valittu välilehti, tarkennuskehä – koska se jää valkoista vasten alle luettavan

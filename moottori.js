@@ -191,6 +191,47 @@ function riisuTarkkeet(teksti) {
 }
 const PAIVA = 86400000;
 
+/* ==========================================================================
+   Teema – vaalea, tumma tai järjestelmän mukaan
+   --------------------------------------------------------------------------
+   Valinta on sovelluksen tasolla eikä aineen sisällä: se ei muutu ainetta
+   vaihtaessa eikä kuulu edistymisen varmuuskopioon. Sama ratkaisu tehdään
+   myös index.html:n pienessä skriptissä, jotta tumma tila ei välähdä
+   vaaleana ennen kuin moottori on ladattu.
+   ========================================================================== */
+const TEEMA_AVAIN = "abiappi.teema";
+const TEEMAT = [
+  { arvo: "jarjestelma", nimi: "Järjestelmä" },
+  { arvo: "vaalea",      nimi: "Vaalea" },
+  { arvo: "tumma",       nimi: "Tumma" },
+];
+const jarjestelmanTeema = window.matchMedia("(prefers-color-scheme: dark)");
+
+function teemavalinta() {
+  try { return localStorage.getItem(TEEMA_AVAIN) || "jarjestelma"; }
+  catch (virhe) { return "jarjestelma"; }
+}
+
+function kaytaTeema() {
+  const valinta = teemavalinta();
+  const tumma = valinta === "tumma"
+    || (valinta === "jarjestelma" && jarjestelmanTeema.matches);
+  document.documentElement.dataset.teema = tumma ? "tumma" : "vaalea";
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = tumma ? "#1a1713" : "#f4f1ea";
+}
+
+function asetaTeema(arvo) {
+  try { localStorage.setItem(TEEMA_AVAIN, arvo); } catch (virhe) { /* yksityinen tila */ }
+  kaytaTeema();
+  piirra();
+}
+
+/* Järjestelmän vaihtuessa seurataan vain, jos valinta on "järjestelmä". */
+jarjestelmanTeema.addEventListener("change", () => {
+  if (teemavalinta() === "jarjestelma") kaytaTeema();
+});
+
 const oletusEdistyminen = () => ({
   versio: 1,
   kortit: {},
@@ -1307,6 +1348,11 @@ function asetustenSivu() {
   /* Toinen parametri oli ennen "sulje asetukset". Asetukset on nyt oma
      välilehtensä eikä sitä suljeta, mutta moduulit kutsuvat sitä ennen
      levyn avaamista, joten se jää paikalleen tyhjänä. */
+  const teema = el("div", "pino-tiivis");
+  lisaa(teema, el("p", "t-nano haalein", "Ulkoasu"));
+  lisaa(teema, sirurivi(TEEMAT, teemavalinta(), asetaTeema));
+  lisaa(juuri, teema);
+
   if (aine.asetukset) aine.asetukset(juuri, () => {});
   lisaa(juuri, el("p", "t-nano haalein versiorivi", `Abiappi versio ${VERSIO}`));
   return juuri;
@@ -1316,6 +1362,7 @@ function asetustenSivu() {
    Käynnistys
    ========================================================================== */
 function kaynnista() {
+  kaytaTeema();
   aine = AINEET.find((a) => a.id === tallennettuAine());
   /* Vain yksi aine: etusivulla ei olisi mitään valittavaa. */
   if (!aine && AINEET.length === 1) aine = AINEET[0];

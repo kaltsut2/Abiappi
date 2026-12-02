@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1a1713" media="(prefers-color-scheme: dark)">
+<!-- Yksi meta, jonka moottori päivittää: media-kyselyt eivät tottelisi
+     asetuksista valittua teemaa. -->
+<meta name="theme-color" content="#f4f1ea">
 <title>Abiappi</title>
 <link rel="manifest" href="manifest.webmanifest">
 <!-- Vain käyttöliittymäfontti esiladataan: se on näytöllä heti. Lukufontti ja
@@ -19,12 +20,26 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Abiappi">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>
+/* Teema ratkaistaan ennen tyylien soveltamista, jotta tumma tila ei välähdä
+   vaaleana. Sama logiikka on moottori.js:ssä, mutta se latautuu myöhemmin. */
+(function () {
+  try {
+    var valinta = localStorage.getItem("abiappi.teema") || "jarjestelma";
+    var tumma = valinta === "tumma" || (valinta === "jarjestelma"
+      && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.dataset.teema = tumma ? "tumma" : "vaalea";
+  } catch (e) {
+    document.documentElement.dataset.teema = "vaalea";
+  }
+})();
+</script>
 <style>
 /* ==========================================================================
    1. Perusta – värit, tila ja typografia
    ========================================================================== */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   /* Lämmin luonnonvalkoinen kantaa koko käyttöliittymän. Viileä sininen pohja
      sai sovelluksen näyttämään hallintapaneelilta; tämä on lähempänä kirjaa. */
@@ -130,8 +145,11 @@
   --alapalkki:    3.5rem;
   --leveys:       40rem;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
+/* Tumma tila on attribuutin takana, ei media-kyselyn: niin käyttäjä voi
+   valita sen asetuksista. Järjestelmän valinta ratkaistaan skriptissä ennen
+   ensimmäistä piirtoa, joten attribuutilla on aina arvo. */
+:root[data-teema="tumma"] {
+  color-scheme: dark;
     --nappi-tayte: #f4f1ea;
     --nappi-teksti: #1b1813;
     --muste:      #f3efe6;
@@ -178,7 +196,6 @@
 
     --varjo:      0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -12px rgba(0, 0, 0, 0.7);
     --varjo-nostettu: 0 2px 6px rgba(0, 0, 0, 0.5), 0 20px 48px -16px rgba(0, 0, 0, 0.8);
-  }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -1104,11 +1121,9 @@ body[data-aine="matikka"]  { --aineen-savy: var(--tunnus-matikka); }
 body[data-aine]:not(.etusivulla) {
   --tausta: color-mix(in srgb, var(--aineen-savy) 7%, var(--tausta-perus));
 }
-@media (prefers-color-scheme: dark) {
-  /* Tummassa sama 7 % katoaisi, koska pohja on lähes musta. */
-  body[data-aine]:not(.etusivulla) {
-    --tausta: color-mix(in srgb, var(--aineen-savy) 13%, var(--tausta-perus));
-  }
+/* Tummassa sama 7 % katoaisi, koska pohja on lähes musta. */
+:root[data-teema="tumma"] body[data-aine]:not(.etusivulla) {
+  --tausta: color-mix(in srgb, var(--aineen-savy) 13%, var(--tausta-perus));
 }
 .etusivulla .ylapalkki { background: none; border-bottom: none; backdrop-filter: none; }
 .etusivulla .ylapalkki::after { display: none; }
