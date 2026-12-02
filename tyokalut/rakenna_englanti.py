@@ -163,7 +163,7 @@ def jaa_muodot(raaka, luku_nro=0):
         return teksti, []
     # Luku 7 on kokonaisia ilmauksia, joissa pilkku kuuluu ilmaukseen
     # ("granted, …", "take, for example, …") eika erota taivutusmuotoja.
-    if luku_nro == 7:
+    if luku_nro in (4, 7):
         return teksti, []
     osat = jaa_pilkuilla(teksti)
     return osat[0], osat[1:]
@@ -265,7 +265,7 @@ def tee_sana(englanti_raaka, luokka, suomi_raaka, ctx, kaytetyt):
     #
     # Ehto "jaljelle jaa viela prepositio" erottaa verbin prepositioilmauksesta:
     # "to depend on" -> "depend on", mutta "to my mind" jaa ennalleen.
-    if ctx["luku_nro"] == 6 and perusmuoto.startswith("to "):
+    if ctx["luku_nro"] in (4, 6) and perusmuoto.startswith("to "):
         loppu = perusmuoto[3:].split()
         if len(loppu) > 1 and any(kaikki_joukossa(o, PREPOSITIOT) for o in loppu):
             perusmuoto = " ".join(loppu)

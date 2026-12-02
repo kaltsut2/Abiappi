@@ -66,7 +66,7 @@ Sivusto on GitHub Pagesissa, joka pakkaa tekstitiedostot. Siirrossa:
 |---|---|
 | Etusivu ja sovelluksen runko | 165 kt |
 | Ruotsi (`sanasto.json` mukaan) | 254 kt |
-| Englanti (`englanti.json` mukaan) | 64 kt |
+| Englanti (`englanti.json` mukaan) | 71 kt |
 | Matematiikka (`matikka.json` ja matematiikkafontti) | 618 kt |
 
 Fontit ja aineistot jäävät selaimen välimuistiin, joten hinta on kertaluonteinen.
