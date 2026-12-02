@@ -1297,6 +1297,16 @@ function kaynnista() {
   if (!aine) { piirraEtusivu(); return; }
   valilehti = aine.oletusValilehti || aine.valilehdet[0].id;
 
+  /* Latausteksti kertoo mitä ladataan. Sama teksti kaikille aineille olisi
+     merkki siitä, ettei kenenkään ole tarvinnut odottaa matematiikan
+     aineistoa – se on kuusinkertainen sanastoon nähden. */
+  const lataus = document.getElementById("latausteksti");
+  if (lataus && aine.latausteksti) lataus.textContent = aine.latausteksti;
+
+  lataaAineisto();
+}
+
+function lataaAineisto() {
   fetch(aine.aineisto)
     .then((vastaus) => {
       if (!vastaus.ok) throw new Error("HTTP " + vastaus.status);
@@ -1308,8 +1318,20 @@ function kaynnista() {
     })
     .catch((virhe) => {
       naytto.textContent = "";
-      lisaa(naytto, tyhjaNakyma(aine.latausvirhe || "Aineistoa ei saatu ladattua",
-        String(virhe) + ". Sivu pitää avata palvelimen kautta, ei suoraan tiedostona.", null, "!"));
+      /* Virheellä on aina ulospääsy: uusi yritys riittää verkkokatkoon, ja
+         aiempi edistyminen on tallessa riippumatta siitä onnistuuko lataus. */
+      const uudelleen = nappi("Yritä uudelleen", "ensisijainen", () => {
+        naytto.textContent = "";
+        const odota = el("div", "tyhja");
+        lisaa(odota, el("p", "haalea", aine.latausteksti || "Ladataan…"));
+        lisaa(naytto, odota);
+        lataaAineisto();
+      });
+      lisaa(naytto, tyhjaNakyma(
+        aine.latausvirhe || "Aineistoa ei saatu ladattua",
+        "Edistymisesi on tallessa. " + String(virhe)
+          + ". Jos avasit sivun suoraan tiedostona, se pitää avata palvelimen kautta.",
+        uudelleen, "!"));
     });
 }
 

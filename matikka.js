@@ -902,6 +902,7 @@ rekisteroiAine({
   tallennusavain: MATIKAN_AVAIN,
   aineisto: "matikka.json",
   latausvirhe: "Matematiikan aineistoa ei saatu ladattua",
+  latausteksti: "Ladataan matematiikan aineistoa…",
   oletusValilehti: "teoria",
   kohdistusEtuliite: "saanto-",
 
@@ -910,7 +911,7 @@ rekisteroiAine({
       haku: true, hakuVihje: "Hae säännöistä ja kaavoista",
       kuvake: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M8 8.5h7M8 12h7M8 15.5h4"/>' },
     { id: "harjoitukset", nimi: "Harjoitukset", piirra: matikanHarjoitukset,
-      kuvake: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/>' },
+      kuvake: '<path d="M3.5 12h4.2"/><rect x="9.2" y="9.2" width="5.6" height="5.6" rx="1.4"/><path d="M16.3 12h4.2"/>' },
   ],
 
   valmistele: valmisteleMatikka,

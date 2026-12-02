@@ -504,10 +504,15 @@ textarea.laatikko {
 .osasto { display: flex; align-items: center; gap: 0.5rem; margin: 2rem 0 0.35rem; }
 .osasto:first-child { margin-top: 0.4rem; }
 .osasto .merkki-kuvake { color: var(--laatanvari); display: grid; place-items: center; }
+/* Osaston nimi erottuu koosta ja väristä, ei suuraakkosista: harvennettu
+   versaali on verkon yleisin osiotarra eikä kerro tästä sovelluksesta
+   mitään. Puolilihava pienaakkonen lukee myös nopeammin. */
 .osasto .nimi {
-  font-size: 0.74rem; font-weight: 700; text-transform: uppercase;
-  letter-spacing: 0.15em; color: var(--muste-2);
+  font-size: 0.84rem; font-weight: 600;
+  letter-spacing: 0.005em; color: var(--muste-2);
 }
+::selection { background: color-mix(in srgb, var(--korostus) 28%, transparent); color: var(--muste); }
+
 /* Viiva jatkaa tarrasta rivin loppuun: osaston alku näkyy silmäillen. */
 .osasto::after { content: ""; flex: 1; height: 1px; background: var(--viiva); }
 /* Osaston kokonaismäärä on alaviite otsikolle, ei merkki. Pillerin tausta ja
@@ -1142,7 +1147,7 @@ body.etusivulla { background: var(--etusivu-tausta); color: var(--etusivu-muste)
   </button>
 </header>
 
-<main id="naytto" tabindex="-1"><div class="tyhja"><p class="haalea">Ladataan sanastoa…</p></div></main>
+<main id="naytto" tabindex="-1"><div class="tyhja"><p class="haalea" id="latausteksti">Ladataan…</p></div></main>
 
 <nav class="alapalkki" id="alapalkki" aria-label="Osiot"></nav>
 

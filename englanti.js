@@ -976,17 +976,23 @@ function lauseTehtavat() {
 
 const HARJOITUKSET = [
   { id: "taivutus",    osasto: "Muodot",      vari: "var(--korostus-kirkas)",   kuvake: KUVAKKEET.taivutus,
-    nimi: "Epäsäännölliset", kuvaus: "Verbien ja vertailumuotojen muodot",            tee: taivutusTehtavat },
+    nimi: "Epäsäännölliset", kuvaus: "Verbien ja vertailumuotojen muodot",            tee: taivutusTehtavat,
+    tyhjaSyy: "Aineistossa ei ole epäsäännöllisiä muotoja" },
   { id: "rektio",      osasto: "Prepositiot", vari: "var(--luokka-prepositio)", kuvake: KUVAKKEET.rektio,
-    nimi: "Rektioaukot",     kuvaus: "Verbi, adjektiivi tai substantiivi + prepositio", tee: rektioTehtavat },
+    nimi: "Rektioaukot",     kuvaus: "Verbi, adjektiivi tai substantiivi + prepositio", tee: rektioTehtavat,
+    tyhjaSyy: "Aineistossa ei ole rektioita" },
   { id: "fraasiverbi", osasto: "Prepositiot", vari: "var(--huomio)",            kuvake: KUVAKKEET.muodot,
-    nimi: "Fraasiverbit",    kuvaus: "Verbi näkyy, partikkeli puuttuu",               tee: fraasiverbiTehtavat },
+    nimi: "Fraasiverbit",    kuvaus: "Verbi näkyy, partikkeli puuttuu",               tee: fraasiverbiTehtavat,
+    tyhjaSyy: "Aineistossa ei ole fraasiverbejä" },
   { id: "prepilmaus",  osasto: "Prepositiot", vari: "var(--luokka-ilmaus)",     kuvake: KUVAKKEET.paikka,
-    nimi: "Prepositioilmaukset", kuvaus: "Vakiintunut ilmaus, prepositio puuttuu alusta", tee: prepositioilmausTehtavat },
+    nimi: "Prepositioilmaukset", kuvaus: "Vakiintunut ilmaus, prepositio puuttuu alusta", tee: prepositioilmausTehtavat,
+    tyhjaSyy: "Aineistossa ei ole prepositioilmauksia" },
   { id: "vastakohta",  osasto: "Merkitys",    vari: "var(--luokka-adjektiivi)", kuvake: KUVAKKEET.vastakohta,
-    nimi: "Vastakohtaparit", kuvaus: "Näytä sana, kirjoita sen vastakohta",           tee: vastakohtaTehtavat },
+    nimi: "Vastakohtaparit", kuvaus: "Näytä sana, kirjoita sen vastakohta",           tee: vastakohtaTehtavat,
+    tyhjaSyy: "Aineistossa ei ole vastakohtapareja" },
   { id: "lause",       osasto: "Merkitys",    vari: "var(--luokka-verbi)",      kuvake: KUVAKKEET.lause,
-    nimi: "Lauseesta sana",  kuvaus: "Suomenkielinen lause englanniksi",              tee: lauseTehtavat },
+    nimi: "Lauseesta sana",  kuvaus: "Suomenkielinen lause englanniksi",              tee: lauseTehtavat,
+    tyhjaSyy: "Aineistossa ei ole esimerkkilauseita" },
 ];
 
 const OSASTOT = [
@@ -1012,7 +1018,15 @@ function naytaHarjoitukset() {
         lisaa(rivi, laatta(maaritys.vari, maaritys.kuvake));
         const kasvaa = el("div", "kasvaa");
         lisaa(kasvaa, el("div", "t-vali", maaritys.nimi));
-        lisaa(kasvaa, el("div", "t-pieni haalea", maaritys.kuvaus));
+        /* Nolla tehtävää on tila, ei virhe – mutta harmaa rivi ilman syytä
+           näyttää rikkinäiseltä. Siksi kuvauksen tilalla on syy. */
+        const tyhja = maarat[i] === 0;
+        const selite = tyhja
+          ? (edistyminen.asetukset.suodatin
+              ? "Ei tehtäviä rajauksella " + suodattimenNimi()
+              : maaritys.tyhjaSyy || "Aineistossa ei ole tähän sopivaa sanastoa")
+          : maaritys.kuvaus;
+        lisaa(kasvaa, el("div", "t-pieni haalea", selite));
         const nuoli = ikoni('<path d="M8 5.5v13l11-6.5z"/>', 17);
         nuoli.classList.add("nuoli");
         nuoli.setAttribute("fill", "currentColor");
@@ -1662,12 +1676,12 @@ function avaaVarmuuskopiot() {
    ========================================================================== */
 const VALILEHDET = [
   { id: "opi", nimi: "Opi", piirra: naytaOpi,
-    kuvake: '<circle cx="12" cy="12" r="8.5"/><path d="M12 8.5v7M8.5 12h7"/>' },
+    kuvake: '<path d="M12 20.6v-6.8"/><path d="M12 13.8c0-3.1 2.3-5.4 5.4-5.4 0 3.1-2.3 5.4-5.4 5.4z"/><path d="M12 16c0-2.6-2-4.6-4.6-4.6 0 2.6 2 4.6 4.6 4.6z"/>' },
   { id: "kertaa", nimi: "Kertaa", piirra: naytaKertaa,
     merkki: () => kortit.filter(erääntyy).length,
     kuvake: '<path d="M20 11.5a8 8 0 1 1-2.6-5.4"/><path d="M20 4v5h-5"/>' },
   { id: "harjoitukset", nimi: "Harjoitukset", piirra: naytaHarjoitukset,
-    kuvake: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/>' },
+    kuvake: '<path d="M3.5 12h4.2"/><rect x="9.2" y="9.2" width="5.6" height="5.6" rx="1.4"/><path d="M16.3 12h4.2"/>' },
   { id: "teoria", nimi: "Teoria", piirra: naytaTeoria,
     haku: true, hakuVihje: "Hae englantista tai suomesta",
     kuvake: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M8 8.5h7M8 12h7M8 15.5h4"/>' },
@@ -1711,6 +1725,7 @@ rekisteroiAine({
   tallennusavain: AVAIN,
   aineisto: "englanti.json",
   latausvirhe: "Englannin sanastoa ei saatu ladattua",
+  latausteksti: "Ladataan englannin sanastoa…",
   oletusValilehti: "teoria",
   valilehdet: VALILEHDET,
   kohdistusEtuliite: "sana-",
