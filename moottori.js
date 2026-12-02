@@ -198,8 +198,6 @@ const oletusEdistyminen = () => ({
   asetukset: { aani: true, aaninimi: null, suodatin: null, naytaLuokka: true,
                treeniSuunta: "molemmat", treeniMaara: "20" },
   istunto: { paiva: null, maara: 0 },
-  omatSanat: [],
-  viimeisinLisays: null,   // { aika, idt: [] } – peruutusta varten
 });
 
 let edistyminen = oletusEdistyminen();
@@ -931,7 +929,7 @@ function kytkinrivi(otsikko, selite, arvo, onMuutos) {
 }
 
 /* ==========================================================================
-   14b. Varmuuskopiot ja omat sanat
+   14b. Varmuuskopiot
    ========================================================================== */
 function tekstilaatikko(arvo, vainLuku, rivit = 5) {
   const laatikko = el("textarea", "kentta laatikko");

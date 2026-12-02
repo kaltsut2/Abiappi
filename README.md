@@ -66,7 +66,7 @@ Sivusto on GitHub Pagesissa, joka pakkaa tekstitiedostot. Siirrossa:
 |---|---|
 | Etusivu ja sovelluksen runko | 165 kt |
 | Ruotsi (`sanasto.json` mukaan) | 254 kt |
-| Englanti (`englanti.json` mukaan) | 63 kt |
+| Englanti (`englanti.json` mukaan) | 56 kt |
 | Matematiikka (`matikka.json` ja matematiikkafontti) | 618 kt |
 
 Fontit ja aineistot jäävät selaimen välimuistiin, joten hinta on kertaluonteinen.
@@ -147,37 +147,24 @@ Lähteen ensimmäinen luku `Skrivtavla` on tyhjä välivarasto. Liitä sinne uud
 sanat OneNotesta missä muodossa tahansa, ja pyydä minua luokittelemaan ne:
 ne siirretään oikeisiin lukuihin ja Skrivtavla tyhjennetään taas.
 
-## Varmuuskopiot ja omat sanat
+## Varmuuskopiot
 
-Asetuksissa on oma näkymänsä (**Asetukset → Varmuuskopiot ja omat sanat**):
+Asetuksissa on oma näkymänsä (**Asetukset → Varmuuskopiot**):
 
 - **Vie edistyminen** – tiedostona tai kopioitavana tekstinä. Edistyminen elää
   vain selaimen `localStorage`ssa ja katoaa selaimen tietoja tyhjentäessä.
 - **Palauta varmuuskopiosta** – liitetystä tekstistä tai tiedostosta.
-- **Lisää sanoja JSONilla** – liitä ja paina *Sijoita sanastoon*.
-- **Peru viimeisin lisäys** – nappi ilmestyy liittämislaatikon alle heti
-  lisäyksen jälkeen ja poistaa koko erän kerralla. Se katoaa, kun erä on
-  peruttu tai sen sanat on poistettu yksitellen.
 
-Sanojen lisäys hyväksyy kolme muotoa:
+Sanoja ei lisätä sovelluksesta. Aiempi **Lisää sanoja JSONilla** poistettiin
+2.12.2026, koska se kirjoitti vain yhden selaimen muistiin: sanat eivät
+päätyneet lähdetiedostoon, eivät näkyneet muilla laitteilla eivätkä muille
+käyttäjille, ja katosivat selaimen tietojen mukana. Kaikki sanat lisätään
+lähteeseen (`lahde/sanasto.txt`, `lahde/englanti.txt`) ja ajetaan muuntimen
+läpi – silloin ne päivittyvät jokaiselle laitteelle ja jokaiselle käyttäjälle
+pushatessa, eikä synkronointia tarvita.
 
-| Muoto | Esimerkki |
-|---|---|
-| Koko dokumentti | `{"luvut": [{"otsikko": "1 Verbit", "alaluvut": [...]}]}` |
-| Lista sanoja | `[{"ruotsi": "en glass", "suomi": ["jäätelö"]}]` |
-| Yksi sana | `{"ruotsi": "kanske", "suomi": "ehkä"}` |
-
-Pakollisia ovat vain `ruotsi` ja `suomi`; `suomi` saa olla lista tai
-pilkuilla eroteltu merkkijono. Muut kentät (`sanaluokka`, `luokka`, `suku`,
-`taivutus`, `rektio`, `esimerkit`) täydentävät korttia ja harjoituksia.
-
-**Sijoitus:** jos sanassa on `alakategoria`, joka täsmää olemassa olevaan
-alalukuun, sana menee sinne – muuten lukuun **Omat sanat**. Näin
-sanastodumppi-skillin tuloste menee suoraan oikeisiin lukuihin.
-
-Omat sanat elävät `localStorage`ssa, eivät `sanasto.json`issa, ja kulkevat
-mukana varmuuskopiossa. Pysyväksi osaksi sanastoa ne saa lisäämällä ne
-`lahde/sanasto.txt`:hen ja ajamalla muuntimen.
+Vanhat `localStorage`en tallennetut omat sanat eivät katoa: ne ovat yhä
+tallessa ja mukana varmuuskopiossa, mutta eivät enää näy sovelluksessa.
 
 ## Kategorian harjoittelu
 

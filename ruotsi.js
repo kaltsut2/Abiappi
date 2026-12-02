@@ -38,133 +38,6 @@ function keraaSanat(data) {
   return sanat;
 }
 
-/* ==========================================================================
-   3b. Omat sanat – JSONilla lisätyt, localStoragessa elävät sanat
-   --------------------------------------------------------------------------
-   Sanasto itse on kiinteä tiedosto repossa. Omat sanat ovat sen päälle tuleva
-   kerros: ne sijoitetaan samaan lukurakenteeseen joka latauksella, joten ne
-   näkyvät Teoriassa oikeassa kohdassa ja tuottavat kortteja kuten muutkin.
-   ========================================================================== */
-const OMA_ETULIITE = "oma-";
-
-/* Hyväksyy kolme muotoa: koko dokumentin (\{luvut: […]\}), listan sanoja tai
-   yhden sanan. Näin sanastodumpin tuloste kelpaa sellaisenaan. */
-function jasennaSanaSyote(teksti) {
-  const data = JSON.parse(teksti);
-  const kerätyt = [];
-  if (data && Array.isArray(data.luvut)) {
-    for (const luku of data.luvut) {
-      for (const alaluku of luku.alaluvut || []) {
-        for (const kohta of alaluku.sisalto || []) {
-          if (kohta && kohta.tyyppi === "sana") {
-            kerätyt.push(Object.assign({
-              kategoria: luku.otsikko, alakategoria: alaluku.otsikko,
-            }, kohta));
-          }
-        }
-      }
-    }
-  } else if (Array.isArray(data)) {
-    kerätyt.push(...data);
-  } else if (data && typeof data === "object") {
-    kerätyt.push(data);
-  }
-  return kerätyt.map(normalisoiOmaSana).filter(Boolean);
-}
-
-function normalisoiOmaSana(raaka) {
-  if (!raaka || typeof raaka !== "object") return null;
-  const ruotsi = String(raaka.ruotsi ?? raaka.sv ?? "").trim();
-  let suomi = raaka.suomi ?? raaka.fi ?? [];
-  if (typeof suomi === "string") suomi = suomi.split(",").map((o) => o.trim());
-  suomi = (Array.isArray(suomi) ? suomi : []).map((o) => String(o).trim()).filter(Boolean);
-  if (!ruotsi || !suomi.length) return null;
-
-  let taivutus = raaka.taivutus ?? [];
-  if (typeof taivutus === "string") taivutus = taivutus.split(",").map((o) => o.trim());
-  const esimerkit = (Array.isArray(raaka.esimerkit) ? raaka.esimerkit : [])
-    .map((e) => ({ sv: e && e.sv ? String(e.sv) : null, fi: e && e.fi ? String(e.fi) : null }))
-    .filter((e) => e.sv);
-
-  return {
-    tyyppi: "sana",
-    id: OMA_ETULIITE + Math.random().toString(36).slice(2, 9),
-    sanaluokka: raaka.sanaluokka || "ilmaus",
-    ruotsi,
-    suomi,
-    taivutus: (Array.isArray(taivutus) ? taivutus : []).map(String).filter(Boolean),
-    luokka: raaka.luokka ?? null,
-    suku: raaka.suku ?? null,
-    kategoria: raaka.kategoria ?? null,
-    alakategoria: raaka.alakategoria ?? null,
-    valiotsikko: null,
-    vastakohta: null,
-    rektio: raaka.rektio ?? null,
-    esimerkit,
-    muistiinpano: raaka.muistiinpano ?? null,
-    paallekkainen: false,
-    oma: true,
-  };
-}
-
-const OMA_LUKU = "Omat sanat";
-
-/* Sijoittaa sanan lukurakenteeseen: olemassa olevaan alalukuun jos nimi
-   täsmää, muuten omaan lukuunsa. Palauttaa alaluvun otsikon. */
-function sijoitaSana(sana) {
-  const etsiLuku = (otsikko) => sanasto.luvut.find((l) => l.otsikko === otsikko);
-  let luku = sana.kategoria ? etsiLuku(sana.kategoria) : null;
-  let alaluku = null;
-  if (luku && sana.alakategoria) {
-    alaluku = luku.alaluvut.find((a) => a.otsikko === sana.alakategoria);
-  }
-  if (!alaluku && sana.alakategoria) {
-    for (const l of sanasto.luvut) {
-      const osuma = l.alaluvut.find((a) => a.otsikko === sana.alakategoria);
-      if (osuma) { luku = l; alaluku = osuma; break; }
-    }
-  }
-  if (!alaluku) {
-    luku = etsiLuku(OMA_LUKU);
-    if (!luku) { luku = { otsikko: OMA_LUKU, alaluvut: [] }; sanasto.luvut.push(luku); }
-    const nimi = sana.alakategoria || "Lisätyt sanat";
-    alaluku = luku.alaluvut.find((a) => a.otsikko === nimi);
-    if (!alaluku) { alaluku = { otsikko: nimi, sisalto: [] }; luku.alaluvut.push(alaluku); }
-  }
-  alaluku.sisalto.push(sana);
-  sana.kategoria = luku.otsikko;
-  sana.alakategoria = alaluku.otsikko;
-  return alaluku.otsikko;
-}
-
-function poistaOmatSanat(idt) {
-  const poistettavat = new Set(idt);
-  if (!poistettavat.size) return 0;
-  for (const id of poistettavat) {
-    for (const kortti of kortitSanalla.get(id) || []) delete edistyminen.kortit[kortti.id];
-  }
-  edistyminen.omatSanat = edistyminen.omatSanat.filter((s) => !poistettavat.has(s.id));
-  for (const luku of sanasto.luvut) {
-    for (const alaluku of luku.alaluvut) {
-      alaluku.sisalto = alaluku.sisalto.filter((k) => !poistettavat.has(k.id));
-    }
-    luku.alaluvut = luku.alaluvut.filter((a) => a.sisalto.length || luku.otsikko !== OMA_LUKU);
-  }
-  sanasto.luvut = sanasto.luvut.filter(
-    (l) => l.otsikko !== OMA_LUKU || l.alaluvut.some((a) => a.sisalto.length));
-  // Peruutuserästä pois poistetut, jottei nappi lupaa enempää kuin on jäljellä.
-  const era = edistyminen.viimeisinLisays;
-  if (era) {
-    era.idt = era.idt.filter((id) => !poistettavat.has(id));
-    if (!era.idt.length) edistyminen.viimeisinLisays = null;
-  }
-  rakennaSanastoUudelleen();
-  tallenna();
-  return poistettavat.size;
-}
-
-function poistaOmaSana(id) { return poistaOmatSanat([id]); }
-
 function rakennaSanastoUudelleen() {
   paivitaLukuAnkkurit();
   kaikkiSanat = keraaSanat(sanasto);
@@ -1615,13 +1488,11 @@ function ruotsinAsetukset(sisus, sulje) {
   }
 
   /* Varmuuskopiot omana näkymänään */
-  const omia = (edistyminen.omatSanat || []).length;
   const kopiorivi = el("button", "rivi");
   kopiorivi.type = "button";
   const kopiokasvaa = el("div", "kasvaa");
-  lisaa(kopiokasvaa, el("div", "t-vali", "Varmuuskopiot ja omat sanat"));
-  lisaa(kopiokasvaa, el("div", "t-pieni haalea",
-    omia ? `Vie, palauta ja lisää sanoja – ${omia} omaa sanaa` : "Vie, palauta ja lisää sanoja"));
+  lisaa(kopiokasvaa, el("div", "t-vali", "Varmuuskopiot"));
+  lisaa(kopiokasvaa, el("div", "t-pieni haalea", "Vie ja palauta edistyminen"));
   const kopionuoli = ikoni('<path d="m9 6 6 6-6 6"/>', 18);
   kopionuoli.classList.add("nuoli");
   lisaa(kopiorivi, kopiokasvaa, kopionuoli);
@@ -1689,7 +1560,7 @@ function ruotsinAsetukset(sisus, sulje) {
 }
 
 function avaaVarmuuskopiot() {
-  avaaLevy("Varmuuskopiot ja omat sanat", (sisus, sulje) => {
+  avaaLevy("Varmuuskopiot", (sisus, sulje) => {
     const paluu = nappi("‹ Asetukset", "hiljainen", () => { sulje(); avaaAsetukset(); });
     paluu.style.alignSelf = "flex-start";
     lisaa(sisus, paluu);
@@ -1725,7 +1596,6 @@ function avaaVarmuuskopiot() {
     const palautaTeksti = (teksti) => {
       try {
         tuoEdistyminen(teksti);
-        for (const sana of edistyminen.omatSanat || []) sijoitaSana(sana);
         rakennaSanastoUudelleen();
         sulje();
         piirra();
@@ -1747,92 +1617,6 @@ function avaaVarmuuskopiot() {
     lisaa(palautus, palautusLaatikko, palautusNapit, palautusViesti, tiedosto);
     lisaa(sisus, palautus);
 
-    /* --- Lisää sanoja --- */
-    const lisays = osio("Lisää sanoja JSONilla",
-      "Liitä sanastodumpin tuloste sellaisenaan, tai lista sanoja. Sanat sijoittuvat " +
-      "niihin lukuihin, jotka niissä on merkitty – tuntemattomat menevät lukuun “Omat sanat”.");
-    const lisaysViesti = el("p", "t-pieni haalea");
-    const lisaysLaatikko = tekstilaatikko("", false, 6);
-    lisaysLaatikko.placeholder =
-      '[{"ruotsi": "en glass", "suomi": ["jäätelö"], "sanaluokka": "substantiivi",\n' +
-      '  "luokka": "3", "suku": "en", "taivutus": ["glassen", "glassar", "glassarna"]}]';
-    const sijoita = nappi("Sijoita sanastoon", "ensisijainen", () => {
-      const teksti = lisaysLaatikko.value.trim();
-      if (!teksti) { lisaysViesti.textContent = "Laatikko on tyhjä."; return; }
-      let sanat;
-      try {
-        sanat = jasennaSanaSyote(teksti);
-      } catch (virhe) {
-        lisaysViesti.textContent = "JSON ei jäsentynyt: " + virhe.message;
-        return;
-      }
-      if (!sanat.length) {
-        lisaysViesti.textContent =
-          "Yhtään sanaa ei löytynyt. Jokaisella pitää olla vähintään ruotsi ja suomi.";
-        return;
-      }
-      const kohteet = new Set();
-      for (const sana of sanat) {
-        edistyminen.omatSanat.push(sana);
-        kohteet.add(sijoitaSana(sana));
-      }
-      edistyminen.viimeisinLisays = { aika: Date.now(), idt: sanat.map((s) => s.id) };
-      rakennaSanastoUudelleen();
-      tallenna();
-      lisaysLaatikko.value = "";
-      lisaysViesti.textContent =
-        `${sanat.length} sanaa sijoitettu: ${[...kohteet].join(", ")}.`;
-      ilmoita(sanat.length + " sanaa lisätty sanastoon.");
-      piirra();
-    });
-    lisaa(lisays, lisaysLaatikko, sijoita, lisaysViesti);
-
-    const era = edistyminen.viimeisinLisays;
-    if (era && era.idt.length) {
-      const hetki = new Date(era.aika).toLocaleString("fi-FI",
-        { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" });
-      const peru = nappi(`Peru viimeisin lisäys (${era.idt.length} sanaa)`, "leve", () => {
-        const maara = poistaOmatSanat(era.idt);
-        sulje();
-        avaaVarmuuskopiot();
-        piirra();
-        ilmoita(maara + " sanaa poistettu.");
-      });
-      peru.style.color = "var(--vaarin)";
-      lisaa(lisays, peru);
-      lisaa(lisays, el("p", "t-nano haalein", "Lisätty " + hetki));
-    }
-
-    lisaa(sisus, lisays);
-
-    /* --- Omat sanat --- */
-    const omat = edistyminen.omatSanat || [];
-    if (omat.length) {
-      const lista = osio(`Omat sanat (${omat.length})`,
-        "Nämä elävät selaimen muistissa, eivät sanastotiedostossa. Ne kulkevat mukana " +
-        "varmuuskopiossa.");
-      for (const sana of omat.slice().reverse()) {
-        const rivi = el("div", "rivi");
-        const kasvaa = el("div", "kasvaa");
-        lisaa(kasvaa, el("div", "t-vali", sana.ruotsi));
-        lisaa(kasvaa, el("div", "t-pieni haalea",
-          sana.suomi.join(", ") + " · " + (sana.alakategoria || sana.kategoria || "")));
-        const poista = el("button", "kuvakenappi");
-        poista.type = "button";
-        poista.setAttribute("aria-label", "Poista " + sana.ruotsi);
-        lisaa(poista, ikoni('<path d="M18 6 6 18M6 6l12 12"/>', 18));
-        poista.addEventListener("click", () => {
-          if (!confirm(`Poistetaanko “${sana.ruotsi}” ja sen edistyminen?`)) return;
-          poistaOmaSana(sana.id);
-          sulje();
-          avaaVarmuuskopiot();
-          piirra();
-        });
-        lisaa(rivi, kasvaa, poista);
-        lisaa(lista, rivi);
-      }
-      lisaa(sisus, lista);
-    }
   });
 }
 
@@ -1894,12 +1678,9 @@ rekisteroiAine({
   valilehdet: VALILEHDET,
   kohdistusEtuliite: "sana-",
 
-  /* Edistyminen ensin: omat sanat sijoitetaan lukurakenteeseen ennen kuin
-     sanat kerätään ja kortit johdetaan. */
   valmistele(data) {
     sanasto = data;
     lataaEdistyminen();
-    for (const sana of edistyminen.omatSanat || []) sijoitaSana(sana);
     rakennaSanastoUudelleen();
   },
 
