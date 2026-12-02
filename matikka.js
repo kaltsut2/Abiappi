@@ -906,12 +906,14 @@ rekisteroiAine({
   oletusValilehti: "teoria",
   kohdistusEtuliite: "saanto-",
 
+  /* Sama järjestys kuin kielissä: tekeminen ensin, lähde sen jälkeen,
+     ja asetukset viimeisenä (moottori lisää sen). */
   valilehdet: [
+    { id: "harjoitukset", nimi: "Harjoitukset", piirra: matikanHarjoitukset,
+      kuvake: '<circle cx="6.4" cy="7.9" r="3"/><path d="M12 7.9h8.4"/><circle cx="6.4" cy="16.1" r="3"/><path d="m5.2 16.1 .9 .9 1.3-1.6" stroke-width="1.5"/><path d="M12 16.1h8.4"/>' },
     { id: "teoria", nimi: "Teoria", piirra: matikanTeoria,
       haku: true, hakuVihje: "Hae säännöistä ja kaavoista",
       kuvake: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M8 8.5h7M8 12h7M8 15.5h4"/>' },
-    { id: "harjoitukset", nimi: "Harjoitukset", piirra: matikanHarjoitukset,
-      kuvake: '<path d="M3.5 12h4.2"/><rect x="9.2" y="9.2" width="5.6" height="5.6" rx="1.4"/><path d="M16.3 12h4.2"/>' },
   ],
 
   valmistele: valmisteleMatikka,

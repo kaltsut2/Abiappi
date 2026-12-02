@@ -274,29 +274,67 @@ function oppiVastaus(kohde, oikein) {
   tallenna();
 }
 
-function naytaOpi() {
+/* Kertaus ja uuden opettelu ovat saman työn kaksi puolta, eivät kahta eri
+   paikkaa: kumpikin vastaa kysymykseen "mitä teen nyt". Siksi ne ovat yhdellä
+   sivulla. Erääntyneet ovat ensin, koska vain ne vanhenevat. */
+function opinAloitus() {
+  const eraantyvat = eraantyvatKortit();
   const uudet = uusiaSanoja();
+  const lohko = el("div", "pino");
 
-  if (!oppiIstunto) {
-    const lohko = el("div", "pino");
-    if (!uudet.length) {
-      lisaa(lohko, tyhjaNakyma("Kaikki sanat aloitettu",
-        "Jokainen sanasto­kohta on käynyt Opi-putken läpi. Loppu tapahtuu Kertaa-välilehdellä.",
-        nappi("Siirry kertaamaan", "ensisijainen", () => vaihdaValilehti("kertaa"))));
-      return lohko;
-    }
+  if (!eraantyvat.length && !uudet.length) {
+    lisaa(lohko, tyhjaNakyma("Kaikki ajan tasalla", seuraavaKertaus()
+      || "Jokainen sanastokohta on käyty läpi.", null, "✓"));
+    return lohko;
+  }
+
+  if (eraantyvat.length) {
+    const kortti = el("div", "kortti pino");
+    lisaa(kortti, el("p", "t-nano haalein", "Erääntynyt"));
+    lisaa(kortti, el("p", "t-nayttava", String(eraantyvat.length)));
+    lisaa(kortti, el("p", "t-pieni haalea",
+      eraantyvat.length > ISTUNNON_PITUUS
+        ? `Istunnossa ${ISTUNNON_PITUUS} korttia kerrallaan, loput jäävät jonoon.`
+        : "Kaikki kirjoittamalla – tunnistaminen ja tuottaminen ovat eri taitoja."));
+    lisaa(kortti, nappi("Aloita kertaus", "ensisijainen leve",
+      () => { aloitaKertaus(eraantyvat); piirra(); }));
+    lisaa(lohko, kortti);
+  } else if (kortit.some((k) => tila(k))) {
+    lisaa(lohko, el("p", "t-pieni haalea", seuraavaKertaus() || "Ei kerrattavaa tänään."));
+  }
+
+  if (uudet.length) {
     const kortti = el("div", "kortti pino");
     lisaa(kortti, el("p", "t-nano haalein", "Uusia sanoja"));
     lisaa(kortti, el("p", "t-nayttava", String(uudet.length)));
     lisaa(kortti, el("p", "t-pieni haalea",
-      "Erässä on seitsemän sanaa – suunnilleen se määrä, jonka työmuisti pitää kerralla hallussaan. " +
-      "Sanat kiertävät vaiheittain, kunnes kaikki on kirjoitettu ruotsiksi."));
-    lisaa(kortti, nappi(`Aloita erä (${Math.min(ERAN_KOKO, uudet.length)} sanaa)`, "ensisijainen leve",
+      "Erässä on seitsemän sanaa – suunnilleen se määrä, jonka työmuisti pitää kerralla "
+      + "hallussaan. Sanat kiertävät vaiheittain, kunnes kaikki on kirjoitettu ruotsiksi."));
+    lisaa(kortti, nappi(`Aloita erä (${Math.min(ERAN_KOKO, uudet.length)} sanaa)`,
+      eraantyvat.length ? "leve" : "ensisijainen leve",
       () => { aloitaEra(uudet); piirra(); }));
     lisaa(lohko, kortti);
     lisaa(lohko, seuraavatSanatLista(uudet.slice(0, ERAN_KOKO)));
-    return lohko;
+  } else {
+    lisaa(lohko, el("p", "t-pieni haalea", "Kaikki sanat on aloitettu."));
   }
+  return lohko;
+}
+
+/* Milloin seuraava kortti erääntyy. null, jos kortteja ei ole aloitettu. */
+function seuraavaKertaus() {
+  const seuraava = kortit
+    .map(tila).filter((t) => t?.graduated && t.nextReview)
+    .sort((a, b) => a.nextReview - b.nextReview)[0];
+  return seuraava
+    ? "Seuraavat kortit erääntyvät " + new Date(seuraava.nextReview).toLocaleDateString("fi-FI") + "."
+    : null;
+}
+
+function naytaOpi() {
+  /* Kesken oleva istunto voittaa aina: siihen palataan suoraan. */
+  if (harjoitusValinta || kertausIstunto) return naytaKertaa();
+  if (!oppiIstunto) return opinAloitus();
 
   if (!oppiIstunto.nykyinen) {
     const opitut = oppiIstunto.kohteet.map((k) => k.sana);
@@ -309,7 +347,10 @@ function naytaOpi() {
     if (uusiaSanoja().length) {
       lisaa(napit, nappi("Uusi erä", "ensisijainen", () => { aloitaEra(uusiaSanoja()); piirra(); }));
     }
-    lisaa(napit, nappi("Kertaa", "", () => vaihdaValilehti("kertaa")));
+    if (eraantyvatKortit().length) {
+      lisaa(napit, nappi("Kertaa erääntyneet", "",
+        () => { aloitaKertaus(eraantyvatKortit()); piirra(); }));
+    }
     lisaa(lohko, napit);
     return lohko;
   }
@@ -503,9 +544,9 @@ function avaaHarjoitusvalinta(otsikko, sanat) {
   if (!kelpaavat.length) return;
   harjoitusValinta = { otsikko, sanat: kelpaavat };
   kertausIstunto = null;
-  // vaihdaValilehti ei piirrä uudelleen, jos ollaan jo Kertaa-välilehdellä.
-  if (valilehti === "kertaa") piirra();
-  else vaihdaValilehti("kertaa");
+  // vaihdaValilehti ei piirrä uudelleen, jos ollaan jo Opi-välilehdellä.
+  if (valilehti === "opi") piirra();
+  else vaihdaValilehti("opi");
 }
 
 function aloitaTreeni(treenitila) {
@@ -618,32 +659,7 @@ function aloitaKertaus(lista, asetukset = {}) {
 
 function naytaKertaa() {
   if (harjoitusValinta) return naytaHarjoitusvalinta();
-  if (!kertausIstunto) {
-    const eraantyvat = eraantyvatKortit();
-    const lohko = el("div", "pino");
-    if (!eraantyvat.length) {
-      const seuraava = kortit
-        .map(tila).filter((t) => t?.graduated && t.nextReview)
-        .sort((a, b) => a.nextReview - b.nextReview)[0];
-      const teksti = seuraava
-        ? "Seuraavat kortit erääntyvät " + new Date(seuraava.nextReview).toLocaleDateString("fi-FI") + "."
-        : "Aloita Opi-välilehdeltä, niin kortteja alkaa kertyä tänne.";
-      lisaa(lohko, tyhjaNakyma("Ei kerrattavaa tänään", teksti,
-        nappi("Opi uusia sanoja", "ensisijainen", () => vaihdaValilehti("opi")), "✓"));
-      return lohko;
-    }
-    const kortti = el("div", "kortti pino");
-    lisaa(kortti, el("p", "t-nano haalein", "Erääntynyt"));
-    lisaa(kortti, el("p", "t-nayttava", String(eraantyvat.length)));
-    lisaa(kortti, el("p", "t-pieni haalea",
-      eraantyvat.length > ISTUNNON_PITUUS
-        ? `Istunnossa ${ISTUNNON_PITUUS} korttia kerrallaan, loput jäävät jonoon.`
-        : "Kaikki kirjoittamalla – tunnistaminen ja tuottaminen ovat eri taitoja."));
-    lisaa(kortti, nappi("Aloita kertaus", "ensisijainen leve",
-      () => { aloitaKertaus(eraantyvat); piirra(); }));
-    lisaa(lohko, kortti);
-    return lohko;
-  }
+  if (!kertausIstunto) return opinAloitus();
 
   const { jono, indeksi } = kertausIstunto;
   if (indeksi >= jono.length) {
@@ -1456,8 +1472,7 @@ function ruotsinAsetukset(sisus, sulje) {
   /* Vaikeustaso */
   lisaa(sisus, kytkinrivi(
     "Näytä taivutusluokka",
-    "Taivutustreenissä luokka (I, IIb, 3, 5…) kertoo kaavan. Piilota se, kun " +
-    "haluat hakea muodot muistista.",
+    "Piilota, kun haluat hakea muodot muistista.",
     edistyminen.asetukset.naytaLuokka,
     (arvo) => { edistyminen.asetukset.naytaLuokka = arvo; tallenna(); piirra(); }));
 
@@ -1517,10 +1532,9 @@ function ruotsinAsetukset(sisus, sulje) {
   const vaikeat = kortit.filter(onLeech);
   if (vaikeat.length) {
     const lohko = el("div", "pino-tiivis");
-    lisaa(lohko, el("p", "t-nano haalein", `VAIKEAT SANAT (${vaikeat.length})`));
+    lisaa(lohko, el("p", "t-nano haalein", `Vaikeat sanat (${vaikeat.length})`));
     lisaa(lohko, el("p", "t-pieni haalea",
-      "Nämä ovat menneet väärin vähintään viisi kertaa. Toistaminen ei yleensä auta – " +
-      "kokeile opetella ne esimerkkilauseen tai muistisäännön kautta."));
+      "Väärin vähintään viisi kertaa. Kokeile esimerkkilausetta tai muistisääntöä."));
     const nahdyt = new Set();
     for (const kortti of vaikeat.slice(0, 12)) {
       if (nahdyt.has(kortti.sana.id)) continue;
@@ -1575,9 +1589,6 @@ function ruotsinAsetukset(sisus, sulje) {
 
 function avaaVarmuuskopiot() {
   avaaLevy("Varmuuskopiot", (sisus, sulje) => {
-    const paluu = nappi("‹ Asetukset", "hiljainen", () => { sulje(); avaaAsetukset(); });
-    paluu.style.alignSelf = "flex-start";
-    lisaa(sisus, paluu);
 
     /* --- Vie --- */
     const vienti = osio("Vie edistyminen",
@@ -1638,13 +1649,13 @@ function avaaVarmuuskopiot() {
    15. Navigaatio ja piirto
    ========================================================================== */
 const VALILEHDET = [
+  /* Yksi Opi: erääntyneet ja uudet samalla sivulla. Merkkipallo kertoo
+     erääntyneiden määrän, koska se on se luku, joka vaatii toimimaan. */
   { id: "opi", nimi: "Opi", piirra: naytaOpi,
-    kuvake: '<path d="M12 20.6v-6.8"/><path d="M12 13.8c0-3.1 2.3-5.4 5.4-5.4 0 3.1-2.3 5.4-5.4 5.4z"/><path d="M12 16c0-2.6-2-4.6-4.6-4.6 0 2.6 2 4.6 4.6 4.6z"/>' },
-  { id: "kertaa", nimi: "Kertaa", piirra: naytaKertaa,
     merkki: () => kortit.filter(erääntyy).length,
-    kuvake: '<path d="M20 11.5a8 8 0 1 1-2.6-5.4"/><path d="M20 4v5h-5"/>' },
+    kuvake: '<path d="M12 20.6v-6.8"/><path d="M12 13.8c0-3.1 2.3-5.4 5.4-5.4 0 3.1-2.3 5.4-5.4 5.4z"/><path d="M12 16c0-2.6-2-4.6-4.6-4.6 0 2.6 2 4.6 4.6 4.6z"/>' },
   { id: "harjoitukset", nimi: "Harjoitukset", piirra: naytaHarjoitukset,
-    kuvake: '<path d="M3.5 12h4.2"/><rect x="9.2" y="9.2" width="5.6" height="5.6" rx="1.4"/><path d="M16.3 12h4.2"/>' },
+    kuvake: '<circle cx="6.4" cy="7.9" r="3"/><path d="M12 7.9h8.4"/><circle cx="6.4" cy="16.1" r="3"/><path d="m5.2 16.1 .9 .9 1.3-1.6" stroke-width="1.5"/><path d="M12 16.1h8.4"/>' },
   { id: "teoria", nimi: "Teoria", piirra: naytaTeoria,
     haku: true, hakuVihje: "Hae ruotsista tai suomesta",
     kuvake: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M8 8.5h7M8 12h7M8 15.5h4"/>' },
@@ -1659,7 +1670,7 @@ function ruotsinPaluu() {
   if (valilehti === "opi" && oppiIstunto) {
     return () => { oppiIstunto = null; piirra(); };
   }
-  if (valilehti === "kertaa") {
+  if (valilehti === "opi") {
     if (kertausIstunto) {
       const lahde = kertausIstunto.lahde;
       return () => {

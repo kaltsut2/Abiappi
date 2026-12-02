@@ -698,7 +698,6 @@ function harjoitusNakyma(tehtava, indeksi, kokonais, otsikko, onJatka, onTulos) 
 let teoriaHaku = "";
 const teoriaAuki = new Set();   // sisällysluettelossa avatut luvut
 let teoriaKohdistus = null;
-let asetuksetAuki = false;
 /* Luvun tunnusväri on sen aiheen väri, ei sisällön enemmistön – luvun 6 sanat
    ovat sanaluokaltaan kaikkea, mutta luku on prepositioita. */
 // Järjestys ratkaisee: "adverbit" sisältää merkkijonon "verbi", joten
@@ -978,12 +977,23 @@ const VERSIO = "2.0";
 let valilehti = "teoria";
 const sijainnit = {};
 
+/* Asetukset on alapalkin viimeinen välilehti, ei päälle liukuva sivu. Niin
+   siihen pätee sama paluu ja sama vieritysmuisti kuin muihinkin, eikä
+   yläpalkkiin tarvita omaa nuolta pois asetuksista. */
+const ASETUSLEHTI = {
+  id: "asetukset", nimi: "Asetukset", piirra: asetustenSivu,
+  kuvake: '<circle cx="12" cy="12" r="3.3"/>'
+        + '<path d="M19.2 14.6a1.5 1.5 0 0 0 .3 1.65l.06.06a1.8 1.8 0 1 1-2.55 2.55l-.06-.06a1.5 1.5 0 0 0-1.65-.3 1.5 1.5 0 0 0-.9 1.37V20a1.8 1.8 0 0 1-3.6 0v-.1a1.5 1.5 0 0 0-.98-1.37 1.5 1.5 0 0 0-1.65.3l-.06.06a1.8 1.8 0 1 1-2.55-2.55l.06-.06a1.5 1.5 0 0 0 .3-1.65 1.5 1.5 0 0 0-1.37-.9H4a1.8 1.8 0 0 1 0-3.6h.1a1.5 1.5 0 0 0 1.37-.98 1.5 1.5 0 0 0-.3-1.65l-.06-.06a1.8 1.8 0 1 1 2.55-2.55l.06.06a1.5 1.5 0 0 0 1.65.3h.07a1.5 1.5 0 0 0 .9-1.37V4a1.8 1.8 0 0 1 3.6 0v.1a1.5 1.5 0 0 0 .9 1.37 1.5 1.5 0 0 0 1.65-.3l.06-.06a1.8 1.8 0 1 1 2.55 2.55l-.06.06a1.5 1.5 0 0 0-.3 1.65v.07a1.5 1.5 0 0 0 1.37.9H20a1.8 1.8 0 0 1 0 3.6h-.1a1.5 1.5 0 0 0-1.37.9z"/>',
+};
+
+function kaikkiValilehdet() { return aine.valilehdet.concat([ASETUSLEHTI]); }
+
 function piirraAlapalkki() {
   const juuri = $("#alapalkki");
   juuri.textContent = "";
   const palkki = el("div", "valilehdet");
   lisaa(juuri, palkki);
-  for (const lehti of aine.valilehdet) {
+  for (const lehti of kaikkiValilehdet()) {
     const b = el("button", "valilehti");
     b.type = "button";
     const kuori = el("span");
@@ -1002,7 +1012,6 @@ function piirraAlapalkki() {
 
 /* Mihin paluunuoli vie kustakin tilasta. null = ei paluuta. */
 function paluuToiminto() {
-  if (asetuksetAuki) return suljeAsetukset;
   if (valilehti === "harjoitukset" && harjoitusIstunto) {
     return () => { harjoitusIstunto = null; piirra(); };
   }
@@ -1025,17 +1034,22 @@ function piirraYlapalkki() {
   const nimi = $("#palkin-nimi");
   const lisa = $("#palkin-lisa");
   lisa.textContent = "";
-  const asetusNappi = $("#asetukset-nappi");
-  asetusNappi.hidden = false;
 
-  if (asetuksetAuki) {
-    nimi.hidden = false;
-    $(".nimi", nimi).textContent = "Asetukset";
-    asetusNappi.hidden = true;
-    return;
+  const lehti = kaikkiValilehdet().find((v) => v.id === valilehti);
+
+  /* Etusivulle pääsee asetuksista yhdellä painalluksella yläkulmasta. Rivin
+     levyinen nappi sivun keskellä olisi iso ele harvoin tarvittavalle asialle. */
+  if (valilehti === "asetukset" && AINEET.length > 1) {
+    const koti = el("button", "kuvakenappi");
+    koti.type = "button";
+    koti.setAttribute("aria-label", "Etusivulle");
+    koti.title = "Etusivulle";
+    lisaa(koti, ikoni('<path d="M4.2 10.6 12 4.2l7.8 6.4"/>'
+                    + '<path d="M6.3 12.3v6.3a1.2 1.2 0 0 0 1.2 1.2h9a1.2 1.2 0 0 0 1.2-1.2v-6.3"/>'
+                    + '<path d="M10.2 19.8v-4.5h3.6v4.5"/>', 21));
+    koti.addEventListener("click", avaaEtusivu);
+    lisaa(lisa, koti);
   }
-
-  const lehti = aine.valilehdet.find((v) => v.id === valilehti);
   if (lehti && lehti.haku) {
     nimi.hidden = true;
     const haku = el("div", "hakupalkki");
@@ -1074,12 +1088,7 @@ function piirraYlapalkki() {
 }
 
 function piirraSisalto() {
-  if (asetuksetAuki) {
-    naytto.textContent = "";
-    naytto.appendChild(asetustenSivu());
-    return;
-  }
-  const lehti = aine.valilehdet.find((v) => v.id === valilehti) || aine.valilehdet[0];
+  const lehti = kaikkiValilehdet().find((v) => v.id === valilehti) || aine.valilehdet[0];
   const sisalto = lehti.piirra();
 
   naytto.textContent = "";
@@ -1115,10 +1124,6 @@ function piirra() {
 }
 
 function vaihdaValilehti(uusi) {
-  /* Alapalkin painallus vie aina sisältöön: jos asetukset ovat auki, ne
-     sulkeutuvat samalla. */
-  if (asetuksetAuki && uusi === valilehti) { suljeAsetukset(); return; }
-  asetuksetAuki = false;
   if (uusi === valilehti) {
     // Jo valitun välilehden painallus kelaa alkuun – pitkässä teoriassa se on
     // nopein tapa palata sisällysluetteloon.
@@ -1217,7 +1222,6 @@ function ainekortti(moduuli, valittu) {
 
 function piirraEtusivu() {
   document.body.classList.add("etusivulla");
-  $("#asetukset-nappi").hidden = true;
   $("#palkin-nimi").hidden = true;
   $("#alapalkki").textContent = "";
 
@@ -1259,29 +1263,19 @@ function piirraEtusivu() {
 /* Asetukset on oma sivunsa eikä levy. Aineen vaihto on iso päätös ja
    aineasetuksia on rivikaupalla; levyn korkeus rajasi ne puolikkaaseen
    ruutuun ja vieritys jäi levyn sisään. */
-function avaaAsetukset() {
-  asetuksetAuki = true;
-  piirra();
-  window.scrollTo(0, 0);
-}
-
-function suljeAsetukset() {
-  asetuksetAuki = false;
-  piirra();
-  window.scrollTo(0, 0);
-}
-
 function asetustenSivu() {
   const juuri = el("div", "pino asetussivu");
+  /* Ainekortit puhuvat puolestaan: otsikko ja selite kertoisivat sen, minkä
+     valittu kortti näyttää. Paluu etusivulle on yläkulmassa. */
   if (AINEET.length > 1) {
-    const lohko = osio("Aine", "Jokaisella aineella on oma edistymisensä.");
     const lista = el("div", "ainevalinta asetusten-aineet");
     for (const moduuli of AINEET) lisaa(lista, ainekortti(moduuli, moduuli.id === aine.id));
-    lisaa(lohko, lista);
-    lisaa(juuri, lohko);
-    lisaa(juuri, nappi("Palaa etusivulle", "hiljainen leve", avaaEtusivu));
+    lisaa(juuri, lista);
   }
-  if (aine.asetukset) aine.asetukset(juuri, suljeAsetukset);
+  /* Toinen parametri oli ennen "sulje asetukset". Asetukset on nyt oma
+     välilehtensä eikä sitä suljeta, mutta moduulit kutsuvat sitä ennen
+     levyn avaamista, joten se jää paikalleen tyhjänä. */
+  if (aine.asetukset) aine.asetukset(juuri, () => {});
   lisaa(juuri, el("p", "t-nano haalein versiorivi", `Abiappi versio ${VERSIO}`));
   return juuri;
 }
@@ -1290,7 +1284,6 @@ function asetustenSivu() {
    Käynnistys
    ========================================================================== */
 function kaynnista() {
-  $("#asetukset-nappi").addEventListener("click", avaaAsetukset);
   aine = AINEET.find((a) => a.id === tallennettuAine());
   /* Vain yksi aine: etusivulla ei olisi mitään valittavaa. */
   if (!aine && AINEET.length === 1) aine = AINEET[0];
