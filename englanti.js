@@ -1020,9 +1020,6 @@ const OSASTOT = [
 function naytaHarjoitukset() {
   if (!harjoitusIstunto) {
     const lohko = el("div", "pino");
-    lisaa(lohko, el("p", "t-pieni haalea",
-      "Nämä syntyvät samasta sanastosta kuin kortitkin. Rektiot ja fraasiverbit ovat " +
-      "käytännössä ylioppilaskokeen aukkotehtävä sellaisenaan."));
     for (const osasto of OSASTOT) {
       const kuuluvat = HARJOITUKSET.filter((h) => h.osasto === osasto.nimi);
       const maarat = kuuluvat.map((h) => h.tee().length);
