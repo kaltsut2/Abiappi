@@ -940,6 +940,53 @@ function tekstilaatikko(arvo, vainLuku, rivit = 5) {
   return laatikko;
 }
 
+/* Vaakarivi valintoja. Jokainen siru on nappi, jolla on nimi ja määrä;
+   valittu on täytetty. Pudotusvalikko piilottaisi sekä vaihtoehdot että
+   niiden koon valikon taakse. */
+function sirurivi(vaihtoehdot, valittuArvo, onValinta) {
+  const rivi = el("div", "sirut");
+  rivi.setAttribute("role", "group");
+  for (const v of vaihtoehdot) {
+    const siru = el("button", "siru");
+    siru.type = "button";
+    lisaa(siru, el("span", null, v.nimi));
+    if (v.maara != null) lisaa(siru, el("span", "luku", String(v.maara)));
+    siru.setAttribute("aria-pressed", String(v.arvo === valittuArvo));
+    siru.addEventListener("click", () => onValinta(v.arvo));
+    lisaa(rivi, siru);
+  }
+  return rivi;
+}
+
+/* Kolmiosainen palkki: valmis, opeteltavana, aloittamatta. Osat piirretään
+   vain jos niissä on jotain, jotta palkkiin ei jää nollan levyisiä raitoja. */
+function edistyspalkki(valmis, opittava, yhteensa) {
+  const lohko = el("div", "pino-tiivis");
+  const palkki = el("div", "edistyspalkki");
+  const osuus = (n) => (yhteensa ? (n / yhteensa) * 100 : 0);
+  for (const [osa, maara] of [["valmis", valmis], ["opittava", opittava]]) {
+    if (!maara) continue;
+    const pala = el("i");
+    pala.dataset.osa = osa;
+    pala.style.width = osuus(maara).toFixed(2) + "%";
+    lisaa(palkki, pala);
+  }
+  lisaa(lohko, palkki);
+  const teksti = el("div", "edistysteksti t-nano haalein");
+  for (const [osa, maara, nimi] of [["valmis", valmis, "valmista"],
+                                    ["opittava", opittava, "opeteltavana"],
+                                    ["", yhteensa - valmis - opittava, "aloittamatta"]]) {
+    if (!maara) continue;
+    const kohta = el("span");
+    const piste = el("i");
+    if (osa) piste.dataset.osa = osa;
+    lisaa(kohta, piste, document.createTextNode(maara + " " + nimi));
+    lisaa(teksti, kohta);
+  }
+  lisaa(lohko, teksti);
+  return lohko;
+}
+
 function osio(otsikko, selite) {
   const lohko = el("div", "pino-tiivis osio");
   lisaa(lohko, el("p", "t-nano haalein", otsikko));

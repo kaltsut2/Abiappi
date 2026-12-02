@@ -303,6 +303,13 @@ function opinAloitus() {
     lisaa(lohko, el("p", "t-pieni haalea", seuraavaKertaus() || "Ei kerrattavaa tänään."));
   }
 
+  /* Palkki suhteuttaa luvut: 1645 uutta sanaa ei kerro mitään ilman tietoa
+     siitä, kuinka suuri osa koko sanastosta on jo käyty. */
+  lisaa(lohko, edistyspalkki(
+    kortit.filter(onValmistunut).length,
+    kortit.filter((k) => tila(k) && !onValmistunut(k)).length,
+    kortit.length));
+
   if (uudet.length) {
     const kortti = el("div", "kortti pino");
     lisaa(kortti, el("p", "t-nano haalein", "Uusia sanoja"));
@@ -1432,41 +1439,33 @@ function ruotsinAsetukset(sisus, sulje) {
   /* Rajaus */
   const rajaus = el("div", "pino-tiivis");
   lisaa(rajaus, el("p", "t-nano haalein", "Rajaa harjoittelu"));
-  const valikko = el("select", "kentta");
-  const lisaaValinta = (teksti, arvo, valittu) => {
-    const kohta = el("option", null, teksti);
-    kohta.value = arvo;
-    if (valittu) kohta.selected = true;
-    lisaa(valikko, kohta);
-  };
   const nyt = edistyminen.asetukset.suodatin;
-  lisaaValinta("Koko sanasto", "", !nyt);
+  const nykyinenArvo = nyt ? nyt.tyyppi + ":" + (nyt.arvo || "") : "";
+  const vaihtoehdot = [{ nimi: "Koko sanasto", arvo: "",
+                         maara: kaikkiSanat.filter(kelpaaKortiksi).length }];
   const yoMaara = kaikkiSanat.filter((s) => s.yo && kelpaaKortiksi(s)).length;
-  if (yoMaara) lisaaValinta(`★ Vain yo-sanat (${yoMaara})`, "yo:", nyt?.tyyppi === "yo");
+  if (yoMaara) vaihtoehdot.push({ nimi: "★ Yo-sanat", arvo: "yo:", maara: yoMaara });
+  const MONIKOT = { verbi: "Verbit", substantiivi: "Substantiivit",
+                    adjektiivi: "Adjektiivit", adverbi: "Adverbit",
+                    ilmaus: "Ilmaukset" };
+  for (const sanaluokka of Object.keys(MONIKOT)) {
+    const maara = kaikkiSanat.filter((s) => s.sanaluokka === sanaluokka && kelpaaKortiksi(s)).length;
+    if (maara) vaihtoehdot.push({ nimi: MONIKOT[sanaluokka], maara,
+                                  arvo: "sanaluokka:" + sanaluokka });
+  }
   for (const luku of sanasto.luvut) {
     const maara = luku.alaluvut.reduce(
       (s, a) => s + a.sisalto.filter((k) => k.tyyppi === "sana" && kelpaaKortiksi(k)).length, 0);
-    if (maara) lisaaValinta(`${luku.otsikko} (${maara})`, "luku:" + luku.otsikko,
-                            nyt?.tyyppi === "luku" && nyt.arvo === luku.otsikko);
+    if (maara) vaihtoehdot.push({ nimi: luku.otsikko, maara, arvo: "luku:" + luku.otsikko });
   }
-  const MONIKOT = { verbi: "verbit", substantiivi: "substantiivit",
-                    adjektiivi: "adjektiivit", adverbi: "adverbit",
-                    ilmaus: "ilmaukset" };
-  for (const sanaluokka of Object.keys(MONIKOT)) {
-    const maara = kaikkiSanat.filter((s) => s.sanaluokka === sanaluokka && kelpaaKortiksi(s)).length;
-    if (maara) lisaaValinta(`Vain ${MONIKOT[sanaluokka]} (${maara})`, "sanaluokka:" + sanaluokka,
-                            nyt?.tyyppi === "sanaluokka" && nyt.arvo === sanaluokka);
-  }
-  valikko.addEventListener("change", () => {
-    const arvo = valikko.value;
+  lisaa(rajaus, sirurivi(vaihtoehdot, nykyinenArvo, (arvo) => {
     edistyminen.asetukset.suodatin = arvo
       ? { tyyppi: arvo.slice(0, arvo.indexOf(":")), arvo: arvo.slice(arvo.indexOf(":") + 1) }
       : null;
     oppiIstunto = kertausIstunto = harjoitusIstunto = null;
     tallenna();
     piirra();
-  });
-  lisaa(rajaus, valikko);
+  }));
   lisaa(sisus, rajaus);
 
   /* Vaikeustaso */

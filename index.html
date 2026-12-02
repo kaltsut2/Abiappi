@@ -511,6 +511,45 @@ textarea.laatikko {
   font-size: 0.84rem; font-weight: 600;
   letter-spacing: 0.005em; color: var(--muste-2);
 }
+/* Suodatinsirut: vaakavieritettävä rivi valintoja pudotusvalikon sijaan.
+   Valinnat näkyvät kerralla ja määrä on valinnan vieressä, joten rajauksen
+   koon näkee valitsematta. Palkki vuotaa reunojen yli, jotta vieritys
+   näkyy – katkaistu siru kertoo että niitä on lisää. */
+.sirut {
+  display: flex; gap: 0.4rem; overflow-x: auto; scroll-snap-type: x proximity;
+  padding: 0.25rem 1rem; margin: 0 -1rem;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.sirut::-webkit-scrollbar { display: none; }
+.siru {
+  flex: none; scroll-snap-align: start;
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.44rem 0.78rem; border-radius: 999px;
+  border: 1px solid var(--viiva); background: var(--pinta);
+  color: var(--muste); font: inherit; font-size: 0.86rem; font-weight: 550;
+  white-space: nowrap; cursor: pointer;
+  transition: background-color 140ms linear, border-color 140ms linear, transform 120ms var(--liike-painallus);
+}
+.siru:active { transform: scale(0.97); }
+.siru .luku { font-size: 0.78rem; opacity: 0.6; font-variant-numeric: tabular-nums; }
+.siru[aria-pressed="true"] {
+  background: var(--muste); border-color: var(--muste); color: var(--pinta);
+}
+.siru[aria-pressed="true"] .luku { opacity: 0.75; }
+
+/* Edistymispalkki: kolme osaa samassa viivassa, leveys suhteessa määrään.
+   Kortin luku kertoo paljonko on jäljellä, palkki kertoo mihin se suhteutuu. */
+.edistyspalkki { display: flex; height: 0.5rem; border-radius: 999px; overflow: hidden;
+                 background: var(--viiva); margin: 0.9rem 0 0.5rem; }
+.edistyspalkki i { display: block; height: 100%; }
+.edistyspalkki i[data-osa="valmis"]   { background: var(--oikein); }
+.edistyspalkki i[data-osa="opittava"] { background: var(--korostus); }
+.edistysteksti { display: flex; flex-wrap: wrap; gap: 0.1rem 0.9rem; }
+.edistysteksti span { display: inline-flex; align-items: center; gap: 0.33rem; }
+.edistysteksti i { width: 0.5rem; height: 0.5rem; border-radius: 999px; background: var(--viiva); }
+.edistysteksti i[data-osa="valmis"]   { background: var(--oikein); }
+.edistysteksti i[data-osa="opittava"] { background: var(--korostus); }
+
 ::selection { background: color-mix(in srgb, var(--korostus) 28%, transparent); color: var(--muste); }
 
 /* Viiva jatkaa tarrasta rivin loppuun: osaston alku näkyy silmäillen. */
