@@ -50,7 +50,7 @@
   --tausta:       var(--tausta-perus);
   --pinta:        #ffffff;
   --pinta-2:      #ebe6db;
-  --lasi:         rgba(244, 241, 234, 0.78);
+  --lasi:         rgba(244, 241, 234, 0.8);
   --lasi-reuna:   rgba(255, 255, 255, 0.6);
   /* Alapalkin lasi: läpäisevä pinta, kirkas ylävalo ja vaimea alareuna.
      Kolme arvoa, koska lasin tunnistaa juuri reunoista – pelkkä sumennus
@@ -159,7 +159,7 @@
     --tausta:     var(--tausta-perus);
     --pinta:      #241f1a;
     --pinta-2:    #2e2821;
-    --lasi:       rgba(26, 23, 19, 0.8);
+    --lasi:       rgba(26, 23, 19, 0.82);
     --lasi-reuna: rgba(255, 245, 225, 0.1);
     --lasi-palkki: rgba(58, 51, 42, 0.52);
     --lasi-kiilto: rgba(255, 248, 235, 0.18);
@@ -209,6 +209,16 @@ html { -webkit-text-size-adjust: 100%; }
   font-family: "Literata";
   src: url("fontit/Literata-vaihteleva.woff2") format("woff2-variations");
   font-weight: 400 700; font-style: normal; font-display: swap;
+}
+
+/* Lasi johdetaan taustasta vasta bodylla: :root-tasolla var(--tausta)
+   ratkeaisi aineen sävyä edeltävään arvoon, ja yläpalkki jäisi eri väriseksi
+   kuin sivu. */
+body[data-aine] {
+  --lasi: color-mix(in srgb, var(--tausta) 80%, transparent);
+  /* Toissijainen pinta – hakukenttä, painalluksen tausta – on samaa
+     maata kuin sivu. Lämmin beige jäisi irralliseksi viileällä pohjalla. */
+  --pinta-2: color-mix(in srgb, var(--muste) 7%, var(--tausta));
 }
 
 body {
@@ -1111,20 +1121,17 @@ mark {
    vuoda aineisiin – ne alkavat vasta kortin takaa. */
 body.etusivulla { background: var(--etusivu-tausta); color: var(--etusivu-muste); }
 
-/* Aineen sävy taustassa. Jokaisella aineella on oma maa, jonka päällä kortit
-   ovat yhtä valkoisia: väri kertoo missä ollaan ilman että mitään tarvitsee
-   lukea, ja aineen vaihtuminen tuntuu siirtymältä. Sekoitus on pieni, koska
-   luettavuus on tekstin ja pinnan välissä, ei taustan kanssa. */
-body[data-aine="ruotsi"]   { --aineen-savy: #2a5d9f; }
-body[data-aine="englanti"] { --aineen-savy: #b03a42; }
-body[data-aine="matikka"]  { --aineen-savy: var(--tunnus-matikka); }
-body[data-aine]:not(.etusivulla) {
-  --tausta: color-mix(in srgb, var(--aineen-savy) 7%, var(--tausta-perus));
-}
-/* Tummassa sama 7 % katoaisi, koska pohja on lähes musta. */
-:root[data-teema="tumma"] body[data-aine]:not(.etusivulla) {
-  --tausta: color-mix(in srgb, var(--aineen-savy) 13%, var(--tausta-perus));
-}
+/* Aineen oma maa. Sävy on valittu suoraan eikä johdettu tunnusvärin ja
+   taustan sekoituksesta: tumma kylläinen sinivihreä lämpimään kermaan
+   sekoitettuna neutraloituu harmaaksi mudaksi. Nämä ovat sen sijaan vaaleita
+   ja hieman kylläisiä – pehmeä sininen, utuinen punertava, haalea salvia. */
+body[data-aine="ruotsi"]:not(.etusivulla)   { --tausta: #e6edf6; }
+body[data-aine="englanti"]:not(.etusivulla) { --tausta: #f7e9e4; }
+body[data-aine="matikka"]:not(.etusivulla)  { --tausta: #e7efe7; }
+/* Tummassa sävy on syvä mutta ei musta: sama suunta, eri kirkkaus. */
+:root[data-teema="tumma"] body[data-aine="ruotsi"]:not(.etusivulla)   { --tausta: #141a24; }
+:root[data-teema="tumma"] body[data-aine="englanti"]:not(.etusivulla) { --tausta: #221614; }
+:root[data-teema="tumma"] body[data-aine="matikka"]:not(.etusivulla)  { --tausta: #141b16; }
 .etusivulla .ylapalkki { background: none; border-bottom: none; backdrop-filter: none; }
 .etusivulla .ylapalkki::after { display: none; }
 /* Lava alkaa ruudun ylälaidasta, joten päällä ei ole palkin tilavarausta.

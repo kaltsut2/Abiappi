@@ -376,6 +376,14 @@ eikä se kulje edistymisen varmuuskopiossa. Tumma tila on attribuutin
 voi ohittaa järjestelmän. `index.html`:n alussa on pieni skripti, joka ratkaisee
 teeman ennen tyylien soveltamista – ilman sitä tumma tila välähtäisi vaaleana.
 
+**Aineen maa.** Jokaisella aineella on oma taustasävynsä: ruotsi `#e6edf6`,
+englanti `#f7e9e4`, matematiikka `#e7efe7` (tummassa `#141a24`, `#221614`,
+`#141b16`). Sävyt on valittu suoraan eikä johdettu tunnusvärin ja taustan
+sekoituksesta – tumma kylläinen sinivihreä lämpimään kermaan sekoitettuna
+neutraloituu harmaaksi mudaksi. Yläpalkin lasi ja toissijainen pinta
+johdetaan taustasta **bodylla**, ei `:root`-tasolla: `:root`-tasolla
+`var(--tausta)` ratkeaisi aineen sävyä edeltävään arvoon.
+
 **Siniset** kantavat käyttöliittymän. Kirkas `#1e96fc` on pintaa – edistyspalkki,
 valittu välilehti, tarkennuskehä – koska se jää valkoista vasten alle luettavan
 kontrastin. Syvä `#00509d` ja `#003f88` kantavat tekstin ja painikkeiden täytöt.
