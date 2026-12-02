@@ -945,5 +945,7 @@ rekisteroiAine({
     return null;
   },
 
+  istunnossa: () => Boolean(matikanIstunto || matikanValinta),
+
   nollaaIstunnot() { matikanIstunto = null; matikanValinta = null; avoinKurssi = null; },
 });

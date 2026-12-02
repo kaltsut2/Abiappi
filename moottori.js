@@ -958,35 +958,6 @@ function sirurivi(vaihtoehdot, valittuArvo, onValinta) {
   return rivi;
 }
 
-/* Kolmiosainen palkki: valmis, opeteltavana, aloittamatta. Osat piirretään
-   vain jos niissä on jotain, jotta palkkiin ei jää nollan levyisiä raitoja. */
-function edistyspalkki(valmis, opittava, yhteensa) {
-  const lohko = el("div", "pino-tiivis");
-  const palkki = el("div", "edistyspalkki");
-  const osuus = (n) => (yhteensa ? (n / yhteensa) * 100 : 0);
-  for (const [osa, maara] of [["valmis", valmis], ["opittava", opittava]]) {
-    if (!maara) continue;
-    const pala = el("i");
-    pala.dataset.osa = osa;
-    pala.style.width = osuus(maara).toFixed(2) + "%";
-    lisaa(palkki, pala);
-  }
-  lisaa(lohko, palkki);
-  const teksti = el("div", "edistysteksti t-nano haalein");
-  for (const [osa, maara, nimi] of [["valmis", valmis, "valmista"],
-                                    ["opittava", opittava, "opeteltavana"],
-                                    ["", yhteensa - valmis - opittava, "aloittamatta"]]) {
-    if (!maara) continue;
-    const kohta = el("span");
-    const piste = el("i");
-    if (osa) piste.dataset.osa = osa;
-    lisaa(kohta, piste, document.createTextNode(maara + " " + nimi));
-    lisaa(teksti, kohta);
-  }
-  lisaa(lohko, teksti);
-  return lohko;
-}
-
 function osio(otsikko, selite) {
   const lohko = el("div", "pino-tiivis osio");
   lisaa(lohko, el("p", "t-nano haalein", otsikko));
@@ -1065,6 +1036,16 @@ function paluuToiminto() {
   return aine.paluuToiminto ? aine.paluuToiminto() : null;
 }
 
+/* Sivun iso otsikko, tai null jos yläpalkin nimi kertoo jotain muuta.
+   Istunnon aikana ei otsikkoa: ruutu kuuluu tehtävälle. */
+function isonOtsikonTeksti() {
+  const lehti = kaikkiValilehdet().find((v) => v.id === valilehti);
+  if (!lehti || lehti.haku || harjoitusIstunto) return null;
+  if (aine.istunnossa && aine.istunnossa()) return null;
+  if (aine.palkinOtsikko && aine.palkinOtsikko(lehti)) return null;
+  return lehti.nimi;
+}
+
 function piirraYlapalkki() {
   const paluupaikka = $("#palkin-paluu");
   paluupaikka.textContent = "";
@@ -1125,12 +1106,13 @@ function piirraYlapalkki() {
     lisa.style.flex = "1";
     lisaa(lisa, haku);
   } else {
-    nimi.hidden = false;
     lisa.style.flex = "";
     let teksti = lehti ? lehti.nimi : "";
     if (harjoitusIstunto) teksti = harjoitusIstunto.maaritys.nimi;
     else if (aine.palkinOtsikko) teksti = aine.palkinOtsikko(lehti) || teksti;
     $(".nimi", nimi).textContent = teksti;
+    /* Kun sisällön alussa on iso otsikko, palkissa ei toisteta samaa sanaa. */
+    nimi.hidden = Boolean(isonOtsikonTeksti());
   }
 }
 
@@ -1139,6 +1121,8 @@ function piirraSisalto() {
   const sisalto = lehti.piirra();
 
   naytto.textContent = "";
+  const iso = isonOtsikonTeksti();
+  if (iso) naytto.appendChild(el("h2", "sivuotsikko", iso));
   naytto.appendChild(sisalto);
 
   if (teoriaKohdistus) {
@@ -1269,6 +1253,7 @@ function ainekortti(moduuli, valittu) {
 
 function piirraEtusivu() {
   document.body.classList.add("etusivulla");
+  delete document.body.dataset.aine;
   $("#palkin-nimi").hidden = true;
   $("#alapalkki").textContent = "";
 
@@ -1343,6 +1328,7 @@ function kaynnista() {
   const lataus = document.getElementById("latausteksti");
   if (lataus && aine.latausteksti) lataus.textContent = aine.latausteksti;
 
+  document.body.dataset.aine = aine.id;
   lataaAineisto();
 }
 

@@ -318,13 +318,6 @@ function opinAloitus() {
     lisaa(lohko, el("p", "t-pieni haalea", seuraavaKertaus() || "Ei kerrattavaa tänään."));
   }
 
-  /* Palkki suhteuttaa luvut: 1645 uutta sanaa ei kerro mitään ilman tietoa
-     siitä, kuinka suuri osa koko sanastosta on jo käyty. */
-  lisaa(lohko, edistyspalkki(
-    kortit.filter(onValmistunut).length,
-    kortit.filter((k) => tila(k) && !onValmistunut(k)).length,
-    kortit.length));
-
   if (uudet.length) {
     const kortti = el("div", "kortti pino");
     lisaa(kortti, el("p", "t-nano haalein", "Uusia sanoja"));
@@ -1751,6 +1744,8 @@ rekisteroiAine({
     if (edistyminen.asetukset.suodatin) return lehti.nimi + " · " + suodattimenNimi();
     return null;
   },
+
+  istunnossa: () => Boolean(oppiIstunto || kertausIstunto || harjoitusValinta),
 
   nollaaIstunnot() { oppiIstunto = kertausIstunto = null; harjoitusValinta = null; },
 

@@ -31,7 +31,8 @@
   --muste:        #1b1813;
   --muste-2:      #5d564b;
   --muste-3:      #8d8578;
-  --tausta:       #f4f1ea;
+  --tausta-perus: #f4f1ea;
+  --tausta:       var(--tausta-perus);
   --pinta:        #ffffff;
   --pinta-2:      #ebe6db;
   --lasi:         rgba(244, 241, 234, 0.78);
@@ -130,7 +131,8 @@
     --muste:      #f3efe6;
     --muste-2:    #bdb4a4;
     --muste-3:    #9c9284;
-    --tausta:     #1a1713;
+    --tausta-perus: #1a1713;
+    --tausta:     var(--tausta-perus);
     --pinta:      #241f1a;
     --pinta-2:    #2e2821;
     --lasi:       rgba(26, 23, 19, 0.8);
@@ -208,8 +210,17 @@ body {
 }
 .t-vali     { font-size: 1.04rem; line-height: 1.36; letter-spacing: -0.004em; font-weight: 600; }
 .t-pieni    { font-size: 0.875rem; line-height: 1.5; letter-spacing: 0; }
-/* Tarra, ei otsikko: pieni ja hillitty, ei versaaleja. Versaalit on varattu
-   yhteen paikkaan – pitkien listojen osastoriveihin. */
+/* Sivun oma otsikko sisällön alussa, yläpalkin pienen nimen sijaan. Iso
+   antiikva antaa sivulle alun; yläpalkki jää navigaatiolle. Vierii pois
+   tieltä, joten se ei vie tilaa luettaessa. */
+.sivuotsikko {
+  font-family: var(--kirjasin-otsikko);
+  font-size: clamp(1.9rem, 7.5vw, 2.4rem); line-height: 1.1;
+  letter-spacing: -0.018em; font-weight: 600;
+  margin: 0.2rem 0 1.1rem;
+}
+
+/* Tarra, ei otsikko: pieni ja hillitty, ei versaaleja. */
 .t-nano     { font-size: 0.78rem; line-height: 1.4; letter-spacing: 0.002em; font-weight: 500; }
 /* Asetusvalikon alin rivi: versio kuuluu taustatietoihin, ei sisältöön. */
 .versiorivi { margin-top: 2px; }
@@ -536,19 +547,6 @@ textarea.laatikko {
   background: var(--muste); border-color: var(--muste); color: var(--pinta);
 }
 .siru[aria-pressed="true"] .luku { opacity: 0.75; }
-
-/* Edistymispalkki: kolme osaa samassa viivassa, leveys suhteessa määrään.
-   Kortin luku kertoo paljonko on jäljellä, palkki kertoo mihin se suhteutuu. */
-.edistyspalkki { display: flex; height: 0.5rem; border-radius: 999px; overflow: hidden;
-                 background: var(--viiva); margin: 0.9rem 0 0.5rem; }
-.edistyspalkki i { display: block; height: 100%; }
-.edistyspalkki i[data-osa="valmis"]   { background: var(--oikein); }
-.edistyspalkki i[data-osa="opittava"] { background: var(--korostus); }
-.edistysteksti { display: flex; flex-wrap: wrap; gap: 0.1rem 0.9rem; }
-.edistysteksti span { display: inline-flex; align-items: center; gap: 0.33rem; }
-.edistysteksti i { width: 0.5rem; height: 0.5rem; border-radius: 999px; background: var(--viiva); }
-.edistysteksti i[data-osa="valmis"]   { background: var(--oikein); }
-.edistysteksti i[data-osa="opittava"] { background: var(--korostus); }
 
 ::selection { background: color-mix(in srgb, var(--korostus) 28%, transparent); color: var(--muste); }
 
@@ -1038,6 +1036,23 @@ mark {
    sininen, valkoinen lava ja hahmot. Siksi se saa oman värimaailmansa, joka ei
    vuoda aineisiin – ne alkavat vasta kortin takaa. */
 body.etusivulla { background: var(--etusivu-tausta); color: var(--etusivu-muste); }
+
+/* Aineen sävy taustassa. Jokaisella aineella on oma maa, jonka päällä kortit
+   ovat yhtä valkoisia: väri kertoo missä ollaan ilman että mitään tarvitsee
+   lukea, ja aineen vaihtuminen tuntuu siirtymältä. Sekoitus on pieni, koska
+   luettavuus on tekstin ja pinnan välissä, ei taustan kanssa. */
+body[data-aine="ruotsi"]   { --aineen-savy: #2a5d9f; }
+body[data-aine="englanti"] { --aineen-savy: #b03a42; }
+body[data-aine="matikka"]  { --aineen-savy: var(--tunnus-matikka); }
+body[data-aine]:not(.etusivulla) {
+  --tausta: color-mix(in srgb, var(--aineen-savy) 7%, var(--tausta-perus));
+}
+@media (prefers-color-scheme: dark) {
+  /* Tummassa sama 7 % katoaisi, koska pohja on lähes musta. */
+  body[data-aine]:not(.etusivulla) {
+    --tausta: color-mix(in srgb, var(--aineen-savy) 13%, var(--tausta-perus));
+  }
+}
 .etusivulla .ylapalkki { background: none; border-bottom: none; backdrop-filter: none; }
 .etusivulla .ylapalkki::after { display: none; }
 /* Lava alkaa ruudun ylälaidasta, joten päällä ei ole palkin tilavarausta.
