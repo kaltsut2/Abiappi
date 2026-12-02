@@ -66,7 +66,7 @@ Sivusto on GitHub Pagesissa, joka pakkaa tekstitiedostot. Siirrossa:
 |---|---|
 | Etusivu ja sovelluksen runko | 165 kt |
 | Ruotsi (`sanasto.json` mukaan) | 254 kt |
-| Englanti (`englanti.json` mukaan) | 56 kt |
+| Englanti (`englanti.json` mukaan) | 64 kt |
 | Matematiikka (`matikka.json` ja matematiikkafontti) | 618 kt |
 
 Fontit ja aineistot jäävät selaimen välimuistiin, joten hinta on kertaluonteinen.
@@ -120,10 +120,11 @@ Sisennetty rivi tulkitaan esimerkiksi, jos siinä on yhtäsuuruusmerkki. Jos
 haluat sen huomioksi, aloita rivi sanalla `Huomaa:`, `Vrt.`, `Sääntö:`,
 `Verbi:`, `Muistisääntö:` tai muulla `HUOMION_ALUT`-listan sanalla.
 
-## Englannin prepositiolistat
+## Englannin koululistat
 
-Luvun 6 alaluvut 6.4–6.7 ovat koulun omia listoja, eivät yo-poimintaa.
-Siksi niillä ei ole tähteä ja siksi ne ovat **omia sanaluokkiaan**:
+Luvun 6 alaluvut 6.4–6.7 ja koko luku 7 ovat koulun omia listoja, eivät
+yo-poimintaa. Siksi niillä ei ole tähteä ja siksi ne ovat **omia
+sanaluokkiaan**:
 
 | Alaluku | Sanaluokka | Harjoitus |
 |---|---|---|
@@ -131,6 +132,7 @@ Siksi niillä ei ole tähteä ja siksi ne ovat **omia sanaluokkiaan**:
 | 6.5 Verbi + prepositio | `rektio` | Rektioaukot |
 | 6.6 Adjektiivi + prepositio | `rektio` | Rektioaukot |
 | 6.7 Prepositioilmaukset | `prepositioilmaus` | Prepositioilmaukset |
+| 7 Sidosteisuus (7.1–7.18) | `sidosteisuus` | ei harjoitusta, vain kortit |
 
 Jos nämä kantaisivat tavallista sanaluokkaansa, niiden substantiivit ja
 verbit sekoittuisivat yo-sanaston joukkoon sanaluokkasuodattimessa,
@@ -140,6 +142,12 @@ täsmää alaluvun otsikkoon **tarkalleen** – yo-sanaston oma alaluku
 
 Ero harjoituksissa: rektiossa prepositio on lopussa tai keskellä
 (`accuse sb ___ sth`), prepositioilmauksessa alussa (`___ least`).
+
+Luku 7 on sidossanoja ja kirjoitelman fraaseja, ja sillä on kolme omaa
+sääntöä muuntimessa: pilkku kuuluu ilmaukseen eikä erota taivutusmuotoja
+(`take, for example, …`), rektiota ei poimita (muuten `turning to` valuisi
+Rektioaukkoihin aukkona `turning ___`), ja tyylimerkintä `(muodollinen)` /
+`(arkinen)` tai `(avaus)` / `(lopetus)` kulkee luokkamerkintänä.
 
 ## Skrivtavla – uusien sanojen välivarasto
 

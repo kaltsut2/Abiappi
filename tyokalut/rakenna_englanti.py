@@ -34,7 +34,8 @@ VALIOTSIKON_RAJA = 60     # tata pidempi rivi ilman erotinta on kappale, ei otsi
 
 # Luvun numero kertoo sanaluokan, kun luokkamerkintaa ei ole.
 LUVUN_SANALUOKKA = {1: "verbi", 2: "substantiivi", 3: "adjektiivi",
-                    4: "ilmaus", 5: "sidesana", 6: "prepositio", 9: "ilmaus"}
+                    4: "ilmaus", 5: "sidesana", 6: "prepositio",
+                    7: "sidosteisuus", 9: "ilmaus"}
 
 VERBILUOKAT = {"epäsäänn.", "epäsäänn. verbi", "säänn.", "verbi"}
 ADJLUOKAT = {"adj.", "adj. (epäsäänn.)", "part.", "taipumaton"}
@@ -96,6 +97,22 @@ def jaa_pilkuilla(teksti):
     return [o for o in osat if o]
 
 
+# Suomennoksen pilkku ei aina erota kahta merkitysta: "sen sijaan, etta" on
+# yksi ilmaus. Tunnistus on tarkka eika yleinen – "koska, kun kerran" on
+# aidosti kaksi merkitysta, joten vain paljas sidesana liitetaan takaisin.
+JATKOSANAT = re.compile(r"^(että|jotta|mutta|vaan|kuin)(\s*…)?$")
+
+
+def yhdista_sidesanat(osat):
+    tulos = []
+    for osa in osat:
+        if tulos and JATKOSANAT.match(osa):
+            tulos[-1] = tulos[-1] + ", " + osa
+        else:
+            tulos.append(osa)
+    return tulos
+
+
 def irrota_loppusulut(teksti):
     """Palauttaa (teksti ilman loppusulkuja, sulkujen sisalto tai None)."""
     teksti = teksti.rstrip()
@@ -135,13 +152,17 @@ def tee_tunnus(sana, kaytetyt):
     return tunnus
 
 
-def jaa_muodot(raaka):
+def jaa_muodot(raaka, luku_nro=0):
     """Palauttaa (perusmuoto, [taivutusmuodot]).
 
     Taivutus merkitaan vain epasaannollisille: go, went, gone.
     """
     teksti = raaka.strip()
     if "→" in teksti or "↔" in teksti:
+        return teksti, []
+    # Luku 7 on kokonaisia ilmauksia, joissa pilkku kuuluu ilmaukseen
+    # ("granted, …", "take, for example, …") eika erota taivutusmuotoja.
+    if luku_nro == 7:
         return teksti, []
     osat = jaa_pilkuilla(teksti)
     return osat[0], osat[1:]
@@ -200,6 +221,9 @@ def paattele_sanaluokka(luokka, ctx):
     nimi = re.sub(r"^\d+\.\d+\s+", "", otsikko).strip()
     if nimi in KOULUN_LISTAT:
         return KOULUN_LISTAT[nimi]
+    # Luku 7 on kokonaan koulun sidosteisuuslista – oma lajinsa, ei sanaluokka.
+    if ctx["luku_nro"] == 7:
+        return "sidosteisuus"
     # Jarjestys ratkaisee. "adverbit" sisaltaa merkkijonon "verbi", joten
     # adverbi on tutkittava ensin; sama koskee fraasiverbia. "prepositio" on
     # viimeisena, jotta "Verbi + prepositio" luokittuu verbiksi.
@@ -233,7 +257,7 @@ def irrota_yo(teksti):
 
 
 def tee_sana(englanti_raaka, luokka, suomi_raaka, ctx, kaytetyt):
-    perusmuoto, taivutus = jaa_muodot(englanti_raaka)
+    perusmuoto, taivutus = jaa_muodot(englanti_raaka, ctx["luku_nro"])
     # Luvun 6 verbilistat on kirjoitettu infinitiivin kanssa ("to depend on").
     # Infinitiivin merkki ei kuulu rektioon, joten se riisutaan tassa – niin
     # listan voi liittaa lahteeseen sellaisenaan.
@@ -245,6 +269,11 @@ def tee_sana(englanti_raaka, luokka, suomi_raaka, ctx, kaytetyt):
         if len(loppu) > 1 and any(kaikki_joukossa(o, PREPOSITIOT) for o in loppu):
             perusmuoto = " ".join(loppu)
     perusmuoto, rektio = poimi_partikkeli(perusmuoto, ctx["luku_nro"])
+    # Luvun 7 ilmaukset eivat ole rektioita, vaikka ne paattyisivat prepositioon
+    # ("turning to", "rather than"). Ilman tata ne valuisivat Rektioaukkoihin,
+    # jonne ne eivat kuulu, ja aukko olisi lisaksi arvattava ("rather ___").
+    if ctx["luku_nro"] == 7:
+        rektio = None
     sanaluokka = paattele_sanaluokka(luokka, ctx)
     # Luku 6 on prepositioita ja fraasiverbejä sekaisin. Monisanainen merkintä,
     # jonka ensimmäinen sana ei ole partikkeli, on rektio tai fraasiverbi –
@@ -258,7 +287,7 @@ def tee_sana(englanti_raaka, luokka, suomi_raaka, ctx, kaytetyt):
         "id": tee_tunnus(perusmuoto, kaytetyt),
         "sanaluokka": sanaluokka,
         "englanti": perusmuoto,
-        "suomi": jaa_pilkuilla(suomi_raaka),
+        "suomi": yhdista_sidesanat(jaa_pilkuilla(suomi_raaka)),
         "taivutus": taivutus,
         "luokka": luokka,
         "kategoria": ctx["luku"],

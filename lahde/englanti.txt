@@ -3098,6 +3098,297 @@ up to date  –  ajan tasalla, ajankohtainen
 with regard to  –  jonkin suhteen
 with the exception of  –  lukuun ottamatta, poikkeuksena
 
+7 Sidosteisuus
+
+
+7.1 Lisääminen – Adding
+
+in addition to  (neutraali)  –  jonkin lisäksi
+	+ substantiivi tai -ing: In addition to being cheap, it is fast.
+what is more / what's more  (neutraali)  –  lisäksi, vieläpä
+	What's more on kevyempi.
+also  (neutraali)  –  myös
+	Mieluiten virkkeen keskelle: She also argues that …
+not only … but (also)  (neutraali)  –  ei ainoastaan … vaan myös
+	Virkkeen alussa käänteinen sanajärjestys: Not only is it cheap, but it is also fast.
+equally important  (muodollinen)  –  yhtä tärkeää on
+	Equally important is the question of cost.
+besides  (neutr./ark.)  –  sitä paitsi
+	Vrt. beside = vieressä.
+let alone  (neutraali)  –  saati
+	Kielteisen lauseen jälkeen: Few can afford a flat, let alone a house.
+on top of that  (arkinen)  –  kaiken lisäksi
+
+7.2 Luettelu ja järjestys – Listing and sequencing
+
+first(ly) / first of all  (neutraali)  –  ensinnäkin
+to begin with / to start with  (neutraali)  –  aluksi, ensinnäkin
+secondly / thirdly  (neutraali)  –  toiseksi / kolmanneksi
+next  (neutraali)  –  seuraavaksi
+then  (neutraali)  –  sitten
+	Ei yhdistä kahta päälausetta pilkulla: … and then …
+subsequently  (muodollinen)  –  myöhemmin, sen jälkeen
+finally / lastly  (neutraali)  –  lopuksi, viimeiseksi
+	Luettelon viimeinen kohta. Ei at last (= vihdoin).
+last but not least  (neutraali)  –  viimeisenä muttei vähäisimpänä
+the former … the latter  (muodollinen)  –  edellinen … jälkimmäinen
+	Viittaa kahteen juuri mainittuun asiaan.
+on the one hand … on the other (hand)  (neutraali)  –  toisaalta … toisaalta
+	Vertaa kahta näkökulmaa. Ei tarkoita lisäystä.
+
+7.3 Vastakohta ja vertailu – Contrast and comparison
+
+however  (neutraali)  –  kuitenkin
+	Uusi virke tai puolipiste: … . However, …
+but  (neutraali)  –  mutta
+yet  (neutraali)  –  silti, kuitenkin
+	It is expensive, yet popular.
+whereas  (muodollinen)  –  kun taas
+	Sivulause, ei pilkkua perään: Some agree, whereas others do not.
+while / whilst  (neutr./muod.)  –  kun taas; vaikka
+	Whilst on brittiläinen ja muodollisempi.
+in contrast / by contrast  (muodollinen)  –  sitä vastoin
+	+ pilkku. In contrast to + substantiivi.
+conversely  (muodollinen)  –  päinvastoin, toisin päin
+unlike  (neutraali)  –  toisin kuin
+	+ substantiivi: Unlike cars, trains …
+rather than  (neutraali)  –  pikemminkin kuin, sen sijaan että
+similarly / likewise  (neutr./muod.)  –  samoin, vastaavasti
+in the same way  (neutraali)  –  samalla tavalla
+compared with / compared to  (neutraali)  –  verrattuna johonkin
+
+7.4 Myönnytys – Concession
+
+although / though  (neutraali)  –  vaikka
+	Although it is expensive, it is worth it. Though myös virkkeen lopussa (arkinen).
+despite the fact that  (neutraali)  –  huolimatta siitä, että
+	+ kokonainen lause.
+nevertheless / nonetheless  (muodollinen)  –  siitä huolimatta
+	Virkkeen alkuun + pilkku.
+still / even so  (neutraali)  –  silti
+admittedly  (muodollinen)  –  myönnettäköön
+granted, …  (neutraali)  –  myönnetään, että
+	Granted, the plan is costly, but …
+it is true that …, but …  (neutraali)  –  on totta, että …, mutta …
+that said / having said that  (neutraali)  –  tästä huolimatta
+all the same  (neutr./ark.)  –  kaikesta huolimatta
+albeit  (muodollinen)  –  joskin, vaikkakin
+	+ adjektiivi: a slow, albeit steady, improvement.
+notwithstanding  (muodollinen)  –  siitä huolimatta
+
+7.5 Syy – Cause and reason
+
+because  (neutraali)  –  koska
+	Sivulause.
+since / as  (neutraali)  –  koska, kun kerran
+	As on monitulkintainen (= kun, kuten), joten since tai because on selkeämpi.
+as a result of  (neutraali)  –  jonkin seurauksena
+	+ substantiivi.
+given that  (neutraali)  –  ottaen huomioon, että
+in view of (the fact that)  (muodollinen)  –  huomioon ottaen
+	≈ seeing as
+the reason for this is (that)  (neutraali)  –  syy tähän on (se, että)
+
+7.6 Seuraus ja päätelmä – Result and consequence
+
+therefore  (neutr./muod.)  –  siksi, näin ollen
+	Virkkeen alkuun + pilkku tai keskelle: It is, therefore, …
+thus  (muodollinen)  –  siten, näin ollen
+hence  (muodollinen)  –  siksi, tästä syystä
+	Toimii myös ilman verbiä: hence the name.
+consequently  (muodollinen)  –  näin ollen, sen seurauksena
+as a result  (neutraali)  –  tämän seurauksena
+as a consequence  (muodollinen)  –  seurauksena
+accordingly  (muodollinen)  –  näin ollen, sen mukaisesti
+for this reason / for these reasons  (neutraali)  –  tästä syystä / näistä syistä
+that is why  (neutraali)  –  siksi, sen vuoksi
+this means that  (neutraali)  –  tämä tarkoittaa, että
+it follows that  (muodollinen)  –  tästä seuraa, että
+so  (neutr./ark.)  –  joten, niin
+
+7.7 Tarkoitus – Purpose
+
+in order to / so as to  (neutr./muod.)  –  jotta, -kseen
+	Kielteinen: in order not to, so as not to.
+so that  (neutraali)  –  jotta
+	+ lause, usein can/could/will.
+with the aim of  (muodollinen)  –  tavoitteena
+	+ -ing.
+with a view to  (muodollinen)  –  jotakin silmällä pitäen
+	+ -ing, koska to on tässä prepositio.
+for the purpose of  (muodollinen)  –  jotakin varten
+	+ -ing tai substantiivi.
+
+7.8 Ehto – Condition
+
+unless  (neutraali)  –  ellei, paitsi jos
+	Sisältää jo kiellon: unless we act (ei unless we don't act).
+provided (that) / providing  (neutr./muod.)  –  edellyttäen, että
+as long as  (neutraali)  –  kunhan, niin kauan kuin
+on condition that  (muodollinen)  –  sillä ehdolla, että
+assuming (that)  (neutraali)  –  olettaen, että
+even if  (neutraali)  –  vaikka (jos)
+	Vrt. even though.
+in case  (neutraali)  –  siltä varalta, että
+	Huom. Ei tarkoita jos. In case of + substantiivi = jonkin sattuessa.
+
+7.9 Esimerkki ja havainnollistus – Giving examples
+
+including  (neutraali)  –  mukaan lukien
+namely  (muodollinen)  –  nimittäin, eli
+	Täsmentää juuri mainitun: two problems, namely cost and time.
+in particular / particularly  (neutraali)  –  erityisesti
+especially  (neutraali)  –  etenkin
+	Ei yleensä virkkeen alkuun.
+to illustrate (this)  (muodollinen)  –  havainnollistaakseni
+take, for example, …  (neutraali)  –  otetaan esimerkiksi …
+	Take, for example, the Nordic countries.
+a case in point is  (muodollinen)  –  hyvä esimerkki tästä on
+e.g.  (muodollinen)  –  esim.
+	Lyhenne.
+
+7.10 Tarkennus ja uudelleenmuotoilu – Clarifying and rephrasing
+
+in other words  (neutraali)  –  toisin sanoen
+i.e.  (muodollinen)  –  eli
+	Lyhenne.
+to put it another way  (neutraali)  –  toisin ilmaistuna
+to put it simply  (neutraali)  –  yksinkertaisesti sanottuna
+more precisely / more specifically  (muodollinen)  –  tarkemmin sanottuna
+or rather  (neutraali)  –  tai pikemminkin
+
+7.11 Korostus – Emphasis
+
+indeed  (muodollinen)  –  todellakin, itse asiassa
+above all  (neutraali)  –  ennen kaikkea
+most importantly  (neutraali)  –  mikä tärkeintä
+not least  (muodollinen)  –  ei vähiten, varsinkin
+	Not least because …
+undoubtedly / without a doubt  (neutraali)  –  epäilemättä
+clearly  (neutraali)  –  selvästi
+it should be noted that  (muodollinen)  –  on syytä huomata, että
+it is worth emphasising that  (muodollinen)  –  on syytä korostaa, että
+
+7.12 Yleistys ja varaus – Generalising and hedging
+
+as a rule  (neutraali)  –  pääsääntöisesti
+in most cases / more often than not  (neutraali)  –  useimmiten
+arguably  (muodollinen)  –  voidaan perustellusti väittää
+	Arguably the most important invention …
+it seems / it appears that  (neutraali)  –  näyttää siltä, että
+
+7.13 Mielipide ja näkökulma – Opinion and viewpoint
+
+in my view / in my opinion  (neutraali)  –  mielestäni
+	Ei according to me.
+as far as I am concerned  (neutraali)  –  minun puolestani, minusta
+personally, I believe  (neutraali)  –  henkilökohtaisesti uskon
+I would argue that  (muodollinen)  –  väittäisin, että
+it seems to me that  (neutraali)  –  minusta vaikuttaa siltä, että
+I am convinced that  (neutraali)  –  olen vakuuttunut, että
+there is no denying that  (neutraali)  –  ei voi kiistää, että
+it is widely believed that  (muodollinen)  –  laajalti uskotaan, että
+critics argue / claim that  (neutraali)  –  kriitikot väittävät, että
+supporters of … maintain that  (muodollinen)  –  … kannattajat pitävät kiinni siitä, että
+while some believe …, others …  (neutraali)  –  siinä missä jotkut …, toiset …
+
+7.14 Aiheen vaihto ja viittaus – Changing topic and referring
+
+as for / as regards  (neutr./muod.)  –  mitä tulee johonkin
+when it comes to  (neutraali)  –  kun on kyse jostakin
+turning to  (muodollinen)  –  siirtyäkseni (aiheeseen)
+another point worth considering is  (neutraali)  –  toinen huomionarvoinen seikka on
+this brings us to  (neutraali)  –  tämä tuo meidät (kysymykseen)
+in this respect / in this regard  (muodollinen)  –  tässä suhteessa
+with this in mind  (neutraali)  –  tämä mielessä pitäen
+
+7.15 Aika – Time
+
+meanwhile / in the meantime  (neutraali)  –  sillä välin
+at the same time  (neutraali)  –  samaan aikaan; toisaalta
+at first  (neutraali)  –  aluksi (myöhemmin muuttui)
+	Vrt. first(ly) luettelossa.
+initially  (muodollinen)  –  alun perin
+eventually  (neutraali)  –  lopulta
+	Ei tarkoita mahdollisesti.
+in the end  (neutraali)  –  lopulta
+	Vrt. at the end of = jonkin lopussa.
+since then  (neutraali)  –  siitä lähtien
+these days / nowadays  (neutraali)  –  nykyään
+in the short term  (neutraali)  –  lyhyellä aikavälillä
+
+7.16 Yhteenveto ja lopetus – Summarising and concluding
+
+in conclusion / to conclude  (neutraali)  –  lopuksi, johtopäätöksenä
+to sum up / to summarise / in summary  (neutraali)  –  yhteenvetona
+all in all  (neutraali)  –  kaiken kaikkiaan
+all things considered / taking everything into account  (neutraali)  –  kaikki huomioon ottaen
+on balance  (muodollinen)  –  kokonaisuutena, punnittuani
+the bottom line is  (arkinen)  –  pohjimmiltaan
+
+7.17 Viittaussanat
+
+the above / the aforementioned  (muodollinen)  –  edellä mainittu
+	the aforementioned problems
+do so / do the same  (neutraali)  –  tehdä niin, tehdä samoin
+	Many want to quit, but few do so.
+such  (neutraali)  –  sellainen
+	+ substantiivi: Such measures are costly.
+
+Korvaavat sanat
+	this / these + substantiivi viittaa juuri mainittuun: This problem … / These measures …
+	one / ones korvaa substantiivin: the old phone and the new one
+	so / not korvaa kokonaisen lauseen: I think so. / I hope not.
+
+7.18 Avaus- ja lopetusfraasit
+
+Essee ja pohtiva teksti
+It is often argued that …  (avaus)  –  usein väitetään, että …
+Few issues divide opinion as sharply as …  (avaus)  –  harvat asiat jakavat mielipiteitä yhtä jyrkästi kuin …
+In recent years, … has become …  (avaus)  –  viime vuosina … on noussut …
+Should …? This question has sparked heated debate.  (avaus)  –  pitäisikö …? Kysymys on herättänyt kiivasta keskustelua.
+On balance, I believe that …  (lopetus)  –  kaiken kaikkiaan uskon, että …
+Ultimately, the question is not whether …, but how …  (lopetus)  –  lopulta kysymys ei ole pitäisikö … vaan miten …
+
+Puhe
+Good morning, everyone. / Dear fellow students,  (avaus)  –  hyvää huomenta kaikille / hyvät opiskelutoverit
+Ladies and gentlemen,  (avaus)  –  hyvät naiset ja herrat
+Today I would like to talk about …  (avaus)  –  tänään haluaisin puhua …
+Let me begin by …  (avaus)  –  aloitan …
+To wrap up, …  (lopetus)  –  lopuksi …
+Thank you for listening. / Thank you for your attention.  (lopetus)  –  kiitos kuulemisesta / kiitos huomiostanne
+
+Nettikommentti ja keskustelupalsta
+I'd like to add my perspective on this.  (avaus)  –  haluaisin lisätä oman näkökulmani
+As someone who …, I …  (avaus)  –  henkilönä joka … itse …
+I couldn't agree more with …  (avaus)  –  olen täysin samaa mieltä …
+I see your point, but …  (avaus)  –  ymmärrän pointtisi, mutta …
+What do others think?  (lopetus)  –  mitä muut ajattelevat?
+That's just my two cents.  (lopetus)  –  tämä on vain oma mielipiteeni
+	Arkinen. Älä käytä esseessä.
+
+Blogi
+Have you ever wondered …?  (avaus)  –  oletko koskaan miettinyt …?
+Let's face it: …  (avaus)  –  myönnetään se: …
+Here's the thing: …  (avaus)  –  asia on näin: …
+Let me know in the comments what you think.  (lopetus)  –  kerro kommenteissa mitä ajattelet
+Until next time!  (lopetus)  –  ensi kertaan!
+
+Muodollinen sähköposti tai kirje
+Dear Sir or Madam, / Dear Ms Smith,  (avaus)  –  hyvä vastaanottaja / hyvä rouva Smith
+I am writing to …  (avaus)  –  kirjoitan …
+I am writing with regard to …  (avaus)  –  kirjoitan koskien …
+I would be grateful if you could …  (lopetus)  –  olisin kiitollinen jos voisitte …
+Should you have any questions, please do not hesitate to contact me.  (lopetus)  –  älkää epäröikö ottaa yhteyttä jos teillä on kysyttävää
+I look forward to hearing from you.  (lopetus)  –  odotan vastaustanne
+
+Epämuodollinen viesti
+Hi Sam,  (avaus)  –  hei Sam
+Thanks for your message!  (avaus)  –  kiitos viestistäsi!
+It was great to hear from you.  (avaus)  –  oli kiva kuulla sinusta
+Anyway, …  (lopetus)  –  joka tapauksessa …
+Take care, / Best wishes, / See you soon!  (lopetus)  –  pidä huolta / terveisin / nähdään pian
+
 9 Monivalintojen vastausvaihtoehdot
 
 9.1 Tunne ja mieliala

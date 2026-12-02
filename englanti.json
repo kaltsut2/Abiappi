@@ -33391,8 +33391,7 @@
        "sanaluokka": "prepositioilmaus",
        "englanti": "instead of",
        "suomi": [
-        "sen sijaan",
-        "että"
+        "sen sijaan, että"
        ],
        "taivutus": [],
        "luokka": null,
@@ -34208,6 +34207,3936 @@
        "kategoria": "6 Prepositiot ja fraasiverbit",
        "alakategoria": "6.7 Prepositioilmaukset",
        "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "otsikko": "7 Sidosteisuus",
+   "alaluvut": [
+    {
+     "otsikko": "7.1 Lisääminen – Adding",
+     "sisalto": [
+      {
+       "tyyppi": "sana",
+       "id": "in-addition-to",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "in addition to",
+       "suomi": [
+        "jonkin lisäksi"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.1 Lisääminen – Adding",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "+ substantiivi tai -ing: In addition to being cheap, it is fast.",
+       "liittyy": "in-addition-to"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "what-is-more-what-s-more",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "what is more / what's more",
+       "suomi": [
+        "lisäksi",
+        "vieläpä"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.1 Lisääminen – Adding",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "What's more on kevyempi.",
+       "liittyy": "what-is-more-what-s-more"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "also",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "also",
+       "suomi": [
+        "myös"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.1 Lisääminen – Adding",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Mieluiten virkkeen keskelle: She also argues that …",
+       "liittyy": "also"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "not-only-but-also-2",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "not only … but (also)",
+       "suomi": [
+        "ei ainoastaan … vaan myös"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.1 Lisääminen – Adding",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Virkkeen alussa käänteinen sanajärjestys: Not only is it cheap, but it is also fast.",
+       "liittyy": "not-only-but-also-2"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "equally-important",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "equally important",
+       "suomi": [
+        "yhtä tärkeää on"
+       ],
+       "taivutus": [],
+       "luokka": "muodollinen",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.1 Lisääminen – Adding",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Equally important is the question of cost.",
+       "liittyy": "equally-important"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "besides",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "besides",
+       "suomi": [
+        "sitä paitsi"
+       ],
+       "taivutus": [],
+       "luokka": "neutr./ark.",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.1 Lisääminen – Adding",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Vrt. beside = vieressä.",
+       "liittyy": "besides"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "let-alone",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "let alone",
+       "suomi": [
+        "saati"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.1 Lisääminen – Adding",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Kielteisen lauseen jälkeen: Few can afford a flat, let alone a house.",
+       "liittyy": "let-alone"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "on-top-of-that",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "on top of that",
+       "suomi": [
+        "kaiken lisäksi"
+       ],
+       "taivutus": [],
+       "luokka": "arkinen",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.1 Lisääminen – Adding",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      }
+     ]
+    },
+    {
+     "otsikko": "7.2 Luettelu ja järjestys – Listing and sequencing",
+     "sisalto": [
+      {
+       "tyyppi": "sana",
+       "id": "first-ly-first-of-all",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "first(ly) / first of all",
+       "suomi": [
+        "ensinnäkin"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.2 Luettelu ja järjestys – Listing and sequencing",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "to-begin-with-to-start-with",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "to begin with / to start with",
+       "suomi": [
+        "aluksi",
+        "ensinnäkin"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.2 Luettelu ja järjestys – Listing and sequencing",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "secondly-thirdly",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "secondly / thirdly",
+       "suomi": [
+        "toiseksi / kolmanneksi"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.2 Luettelu ja järjestys – Listing and sequencing",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "next",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "next",
+       "suomi": [
+        "seuraavaksi"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.2 Luettelu ja järjestys – Listing and sequencing",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "then",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "then",
+       "suomi": [
+        "sitten"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.2 Luettelu ja järjestys – Listing and sequencing",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Ei yhdistä kahta päälausetta pilkulla: … and then …",
+       "liittyy": "then"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "subsequently",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "subsequently",
+       "suomi": [
+        "myöhemmin",
+        "sen jälkeen"
+       ],
+       "taivutus": [],
+       "luokka": "muodollinen",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.2 Luettelu ja järjestys – Listing and sequencing",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "finally-lastly",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "finally / lastly",
+       "suomi": [
+        "lopuksi",
+        "viimeiseksi"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.2 Luettelu ja järjestys – Listing and sequencing",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Luettelon viimeinen kohta. Ei at last (= vihdoin).",
+       "liittyy": "finally-lastly"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "last-but-not-least",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "last but not least",
+       "suomi": [
+        "viimeisenä muttei vähäisimpänä"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.2 Luettelu ja järjestys – Listing and sequencing",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "the-former-the-latter",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "the former … the latter",
+       "suomi": [
+        "edellinen … jälkimmäinen"
+       ],
+       "taivutus": [],
+       "luokka": "muodollinen",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.2 Luettelu ja järjestys – Listing and sequencing",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Viittaa kahteen juuri mainittuun asiaan.",
+       "liittyy": "the-former-the-latter"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "on-the-one-hand-on-the-other-hand",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "on the one hand … on the other (hand)",
+       "suomi": [
+        "toisaalta … toisaalta"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.2 Luettelu ja järjestys – Listing and sequencing",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Vertaa kahta näkökulmaa. Ei tarkoita lisäystä.",
+       "liittyy": "on-the-one-hand-on-the-other-hand"
+      }
+     ]
+    },
+    {
+     "otsikko": "7.3 Vastakohta ja vertailu – Contrast and comparison",
+     "sisalto": [
+      {
+       "tyyppi": "sana",
+       "id": "however",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "however",
+       "suomi": [
+        "kuitenkin"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.3 Vastakohta ja vertailu – Contrast and comparison",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Uusi virke tai puolipiste: … . However, …",
+       "liittyy": "however"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "but",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "but",
+       "suomi": [
+        "mutta"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.3 Vastakohta ja vertailu – Contrast and comparison",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "yet",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "yet",
+       "suomi": [
+        "silti",
+        "kuitenkin"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.3 Vastakohta ja vertailu – Contrast and comparison",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "It is expensive, yet popular.",
+       "liittyy": "yet"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "whereas",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "whereas",
+       "suomi": [
+        "kun taas"
+       ],
+       "taivutus": [],
+       "luokka": "muodollinen",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.3 Vastakohta ja vertailu – Contrast and comparison",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Sivulause, ei pilkkua perään: Some agree, whereas others do not.",
+       "liittyy": "whereas"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "while-whilst",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "while / whilst",
+       "suomi": [
+        "kun taas",
+        "vaikka"
+       ],
+       "taivutus": [],
+       "luokka": "neutr./muod.",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.3 Vastakohta ja vertailu – Contrast and comparison",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Whilst on brittiläinen ja muodollisempi.",
+       "liittyy": "while-whilst"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "in-contrast-by-contrast",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "in contrast / by contrast",
+       "suomi": [
+        "sitä vastoin"
+       ],
+       "taivutus": [],
+       "luokka": "muodollinen",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.3 Vastakohta ja vertailu – Contrast and comparison",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "+ pilkku. In contrast to + substantiivi.",
+       "liittyy": "in-contrast-by-contrast"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "conversely",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "conversely",
+       "suomi": [
+        "päinvastoin",
+        "toisin päin"
+       ],
+       "taivutus": [],
+       "luokka": "muodollinen",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.3 Vastakohta ja vertailu – Contrast and comparison",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "unlike",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "unlike",
+       "suomi": [
+        "toisin kuin"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.3 Vastakohta ja vertailu – Contrast and comparison",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "+ substantiivi: Unlike cars, trains …",
+       "liittyy": "unlike"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "rather-than",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "rather than",
+       "suomi": [
+        "pikemminkin kuin",
+        "sen sijaan että"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.3 Vastakohta ja vertailu – Contrast and comparison",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "similarly-likewise",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "similarly / likewise",
+       "suomi": [
+        "samoin",
+        "vastaavasti"
+       ],
+       "taivutus": [],
+       "luokka": "neutr./muod.",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.3 Vastakohta ja vertailu – Contrast and comparison",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "in-the-same-way",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "in the same way",
+       "suomi": [
+        "samalla tavalla"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.3 Vastakohta ja vertailu – Contrast and comparison",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "compared-with-compared-to",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "compared with / compared to",
+       "suomi": [
+        "verrattuna johonkin"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.3 Vastakohta ja vertailu – Contrast and comparison",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      }
+     ]
+    },
+    {
+     "otsikko": "7.4 Myönnytys – Concession",
+     "sisalto": [
+      {
+       "tyyppi": "sana",
+       "id": "although-though",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "although / though",
+       "suomi": [
+        "vaikka"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.4 Myönnytys – Concession",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Although it is expensive, it is worth it. Though myös virkkeen lopussa (arkinen).",
+       "liittyy": "although-though"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "despite-the-fact-that",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "despite the fact that",
+       "suomi": [
+        "huolimatta siitä, että"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.4 Myönnytys – Concession",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "+ kokonainen lause.",
+       "liittyy": "despite-the-fact-that"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "nevertheless-nonetheless",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "nevertheless / nonetheless",
+       "suomi": [
+        "siitä huolimatta"
+       ],
+       "taivutus": [],
+       "luokka": "muodollinen",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.4 Myönnytys – Concession",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Virkkeen alkuun + pilkku.",
+       "liittyy": "nevertheless-nonetheless"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "still-even-so",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "still / even so",
+       "suomi": [
+        "silti"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.4 Myönnytys – Concession",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "admittedly",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "admittedly",
+       "suomi": [
+        "myönnettäköön"
+       ],
+       "taivutus": [],
+       "luokka": "muodollinen",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.4 Myönnytys – Concession",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "granted",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "granted, …",
+       "suomi": [
+        "myönnetään, että"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.4 Myönnytys – Concession",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Granted, the plan is costly, but …",
+       "liittyy": "granted"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "it-is-true-that-but",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "it is true that …, but …",
+       "suomi": [
+        "on totta, että …, mutta …"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.4 Myönnytys – Concession",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "that-said-having-said-that",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "that said / having said that",
+       "suomi": [
+        "tästä huolimatta"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.4 Myönnytys – Concession",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "all-the-same",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "all the same",
+       "suomi": [
+        "kaikesta huolimatta"
+       ],
+       "taivutus": [],
+       "luokka": "neutr./ark.",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.4 Myönnytys – Concession",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "albeit",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "albeit",
+       "suomi": [
+        "joskin",
+        "vaikkakin"
+       ],
+       "taivutus": [],
+       "luokka": "muodollinen",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.4 Myönnytys – Concession",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "+ adjektiivi: a slow, albeit steady, improvement.",
+       "liittyy": "albeit"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "notwithstanding",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "notwithstanding",
+       "suomi": [
+        "siitä huolimatta"
+       ],
+       "taivutus": [],
+       "luokka": "muodollinen",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.4 Myönnytys – Concession",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      }
+     ]
+    },
+    {
+     "otsikko": "7.5 Syy – Cause and reason",
+     "sisalto": [
+      {
+       "tyyppi": "sana",
+       "id": "because",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "because",
+       "suomi": [
+        "koska"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.5 Syy – Cause and reason",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Sivulause.",
+       "liittyy": "because"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "since-as",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "since / as",
+       "suomi": [
+        "koska",
+        "kun kerran"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.5 Syy – Cause and reason",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "As on monitulkintainen (= kun, kuten), joten since tai because on selkeämpi.",
+       "liittyy": "since-as"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "as-a-result-of",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "as a result of",
+       "suomi": [
+        "jonkin seurauksena"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.5 Syy – Cause and reason",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "+ substantiivi.",
+       "liittyy": "as-a-result-of"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "given-that",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "given that",
+       "suomi": [
+        "ottaen huomioon, että"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.5 Syy – Cause and reason",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "in-view-of-the-fact-that-2",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "in view of (the fact that)",
+       "suomi": [
+        "huomioon ottaen"
+       ],
+       "taivutus": [],
+       "luokka": "muodollinen",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.5 Syy – Cause and reason",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "≈ seeing as",
+       "liittyy": "in-view-of-the-fact-that-2"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "the-reason-for-this-is-that",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "the reason for this is (that)",
+       "suomi": [
+        "syy tähän on (se, että)"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.5 Syy – Cause and reason",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      }
+     ]
+    },
+    {
+     "otsikko": "7.6 Seuraus ja päätelmä – Result and consequence",
+     "sisalto": [
+      {
+       "tyyppi": "sana",
+       "id": "therefore",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "therefore",
+       "suomi": [
+        "siksi",
+        "näin ollen"
+       ],
+       "taivutus": [],
+       "luokka": "neutr./muod.",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.6 Seuraus ja päätelmä – Result and consequence",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Virkkeen alkuun + pilkku tai keskelle: It is, therefore, …",
+       "liittyy": "therefore"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "thus",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "thus",
+       "suomi": [
+        "siten",
+        "näin ollen"
+       ],
+       "taivutus": [],
+       "luokka": "muodollinen",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.6 Seuraus ja päätelmä – Result and consequence",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "hence",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "hence",
+       "suomi": [
+        "siksi",
+        "tästä syystä"
+       ],
+       "taivutus": [],
+       "luokka": "muodollinen",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.6 Seuraus ja päätelmä – Result and consequence",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Toimii myös ilman verbiä: hence the name.",
+       "liittyy": "hence"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "consequently",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "consequently",
+       "suomi": [
+        "näin ollen",
+        "sen seurauksena"
+       ],
+       "taivutus": [],
+       "luokka": "muodollinen",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.6 Seuraus ja päätelmä – Result and consequence",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "as-a-result",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "as a result",
+       "suomi": [
+        "tämän seurauksena"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.6 Seuraus ja päätelmä – Result and consequence",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "as-a-consequence",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "as a consequence",
+       "suomi": [
+        "seurauksena"
+       ],
+       "taivutus": [],
+       "luokka": "muodollinen",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.6 Seuraus ja päätelmä – Result and consequence",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "accordingly",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "accordingly",
+       "suomi": [
+        "näin ollen",
+        "sen mukaisesti"
+       ],
+       "taivutus": [],
+       "luokka": "muodollinen",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.6 Seuraus ja päätelmä – Result and consequence",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "for-this-reason-for-these-reasons",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "for this reason / for these reasons",
+       "suomi": [
+        "tästä syystä / näistä syistä"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.6 Seuraus ja päätelmä – Result and consequence",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "that-is-why",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "that is why",
+       "suomi": [
+        "siksi",
+        "sen vuoksi"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.6 Seuraus ja päätelmä – Result and consequence",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "this-means-that",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "this means that",
+       "suomi": [
+        "tämä tarkoittaa, että"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.6 Seuraus ja päätelmä – Result and consequence",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "it-follows-that",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "it follows that",
+       "suomi": [
+        "tästä seuraa, että"
+       ],
+       "taivutus": [],
+       "luokka": "muodollinen",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.6 Seuraus ja päätelmä – Result and consequence",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "so",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "so",
+       "suomi": [
+        "joten",
+        "niin"
+       ],
+       "taivutus": [],
+       "luokka": "neutr./ark.",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.6 Seuraus ja päätelmä – Result and consequence",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      }
+     ]
+    },
+    {
+     "otsikko": "7.7 Tarkoitus – Purpose",
+     "sisalto": [
+      {
+       "tyyppi": "sana",
+       "id": "in-order-to-so-as-to",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "in order to / so as to",
+       "suomi": [
+        "jotta",
+        "-kseen"
+       ],
+       "taivutus": [],
+       "luokka": "neutr./muod.",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.7 Tarkoitus – Purpose",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Kielteinen: in order not to, so as not to.",
+       "liittyy": "in-order-to-so-as-to"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "so-that",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "so that",
+       "suomi": [
+        "jotta"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.7 Tarkoitus – Purpose",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "+ lause, usein can/could/will.",
+       "liittyy": "so-that"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "with-the-aim-of",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "with the aim of",
+       "suomi": [
+        "tavoitteena"
+       ],
+       "taivutus": [],
+       "luokka": "muodollinen",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.7 Tarkoitus – Purpose",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "+ -ing.",
+       "liittyy": "with-the-aim-of"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "with-a-view-to",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "with a view to",
+       "suomi": [
+        "jotakin silmällä pitäen"
+       ],
+       "taivutus": [],
+       "luokka": "muodollinen",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.7 Tarkoitus – Purpose",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "+ -ing, koska to on tässä prepositio.",
+       "liittyy": "with-a-view-to"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "for-the-purpose-of",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "for the purpose of",
+       "suomi": [
+        "jotakin varten"
+       ],
+       "taivutus": [],
+       "luokka": "muodollinen",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.7 Tarkoitus – Purpose",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "+ -ing tai substantiivi.",
+       "liittyy": "for-the-purpose-of"
+      }
+     ]
+    },
+    {
+     "otsikko": "7.8 Ehto – Condition",
+     "sisalto": [
+      {
+       "tyyppi": "sana",
+       "id": "unless",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "unless",
+       "suomi": [
+        "ellei",
+        "paitsi jos"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.8 Ehto – Condition",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Sisältää jo kiellon: unless we act (ei unless we don't act).",
+       "liittyy": "unless"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "provided-that-providing",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "provided (that) / providing",
+       "suomi": [
+        "edellyttäen, että"
+       ],
+       "taivutus": [],
+       "luokka": "neutr./muod.",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.8 Ehto – Condition",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "as-long-as",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "as long as",
+       "suomi": [
+        "kunhan",
+        "niin kauan kuin"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.8 Ehto – Condition",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "on-condition-that",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "on condition that",
+       "suomi": [
+        "sillä ehdolla, että"
+       ],
+       "taivutus": [],
+       "luokka": "muodollinen",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.8 Ehto – Condition",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "assuming-that",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "assuming (that)",
+       "suomi": [
+        "olettaen, että"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.8 Ehto – Condition",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "even-if",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "even if",
+       "suomi": [
+        "vaikka (jos)"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.8 Ehto – Condition",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Vrt. even though.",
+       "liittyy": "even-if"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "in-case",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "in case",
+       "suomi": [
+        "siltä varalta, että"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.8 Ehto – Condition",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Huom. Ei tarkoita jos. In case of + substantiivi = jonkin sattuessa.",
+       "liittyy": "in-case"
+      }
+     ]
+    },
+    {
+     "otsikko": "7.9 Esimerkki ja havainnollistus – Giving examples",
+     "sisalto": [
+      {
+       "tyyppi": "sana",
+       "id": "including",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "including",
+       "suomi": [
+        "mukaan lukien"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.9 Esimerkki ja havainnollistus – Giving examples",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "namely",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "namely",
+       "suomi": [
+        "nimittäin",
+        "eli"
+       ],
+       "taivutus": [],
+       "luokka": "muodollinen",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.9 Esimerkki ja havainnollistus – Giving examples",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Täsmentää juuri mainitun: two problems, namely cost and time.",
+       "liittyy": "namely"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "in-particular-particularly",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "in particular / particularly",
+       "suomi": [
+        "erityisesti"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.9 Esimerkki ja havainnollistus – Giving examples",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "especially",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "especially",
+       "suomi": [
+        "etenkin"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.9 Esimerkki ja havainnollistus – Giving examples",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Ei yleensä virkkeen alkuun.",
+       "liittyy": "especially"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "to-illustrate-this",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "to illustrate (this)",
+       "suomi": [
+        "havainnollistaakseni"
+       ],
+       "taivutus": [],
+       "luokka": "muodollinen",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.9 Esimerkki ja havainnollistus – Giving examples",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "take-for-example",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "take, for example, …",
+       "suomi": [
+        "otetaan esimerkiksi …"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.9 Esimerkki ja havainnollistus – Giving examples",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Take, for example, the Nordic countries.",
+       "liittyy": "take-for-example"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "a-case-in-point-is",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "a case in point is",
+       "suomi": [
+        "hyvä esimerkki tästä on"
+       ],
+       "taivutus": [],
+       "luokka": "muodollinen",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.9 Esimerkki ja havainnollistus – Giving examples",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "e-g",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "e.g.",
+       "suomi": [
+        "esim."
+       ],
+       "taivutus": [],
+       "luokka": "muodollinen",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.9 Esimerkki ja havainnollistus – Giving examples",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Lyhenne.",
+       "liittyy": "e-g"
+      }
+     ]
+    },
+    {
+     "otsikko": "7.10 Tarkennus ja uudelleenmuotoilu – Clarifying and rephrasing",
+     "sisalto": [
+      {
+       "tyyppi": "sana",
+       "id": "in-other-words",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "in other words",
+       "suomi": [
+        "toisin sanoen"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.10 Tarkennus ja uudelleenmuotoilu – Clarifying and rephrasing",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "i-e",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "i.e.",
+       "suomi": [
+        "eli"
+       ],
+       "taivutus": [],
+       "luokka": "muodollinen",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.10 Tarkennus ja uudelleenmuotoilu – Clarifying and rephrasing",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Lyhenne.",
+       "liittyy": "i-e"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "to-put-it-another-way",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "to put it another way",
+       "suomi": [
+        "toisin ilmaistuna"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.10 Tarkennus ja uudelleenmuotoilu – Clarifying and rephrasing",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "to-put-it-simply",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "to put it simply",
+       "suomi": [
+        "yksinkertaisesti sanottuna"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.10 Tarkennus ja uudelleenmuotoilu – Clarifying and rephrasing",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "more-precisely-more-specifically",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "more precisely / more specifically",
+       "suomi": [
+        "tarkemmin sanottuna"
+       ],
+       "taivutus": [],
+       "luokka": "muodollinen",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.10 Tarkennus ja uudelleenmuotoilu – Clarifying and rephrasing",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "or-rather",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "or rather",
+       "suomi": [
+        "tai pikemminkin"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.10 Tarkennus ja uudelleenmuotoilu – Clarifying and rephrasing",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      }
+     ]
+    },
+    {
+     "otsikko": "7.11 Korostus – Emphasis",
+     "sisalto": [
+      {
+       "tyyppi": "sana",
+       "id": "indeed",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "indeed",
+       "suomi": [
+        "todellakin",
+        "itse asiassa"
+       ],
+       "taivutus": [],
+       "luokka": "muodollinen",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.11 Korostus – Emphasis",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "above-all",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "above all",
+       "suomi": [
+        "ennen kaikkea"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.11 Korostus – Emphasis",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "most-importantly",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "most importantly",
+       "suomi": [
+        "mikä tärkeintä"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.11 Korostus – Emphasis",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "not-least",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "not least",
+       "suomi": [
+        "ei vähiten",
+        "varsinkin"
+       ],
+       "taivutus": [],
+       "luokka": "muodollinen",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.11 Korostus – Emphasis",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Not least because …",
+       "liittyy": "not-least"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "undoubtedly-without-a-doubt",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "undoubtedly / without a doubt",
+       "suomi": [
+        "epäilemättä"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.11 Korostus – Emphasis",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "clearly",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "clearly",
+       "suomi": [
+        "selvästi"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.11 Korostus – Emphasis",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "it-should-be-noted-that",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "it should be noted that",
+       "suomi": [
+        "on syytä huomata, että"
+       ],
+       "taivutus": [],
+       "luokka": "muodollinen",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.11 Korostus – Emphasis",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "it-is-worth-emphasising-that",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "it is worth emphasising that",
+       "suomi": [
+        "on syytä korostaa, että"
+       ],
+       "taivutus": [],
+       "luokka": "muodollinen",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.11 Korostus – Emphasis",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      }
+     ]
+    },
+    {
+     "otsikko": "7.12 Yleistys ja varaus – Generalising and hedging",
+     "sisalto": [
+      {
+       "tyyppi": "sana",
+       "id": "as-a-rule",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "as a rule",
+       "suomi": [
+        "pääsääntöisesti"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.12 Yleistys ja varaus – Generalising and hedging",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "in-most-cases-more-often-than-not",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "in most cases / more often than not",
+       "suomi": [
+        "useimmiten"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.12 Yleistys ja varaus – Generalising and hedging",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "arguably",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "arguably",
+       "suomi": [
+        "voidaan perustellusti väittää"
+       ],
+       "taivutus": [],
+       "luokka": "muodollinen",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.12 Yleistys ja varaus – Generalising and hedging",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Arguably the most important invention …",
+       "liittyy": "arguably"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "it-seems-it-appears-that",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "it seems / it appears that",
+       "suomi": [
+        "näyttää siltä, että"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.12 Yleistys ja varaus – Generalising and hedging",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      }
+     ]
+    },
+    {
+     "otsikko": "7.13 Mielipide ja näkökulma – Opinion and viewpoint",
+     "sisalto": [
+      {
+       "tyyppi": "sana",
+       "id": "in-my-view-in-my-opinion",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "in my view / in my opinion",
+       "suomi": [
+        "mielestäni"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.13 Mielipide ja näkökulma – Opinion and viewpoint",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Ei according to me.",
+       "liittyy": "in-my-view-in-my-opinion"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "as-far-as-i-am-concerned",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "as far as I am concerned",
+       "suomi": [
+        "minun puolestani",
+        "minusta"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.13 Mielipide ja näkökulma – Opinion and viewpoint",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "personally-i-believe",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "personally, I believe",
+       "suomi": [
+        "henkilökohtaisesti uskon"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.13 Mielipide ja näkökulma – Opinion and viewpoint",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "i-would-argue-that",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "I would argue that",
+       "suomi": [
+        "väittäisin, että"
+       ],
+       "taivutus": [],
+       "luokka": "muodollinen",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.13 Mielipide ja näkökulma – Opinion and viewpoint",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "it-seems-to-me-that",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "it seems to me that",
+       "suomi": [
+        "minusta vaikuttaa siltä, että"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.13 Mielipide ja näkökulma – Opinion and viewpoint",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "i-am-convinced-that",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "I am convinced that",
+       "suomi": [
+        "olen vakuuttunut, että"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.13 Mielipide ja näkökulma – Opinion and viewpoint",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "there-is-no-denying-that",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "there is no denying that",
+       "suomi": [
+        "ei voi kiistää, että"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.13 Mielipide ja näkökulma – Opinion and viewpoint",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "it-is-widely-believed-that",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "it is widely believed that",
+       "suomi": [
+        "laajalti uskotaan, että"
+       ],
+       "taivutus": [],
+       "luokka": "muodollinen",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.13 Mielipide ja näkökulma – Opinion and viewpoint",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "critics-argue-claim-that",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "critics argue / claim that",
+       "suomi": [
+        "kriitikot väittävät, että"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.13 Mielipide ja näkökulma – Opinion and viewpoint",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "supporters-of-maintain-that",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "supporters of … maintain that",
+       "suomi": [
+        "… kannattajat pitävät kiinni siitä, että"
+       ],
+       "taivutus": [],
+       "luokka": "muodollinen",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.13 Mielipide ja näkökulma – Opinion and viewpoint",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "while-some-believe-others",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "while some believe …, others …",
+       "suomi": [
+        "siinä missä jotkut …",
+        "toiset …"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.13 Mielipide ja näkökulma – Opinion and viewpoint",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      }
+     ]
+    },
+    {
+     "otsikko": "7.14 Aiheen vaihto ja viittaus – Changing topic and referring",
+     "sisalto": [
+      {
+       "tyyppi": "sana",
+       "id": "as-for-as-regards",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "as for / as regards",
+       "suomi": [
+        "mitä tulee johonkin"
+       ],
+       "taivutus": [],
+       "luokka": "neutr./muod.",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.14 Aiheen vaihto ja viittaus – Changing topic and referring",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "when-it-comes-to",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "when it comes to",
+       "suomi": [
+        "kun on kyse jostakin"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.14 Aiheen vaihto ja viittaus – Changing topic and referring",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "turning-to",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "turning to",
+       "suomi": [
+        "siirtyäkseni (aiheeseen)"
+       ],
+       "taivutus": [],
+       "luokka": "muodollinen",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.14 Aiheen vaihto ja viittaus – Changing topic and referring",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "another-point-worth-considering-is",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "another point worth considering is",
+       "suomi": [
+        "toinen huomionarvoinen seikka on"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.14 Aiheen vaihto ja viittaus – Changing topic and referring",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "this-brings-us-to",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "this brings us to",
+       "suomi": [
+        "tämä tuo meidät (kysymykseen)"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.14 Aiheen vaihto ja viittaus – Changing topic and referring",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "in-this-respect-in-this-regard",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "in this respect / in this regard",
+       "suomi": [
+        "tässä suhteessa"
+       ],
+       "taivutus": [],
+       "luokka": "muodollinen",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.14 Aiheen vaihto ja viittaus – Changing topic and referring",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "with-this-in-mind",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "with this in mind",
+       "suomi": [
+        "tämä mielessä pitäen"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.14 Aiheen vaihto ja viittaus – Changing topic and referring",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      }
+     ]
+    },
+    {
+     "otsikko": "7.15 Aika – Time",
+     "sisalto": [
+      {
+       "tyyppi": "sana",
+       "id": "meanwhile-in-the-meantime",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "meanwhile / in the meantime",
+       "suomi": [
+        "sillä välin"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.15 Aika – Time",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "at-the-same-time",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "at the same time",
+       "suomi": [
+        "samaan aikaan",
+        "toisaalta"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.15 Aika – Time",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "at-first",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "at first",
+       "suomi": [
+        "aluksi (myöhemmin muuttui)"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.15 Aika – Time",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Vrt. first(ly) luettelossa.",
+       "liittyy": "at-first"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "initially",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "initially",
+       "suomi": [
+        "alun perin"
+       ],
+       "taivutus": [],
+       "luokka": "muodollinen",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.15 Aika – Time",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "eventually",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "eventually",
+       "suomi": [
+        "lopulta"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.15 Aika – Time",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Ei tarkoita mahdollisesti.",
+       "liittyy": "eventually"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "in-the-end",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "in the end",
+       "suomi": [
+        "lopulta"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.15 Aika – Time",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Vrt. at the end of = jonkin lopussa.",
+       "liittyy": "in-the-end"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "since-then",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "since then",
+       "suomi": [
+        "siitä lähtien"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.15 Aika – Time",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "these-days-nowadays",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "these days / nowadays",
+       "suomi": [
+        "nykyään"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.15 Aika – Time",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "in-the-short-term",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "in the short term",
+       "suomi": [
+        "lyhyellä aikavälillä"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.15 Aika – Time",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      }
+     ]
+    },
+    {
+     "otsikko": "7.16 Yhteenveto ja lopetus – Summarising and concluding",
+     "sisalto": [
+      {
+       "tyyppi": "sana",
+       "id": "in-conclusion-to-conclude",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "in conclusion / to conclude",
+       "suomi": [
+        "lopuksi",
+        "johtopäätöksenä"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.16 Yhteenveto ja lopetus – Summarising and concluding",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "to-sum-up-to-summarise-in-summary",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "to sum up / to summarise / in summary",
+       "suomi": [
+        "yhteenvetona"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.16 Yhteenveto ja lopetus – Summarising and concluding",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "all-in-all",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "all in all",
+       "suomi": [
+        "kaiken kaikkiaan"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.16 Yhteenveto ja lopetus – Summarising and concluding",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "all-things-considered-taking-everything-into-account",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "all things considered / taking everything into account",
+       "suomi": [
+        "kaikki huomioon ottaen"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.16 Yhteenveto ja lopetus – Summarising and concluding",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "on-balance",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "on balance",
+       "suomi": [
+        "kokonaisuutena",
+        "punnittuani"
+       ],
+       "taivutus": [],
+       "luokka": "muodollinen",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.16 Yhteenveto ja lopetus – Summarising and concluding",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "the-bottom-line-is",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "the bottom line is",
+       "suomi": [
+        "pohjimmiltaan"
+       ],
+       "taivutus": [],
+       "luokka": "arkinen",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.16 Yhteenveto ja lopetus – Summarising and concluding",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      }
+     ]
+    },
+    {
+     "otsikko": "7.17 Viittaussanat",
+     "sisalto": [
+      {
+       "tyyppi": "sana",
+       "id": "the-above-the-aforementioned",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "the above / the aforementioned",
+       "suomi": [
+        "edellä mainittu"
+       ],
+       "taivutus": [],
+       "luokka": "muodollinen",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.17 Viittaussanat",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "the aforementioned problems",
+       "liittyy": "the-above-the-aforementioned"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "do-so-do-the-same",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "do so / do the same",
+       "suomi": [
+        "tehdä niin",
+        "tehdä samoin"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.17 Viittaussanat",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Many want to quit, but few do so.",
+       "liittyy": "do-so-do-the-same"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "such",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "such",
+       "suomi": [
+        "sellainen"
+       ],
+       "taivutus": [],
+       "luokka": "neutraali",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.17 Viittaussanat",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "+ substantiivi: Such measures are costly.",
+       "liittyy": "such"
+      },
+      {
+       "tyyppi": "otsikko",
+       "teksti": "Korvaavat sanat"
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "this / these + substantiivi viittaa juuri mainittuun: This problem … / These measures …",
+       "liittyy": null
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "one / ones korvaa substantiivin: the old phone and the new one",
+       "liittyy": null
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "so / not korvaa kokonaisen lauseen: I think so. / I hope not.",
+       "liittyy": null
+      }
+     ]
+    },
+    {
+     "otsikko": "7.18 Avaus- ja lopetusfraasit",
+     "sisalto": [
+      {
+       "tyyppi": "otsikko",
+       "teksti": "Essee ja pohtiva teksti"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "it-is-often-argued-that",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "It is often argued that …",
+       "suomi": [
+        "usein väitetään, että …"
+       ],
+       "taivutus": [],
+       "luokka": "avaus",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.18 Avaus- ja lopetusfraasit",
+       "valiotsikko": "Essee ja pohtiva teksti",
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "few-issues-divide-opinion-as-sharply-as",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "Few issues divide opinion as sharply as …",
+       "suomi": [
+        "harvat asiat jakavat mielipiteitä yhtä jyrkästi kuin …"
+       ],
+       "taivutus": [],
+       "luokka": "avaus",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.18 Avaus- ja lopetusfraasit",
+       "valiotsikko": "Essee ja pohtiva teksti",
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "in-recent-years-has-become",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "In recent years, … has become …",
+       "suomi": [
+        "viime vuosina … on noussut …"
+       ],
+       "taivutus": [],
+       "luokka": "avaus",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.18 Avaus- ja lopetusfraasit",
+       "valiotsikko": "Essee ja pohtiva teksti",
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "should-this-question-has-sparked-heated-debate",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "Should …? This question has sparked heated debate.",
+       "suomi": [
+        "pitäisikö …? Kysymys on herättänyt kiivasta keskustelua."
+       ],
+       "taivutus": [],
+       "luokka": "avaus",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.18 Avaus- ja lopetusfraasit",
+       "valiotsikko": "Essee ja pohtiva teksti",
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "on-balance-i-believe-that",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "On balance, I believe that …",
+       "suomi": [
+        "kaiken kaikkiaan uskon, että …"
+       ],
+       "taivutus": [],
+       "luokka": "lopetus",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.18 Avaus- ja lopetusfraasit",
+       "valiotsikko": "Essee ja pohtiva teksti",
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "ultimately-the-question-is-not-whether-but-how",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "Ultimately, the question is not whether …, but how …",
+       "suomi": [
+        "lopulta kysymys ei ole pitäisikö … vaan miten …"
+       ],
+       "taivutus": [],
+       "luokka": "lopetus",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.18 Avaus- ja lopetusfraasit",
+       "valiotsikko": "Essee ja pohtiva teksti",
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "otsikko",
+       "teksti": "Puhe"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "good-morning-everyone-dear-fellow-students",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "Good morning, everyone. / Dear fellow students,",
+       "suomi": [
+        "hyvää huomenta kaikille / hyvät opiskelutoverit"
+       ],
+       "taivutus": [],
+       "luokka": "avaus",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.18 Avaus- ja lopetusfraasit",
+       "valiotsikko": "Puhe",
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "ladies-and-gentlemen",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "Ladies and gentlemen,",
+       "suomi": [
+        "hyvät naiset ja herrat"
+       ],
+       "taivutus": [],
+       "luokka": "avaus",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.18 Avaus- ja lopetusfraasit",
+       "valiotsikko": "Puhe",
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "today-i-would-like-to-talk-about",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "Today I would like to talk about …",
+       "suomi": [
+        "tänään haluaisin puhua …"
+       ],
+       "taivutus": [],
+       "luokka": "avaus",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.18 Avaus- ja lopetusfraasit",
+       "valiotsikko": "Puhe",
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "let-me-begin-by",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "Let me begin by …",
+       "suomi": [
+        "aloitan …"
+       ],
+       "taivutus": [],
+       "luokka": "avaus",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.18 Avaus- ja lopetusfraasit",
+       "valiotsikko": "Puhe",
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "to-wrap-up",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "To wrap up, …",
+       "suomi": [
+        "lopuksi …"
+       ],
+       "taivutus": [],
+       "luokka": "lopetus",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.18 Avaus- ja lopetusfraasit",
+       "valiotsikko": "Puhe",
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "thank-you-for-listening-thank-you-for-your-attention",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "Thank you for listening. / Thank you for your attention.",
+       "suomi": [
+        "kiitos kuulemisesta / kiitos huomiostanne"
+       ],
+       "taivutus": [],
+       "luokka": "lopetus",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.18 Avaus- ja lopetusfraasit",
+       "valiotsikko": "Puhe",
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "otsikko",
+       "teksti": "Nettikommentti ja keskustelupalsta"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "i-d-like-to-add-my-perspective-on-this",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "I'd like to add my perspective on this.",
+       "suomi": [
+        "haluaisin lisätä oman näkökulmani"
+       ],
+       "taivutus": [],
+       "luokka": "avaus",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.18 Avaus- ja lopetusfraasit",
+       "valiotsikko": "Nettikommentti ja keskustelupalsta",
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "as-someone-who-i",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "As someone who …, I …",
+       "suomi": [
+        "henkilönä joka … itse …"
+       ],
+       "taivutus": [],
+       "luokka": "avaus",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.18 Avaus- ja lopetusfraasit",
+       "valiotsikko": "Nettikommentti ja keskustelupalsta",
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "i-couldn-t-agree-more-with",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "I couldn't agree more with …",
+       "suomi": [
+        "olen täysin samaa mieltä …"
+       ],
+       "taivutus": [],
+       "luokka": "avaus",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.18 Avaus- ja lopetusfraasit",
+       "valiotsikko": "Nettikommentti ja keskustelupalsta",
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "i-see-your-point-but",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "I see your point, but …",
+       "suomi": [
+        "ymmärrän pointtisi, mutta …"
+       ],
+       "taivutus": [],
+       "luokka": "avaus",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.18 Avaus- ja lopetusfraasit",
+       "valiotsikko": "Nettikommentti ja keskustelupalsta",
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "what-do-others-think",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "What do others think?",
+       "suomi": [
+        "mitä muut ajattelevat?"
+       ],
+       "taivutus": [],
+       "luokka": "lopetus",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.18 Avaus- ja lopetusfraasit",
+       "valiotsikko": "Nettikommentti ja keskustelupalsta",
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "that-s-just-my-two-cents",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "That's just my two cents.",
+       "suomi": [
+        "tämä on vain oma mielipiteeni"
+       ],
+       "taivutus": [],
+       "luokka": "lopetus",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.18 Avaus- ja lopetusfraasit",
+       "valiotsikko": "Nettikommentti ja keskustelupalsta",
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Arkinen. Älä käytä esseessä.",
+       "liittyy": "that-s-just-my-two-cents"
+      },
+      {
+       "tyyppi": "otsikko",
+       "teksti": "Blogi"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "have-you-ever-wondered",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "Have you ever wondered …?",
+       "suomi": [
+        "oletko koskaan miettinyt …?"
+       ],
+       "taivutus": [],
+       "luokka": "avaus",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.18 Avaus- ja lopetusfraasit",
+       "valiotsikko": "Blogi",
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "let-s-face-it",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "Let's face it: …",
+       "suomi": [
+        "myönnetään se: …"
+       ],
+       "taivutus": [],
+       "luokka": "avaus",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.18 Avaus- ja lopetusfraasit",
+       "valiotsikko": "Blogi",
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "here-s-the-thing",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "Here's the thing: …",
+       "suomi": [
+        "asia on näin: …"
+       ],
+       "taivutus": [],
+       "luokka": "avaus",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.18 Avaus- ja lopetusfraasit",
+       "valiotsikko": "Blogi",
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "let-me-know-in-the-comments-what-you-think",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "Let me know in the comments what you think.",
+       "suomi": [
+        "kerro kommenteissa mitä ajattelet"
+       ],
+       "taivutus": [],
+       "luokka": "lopetus",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.18 Avaus- ja lopetusfraasit",
+       "valiotsikko": "Blogi",
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "until-next-time",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "Until next time!",
+       "suomi": [
+        "ensi kertaan!"
+       ],
+       "taivutus": [],
+       "luokka": "lopetus",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.18 Avaus- ja lopetusfraasit",
+       "valiotsikko": "Blogi",
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "otsikko",
+       "teksti": "Muodollinen sähköposti tai kirje"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "dear-sir-or-madam-dear-ms-smith",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "Dear Sir or Madam, / Dear Ms Smith,",
+       "suomi": [
+        "hyvä vastaanottaja / hyvä rouva Smith"
+       ],
+       "taivutus": [],
+       "luokka": "avaus",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.18 Avaus- ja lopetusfraasit",
+       "valiotsikko": "Muodollinen sähköposti tai kirje",
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "i-am-writing-to",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "I am writing to …",
+       "suomi": [
+        "kirjoitan …"
+       ],
+       "taivutus": [],
+       "luokka": "avaus",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.18 Avaus- ja lopetusfraasit",
+       "valiotsikko": "Muodollinen sähköposti tai kirje",
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "i-am-writing-with-regard-to",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "I am writing with regard to …",
+       "suomi": [
+        "kirjoitan koskien …"
+       ],
+       "taivutus": [],
+       "luokka": "avaus",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.18 Avaus- ja lopetusfraasit",
+       "valiotsikko": "Muodollinen sähköposti tai kirje",
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "i-would-be-grateful-if-you-could",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "I would be grateful if you could …",
+       "suomi": [
+        "olisin kiitollinen jos voisitte …"
+       ],
+       "taivutus": [],
+       "luokka": "lopetus",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.18 Avaus- ja lopetusfraasit",
+       "valiotsikko": "Muodollinen sähköposti tai kirje",
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "should-you-have-any-questions-please-do-not-hesitate-to-contact-me",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "Should you have any questions, please do not hesitate to contact me.",
+       "suomi": [
+        "älkää epäröikö ottaa yhteyttä jos teillä on kysyttävää"
+       ],
+       "taivutus": [],
+       "luokka": "lopetus",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.18 Avaus- ja lopetusfraasit",
+       "valiotsikko": "Muodollinen sähköposti tai kirje",
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "i-look-forward-to-hearing-from-you",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "I look forward to hearing from you.",
+       "suomi": [
+        "odotan vastaustanne"
+       ],
+       "taivutus": [],
+       "luokka": "lopetus",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.18 Avaus- ja lopetusfraasit",
+       "valiotsikko": "Muodollinen sähköposti tai kirje",
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "otsikko",
+       "teksti": "Epämuodollinen viesti"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "hi-sam",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "Hi Sam,",
+       "suomi": [
+        "hei Sam"
+       ],
+       "taivutus": [],
+       "luokka": "avaus",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.18 Avaus- ja lopetusfraasit",
+       "valiotsikko": "Epämuodollinen viesti",
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "thanks-for-your-message",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "Thanks for your message!",
+       "suomi": [
+        "kiitos viestistäsi!"
+       ],
+       "taivutus": [],
+       "luokka": "avaus",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.18 Avaus- ja lopetusfraasit",
+       "valiotsikko": "Epämuodollinen viesti",
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "it-was-great-to-hear-from-you",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "It was great to hear from you.",
+       "suomi": [
+        "oli kiva kuulla sinusta"
+       ],
+       "taivutus": [],
+       "luokka": "avaus",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.18 Avaus- ja lopetusfraasit",
+       "valiotsikko": "Epämuodollinen viesti",
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "anyway",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "Anyway, …",
+       "suomi": [
+        "joka tapauksessa …"
+       ],
+       "taivutus": [],
+       "luokka": "lopetus",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.18 Avaus- ja lopetusfraasit",
+       "valiotsikko": "Epämuodollinen viesti",
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "take-care-best-wishes-see-you-soon",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "Take care, / Best wishes, / See you soon!",
+       "suomi": [
+        "pidä huolta / terveisin / nähdään pian"
+       ],
+       "taivutus": [],
+       "luokka": "lopetus",
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.18 Avaus- ja lopetusfraasit",
+       "valiotsikko": "Epämuodollinen viesti",
        "vastakohta": null,
        "rektio": null,
        "esimerkit": [],

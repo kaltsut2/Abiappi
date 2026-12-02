@@ -59,9 +59,7 @@ function rakennaSanastoUudelleen() {
 /* Kortiksi kelpaa sana, jolla on molemmat kielet eikä se toistu myöhemmästä
    luvusta. Kielioppiluvut eivät tuota kortteja lainkaan. */
 function kelpaaKortiksi(sana) {
-  return !sana.paallekkainen
-    && sana.englanti && sana.suomi.length
-    && !/^7 /.test(sana.kategoria || "");
+  return !sana.paallekkainen && sana.englanti && sana.suomi.length;
 }
 
 function teeKortit(sanat) {
@@ -1142,6 +1140,7 @@ const LUOKKAVARIT = {
   /* Koulun rektiolistat ovat oma lajinsa, eivät yo-sanaston sanaluokkia. */
   rektio: "var(--korostus-kirkas)",
   prepositioilmaus: "var(--huomio)",
+  sidosteisuus: "var(--luokka-neutraali)",
 };
 function luokkaVari(sanaluokka) { return LUOKKAVARIT[sanaluokka] || null; }
 
