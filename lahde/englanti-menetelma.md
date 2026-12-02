@@ -111,3 +111,23 @@ Kansiossa `_tyo/` ovat koekertakohtaiset poimintataulukot (`K2020.tsv` … `S202
 ## 7. Jos haluat parantaa kattavuutta
 
 Jos saat kokeiden katseluversiot auki selaimessa (yle.fi/plus/abitreenit/…), lukutekstit ja monivalintojen kaikki vaihtoehdot voi lisätä samaan taulukkomuotoon. Silloin "vähintään kahdessa koekerrassa" -kriteeri löytää paljon enemmän toistuvaa sanastoa kuin pelkät piirteet.
+
+---
+
+## Muutos luvun 5 rakenteeseen 2.12.2026
+
+Tämä kuvaus kertoo, missä rakenteessa poiminta tuotettiin. Sovelluksessa
+rakenne on sen jälkeen muuttunut yhdessä kohdassa: **luvun 5 alaluku
+*5.1 Konnektorit* (17 sanaa) siirrettiin lukuun 7 Sidosteisuus**
+merkitysryhmiensä mukaan, ja luku 5 sai nimen *Määrän ilmaukset ja
+pikkusanat* (alaluvut 5.1 ja 5.2).
+
+Syy: luku 7 on koulun sidosteisuuslista, ja 5.1 oli täsmälleen samaa
+asiaa. Kaksi erillistä kategoriaa samalle ilmiölle olisi jakanut
+opiskelun kahtia ilman syytä. Sanat säilyttivät tähtensä ja
+esiintymislukunsa, joten yo-alkuperä näkyy edelleen sanakohtaisesti.
+
+Poiminnan voi silti tarkistaa tätä kuvausta vasten: siirretyt 17 sanaa
+ovat *despite, moreover, additionally, as such, as well as, even though,
+furthermore, in addition, in turn, in view of the fact that, not only …
+but also, not to mention, once, otherwise, seeing as, such as, that is*.

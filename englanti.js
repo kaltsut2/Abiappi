@@ -1136,7 +1136,6 @@ const LUOKKAVARIT = {
   adverbi: "var(--luokka-adverbi)",
   ilmaus: "var(--luokka-ilmaus)",
   prepositio: "var(--luokka-prepositio)",
-  sidesana: "var(--luokka-prepositio)",
   /* Koulun rektiolistat ovat oma lajinsa, eivät yo-sanaston sanaluokkia. */
   rektio: "var(--korostus-kirkas)",
   prepositioilmaus: "var(--huomio)",

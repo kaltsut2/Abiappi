@@ -34,7 +34,7 @@ VALIOTSIKON_RAJA = 60     # tata pidempi rivi ilman erotinta on kappale, ei otsi
 
 # Luvun numero kertoo sanaluokan, kun luokkamerkintaa ei ole.
 LUVUN_SANALUOKKA = {1: "verbi", 2: "substantiivi", 3: "adjektiivi",
-                    4: "ilmaus", 5: "sidesana", 6: "prepositio",
+                    4: "ilmaus", 5: "ilmaus", 6: "prepositio",
                     7: "sidosteisuus", 9: "ilmaus"}
 
 VERBILUOKAT = {"epäsäänn.", "epäsäänn. verbi", "säänn.", "verbi"}
@@ -42,6 +42,7 @@ ADJLUOKAT = {"adj.", "adj. (epäsäänn.)", "part.", "taipumaton"}
 ADVLUOKAT = {"adv."}
 SUBSTLUOKAT = {"subst.", "mon.", "epäsäänn. mon."}
 ILMAUSLUOKAT = {"idiomi", "sanonta", "fraasi"}
+# Sidossana on sidosteisuutta riippumatta siita, mista lista se tulee.
 SIDESANALUOKAT = {"konnektori", "sidesana", "konjunktio"}
 FRAASIVERBI = "fraasiverbi"
 
@@ -210,7 +211,7 @@ def paattele_sanaluokka(luokka, ctx):
     if luokka in ILMAUSLUOKAT:
         return "ilmaus"
     if luokka in SIDESANALUOKAT:
-        return "sidesana"
+        return "sidosteisuus"
     otsikko = (ctx["alaluku"] or "").lower()
     # Koulun rektiolistat pidetaan omana sanaluokkanaan. Muuten niiden
     # substantiivit ja verbit sekoittuisivat yo-sanaston joukkoon

@@ -2288,57 +2288,9 @@ Yours sincerely  –  Ystävällisin terveisin ★
     Esiintymiä: 1
     kirjeen lopetus, kun vastaanottaja tiedossa nimeltä (BrE)
 
-5 Sidesanat ja pikkusanat
+5 Määrän ilmaukset ja pikkusanat
 
-5.1 Konnektorit
-despite  –  huolimatta ★
-    Esiintymiä: 3
-    ei *despite of; despite + subst/-ing
-    Despite the rain, the match went ahead. = Sateesta huolimatta ottelu pelattiin.
-moreover  –  lisäksi, sitä paitsi ★
-    Esiintymiä: 2
-    tyylinnosto: and → moreover
-additionally  –  lisäksi ★
-    Esiintymiä: 1
-as such  –  sellaisenaan, sinänsä ★
-    Esiintymiä: 1
-as well as  –  sekä, kuin myös ★
-    Esiintymiä: 1
-even though  –  vaikka ★
-    Esiintymiä: 1
-    vrt. although, though, even if
-furthermore  –  lisäksi, edelleen ★
-    Esiintymiä: 1
-    tyylinnosto: and → furthermore
-in addition  –  lisäksi ★
-    Esiintymiä: 1
-    in addition to sth = jonkin lisäksi
-in turn  –  puolestaan, vuorostaan ★
-    Esiintymiä: 1
-in view of the fact that  –  koska, ottaen huomioon että ★
-    Esiintymiä: 1
-    synonyymitehtävä: seeing as ≈ in view of the fact that
-not only ... but also  –  ei pelkästään ... vaan myös ★
-    Esiintymiä: 1
-    käänteinen sanajärjestys alussa: Not only did he …
-not to mention  –  puhumattakaan ★
-    Esiintymiä: 1
-once  –  kun, heti kun ★
-    Esiintymiä: 1
-    erikoismerkitys: konjunktiona (ei 'kerran')
-otherwise  –  muuten, muutoin ★
-    Esiintymiä: 1
-seeing as  –  koska, kun kerran ★
-    Esiintymiä: 1
-    synonyymitehtävä: seeing as ≈ in view of the fact that
-such as  –  kuten, esimerkiksi ★
-    Esiintymiä: 1
-    tyylinnosto: like → such as
-that is  –  eli, toisin sanoen ★
-    Esiintymiä: 1
-    lyh. i.e.
-
-5.2 Määrän ilmaukset
+5.1 Määrän ilmaukset
 a multitude of  –  suuri joukko, lukuisia ★
     Esiintymiä: 1
     tyylinnosto: many → a multitude of
@@ -2358,7 +2310,7 @@ in ever increasing numbers  –  yhä suurempina määrinä ★
 plenty of  –  runsaasti, paljon ★
     Esiintymiä: 1
 
-5.3 Muut pikkusanat
+5.2 Muut pikkusanat
 a knowledge of  –  (jonkin) tuntemus ★
     Esiintymiä: 1
     knowledge saa a-artikkelin, kun perässä of + määrite
@@ -3109,8 +3061,6 @@ what is more / what's more  (neutraali)  –  lisäksi, vieläpä
 	What's more on kevyempi.
 also  (neutraali)  –  myös
 	Mieluiten virkkeen keskelle: She also argues that …
-not only … but (also)  (neutraali)  –  ei ainoastaan … vaan myös
-	Virkkeen alussa käänteinen sanajärjestys: Not only is it cheap, but it is also fast.
 equally important  (muodollinen)  –  yhtä tärkeää on
 	Equally important is the question of cost.
 besides  (neutr./ark.)  –  sitä paitsi
@@ -3118,6 +3068,25 @@ besides  (neutr./ark.)  –  sitä paitsi
 let alone  (neutraali)  –  saati
 	Kielteisen lauseen jälkeen: Few can afford a flat, let alone a house.
 on top of that  (arkinen)  –  kaiken lisäksi
+moreover  –  lisäksi, sitä paitsi ★
+    Esiintymiä: 2
+    tyylinnosto: and → moreover
+additionally  –  lisäksi ★
+    Esiintymiä: 1
+as well as  –  sekä, kuin myös ★
+    Esiintymiä: 1
+furthermore  –  lisäksi, edelleen ★
+    Esiintymiä: 1
+    tyylinnosto: and → furthermore
+in addition  –  lisäksi ★
+    Esiintymiä: 1
+    in addition to sth = jonkin lisäksi
+not to mention  –  puhumattakaan ★
+    Esiintymiä: 1
+not only ... but also  –  ei pelkästään ... vaan myös ★
+    Esiintymiä: 1
+    käänteinen sanajärjestys alussa: Not only did he …
+	Virkkeen alussa käänteinen sanajärjestys: Not only is it cheap, but it is also fast.
 
 7.2 Luettelu ja järjestys – Listing and sequencing
 
@@ -3135,6 +3104,8 @@ the former … the latter  (muodollinen)  –  edellinen … jälkimmäinen
 	Viittaa kahteen juuri mainittuun asiaan.
 on the one hand … on the other (hand)  (neutraali)  –  toisaalta … toisaalta
 	Vertaa kahta näkökulmaa. Ei tarkoita lisäystä.
+in turn  –  puolestaan, vuorostaan ★
+    Esiintymiä: 1
 
 7.3 Vastakohta ja vertailu – Contrast and comparison
 
@@ -3175,6 +3146,13 @@ all the same  (neutr./ark.)  –  kaikesta huolimatta
 albeit  (muodollinen)  –  joskin, vaikkakin
 	+ adjektiivi: a slow, albeit steady, improvement.
 notwithstanding  (muodollinen)  –  siitä huolimatta
+despite  –  huolimatta ★
+    Esiintymiä: 3
+    ei *despite of; despite + subst/-ing
+    Despite the rain, the match went ahead. = Sateesta huolimatta ottelu pelattiin.
+even though  –  vaikka ★
+    Esiintymiä: 1
+    vrt. although, though, even if
 
 7.5 Syy – Cause and reason
 
@@ -3188,6 +3166,12 @@ given that  (neutraali)  –  ottaen huomioon, että
 in view of (the fact that)  (muodollinen)  –  huomioon ottaen
 	≈ seeing as
 the reason for this is (that)  (neutraali)  –  syy tähän on (se, että)
+in view of the fact that  –  koska, ottaen huomioon että ★
+    Esiintymiä: 1
+    synonyymitehtävä: seeing as ≈ in view of the fact that
+seeing as  –  koska, kun kerran ★
+    Esiintymiä: 1
+    synonyymitehtävä: seeing as ≈ in view of the fact that
 
 7.6 Seuraus ja päätelmä – Result and consequence
 
@@ -3231,6 +3215,8 @@ even if  (neutraali)  –  vaikka (jos)
 	Vrt. even though.
 in case  (neutraali)  –  siltä varalta, että
 	Huom. Ei tarkoita jos. In case of + substantiivi = jonkin sattuessa.
+otherwise  –  muuten, muutoin ★
+    Esiintymiä: 1
 
 7.9 Esimerkki ja havainnollistus – Giving examples
 
@@ -3246,6 +3232,9 @@ take, for example, …  (neutraali)  –  otetaan esimerkiksi …
 a case in point is  (muodollinen)  –  hyvä esimerkki tästä on
 e.g.  (muodollinen)  –  esim.
 	Lyhenne.
+such as  –  kuten, esimerkiksi ★
+    Esiintymiä: 1
+    tyylinnosto: like → such as
 
 7.10 Tarkennus ja uudelleenmuotoilu – Clarifying and rephrasing
 
@@ -3256,6 +3245,11 @@ to put it another way  (neutraali)  –  toisin ilmaistuna
 to put it simply  (neutraali)  –  yksinkertaisesti sanottuna
 more precisely / more specifically  (muodollinen)  –  tarkemmin sanottuna
 or rather  (neutraali)  –  tai pikemminkin
+as such  –  sellaisenaan, sinänsä ★
+    Esiintymiä: 1
+that is  –  eli, toisin sanoen ★
+    Esiintymiä: 1
+    lyh. i.e.
 
 7.11 Korostus – Emphasis
 
@@ -3316,6 +3310,9 @@ in the end  (neutraali)  –  lopulta
 since then  (neutraali)  –  siitä lähtien
 these days / nowadays  (neutraali)  –  nykyään
 in the short term  (neutraali)  –  lyhyellä aikavälillä
+once  –  kun, heti kun ★
+    Esiintymiä: 1
+    erikoismerkitys: konjunktiona (ei 'kerran')
 
 7.16 Yhteenveto ja lopetus – Summarising and concluding
 

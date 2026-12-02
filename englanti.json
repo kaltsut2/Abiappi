@@ -21539,448 +21539,15 @@
    ]
   },
   {
-   "otsikko": "5 Sidesanat ja pikkusanat",
+   "otsikko": "5 Määrän ilmaukset ja pikkusanat",
    "alaluvut": [
     {
-     "otsikko": "5.1 Konnektorit",
-     "sisalto": [
-      {
-       "tyyppi": "sana",
-       "id": "despite",
-       "sanaluokka": "sidesana",
-       "englanti": "despite",
-       "suomi": [
-        "huolimatta"
-       ],
-       "taivutus": [],
-       "luokka": null,
-       "kategoria": "5 Sidesanat ja pikkusanat",
-       "alakategoria": "5.1 Konnektorit",
-       "valiotsikko": null,
-       "vastakohta": null,
-       "rektio": null,
-       "esimerkit": [
-        {
-         "en": "Despite the rain, the match went ahead.",
-         "fi": "Sateesta huolimatta ottelu pelattiin."
-        }
-       ],
-       "esiintymia": 3,
-       "muistiinpano": null,
-       "paallekkainen": false,
-       "yo": true
-      },
-      {
-       "tyyppi": "huomio",
-       "teksti": "ei *despite of; despite + subst/-ing",
-       "liittyy": "despite"
-      },
-      {
-       "tyyppi": "sana",
-       "id": "moreover",
-       "sanaluokka": "sidesana",
-       "englanti": "moreover",
-       "suomi": [
-        "lisäksi",
-        "sitä paitsi"
-       ],
-       "taivutus": [],
-       "luokka": null,
-       "kategoria": "5 Sidesanat ja pikkusanat",
-       "alakategoria": "5.1 Konnektorit",
-       "valiotsikko": null,
-       "vastakohta": null,
-       "rektio": null,
-       "esimerkit": [],
-       "esiintymia": 2,
-       "muistiinpano": null,
-       "paallekkainen": false,
-       "yo": true
-      },
-      {
-       "tyyppi": "huomio",
-       "teksti": "tyylinnosto: and → moreover",
-       "liittyy": "moreover"
-      },
-      {
-       "tyyppi": "sana",
-       "id": "additionally",
-       "sanaluokka": "sidesana",
-       "englanti": "additionally",
-       "suomi": [
-        "lisäksi"
-       ],
-       "taivutus": [],
-       "luokka": null,
-       "kategoria": "5 Sidesanat ja pikkusanat",
-       "alakategoria": "5.1 Konnektorit",
-       "valiotsikko": null,
-       "vastakohta": null,
-       "rektio": null,
-       "esimerkit": [],
-       "esiintymia": 1,
-       "muistiinpano": null,
-       "paallekkainen": false,
-       "yo": true
-      },
-      {
-       "tyyppi": "sana",
-       "id": "as-such",
-       "sanaluokka": "sidesana",
-       "englanti": "as such",
-       "suomi": [
-        "sellaisenaan",
-        "sinänsä"
-       ],
-       "taivutus": [],
-       "luokka": null,
-       "kategoria": "5 Sidesanat ja pikkusanat",
-       "alakategoria": "5.1 Konnektorit",
-       "valiotsikko": null,
-       "vastakohta": null,
-       "rektio": null,
-       "esimerkit": [],
-       "esiintymia": 1,
-       "muistiinpano": null,
-       "paallekkainen": false,
-       "yo": true
-      },
-      {
-       "tyyppi": "sana",
-       "id": "as-well-as",
-       "sanaluokka": "sidesana",
-       "englanti": "as well as",
-       "suomi": [
-        "sekä",
-        "kuin myös"
-       ],
-       "taivutus": [],
-       "luokka": null,
-       "kategoria": "5 Sidesanat ja pikkusanat",
-       "alakategoria": "5.1 Konnektorit",
-       "valiotsikko": null,
-       "vastakohta": null,
-       "rektio": null,
-       "esimerkit": [],
-       "esiintymia": 1,
-       "muistiinpano": null,
-       "paallekkainen": false,
-       "yo": true
-      },
-      {
-       "tyyppi": "sana",
-       "id": "even-though",
-       "sanaluokka": "sidesana",
-       "englanti": "even though",
-       "suomi": [
-        "vaikka"
-       ],
-       "taivutus": [],
-       "luokka": null,
-       "kategoria": "5 Sidesanat ja pikkusanat",
-       "alakategoria": "5.1 Konnektorit",
-       "valiotsikko": null,
-       "vastakohta": null,
-       "rektio": null,
-       "esimerkit": [],
-       "esiintymia": 1,
-       "muistiinpano": null,
-       "paallekkainen": false,
-       "yo": true
-      },
-      {
-       "tyyppi": "huomio",
-       "teksti": "vrt. although, though, even if",
-       "liittyy": "even-though"
-      },
-      {
-       "tyyppi": "sana",
-       "id": "furthermore",
-       "sanaluokka": "sidesana",
-       "englanti": "furthermore",
-       "suomi": [
-        "lisäksi",
-        "edelleen"
-       ],
-       "taivutus": [],
-       "luokka": null,
-       "kategoria": "5 Sidesanat ja pikkusanat",
-       "alakategoria": "5.1 Konnektorit",
-       "valiotsikko": null,
-       "vastakohta": null,
-       "rektio": null,
-       "esimerkit": [],
-       "esiintymia": 1,
-       "muistiinpano": null,
-       "paallekkainen": false,
-       "yo": true
-      },
-      {
-       "tyyppi": "huomio",
-       "teksti": "tyylinnosto: and → furthermore",
-       "liittyy": "furthermore"
-      },
-      {
-       "tyyppi": "sana",
-       "id": "in-addition",
-       "sanaluokka": "sidesana",
-       "englanti": "in addition",
-       "suomi": [
-        "lisäksi"
-       ],
-       "taivutus": [],
-       "luokka": null,
-       "kategoria": "5 Sidesanat ja pikkusanat",
-       "alakategoria": "5.1 Konnektorit",
-       "valiotsikko": null,
-       "vastakohta": null,
-       "rektio": null,
-       "esimerkit": [],
-       "esiintymia": 1,
-       "muistiinpano": null,
-       "paallekkainen": false,
-       "yo": true
-      },
-      {
-       "tyyppi": "huomio",
-       "teksti": "in addition to sth = jonkin lisäksi",
-       "liittyy": "in-addition"
-      },
-      {
-       "tyyppi": "sana",
-       "id": "in-turn",
-       "sanaluokka": "sidesana",
-       "englanti": "in turn",
-       "suomi": [
-        "puolestaan",
-        "vuorostaan"
-       ],
-       "taivutus": [],
-       "luokka": null,
-       "kategoria": "5 Sidesanat ja pikkusanat",
-       "alakategoria": "5.1 Konnektorit",
-       "valiotsikko": null,
-       "vastakohta": null,
-       "rektio": null,
-       "esimerkit": [],
-       "esiintymia": 1,
-       "muistiinpano": null,
-       "paallekkainen": false,
-       "yo": true
-      },
-      {
-       "tyyppi": "sana",
-       "id": "in-view-of-the-fact-that",
-       "sanaluokka": "sidesana",
-       "englanti": "in view of the fact that",
-       "suomi": [
-        "koska",
-        "ottaen huomioon että"
-       ],
-       "taivutus": [],
-       "luokka": null,
-       "kategoria": "5 Sidesanat ja pikkusanat",
-       "alakategoria": "5.1 Konnektorit",
-       "valiotsikko": null,
-       "vastakohta": null,
-       "rektio": null,
-       "esimerkit": [],
-       "esiintymia": 1,
-       "muistiinpano": null,
-       "paallekkainen": false,
-       "yo": true
-      },
-      {
-       "tyyppi": "huomio",
-       "teksti": "synonyymitehtävä: seeing as ≈ in view of the fact that",
-       "liittyy": "in-view-of-the-fact-that"
-      },
-      {
-       "tyyppi": "sana",
-       "id": "not-only-but-also",
-       "sanaluokka": "sidesana",
-       "englanti": "not only ... but also",
-       "suomi": [
-        "ei pelkästään ... vaan myös"
-       ],
-       "taivutus": [],
-       "luokka": null,
-       "kategoria": "5 Sidesanat ja pikkusanat",
-       "alakategoria": "5.1 Konnektorit",
-       "valiotsikko": null,
-       "vastakohta": null,
-       "rektio": null,
-       "esimerkit": [],
-       "esiintymia": 1,
-       "muistiinpano": null,
-       "paallekkainen": false,
-       "yo": true
-      },
-      {
-       "tyyppi": "huomio",
-       "teksti": "käänteinen sanajärjestys alussa: Not only did he …",
-       "liittyy": "not-only-but-also"
-      },
-      {
-       "tyyppi": "sana",
-       "id": "not-to-mention",
-       "sanaluokka": "sidesana",
-       "englanti": "not to mention",
-       "suomi": [
-        "puhumattakaan"
-       ],
-       "taivutus": [],
-       "luokka": null,
-       "kategoria": "5 Sidesanat ja pikkusanat",
-       "alakategoria": "5.1 Konnektorit",
-       "valiotsikko": null,
-       "vastakohta": null,
-       "rektio": null,
-       "esimerkit": [],
-       "esiintymia": 1,
-       "muistiinpano": null,
-       "paallekkainen": false,
-       "yo": true
-      },
-      {
-       "tyyppi": "sana",
-       "id": "once",
-       "sanaluokka": "sidesana",
-       "englanti": "once",
-       "suomi": [
-        "kun",
-        "heti kun"
-       ],
-       "taivutus": [],
-       "luokka": null,
-       "kategoria": "5 Sidesanat ja pikkusanat",
-       "alakategoria": "5.1 Konnektorit",
-       "valiotsikko": null,
-       "vastakohta": null,
-       "rektio": null,
-       "esimerkit": [],
-       "esiintymia": 1,
-       "muistiinpano": null,
-       "paallekkainen": false,
-       "yo": true
-      },
-      {
-       "tyyppi": "huomio",
-       "teksti": "erikoismerkitys: konjunktiona (ei 'kerran')",
-       "liittyy": "once"
-      },
-      {
-       "tyyppi": "sana",
-       "id": "otherwise",
-       "sanaluokka": "sidesana",
-       "englanti": "otherwise",
-       "suomi": [
-        "muuten",
-        "muutoin"
-       ],
-       "taivutus": [],
-       "luokka": null,
-       "kategoria": "5 Sidesanat ja pikkusanat",
-       "alakategoria": "5.1 Konnektorit",
-       "valiotsikko": null,
-       "vastakohta": null,
-       "rektio": null,
-       "esimerkit": [],
-       "esiintymia": 1,
-       "muistiinpano": null,
-       "paallekkainen": false,
-       "yo": true
-      },
-      {
-       "tyyppi": "sana",
-       "id": "seeing-as",
-       "sanaluokka": "sidesana",
-       "englanti": "seeing as",
-       "suomi": [
-        "koska",
-        "kun kerran"
-       ],
-       "taivutus": [],
-       "luokka": null,
-       "kategoria": "5 Sidesanat ja pikkusanat",
-       "alakategoria": "5.1 Konnektorit",
-       "valiotsikko": null,
-       "vastakohta": null,
-       "rektio": null,
-       "esimerkit": [],
-       "esiintymia": 1,
-       "muistiinpano": null,
-       "paallekkainen": false,
-       "yo": true
-      },
-      {
-       "tyyppi": "huomio",
-       "teksti": "synonyymitehtävä: seeing as ≈ in view of the fact that",
-       "liittyy": "seeing-as"
-      },
-      {
-       "tyyppi": "sana",
-       "id": "such-as",
-       "sanaluokka": "sidesana",
-       "englanti": "such as",
-       "suomi": [
-        "kuten",
-        "esimerkiksi"
-       ],
-       "taivutus": [],
-       "luokka": null,
-       "kategoria": "5 Sidesanat ja pikkusanat",
-       "alakategoria": "5.1 Konnektorit",
-       "valiotsikko": null,
-       "vastakohta": null,
-       "rektio": null,
-       "esimerkit": [],
-       "esiintymia": 1,
-       "muistiinpano": null,
-       "paallekkainen": false,
-       "yo": true
-      },
-      {
-       "tyyppi": "huomio",
-       "teksti": "tyylinnosto: like → such as",
-       "liittyy": "such-as"
-      },
-      {
-       "tyyppi": "sana",
-       "id": "that-is",
-       "sanaluokka": "sidesana",
-       "englanti": "that is",
-       "suomi": [
-        "eli",
-        "toisin sanoen"
-       ],
-       "taivutus": [],
-       "luokka": null,
-       "kategoria": "5 Sidesanat ja pikkusanat",
-       "alakategoria": "5.1 Konnektorit",
-       "valiotsikko": null,
-       "vastakohta": null,
-       "rektio": null,
-       "esimerkit": [],
-       "esiintymia": 1,
-       "muistiinpano": null,
-       "paallekkainen": false,
-       "yo": true
-      },
-      {
-       "tyyppi": "huomio",
-       "teksti": "lyh. i.e.",
-       "liittyy": "that-is"
-      }
-     ]
-    },
-    {
-     "otsikko": "5.2 Määrän ilmaukset",
+     "otsikko": "5.1 Määrän ilmaukset",
      "sisalto": [
       {
        "tyyppi": "sana",
        "id": "a-multitude-of",
-       "sanaluokka": "sidesana",
+       "sanaluokka": "ilmaus",
        "englanti": "a multitude of",
        "suomi": [
         "suuri joukko",
@@ -21988,8 +21555,8 @@
        ],
        "taivutus": [],
        "luokka": null,
-       "kategoria": "5 Sidesanat ja pikkusanat",
-       "alakategoria": "5.2 Määrän ilmaukset",
+       "kategoria": "5 Määrän ilmaukset ja pikkusanat",
+       "alakategoria": "5.1 Määrän ilmaukset",
        "valiotsikko": null,
        "vastakohta": null,
        "rektio": "of",
@@ -22007,15 +21574,15 @@
       {
        "tyyppi": "sana",
        "id": "a-range-of",
-       "sanaluokka": "sidesana",
+       "sanaluokka": "ilmaus",
        "englanti": "a range of",
        "suomi": [
         "joukko erilaisia"
        ],
        "taivutus": [],
        "luokka": null,
-       "kategoria": "5 Sidesanat ja pikkusanat",
-       "alakategoria": "5.2 Määrän ilmaukset",
+       "kategoria": "5 Määrän ilmaukset ja pikkusanat",
+       "alakategoria": "5.1 Määrän ilmaukset",
        "valiotsikko": null,
        "vastakohta": null,
        "rektio": "of",
@@ -22028,7 +21595,7 @@
       {
        "tyyppi": "sana",
        "id": "a-variety-of",
-       "sanaluokka": "sidesana",
+       "sanaluokka": "ilmaus",
        "englanti": "a variety of",
        "suomi": [
         "monenlaisia",
@@ -22036,8 +21603,8 @@
        ],
        "taivutus": [],
        "luokka": null,
-       "kategoria": "5 Sidesanat ja pikkusanat",
-       "alakategoria": "5.2 Määrän ilmaukset",
+       "kategoria": "5 Määrän ilmaukset ja pikkusanat",
+       "alakategoria": "5.1 Määrän ilmaukset",
        "valiotsikko": null,
        "vastakohta": null,
        "rektio": "of",
@@ -22050,7 +21617,7 @@
       {
        "tyyppi": "sana",
        "id": "a-vast-array-of",
-       "sanaluokka": "sidesana",
+       "sanaluokka": "ilmaus",
        "englanti": "a vast array of",
        "suomi": [
         "laaja kirjo",
@@ -22058,8 +21625,8 @@
        ],
        "taivutus": [],
        "luokka": null,
-       "kategoria": "5 Sidesanat ja pikkusanat",
-       "alakategoria": "5.2 Määrän ilmaukset",
+       "kategoria": "5 Määrän ilmaukset ja pikkusanat",
+       "alakategoria": "5.1 Määrän ilmaukset",
        "valiotsikko": null,
        "vastakohta": null,
        "rektio": "of",
@@ -22072,7 +21639,7 @@
       {
        "tyyppi": "sana",
        "id": "a-wide-range-of",
-       "sanaluokka": "sidesana",
+       "sanaluokka": "ilmaus",
        "englanti": "a wide range of",
        "suomi": [
         "laaja valikoima",
@@ -22080,8 +21647,8 @@
        ],
        "taivutus": [],
        "luokka": null,
-       "kategoria": "5 Sidesanat ja pikkusanat",
-       "alakategoria": "5.2 Määrän ilmaukset",
+       "kategoria": "5 Määrän ilmaukset ja pikkusanat",
+       "alakategoria": "5.1 Määrän ilmaukset",
        "valiotsikko": null,
        "vastakohta": null,
        "rektio": "of",
@@ -22099,7 +21666,7 @@
       {
        "tyyppi": "sana",
        "id": "an-array-of",
-       "sanaluokka": "sidesana",
+       "sanaluokka": "ilmaus",
        "englanti": "an array of",
        "suomi": [
         "joukko",
@@ -22108,8 +21675,8 @@
        ],
        "taivutus": [],
        "luokka": null,
-       "kategoria": "5 Sidesanat ja pikkusanat",
-       "alakategoria": "5.2 Määrän ilmaukset",
+       "kategoria": "5 Määrän ilmaukset ja pikkusanat",
+       "alakategoria": "5.1 Määrän ilmaukset",
        "valiotsikko": null,
        "vastakohta": null,
        "rektio": "of",
@@ -22122,15 +21689,15 @@
       {
        "tyyppi": "sana",
        "id": "in-ever-increasing-numbers",
-       "sanaluokka": "sidesana",
+       "sanaluokka": "ilmaus",
        "englanti": "in ever increasing numbers",
        "suomi": [
         "yhä suurempina määrinä"
        ],
        "taivutus": [],
        "luokka": null,
-       "kategoria": "5 Sidesanat ja pikkusanat",
-       "alakategoria": "5.2 Määrän ilmaukset",
+       "kategoria": "5 Määrän ilmaukset ja pikkusanat",
+       "alakategoria": "5.1 Määrän ilmaukset",
        "valiotsikko": null,
        "vastakohta": null,
        "rektio": null,
@@ -22143,7 +21710,7 @@
       {
        "tyyppi": "sana",
        "id": "plenty-of",
-       "sanaluokka": "sidesana",
+       "sanaluokka": "ilmaus",
        "englanti": "plenty of",
        "suomi": [
         "runsaasti",
@@ -22151,8 +21718,8 @@
        ],
        "taivutus": [],
        "luokka": null,
-       "kategoria": "5 Sidesanat ja pikkusanat",
-       "alakategoria": "5.2 Määrän ilmaukset",
+       "kategoria": "5 Määrän ilmaukset ja pikkusanat",
+       "alakategoria": "5.1 Määrän ilmaukset",
        "valiotsikko": null,
        "vastakohta": null,
        "rektio": "of",
@@ -22165,20 +21732,20 @@
      ]
     },
     {
-     "otsikko": "5.3 Muut pikkusanat",
+     "otsikko": "5.2 Muut pikkusanat",
      "sisalto": [
       {
        "tyyppi": "sana",
        "id": "a-knowledge-of",
-       "sanaluokka": "sidesana",
+       "sanaluokka": "ilmaus",
        "englanti": "a knowledge of",
        "suomi": [
         "(jonkin) tuntemus"
        ],
        "taivutus": [],
        "luokka": null,
-       "kategoria": "5 Sidesanat ja pikkusanat",
-       "alakategoria": "5.3 Muut pikkusanat",
+       "kategoria": "5 Määrän ilmaukset ja pikkusanat",
+       "alakategoria": "5.2 Muut pikkusanat",
        "valiotsikko": null,
        "vastakohta": null,
        "rektio": "of",
@@ -22196,7 +21763,7 @@
       {
        "tyyppi": "sana",
        "id": "in-which",
-       "sanaluokka": "sidesana",
+       "sanaluokka": "ilmaus",
        "englanti": "in which",
        "suomi": [
         "jossa",
@@ -22204,8 +21771,8 @@
        ],
        "taivutus": [],
        "luokka": null,
-       "kategoria": "5 Sidesanat ja pikkusanat",
-       "alakategoria": "5.3 Muut pikkusanat",
+       "kategoria": "5 Määrän ilmaukset ja pikkusanat",
+       "alakategoria": "5.2 Muut pikkusanat",
        "valiotsikko": null,
        "vastakohta": null,
        "rektio": null,
@@ -22223,7 +21790,7 @@
       {
        "tyyppi": "sana",
        "id": "more-of-a",
-       "sanaluokka": "sidesana",
+       "sanaluokka": "ilmaus",
        "englanti": "more of a",
        "suomi": [
         "pikemminkin",
@@ -22231,8 +21798,8 @@
        ],
        "taivutus": [],
        "luokka": null,
-       "kategoria": "5 Sidesanat ja pikkusanat",
-       "alakategoria": "5.3 Muut pikkusanat",
+       "kategoria": "5 Määrän ilmaukset ja pikkusanat",
+       "alakategoria": "5.2 Muut pikkusanat",
        "valiotsikko": null,
        "vastakohta": null,
        "rektio": null,
@@ -22250,15 +21817,15 @@
       {
        "tyyppi": "sana",
        "id": "some-of-which",
-       "sanaluokka": "sidesana",
+       "sanaluokka": "ilmaus",
        "englanti": "some of which",
        "suomi": [
         "joista jotkut"
        ],
        "taivutus": [],
        "luokka": null,
-       "kategoria": "5 Sidesanat ja pikkusanat",
-       "alakategoria": "5.3 Muut pikkusanat",
+       "kategoria": "5 Määrän ilmaukset ja pikkusanat",
+       "alakategoria": "5.2 Muut pikkusanat",
        "valiotsikko": null,
        "vastakohta": null,
        "rektio": null,
@@ -22276,7 +21843,7 @@
       {
        "tyyppi": "sana",
        "id": "something-of-a",
-       "sanaluokka": "sidesana",
+       "sanaluokka": "ilmaus",
        "englanti": "something of a",
        "suomi": [
         "jonkinlainen",
@@ -22284,8 +21851,8 @@
        ],
        "taivutus": [],
        "luokka": null,
-       "kategoria": "5 Sidesanat ja pikkusanat",
-       "alakategoria": "5.3 Muut pikkusanat",
+       "kategoria": "5 Määrän ilmaukset ja pikkusanat",
+       "alakategoria": "5.2 Muut pikkusanat",
        "valiotsikko": null,
        "vastakohta": null,
        "rektio": null,
@@ -22303,15 +21870,15 @@
       {
        "tyyppi": "sana",
        "id": "with-one-another",
-       "sanaluokka": "sidesana",
+       "sanaluokka": "ilmaus",
        "englanti": "with one another",
        "suomi": [
         "toistensa kanssa"
        ],
        "taivutus": [],
        "luokka": null,
-       "kategoria": "5 Sidesanat ja pikkusanat",
-       "alakategoria": "5.3 Muut pikkusanat",
+       "kategoria": "5 Määrän ilmaukset ja pikkusanat",
+       "alakategoria": "5.2 Muut pikkusanat",
        "valiotsikko": null,
        "vastakohta": null,
        "rektio": null,
@@ -34306,32 +33873,6 @@
       },
       {
        "tyyppi": "sana",
-       "id": "not-only-but-also-2",
-       "sanaluokka": "sidosteisuus",
-       "englanti": "not only … but (also)",
-       "suomi": [
-        "ei ainoastaan … vaan myös"
-       ],
-       "taivutus": [],
-       "luokka": "neutraali",
-       "kategoria": "7 Sidosteisuus",
-       "alakategoria": "7.1 Lisääminen – Adding",
-       "valiotsikko": null,
-       "vastakohta": null,
-       "rektio": null,
-       "esimerkit": [],
-       "esiintymia": null,
-       "muistiinpano": null,
-       "paallekkainen": false,
-       "yo": false
-      },
-      {
-       "tyyppi": "huomio",
-       "teksti": "Virkkeen alussa käänteinen sanajärjestys: Not only is it cheap, but it is also fast.",
-       "liittyy": "not-only-but-also-2"
-      },
-      {
-       "tyyppi": "sana",
        "id": "equally-important",
        "sanaluokka": "sidosteisuus",
        "englanti": "equally important",
@@ -34428,6 +33969,181 @@
        "muistiinpano": null,
        "paallekkainen": false,
        "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "moreover",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "moreover",
+       "suomi": [
+        "lisäksi",
+        "sitä paitsi"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.1 Lisääminen – Adding",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": 2,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": true
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "tyylinnosto: and → moreover",
+       "liittyy": "moreover"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "additionally",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "additionally",
+       "suomi": [
+        "lisäksi"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.1 Lisääminen – Adding",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": 1,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": true
+      },
+      {
+       "tyyppi": "sana",
+       "id": "as-well-as",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "as well as",
+       "suomi": [
+        "sekä",
+        "kuin myös"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.1 Lisääminen – Adding",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": 1,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": true
+      },
+      {
+       "tyyppi": "sana",
+       "id": "furthermore",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "furthermore",
+       "suomi": [
+        "lisäksi",
+        "edelleen"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.1 Lisääminen – Adding",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": 1,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": true
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "tyylinnosto: and → furthermore",
+       "liittyy": "furthermore"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "in-addition",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "in addition",
+       "suomi": [
+        "lisäksi"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.1 Lisääminen – Adding",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": 1,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": true
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "in addition to sth = jonkin lisäksi",
+       "liittyy": "in-addition"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "not-to-mention",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "not to mention",
+       "suomi": [
+        "puhumattakaan"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.1 Lisääminen – Adding",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": 1,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": true
+      },
+      {
+       "tyyppi": "sana",
+       "id": "not-only-but-also",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "not only ... but also",
+       "suomi": [
+        "ei pelkästään ... vaan myös"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.1 Lisääminen – Adding",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": 1,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": true
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "käänteinen sanajärjestys alussa: Not only did he …",
+       "liittyy": "not-only-but-also"
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "Virkkeen alussa käänteinen sanajärjestys: Not only is it cheap, but it is also fast.",
+       "liittyy": "not-only-but-also"
       }
      ]
     },
@@ -34666,6 +34382,28 @@
        "tyyppi": "huomio",
        "teksti": "Vertaa kahta näkökulmaa. Ei tarkoita lisäystä.",
        "liittyy": "on-the-one-hand-on-the-other-hand"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "in-turn",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "in turn",
+       "suomi": [
+        "puolestaan",
+        "vuorostaan"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.2 Luettelu ja järjestys – Listing and sequencing",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": 1,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": true
       }
      ]
     },
@@ -35220,6 +34958,63 @@
        "muistiinpano": null,
        "paallekkainen": false,
        "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "despite",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "despite",
+       "suomi": [
+        "huolimatta"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.4 Myönnytys – Concession",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [
+        {
+         "en": "Despite the rain, the match went ahead.",
+         "fi": "Sateesta huolimatta ottelu pelattiin."
+        }
+       ],
+       "esiintymia": 3,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": true
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "ei *despite of; despite + subst/-ing",
+       "liittyy": "despite"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "even-though",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "even though",
+       "suomi": [
+        "vaikka"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.4 Myönnytys – Concession",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": 1,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": true
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "vrt. although, though, even if",
+       "liittyy": "even-though"
       }
      ]
     },
@@ -35328,7 +35123,7 @@
       },
       {
        "tyyppi": "sana",
-       "id": "in-view-of-the-fact-that-2",
+       "id": "in-view-of-the-fact-that",
        "sanaluokka": "sidosteisuus",
        "englanti": "in view of (the fact that)",
        "suomi": [
@@ -35350,7 +35145,7 @@
       {
        "tyyppi": "huomio",
        "teksti": "≈ seeing as",
-       "liittyy": "in-view-of-the-fact-that-2"
+       "liittyy": "in-view-of-the-fact-that"
       },
       {
        "tyyppi": "sana",
@@ -35372,6 +35167,60 @@
        "muistiinpano": null,
        "paallekkainen": false,
        "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "in-view-of-the-fact-that-2",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "in view of the fact that",
+       "suomi": [
+        "koska",
+        "ottaen huomioon että"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.5 Syy – Cause and reason",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": 1,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": true
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "synonyymitehtävä: seeing as ≈ in view of the fact that",
+       "liittyy": "in-view-of-the-fact-that-2"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "seeing-as",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "seeing as",
+       "suomi": [
+        "koska",
+        "kun kerran"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.5 Syy – Cause and reason",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": 1,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": true
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "synonyymitehtävä: seeing as ≈ in view of the fact that",
+       "liittyy": "seeing-as"
       }
      ]
     },
@@ -35951,6 +35800,28 @@
        "tyyppi": "huomio",
        "teksti": "Huom. Ei tarkoita jos. In case of + substantiivi = jonkin sattuessa.",
        "liittyy": "in-case"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "otherwise",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "otherwise",
+       "suomi": [
+        "muuten",
+        "muutoin"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.8 Ehto – Condition",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": 1,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": true
       }
      ]
     },
@@ -36145,6 +36016,33 @@
        "tyyppi": "huomio",
        "teksti": "Lyhenne.",
        "liittyy": "e-g"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "such-as",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "such as",
+       "suomi": [
+        "kuten",
+        "esimerkiksi"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.9 Esimerkki ja havainnollistus – Giving examples",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": 1,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": true
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "tyylinnosto: like → such as",
+       "liittyy": "such-as"
       }
      ]
     },
@@ -36281,6 +36179,55 @@
        "muistiinpano": null,
        "paallekkainen": false,
        "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "as-such",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "as such",
+       "suomi": [
+        "sellaisenaan",
+        "sinänsä"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.10 Tarkennus ja uudelleenmuotoilu – Clarifying and rephrasing",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": 1,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": true
+      },
+      {
+       "tyyppi": "sana",
+       "id": "that-is",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "that is",
+       "suomi": [
+        "eli",
+        "toisin sanoen"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.10 Tarkennus ja uudelleenmuotoilu – Clarifying and rephrasing",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": 1,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": true
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "lyh. i.e.",
+       "liittyy": "that-is"
       }
      ]
     },
@@ -37160,6 +37107,33 @@
        "muistiinpano": null,
        "paallekkainen": false,
        "yo": false
+      },
+      {
+       "tyyppi": "sana",
+       "id": "once",
+       "sanaluokka": "sidosteisuus",
+       "englanti": "once",
+       "suomi": [
+        "kun",
+        "heti kun"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "7 Sidosteisuus",
+       "alakategoria": "7.15 Aika – Time",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": 1,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": true
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "erikoismerkitys: konjunktiona (ei 'kerran')",
+       "liittyy": "once"
       }
      ]
     },

@@ -120,11 +120,15 @@ Sisennetty rivi tulkitaan esimerkiksi, jos siinä on yhtäsuuruusmerkki. Jos
 haluat sen huomioksi, aloita rivi sanalla `Huomaa:`, `Vrt.`, `Sääntö:`,
 `Verbi:`, `Muistisääntö:` tai muulla `HUOMION_ALUT`-listan sanalla.
 
-## Englannin koululistat
+## Englannin kategoriat
 
-Luvun 6 alaluvut 6.4–6.7 ja koko luku 7 ovat koulun omia listoja, eivät
-yo-poimintaa. Siksi niillä ei ole tähteä ja siksi ne ovat **omia
-sanaluokkiaan**:
+Sanasto on **yksi kokonaisuus riippumatta lähteestä**. Yo-kokeista poimitut
+sanat erottuvat tähdestä sanakohtaisesti, joten lähde ei ole syy omaan
+kategoriaan: samaa tarkoittavat sanat ovat samassa kategoriassa vaikka ne
+tulisivat eri listoista. Niinpä yo-poiminnan *5.1 Konnektorit* siirrettiin
+lukuun 7, jossa koulun sidosteisuuslista jo oli.
+
+Oma kategoria perustellaan **oppimistavoitteella**:
 
 | Alaluku | Sanaluokka | Harjoitus |
 |---|---|---|
@@ -134,11 +138,15 @@ sanaluokkiaan**:
 | 6.7 Prepositioilmaukset | `prepositioilmaus` | Prepositioilmaukset |
 | 7 Sidosteisuus (7.1–7.18) | `sidosteisuus` | ei harjoitusta, vain kortit |
 
-Jos nämä kantaisivat tavallista sanaluokkaansa, niiden substantiivit ja
-verbit sekoittuisivat yo-sanaston joukkoon sanaluokkasuodattimessa,
-värilegendassa ja muototehtävissä. Siksi `KOULUN_LISTAT` muuntimessa
-täsmää alaluvun otsikkoon **tarkalleen** – yo-sanaston oma alaluku
-*Prepositiot ja prepositioilmaukset* ei saa osua siihen.
+Luvuissa 6.4–6.6 opeteltava asia on se, **mikä prepositio kuuluu minkäkin
+yhteyteen** – ei itse substantiivi, joka on useimmiten yksinkertainen.
+Siksi ne eivät ole substantiiveja, verbejä eivätkä adjektiiveja.
+
+Ilman tätä niiden substantiivit ja verbit sekoittuisivat tavallisten
+joukkoon sanaluokkasuodattimessa, värilegendassa ja muototehtävissä.
+`KOULUN_LISTAT` muuntimessa täsmää alaluvun otsikkoon **tarkalleen** –
+yo-sanaston oma alaluku *Prepositiot ja prepositioilmaukset* ei saa osua
+siihen.
 
 Ero harjoituksissa: rektiossa prepositio on lopussa tai keskellä
 (`accuse sb ___ sth`), prepositioilmauksessa alussa (`___ least`).
