@@ -376,6 +376,14 @@ eikä se kulje edistymisen varmuuskopiossa. Tumma tila on attribuutin
 voi ohittaa järjestelmän. `index.html`:n alussa on pieni skripti, joka ratkaisee
 teeman ennen tyylien soveltamista – ilman sitä tumma tila välähtäisi vaaleana.
 
+**Etusivu** on laivastonsininen kenttä, jossa on kaksi ryhmää vaaleita
+S-nauhoja: oikea tulee ruudun yläpuolelta ja poistuu oikeasta laidasta, vasen
+vasemmasta laidasta takaisin vasempaan. Nauha on paksu *viiva* käyrän päällä
+eikä täytetty alue – viivanleveys antaa tasaisen paksuuden. Päätteet jäävät
+kankaan ulkopuolelle, joten pyöreitä päitä ei näy keskellä ruutua. Ryhmien
+alle jää tyhjää, ja siellä on valikko: kolme ainetta vieri vieressä, joista
+valitaan yksi, ja **Aloita** avaa sen.
+
 **Aineen maa.** Jokaisella aineella on oma taustasävynsä: ruotsi `#e6edf6`,
 englanti `#f7e9e4`, matematiikka `#e7efe7` (tummassa `#141a24`, `#221614`,
 `#141b16`). Sävyt on valittu suoraan eikä johdettu tunnusvärin ja taustan

@@ -122,7 +122,7 @@
 
   /* Etusivun sininen on sama sävy kuin korostus, vain syvempi: kansi ja
      sisältö ovat samaa kirjaa, eivät kahta eri sovellusta. */
-  --etusivu-tausta: #20507f;
+  --etusivu-tausta: #13296d;
   --etusivu-muste:  #ffffff;
   --etusivu-haalea: rgba(255, 255, 255, 0.76);
   --etusivu-lava:   #ffffff;
@@ -191,7 +191,7 @@
 
     /* Sama sininen hehkuisi pimeässä huoneessa, joten se syvenee. Lava ei
        mene valkoisesta – kaari on etusivun tunnistettavin muoto. */
-    --etusivu-tausta: #17395c;
+    --etusivu-tausta: #0e1d4e;
     --etusivu-lava:   #f3f1ec;
 
     --varjo:      0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -12px rgba(0, 0, 0, 0.7);
@@ -1140,28 +1140,60 @@ body[data-aine="matikka"]:not(.etusivulla)  { --tausta: #e7efe7; }
   padding: 0 0 calc(env(safe-area-inset-bottom) + 2rem);
 }
 
-.etusivu { display: flex; flex-direction: column; }
-/* Alareunan kaari tehdään soikealla pyöristyksellä: ympyrä kaartaisi liian
-   jyrkästi leveällä näytöllä ja litistyisi kapealla. */
-.lava {
-  background: var(--etusivu-lava);
-  border-radius: 0 0 50% 50% / 0 0 13% 13%;
-  padding: calc(env(safe-area-inset-top) + 3.4rem) 1.75rem 3.6rem;
-  display: flex; flex-direction: column; align-items: center; gap: 1.1rem;
+/* Etusivu on yksi kenttä: aallot täyttävät taustan, ja valinta asettuu
+   niiden alle jäävään tyhjään tilaan. */
+.etusivu {
+  position: relative; display: flex; flex-direction: column;
+  min-height: calc(100svh - env(safe-area-inset-bottom) - 2rem);
+}
+.aallot {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none;
+}
+.etusivu-sisus {
+  position: relative; margin-top: auto;
+  padding: 2rem 1.25rem 0;
+  display: flex; flex-direction: column; gap: 1.3rem;
 }
 .tunnus {
   margin: 0; text-align: center;
   font-family: var(--kirjasin-otsikko);
-  font-size: clamp(2.4rem, 11.5vw, 3.2rem); font-weight: 600;
+  font-size: clamp(2.1rem, 9vw, 2.7rem); font-weight: 600;
   line-height: 1; letter-spacing: -0.03em;
-  color: var(--etusivu-tausta);
-}
-.tunnuslause {
-  margin: 0; max-width: 22rem; text-align: center;
-  color: var(--muste-2); font-size: 0.95rem; line-height: 1.5;
+  color: var(--etusivu-muste);
 }
 
-.etusivu-sisus { padding: 1.9rem 1.25rem 0; }
+/* Kolme ainetta vieri vieressä: yhtä leveät, yhtä tärkeät. */
+.ainerivi { display: flex; gap: 0.6rem; }
+.aineruutu {
+  flex: 1; min-width: 0; border: 0; background: none; cursor: pointer;
+  font: inherit; color: var(--etusivu-muste);
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  padding: 0.7rem 0.3rem; border-radius: var(--pyoristys);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 140ms var(--liike-painallus), background-color 140ms linear;
+}
+.aineruutu:active { transform: scale(0.96); background: rgba(255, 255, 255, 0.08); }
+.aineruutu .nimi {
+  font-family: var(--kirjasin-otsikko); font-size: 1rem; font-weight: 600;
+  letter-spacing: -0.01em; white-space: nowrap;
+}
+.aineruutu .laatta {
+  width: 3.4rem; height: 3.4rem; border-radius: 1.1rem;
+  background: color-mix(in srgb, var(--laatanvari) 48%, #fff);
+  transition: box-shadow 140ms linear;
+}
+/* Valittu aine: kehä laatan ympärillä ja täysi muste. Valitsematon himmenee,
+   mutta pysyy luettavana – se on silti valittavissa. */
+.aineruutu[aria-checked="false"] { opacity: 0.55; }
+.aineruutu[aria-checked="true"] .laatta {
+  box-shadow: 0 0 0 2.5px var(--etusivu-tausta), 0 0 0 5px #fff;
+}
+/* Aloita on sivun ainoa toiminto: valkoinen pilleri sinisellä tekstillä. */
+.etusivu .nappi.ensisijainen {
+  background: #fff; color: var(--etusivu-tausta); box-shadow: none;
+}
+.etusivu .nappi.ensisijainen:active { filter: none; background: #eef2fb; }
 
 .ainevalinta { display: flex; flex-direction: column; gap: 0.7rem; }
 .ainekortti {

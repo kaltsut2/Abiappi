@@ -1292,37 +1292,82 @@ function ainekortti(moduuli, valittu) {
   return kortti;
 }
 
+/* Etusivun aallot. Kaista on paksu viiva S-käyrän päällä, ei täytetty alue:
+   viivanleveys antaa nauhalle tasaisen paksuuden. Kummassakin ryhmässä neljä
+   kaistaa sisäkkäin, uloin vaalein. Ryhmät pysyvät omissa laidoissaan ja
+   loppuvat ennen ruudun alaosaa – siellä on valikko, ja sen takana on tyhjää. */
+const AALLOT = [
+  /* Oikea ryhmä tulee ruudun yläpuolelta ja poistuu oikeasta laidasta,
+     vasen vasemmasta laidasta takaisin vasempaan: päätteet jäävät kankaan
+     ulkopuolelle, joten pyöreitä päitä ei näy keskellä ruutua. */
+  { d: "M352 -150 C352 26, 226 66, 226 196 C226 326, 330 350, 470 358", suunta: -1 },
+  { d: "M-80 206 C-80 330, 54 356, 54 452 C54 548, -60 572, -80 640", suunta: 1 },
+];
+const AALLON_KAISTAT = [[0, 0.88], [1, 0.54], [2, 0.31], [3, 0.16]];
+const KAISTAN_VALI = 46;
+
+function aaltokentta() {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("class", "aallot");
+  svg.setAttribute("viewBox", "0 0 390 844");
+  svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
+  svg.setAttribute("aria-hidden", "true");
+  /* Liukuväri kaistan suuntaisesti: valo on siinä päässä, josta nauha tulee
+     ruutuun, ja toinen pää sulaa taustaan. Ilman tätä nauhat ovat tasaisia
+     kaistaleita eivätkä valon taitteita. */
+  svg.innerHTML =
+    '<defs>'
+    + '<linearGradient id="aalto-a" x1="0.7" y1="0" x2="0.2" y2="1">'
+    + '<stop offset="0" stop-color="#d4e0ff"/>'
+    + '<stop offset="1" stop-color="#9db4ea"/></linearGradient>'
+    + '<linearGradient id="aalto-b" x1="0" y1="0.1" x2="0.8" y2="1">'
+    + '<stop offset="0" stop-color="#d4e0ff"/>'
+    + '<stop offset="1" stop-color="#9db4ea"/></linearGradient>'
+    + '</defs>'
+    + AALLOT.map((ryhma, i) => AALLON_KAISTAT.map(([n, a]) =>
+        `<path d="${ryhma.d}" transform="translate(${n * KAISTAN_VALI * ryhma.suunta} 0)"`
+        + ` stroke="url(#aalto-${i ? "b" : "a"})" stroke-width="56" stroke-linecap="butt"`
+        + ` fill="none" opacity="${a}"/>`).join("")).join("");
+  return svg;
+}
+
+/* Etusivulla valittu aine. Ei tallennu: etusivu on paikka, jossa valitaan
+   mihin mennään, ei tila jota muistetaan. */
+let etusivunValinta = null;
+
 function piirraEtusivu() {
   document.body.classList.add("etusivulla");
   delete document.body.dataset.aine;
   $("#palkin-nimi").hidden = true;
   $("#alapalkki").textContent = "";
+  if (!AINEET.some((a) => a.id === etusivunValinta)) {
+    etusivunValinta = (AINEET.find((a) => a.id === tallennettuAine()) || AINEET[0]).id;
+  }
 
   const juuri = el("div", "etusivu");
+  lisaa(juuri, aaltokentta());
 
-  /* Valkoinen lava alkaa ruudun ylälaidasta: sen päällä tilapalkin teksti
-     näkyy samoin kuin muuallakin sovelluksessa. Sininen alkaa vasta kaaresta. */
-  const lava = el("div", "lava");
-  /* Tunnus ladotaan kirjan omalla antiikvalla eikä erillisellä logokirjasimella:
-     kansi ja sisältö ovat samaa teosta. Selite jää pois – kaksi korttia nimineen
-     ja edistymisineen kertoo saman ilman saatetekstiä. */
-  lisaa(lava, el("h1", "tunnus", "Abiappi"));
-  if (TUNNUSLAUSE) lisaa(lava, el("p", "tunnuslause", TUNNUSLAUSE));
-  lisaa(juuri, lava);
-
+  /* Valikko on aaltojen alle jäävässä tyhjässä tilassa, vieri vieressä: kolme
+     ainetta mahtuu riviin eikä yksikään ole toista tärkeämpi. Aloita avaa
+     valitun. Tunnus ladotaan kirjan omalla antiikvalla. */
   const sisus = el("div", "etusivu-sisus");
-  const lista = el("div", "ainevalinta");
-  for (const moduuli of AINEET) lisaa(lista, ainekortti(moduuli));
-  /* Tuleva aine ei ole nappi: siinä ei ole mitään painettavaa, joten se ei
-     myöskään ota näppäinkohdistusta eikä lupaa avautuvansa. */
-  for (const tuleva of TULEVAT) {
-    const kortti = el("div", "ainekortti tulossa");
-    lisaa(kortti, lippulaatta(tuleva.lippu));
-    lisaa(kortti, el("div", "kasvaa ainekortin-nimi", tuleva.nimi));
-    lisaa(kortti, el("span", "tulossa-merkki t-nano", "Tulossa"));
-    lisaa(lista, kortti);
+  lisaa(sisus, el("h1", "tunnus", "Abiappi"));
+
+  const valikko = el("div", "ainerivi");
+  valikko.setAttribute("role", "radiogroup");
+  valikko.setAttribute("aria-label", "Mitä opiskelet");
+  for (const moduuli of AINEET) {
+    const nappi = el("button", "aineruutu");
+    nappi.type = "button";
+    nappi.setAttribute("role", "radio");
+    nappi.setAttribute("aria-checked", String(moduuli.id === etusivunValinta));
+    lisaa(nappi, moduuli.lippu ? lippulaatta(moduuli.lippu) : tunnuslaatta(moduuli));
+    lisaa(nappi, el("span", "nimi", moduuli.nimi));
+    nappi.addEventListener("click", () => { etusivunValinta = moduuli.id; piirraEtusivu(); });
+    lisaa(valikko, nappi);
   }
-  lisaa(sisus, lista);
+  lisaa(sisus, valikko);
+  lisaa(sisus, nappi("Aloita", "ensisijainen leve", () => vaihdaAine(etusivunValinta)));
   lisaa(sisus, el("p", "t-nano versiorivi", `Abiappi versio ${VERSIO}`));
   lisaa(juuri, sisus);
 
