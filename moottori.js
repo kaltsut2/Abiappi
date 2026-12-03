@@ -1277,8 +1277,8 @@ function piirraEtusivu() {
     etusivunValinta = (AINEET.find((a) => a.id === tallennettuAine()) || AINEET[0]).id;
   }
   /* Maa seuraa valintaa jo ennen kuin aine avataan: valinta tuntuu
-     siirtymältä, ei vain napin korostukselta. */
-  document.body.dataset.etusivuAine = etusivunValinta;
+     siirtymältä, ei vain napin korostukselta. Arvo asetetaan myöhemmin
+     valitseAine()-kutsulla, kun valikko on rakennettu. */
 
   const juuri = el("div", "etusivu");
   /* Aallot ovat kulmatiedostoina, koska ne pysyvät silloin kulmissa näytön
@@ -1305,16 +1305,28 @@ function piirraEtusivu() {
   const valikko = el("div", "ainerivi");
   valikko.setAttribute("role", "radiogroup");
   valikko.setAttribute("aria-label", "Mitä opiskelet");
+  const ruudut = [];
   for (const moduuli of AINEET) {
-    const nappi = el("button", "aineruutu");
-    nappi.type = "button";
-    nappi.setAttribute("role", "radio");
-    nappi.setAttribute("aria-checked", String(moduuli.id === etusivunValinta));
-    lisaa(nappi, moduuli.lippu ? lippulaatta(moduuli.lippu) : tunnuslaatta(moduuli));
-    lisaa(nappi, el("span", "nimi", moduuli.nimi));
-    nappi.addEventListener("click", () => { etusivunValinta = moduuli.id; piirraEtusivu(); });
-    lisaa(valikko, nappi);
+    const ruutu = el("button", "aineruutu");
+    ruutu.type = "button";
+    ruutu.setAttribute("role", "radio");
+    lisaa(ruutu, moduuli.lippu ? lippulaatta(moduuli.lippu) : tunnuslaatta(moduuli));
+    lisaa(ruutu, el("span", "nimi", moduuli.nimi));
+    /* Valinta päivittää vain tilan, ei piirrä sivua uudelleen. Uudelleenpiirto
+       vaihtaisi aallot uusiin elementteihin, jolloin niiden sävykierto alkaisi
+       valmiista arvosta eikä siirtyisi – maa liukuisi, aallot hyppäisivät. */
+    ruutu.addEventListener("click", () => valitseAine(moduuli.id));
+    ruudut.push([ruutu, moduuli]);
+    lisaa(valikko, ruutu);
   }
+  function valitseAine(id) {
+    etusivunValinta = id;
+    document.body.dataset.etusivuAine = id;
+    for (const [ruutu, moduuli] of ruudut) {
+      ruutu.setAttribute("aria-checked", String(moduuli.id === id));
+    }
+  }
+  valitseAine(etusivunValinta);
   lisaa(sisus, valikko);
   lisaa(sisus, nappi("Aloita", "ensisijainen leve", () => vaihdaAine(etusivunValinta)));
   lisaa(sisus, el("p", "t-nano versiorivi", `Abiappi versio ${VERSIO}`));

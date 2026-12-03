@@ -395,7 +395,10 @@ ole ainevalintaa, koska valinta on reitin alku eikä asetus. Asetuksista
 etusivulle pääsee yläkulman kotikuvakkeesta.
 
 Valinta värjää maan häivyttäen: englanti `#7a0f26`, matematiikka `#0b4a35`,
-ruotsi laivastonsininen. Aallot kääntyvät mukana `hue-rotate`-suodattimella
+ruotsi laivastonsininen. **Valinta päivittää vain tilan eikä piirrä sivua
+uudelleen** – uudelleenpiirto vaihtaisi aallot uusiin elementteihin, jolloin
+niiden sävykierto alkaisi valmiista arvosta eikä siirtyisi lainkaan: maa
+liukuisi mutta aallot hyppäisivät. Aallot kääntyvät mukana `hue-rotate`-suodattimella
 (+126° ja −61°, laskettu pohjavärien sävykulmista 221° → 347° ja 221° → 160°),
 koska ne on piirretty sinisiksi. Häivytys maalataan `currentColor`illa, jotta
 sekin liukuu mukana.
