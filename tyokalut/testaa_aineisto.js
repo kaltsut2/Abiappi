@@ -51,6 +51,25 @@ for (const [polku, teksti] of tekstit) {
   console.log(`✗ ${polku}\n    pariton määrä dollarimerkkejä: ${teksti.slice(0, 80)}`);
 }
 
+/* Yo-tehtävien kaavat ovat HTML:n sisällä data-latex-attribuutteina, eivät
+   omina kenttinään, joten ne poimitaan erikseen. Tuntematon komento näkyisi
+   tehtävänannossa kenoviivoineen. */
+const yo = require("../yotehtavat.json");
+let yoKaavoja = 0;
+for (const koe of yo.kokeet) {
+  for (const t of koe.tehtavat) {
+    for (const kentta of ["tehtavaHtml", "ohjeHtml"]) {
+      for (const osuma of (t[kentta] || "").matchAll(/data-latex="([^"]*)"/g)) {
+        const latex = osuma[1]
+          .replace(/&quot;/g, '"').replace(/&lt;/g, "<")
+          .replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+        kaavat.push([`${t.id}/${kentta}`, latex]);
+        yoKaavoja++;
+      }
+    }
+  }
+}
+
 let virheita = parittomia;
 for (const [polku, latex] of kaavat) {
   const tulos = kaavaMathML(latex);
@@ -62,5 +81,6 @@ for (const [polku, latex] of kaavat) {
 console.log(virheita
   ? `\n${virheita} virhettä / ${kaavat.length} kaavaa ja ${tekstit.length} tekstiä`
   : `kaikki ${kaavat.length} aineiston kaavaa kääntyi puhtaasti`
+    + ` (joista ${yoKaavoja} yo-tehtävistä)`
     + ` ja ${tekstit.length} tekstin dollarimerkit ovat pareittain`);
 process.exit(virheita ? 1 : 0);
