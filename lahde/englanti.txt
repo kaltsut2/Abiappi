@@ -41,6 +41,10 @@ recognise  –  tunnustaa, tunnistaa ★
 tell, told, told  (epäsäänn.)  –  erottaa (toisistaan) ★
     Esiintymiä: 1
     erikoismerkitys: tell A from B / tell apart
+contrive  –  punoa, keksiä (juoni)
+	≈ fabricate
+fabricate  –  sepittää, keksiä omasta päästä
+	≈ contrive
 
 1.2 Viestintä ja vuorovaikutus
 summarise  –  tiivistää, summata ★
@@ -176,6 +180,9 @@ lower  –  laskea, alentaa ★
     Esiintymiä: 1
 modify  –  muokata, muuttaa ★
     Esiintymiä: 1
+	≈ amend
+amend  –  muuttaa, korjata
+	≈ modify
 precipitate  –  jouduttaa, laukaista ★
     Esiintymiä: 1
     synonyymitehtävä: precipitate ≈ hasten
@@ -533,6 +540,9 @@ complement  –  täydentää ★
 compose  –  säveltää, laatia ★
     Esiintymiä: 1
     erikoismerkitys: säveltää; be composed of = koostua jostakin
+	≈ scribble (merkityksessä kirjoittaa)
+scribble  –  raapustaa, kyhätä
+	≈ compose
 conceal  –  piilottaa, kätkeä, salata ★
     Esiintymiä: 1
 cull  –  karsia, harventaa (eläinkantaa) ★
@@ -1712,6 +1722,32 @@ uncomplicated  –  mutkaton, yksinkertainen ★
 whopping  –  valtava, peräti ★
     Esiintymiä: 1
     puhekieltä; synonyymitehtävä: whopping ≈ massive
+discrepant  –  ristiriitainen, eriävä
+	≈ contradictory
+contradictory  –  ristiriitainen, vastakkainen
+	≈ discrepant
+indisputable  –  kiistaton
+	≈ self-evident
+self-evident  –  itsestään selvä
+	≈ indisputable
+supposed  –  oletettu, muka
+	≈ alleged
+	eri merkitys: be supposed to = olla määrä, pitäisi, ks. 4.9
+alleged  –  väitetty, oletettu
+	≈ supposed
+	substantiivi allegation, ks. 2.1
+unprecedented  –  ennennäkemätön, ennenkuulumaton
+	≈ completely novel
+completely novel  –  täysin uusi
+	≈ unprecedented
+flawed  –  virheellinen, puutteellinen
+	≈ erroneous
+erroneous  –  virheellinen
+	≈ flawed
+unimpeachable  –  moitteeton, kiistaton
+	≈ trustworthy
+trustworthy  –  luotettava
+	≈ unimpeachable
 
 3.2 Yhteiskunta, tiede ja ympäristö
 diverse  –  monimuotoinen, moninainen ★
@@ -1948,6 +1984,11 @@ wholesome  –  terveellinen, terve ★
 year-old  –  -vuotias ★
     Esiintymiä: 1
     attribuuttina yhdysviivoin ja yksikössä: a 1,800-year-old temple
+affiliated  –  sidoksissa oleva, liitetty
+	≈ associated
+associated  –  yhdistetty, liitetty
+	≈ affiliated
+	verbinä be associated with, ks. 6.1
 
 3.4 Adverbit
 somewhat  –  jokseenkin, hieman ★
@@ -2473,6 +2514,7 @@ plenty of  –  runsaasti, paljon ★
 a knowledge of  –  (jonkin) tuntemus ★
     Esiintymiä: 1
     knowledge saa a-artikkelin, kun perässä of + määrite
+	eri merkitys: knowledge of = tieto jostakin, ks. 6.4
 in which  –  jossa, jonka aikana ★
     Esiintymiä: 1
     prepositio + which (relatiivi)
@@ -2827,6 +2869,7 @@ intention of  –  jonkin aikomus
 interest in  –  kiinnostus jotakin kohtaan
 invitation to  –  kutsu johonkin
 knowledge of  –  tieto, tietämys jostakin
+	eri merkitys: a knowledge of = jonkin tuntemus, ks. 5.2
 lack of  –  jonkin puute
 love for  –  rakkaus johonkuhun ihmiseen
 love of  –  rakkaus johonkin asiaan
@@ -3544,51 +3587,6 @@ Thanks for your message!  (avaus)  –  kiitos viestistäsi!
 It was great to hear from you.  (avaus)  –  oli kiva kuulla sinusta
 Anyway, …  (lopetus)  –  joka tapauksessa …
 Take care, / Best wishes, / See you soon!  (lopetus)  –  pidä huolta / terveisin / nähdään pian
-
-8 Synonyymit
-
-8.1 Synonyymiparit
-contrive  (verbi)  –  punoa, keksiä (juoni)
-	≈ fabricate
-fabricate  (verbi)  –  sepittää, keksiä omasta päästä
-	≈ contrive
-compose  (verbi)  –  laatia, kirjoittaa
-	≈ scribble
-scribble  (verbi)  –  raapustaa, kyhätä
-	≈ compose
-discrepant  (adj.)  –  ristiriitainen, eriävä
-	≈ contradictory
-contradictory  (adj.)  –  ristiriitainen, vastakkainen
-	≈ discrepant
-modify  (verbi)  –  muokata, muuttaa
-	≈ amend
-amend  (verbi)  –  muuttaa, korjata
-	≈ modify
-indisputable  (adj.)  –  kiistaton
-	≈ self-evident
-self-evident  (adj.)  –  itsestään selvä
-	≈ indisputable
-affiliated  (adj.)  –  sidoksissa oleva, liitetty
-	≈ associated
-associated  (adj.)  –  yhdistetty, liitetty
-	≈ affiliated
-supposed  (adj.)  –  oletettu, muka
-	≈ alleged
-alleged  (adj.)  –  väitetty, oletettu
-	≈ supposed
-unprecedented  (adj.)  –  ennennäkemätön, ennenkuulumaton
-	≈ completely novel
-completely novel  (ilmaus)  –  täysin uusi
-	≈ unprecedented
-flawed  (adj.)  –  virheellinen, puutteellinen
-	≈ erroneous
-erroneous  (adj.)  –  virheellinen
-	≈ flawed
-unimpeachable  (adj.)  –  moitteeton, kiistaton
-	≈ trustworthy
-trustworthy  (adj.)  –  luotettava
-	≈ unimpeachable
-
 9 Monivalintojen vastausvaihtoehdot
 
 9.1 Tunne ja mieliala

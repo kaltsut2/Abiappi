@@ -387,6 +387,60 @@
        "tyyppi": "huomio",
        "teksti": "erikoismerkitys: tell A from B / tell apart",
        "liittyy": "tell"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "contrive",
+       "sanaluokka": "verbi",
+       "englanti": "contrive",
+       "suomi": [
+        "punoa",
+        "keksiä (juoni)"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "1 Verbit",
+       "alakategoria": "1.1 Ajattelu ja mielipide",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "≈ fabricate",
+       "liittyy": "contrive"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "fabricate",
+       "sanaluokka": "verbi",
+       "englanti": "fabricate",
+       "suomi": [
+        "sepittää",
+        "keksiä omasta päästä"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "1 Verbit",
+       "alakategoria": "1.1 Ajattelu ja mielipide",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "≈ contrive",
+       "liittyy": "fabricate"
       }
      ]
     },
@@ -1613,6 +1667,38 @@
        "muistiinpano": null,
        "paallekkainen": false,
        "yo": true
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "≈ amend",
+       "liittyy": "modify"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "amend",
+       "sanaluokka": "verbi",
+       "englanti": "amend",
+       "suomi": [
+        "muuttaa",
+        "korjata"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "1 Verbit",
+       "alakategoria": "1.3 Muutos ja kehitys",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "≈ modify",
+       "liittyy": "amend"
       },
       {
        "tyyppi": "sana",
@@ -4911,6 +4997,38 @@
        "tyyppi": "huomio",
        "teksti": "erikoismerkitys: säveltää; be composed of = koostua jostakin",
        "liittyy": "compose"
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "≈ scribble (merkityksessä kirjoittaa)",
+       "liittyy": "compose"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "scribble",
+       "sanaluokka": "verbi",
+       "englanti": "scribble",
+       "suomi": [
+        "raapustaa",
+        "kyhätä"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "1 Verbit",
+       "alakategoria": "1.9 Muut verbit",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "≈ compose",
+       "liittyy": "scribble"
       },
       {
        "tyyppi": "sana",
@@ -16043,6 +16161,335 @@
        "tyyppi": "huomio",
        "teksti": "puhekieltä; synonyymitehtävä: whopping ≈ massive",
        "liittyy": "whopping"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "discrepant",
+       "sanaluokka": "adjektiivi",
+       "englanti": "discrepant",
+       "suomi": [
+        "ristiriitainen",
+        "eriävä"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "3 Adjektiivit ja adverbit",
+       "alakategoria": "3.1 Arvioivat adjektiivit",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "≈ contradictory",
+       "liittyy": "discrepant"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "contradictory",
+       "sanaluokka": "adjektiivi",
+       "englanti": "contradictory",
+       "suomi": [
+        "ristiriitainen",
+        "vastakkainen"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "3 Adjektiivit ja adverbit",
+       "alakategoria": "3.1 Arvioivat adjektiivit",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "≈ discrepant",
+       "liittyy": "contradictory"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "indisputable",
+       "sanaluokka": "adjektiivi",
+       "englanti": "indisputable",
+       "suomi": [
+        "kiistaton"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "3 Adjektiivit ja adverbit",
+       "alakategoria": "3.1 Arvioivat adjektiivit",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "≈ self-evident",
+       "liittyy": "indisputable"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "self-evident",
+       "sanaluokka": "adjektiivi",
+       "englanti": "self-evident",
+       "suomi": [
+        "itsestään selvä"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "3 Adjektiivit ja adverbit",
+       "alakategoria": "3.1 Arvioivat adjektiivit",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "≈ indisputable",
+       "liittyy": "self-evident"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "supposed",
+       "sanaluokka": "adjektiivi",
+       "englanti": "supposed",
+       "suomi": [
+        "oletettu",
+        "muka"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "3 Adjektiivit ja adverbit",
+       "alakategoria": "3.1 Arvioivat adjektiivit",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "≈ alleged",
+       "liittyy": "supposed"
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "eri merkitys: be supposed to = olla määrä, pitäisi, ks. 4.9",
+       "liittyy": "supposed"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "alleged",
+       "sanaluokka": "adjektiivi",
+       "englanti": "alleged",
+       "suomi": [
+        "väitetty",
+        "oletettu"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "3 Adjektiivit ja adverbit",
+       "alakategoria": "3.1 Arvioivat adjektiivit",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "≈ supposed",
+       "liittyy": "alleged"
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "substantiivi allegation, ks. 2.1",
+       "liittyy": "alleged"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "unprecedented",
+       "sanaluokka": "adjektiivi",
+       "englanti": "unprecedented",
+       "suomi": [
+        "ennennäkemätön",
+        "ennenkuulumaton"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "3 Adjektiivit ja adverbit",
+       "alakategoria": "3.1 Arvioivat adjektiivit",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "≈ completely novel",
+       "liittyy": "unprecedented"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "completely-novel",
+       "sanaluokka": "adjektiivi",
+       "englanti": "completely novel",
+       "suomi": [
+        "täysin uusi"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "3 Adjektiivit ja adverbit",
+       "alakategoria": "3.1 Arvioivat adjektiivit",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "≈ unprecedented",
+       "liittyy": "completely-novel"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "flawed",
+       "sanaluokka": "adjektiivi",
+       "englanti": "flawed",
+       "suomi": [
+        "virheellinen",
+        "puutteellinen"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "3 Adjektiivit ja adverbit",
+       "alakategoria": "3.1 Arvioivat adjektiivit",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "≈ erroneous",
+       "liittyy": "flawed"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "erroneous",
+       "sanaluokka": "adjektiivi",
+       "englanti": "erroneous",
+       "suomi": [
+        "virheellinen"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "3 Adjektiivit ja adverbit",
+       "alakategoria": "3.1 Arvioivat adjektiivit",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "≈ flawed",
+       "liittyy": "erroneous"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "unimpeachable",
+       "sanaluokka": "adjektiivi",
+       "englanti": "unimpeachable",
+       "suomi": [
+        "moitteeton",
+        "kiistaton"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "3 Adjektiivit ja adverbit",
+       "alakategoria": "3.1 Arvioivat adjektiivit",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "≈ trustworthy",
+       "liittyy": "unimpeachable"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "trustworthy",
+       "sanaluokka": "adjektiivi",
+       "englanti": "trustworthy",
+       "suomi": [
+        "luotettava"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "3 Adjektiivit ja adverbit",
+       "alakategoria": "3.1 Arvioivat adjektiivit",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "≈ unimpeachable",
+       "liittyy": "trustworthy"
       }
      ]
     },
@@ -18329,6 +18776,65 @@
        "tyyppi": "huomio",
        "teksti": "attribuuttina yhdysviivoin ja yksikössä: a 1,800-year-old temple",
        "liittyy": "year-old"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "affiliated",
+       "sanaluokka": "adjektiivi",
+       "englanti": "affiliated",
+       "suomi": [
+        "sidoksissa oleva",
+        "liitetty"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "3 Adjektiivit ja adverbit",
+       "alakategoria": "3.3 Muut adjektiivit",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "≈ associated",
+       "liittyy": "affiliated"
+      },
+      {
+       "tyyppi": "sana",
+       "id": "associated",
+       "sanaluokka": "adjektiivi",
+       "englanti": "associated",
+       "suomi": [
+        "yhdistetty",
+        "liitetty"
+       ],
+       "taivutus": [],
+       "luokka": null,
+       "kategoria": "3 Adjektiivit ja adverbit",
+       "alakategoria": "3.3 Muut adjektiivit",
+       "valiotsikko": null,
+       "vastakohta": null,
+       "rektio": null,
+       "esimerkit": [],
+       "esiintymia": null,
+       "muistiinpano": null,
+       "paallekkainen": false,
+       "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "≈ affiliated",
+       "liittyy": "associated"
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "verbinä be associated with, ks. 6.1",
+       "liittyy": "associated"
       }
      ]
     },
@@ -24682,6 +25188,11 @@
        "liittyy": "a-knowledge-of"
       },
       {
+       "tyyppi": "huomio",
+       "teksti": "eri merkitys: knowledge of = tieto jostakin, ks. 6.4",
+       "liittyy": "a-knowledge-of"
+      },
+      {
        "tyyppi": "sana",
        "id": "in-which",
        "sanaluokka": "ilmaus",
@@ -28869,6 +29380,11 @@
        "muistiinpano": null,
        "paallekkainen": false,
        "yo": false
+      },
+      {
+       "tyyppi": "huomio",
+       "teksti": "eri merkitys: a knowledge of = jonkin tuntemus, ks. 5.2",
+       "liittyy": "knowledge-of"
       },
       {
        "tyyppi": "sana",
@@ -41039,551 +41555,6 @@
        "muistiinpano": null,
        "paallekkainen": false,
        "yo": false
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "otsikko": "8 Synonyymit",
-   "alaluvut": [
-    {
-     "otsikko": "8.1 Synonyymiparit",
-     "sisalto": [
-      {
-       "tyyppi": "sana",
-       "id": "contrive",
-       "sanaluokka": "synonyymi",
-       "englanti": "contrive",
-       "suomi": [
-        "punoa",
-        "keksiä (juoni)"
-       ],
-       "taivutus": [],
-       "luokka": "verbi",
-       "kategoria": "8 Synonyymit",
-       "alakategoria": "8.1 Synonyymiparit",
-       "valiotsikko": null,
-       "vastakohta": null,
-       "rektio": null,
-       "esimerkit": [],
-       "esiintymia": null,
-       "muistiinpano": null,
-       "paallekkainen": false,
-       "yo": false
-      },
-      {
-       "tyyppi": "huomio",
-       "teksti": "≈ fabricate",
-       "liittyy": "contrive"
-      },
-      {
-       "tyyppi": "sana",
-       "id": "fabricate",
-       "sanaluokka": "synonyymi",
-       "englanti": "fabricate",
-       "suomi": [
-        "sepittää",
-        "keksiä omasta päästä"
-       ],
-       "taivutus": [],
-       "luokka": "verbi",
-       "kategoria": "8 Synonyymit",
-       "alakategoria": "8.1 Synonyymiparit",
-       "valiotsikko": null,
-       "vastakohta": null,
-       "rektio": null,
-       "esimerkit": [],
-       "esiintymia": null,
-       "muistiinpano": null,
-       "paallekkainen": false,
-       "yo": false
-      },
-      {
-       "tyyppi": "huomio",
-       "teksti": "≈ contrive",
-       "liittyy": "fabricate"
-      },
-      {
-       "tyyppi": "sana",
-       "id": "compose-2",
-       "sanaluokka": "synonyymi",
-       "englanti": "compose",
-       "suomi": [
-        "laatia",
-        "kirjoittaa"
-       ],
-       "taivutus": [],
-       "luokka": "verbi",
-       "kategoria": "8 Synonyymit",
-       "alakategoria": "8.1 Synonyymiparit",
-       "valiotsikko": null,
-       "vastakohta": null,
-       "rektio": null,
-       "esimerkit": [],
-       "esiintymia": null,
-       "muistiinpano": null,
-       "paallekkainen": true,
-       "yo": false
-      },
-      {
-       "tyyppi": "huomio",
-       "teksti": "≈ scribble",
-       "liittyy": "compose-2"
-      },
-      {
-       "tyyppi": "sana",
-       "id": "scribble",
-       "sanaluokka": "synonyymi",
-       "englanti": "scribble",
-       "suomi": [
-        "raapustaa",
-        "kyhätä"
-       ],
-       "taivutus": [],
-       "luokka": "verbi",
-       "kategoria": "8 Synonyymit",
-       "alakategoria": "8.1 Synonyymiparit",
-       "valiotsikko": null,
-       "vastakohta": null,
-       "rektio": null,
-       "esimerkit": [],
-       "esiintymia": null,
-       "muistiinpano": null,
-       "paallekkainen": false,
-       "yo": false
-      },
-      {
-       "tyyppi": "huomio",
-       "teksti": "≈ compose",
-       "liittyy": "scribble"
-      },
-      {
-       "tyyppi": "sana",
-       "id": "discrepant",
-       "sanaluokka": "synonyymi",
-       "englanti": "discrepant",
-       "suomi": [
-        "ristiriitainen",
-        "eriävä"
-       ],
-       "taivutus": [],
-       "luokka": "adj.",
-       "kategoria": "8 Synonyymit",
-       "alakategoria": "8.1 Synonyymiparit",
-       "valiotsikko": null,
-       "vastakohta": null,
-       "rektio": null,
-       "esimerkit": [],
-       "esiintymia": null,
-       "muistiinpano": null,
-       "paallekkainen": false,
-       "yo": false
-      },
-      {
-       "tyyppi": "huomio",
-       "teksti": "≈ contradictory",
-       "liittyy": "discrepant"
-      },
-      {
-       "tyyppi": "sana",
-       "id": "contradictory",
-       "sanaluokka": "synonyymi",
-       "englanti": "contradictory",
-       "suomi": [
-        "ristiriitainen",
-        "vastakkainen"
-       ],
-       "taivutus": [],
-       "luokka": "adj.",
-       "kategoria": "8 Synonyymit",
-       "alakategoria": "8.1 Synonyymiparit",
-       "valiotsikko": null,
-       "vastakohta": null,
-       "rektio": null,
-       "esimerkit": [],
-       "esiintymia": null,
-       "muistiinpano": null,
-       "paallekkainen": false,
-       "yo": false
-      },
-      {
-       "tyyppi": "huomio",
-       "teksti": "≈ discrepant",
-       "liittyy": "contradictory"
-      },
-      {
-       "tyyppi": "sana",
-       "id": "modify-2",
-       "sanaluokka": "synonyymi",
-       "englanti": "modify",
-       "suomi": [
-        "muokata",
-        "muuttaa"
-       ],
-       "taivutus": [],
-       "luokka": "verbi",
-       "kategoria": "8 Synonyymit",
-       "alakategoria": "8.1 Synonyymiparit",
-       "valiotsikko": null,
-       "vastakohta": null,
-       "rektio": null,
-       "esimerkit": [],
-       "esiintymia": null,
-       "muistiinpano": null,
-       "paallekkainen": true,
-       "yo": false
-      },
-      {
-       "tyyppi": "huomio",
-       "teksti": "≈ amend",
-       "liittyy": "modify-2"
-      },
-      {
-       "tyyppi": "sana",
-       "id": "amend",
-       "sanaluokka": "synonyymi",
-       "englanti": "amend",
-       "suomi": [
-        "muuttaa",
-        "korjata"
-       ],
-       "taivutus": [],
-       "luokka": "verbi",
-       "kategoria": "8 Synonyymit",
-       "alakategoria": "8.1 Synonyymiparit",
-       "valiotsikko": null,
-       "vastakohta": null,
-       "rektio": null,
-       "esimerkit": [],
-       "esiintymia": null,
-       "muistiinpano": null,
-       "paallekkainen": false,
-       "yo": false
-      },
-      {
-       "tyyppi": "huomio",
-       "teksti": "≈ modify",
-       "liittyy": "amend"
-      },
-      {
-       "tyyppi": "sana",
-       "id": "indisputable",
-       "sanaluokka": "synonyymi",
-       "englanti": "indisputable",
-       "suomi": [
-        "kiistaton"
-       ],
-       "taivutus": [],
-       "luokka": "adj.",
-       "kategoria": "8 Synonyymit",
-       "alakategoria": "8.1 Synonyymiparit",
-       "valiotsikko": null,
-       "vastakohta": null,
-       "rektio": null,
-       "esimerkit": [],
-       "esiintymia": null,
-       "muistiinpano": null,
-       "paallekkainen": false,
-       "yo": false
-      },
-      {
-       "tyyppi": "huomio",
-       "teksti": "≈ self-evident",
-       "liittyy": "indisputable"
-      },
-      {
-       "tyyppi": "sana",
-       "id": "self-evident",
-       "sanaluokka": "synonyymi",
-       "englanti": "self-evident",
-       "suomi": [
-        "itsestään selvä"
-       ],
-       "taivutus": [],
-       "luokka": "adj.",
-       "kategoria": "8 Synonyymit",
-       "alakategoria": "8.1 Synonyymiparit",
-       "valiotsikko": null,
-       "vastakohta": null,
-       "rektio": null,
-       "esimerkit": [],
-       "esiintymia": null,
-       "muistiinpano": null,
-       "paallekkainen": false,
-       "yo": false
-      },
-      {
-       "tyyppi": "huomio",
-       "teksti": "≈ indisputable",
-       "liittyy": "self-evident"
-      },
-      {
-       "tyyppi": "sana",
-       "id": "affiliated",
-       "sanaluokka": "synonyymi",
-       "englanti": "affiliated",
-       "suomi": [
-        "sidoksissa oleva",
-        "liitetty"
-       ],
-       "taivutus": [],
-       "luokka": "adj.",
-       "kategoria": "8 Synonyymit",
-       "alakategoria": "8.1 Synonyymiparit",
-       "valiotsikko": null,
-       "vastakohta": null,
-       "rektio": null,
-       "esimerkit": [],
-       "esiintymia": null,
-       "muistiinpano": null,
-       "paallekkainen": false,
-       "yo": false
-      },
-      {
-       "tyyppi": "huomio",
-       "teksti": "≈ associated",
-       "liittyy": "affiliated"
-      },
-      {
-       "tyyppi": "sana",
-       "id": "associated",
-       "sanaluokka": "synonyymi",
-       "englanti": "associated",
-       "suomi": [
-        "yhdistetty",
-        "liitetty"
-       ],
-       "taivutus": [],
-       "luokka": "adj.",
-       "kategoria": "8 Synonyymit",
-       "alakategoria": "8.1 Synonyymiparit",
-       "valiotsikko": null,
-       "vastakohta": null,
-       "rektio": null,
-       "esimerkit": [],
-       "esiintymia": null,
-       "muistiinpano": null,
-       "paallekkainen": false,
-       "yo": false
-      },
-      {
-       "tyyppi": "huomio",
-       "teksti": "≈ affiliated",
-       "liittyy": "associated"
-      },
-      {
-       "tyyppi": "sana",
-       "id": "supposed",
-       "sanaluokka": "synonyymi",
-       "englanti": "supposed",
-       "suomi": [
-        "oletettu",
-        "muka"
-       ],
-       "taivutus": [],
-       "luokka": "adj.",
-       "kategoria": "8 Synonyymit",
-       "alakategoria": "8.1 Synonyymiparit",
-       "valiotsikko": null,
-       "vastakohta": null,
-       "rektio": null,
-       "esimerkit": [],
-       "esiintymia": null,
-       "muistiinpano": null,
-       "paallekkainen": false,
-       "yo": false
-      },
-      {
-       "tyyppi": "huomio",
-       "teksti": "≈ alleged",
-       "liittyy": "supposed"
-      },
-      {
-       "tyyppi": "sana",
-       "id": "alleged",
-       "sanaluokka": "synonyymi",
-       "englanti": "alleged",
-       "suomi": [
-        "väitetty",
-        "oletettu"
-       ],
-       "taivutus": [],
-       "luokka": "adj.",
-       "kategoria": "8 Synonyymit",
-       "alakategoria": "8.1 Synonyymiparit",
-       "valiotsikko": null,
-       "vastakohta": null,
-       "rektio": null,
-       "esimerkit": [],
-       "esiintymia": null,
-       "muistiinpano": null,
-       "paallekkainen": false,
-       "yo": false
-      },
-      {
-       "tyyppi": "huomio",
-       "teksti": "≈ supposed",
-       "liittyy": "alleged"
-      },
-      {
-       "tyyppi": "sana",
-       "id": "unprecedented",
-       "sanaluokka": "synonyymi",
-       "englanti": "unprecedented",
-       "suomi": [
-        "ennennäkemätön",
-        "ennenkuulumaton"
-       ],
-       "taivutus": [],
-       "luokka": "adj.",
-       "kategoria": "8 Synonyymit",
-       "alakategoria": "8.1 Synonyymiparit",
-       "valiotsikko": null,
-       "vastakohta": null,
-       "rektio": null,
-       "esimerkit": [],
-       "esiintymia": null,
-       "muistiinpano": null,
-       "paallekkainen": false,
-       "yo": false
-      },
-      {
-       "tyyppi": "huomio",
-       "teksti": "≈ completely novel",
-       "liittyy": "unprecedented"
-      },
-      {
-       "tyyppi": "sana",
-       "id": "completely-novel",
-       "sanaluokka": "synonyymi",
-       "englanti": "completely novel",
-       "suomi": [
-        "täysin uusi"
-       ],
-       "taivutus": [],
-       "luokka": "ilmaus",
-       "kategoria": "8 Synonyymit",
-       "alakategoria": "8.1 Synonyymiparit",
-       "valiotsikko": null,
-       "vastakohta": null,
-       "rektio": null,
-       "esimerkit": [],
-       "esiintymia": null,
-       "muistiinpano": null,
-       "paallekkainen": false,
-       "yo": false
-      },
-      {
-       "tyyppi": "huomio",
-       "teksti": "≈ unprecedented",
-       "liittyy": "completely-novel"
-      },
-      {
-       "tyyppi": "sana",
-       "id": "flawed",
-       "sanaluokka": "synonyymi",
-       "englanti": "flawed",
-       "suomi": [
-        "virheellinen",
-        "puutteellinen"
-       ],
-       "taivutus": [],
-       "luokka": "adj.",
-       "kategoria": "8 Synonyymit",
-       "alakategoria": "8.1 Synonyymiparit",
-       "valiotsikko": null,
-       "vastakohta": null,
-       "rektio": null,
-       "esimerkit": [],
-       "esiintymia": null,
-       "muistiinpano": null,
-       "paallekkainen": false,
-       "yo": false
-      },
-      {
-       "tyyppi": "huomio",
-       "teksti": "≈ erroneous",
-       "liittyy": "flawed"
-      },
-      {
-       "tyyppi": "sana",
-       "id": "erroneous",
-       "sanaluokka": "synonyymi",
-       "englanti": "erroneous",
-       "suomi": [
-        "virheellinen"
-       ],
-       "taivutus": [],
-       "luokka": "adj.",
-       "kategoria": "8 Synonyymit",
-       "alakategoria": "8.1 Synonyymiparit",
-       "valiotsikko": null,
-       "vastakohta": null,
-       "rektio": null,
-       "esimerkit": [],
-       "esiintymia": null,
-       "muistiinpano": null,
-       "paallekkainen": false,
-       "yo": false
-      },
-      {
-       "tyyppi": "huomio",
-       "teksti": "≈ flawed",
-       "liittyy": "erroneous"
-      },
-      {
-       "tyyppi": "sana",
-       "id": "unimpeachable",
-       "sanaluokka": "synonyymi",
-       "englanti": "unimpeachable",
-       "suomi": [
-        "moitteeton",
-        "kiistaton"
-       ],
-       "taivutus": [],
-       "luokka": "adj.",
-       "kategoria": "8 Synonyymit",
-       "alakategoria": "8.1 Synonyymiparit",
-       "valiotsikko": null,
-       "vastakohta": null,
-       "rektio": null,
-       "esimerkit": [],
-       "esiintymia": null,
-       "muistiinpano": null,
-       "paallekkainen": false,
-       "yo": false
-      },
-      {
-       "tyyppi": "huomio",
-       "teksti": "≈ trustworthy",
-       "liittyy": "unimpeachable"
-      },
-      {
-       "tyyppi": "sana",
-       "id": "trustworthy",
-       "sanaluokka": "synonyymi",
-       "englanti": "trustworthy",
-       "suomi": [
-        "luotettava"
-       ],
-       "taivutus": [],
-       "luokka": "adj.",
-       "kategoria": "8 Synonyymit",
-       "alakategoria": "8.1 Synonyymiparit",
-       "valiotsikko": null,
-       "vastakohta": null,
-       "rektio": null,
-       "esimerkit": [],
-       "esiintymia": null,
-       "muistiinpano": null,
-       "paallekkainen": false,
-       "yo": false
-      },
-      {
-       "tyyppi": "huomio",
-       "teksti": "≈ unimpeachable",
-       "liittyy": "trustworthy"
       }
      ]
     }
