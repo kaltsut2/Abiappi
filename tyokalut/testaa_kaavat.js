@@ -94,6 +94,24 @@ const TESTIT = [
   ["= \\ln x",               ["<mo>=</mo><mrow class=\"funktio\">"]],
   ["\\tuntematon",            ["kaavavirhe"]],
   ["",                        ["<math"]],
+
+  /* Yo-aineiston tuonti toi mukanaan 26 komentoa, joita muunnin ei tuntenut.
+     Nämä testit pitävät ne tuettuina. */
+  ["\\big( x \\big)",        ["<mo stretchy=\"false\">(</mo>", "<mi>x</mi>"]],
+  ["\\Bigl[ x \\Bigr]",      ["<mo stretchy=\"false\">[</mo>"]],
+  ["\\displaystyle x",     ["<mi>x</mi>"]],
+  ["\\mathbf{Z}",           ["<mi mathvariant=\"bold\">Z</mi>"]],
+  ["\\mathrm{d}x",          ["<mi mathvariant=\"normal\">d</mi>"]],
+  ["\\mathrm{\\frac{1}{2}}", ["<mfrac><mn>1</mn><mn>2</mn></mfrac>"]],
+  ["\\texttt{fMin}",        ["kaavakoodi"]],
+  ["\\verb$3*n+1$",         ["kaavakoodi"]],
+  ["\\square",              ["<mo>□</mo>"]],
+  ["\\measuredangle ABC",   ["<mo>∡</mo>"]],
+  ["\\lfloor x \\rfloor",   ["<mo>⌊</mo>", "<mo>⌋</mo>"]],
+  ["\\min\\limits_{x} f",   ["<mi>min</mi>"]],
+  ["{8\\choose 4}",         ["<mfrac linethickness=\"0\"><mn>8</mn><mn>4</mn></mfrac>"]],
+  ["{a\\over b}",           ["<mfrac><mi>a</mi><mi>b</mi></mfrac>"]],
+  ["x\\",                   ["<mi>x</mi>"]],
 ];
 
 let virheita = 0;

@@ -394,8 +394,8 @@
        "sanaluokka": "verbi",
        "englanti": "contrive",
        "suomi": [
-        "punoa",
-        "keksiä (juoni)"
+        "keksiä",
+        "suunnitella"
        ],
        "taivutus": [],
        "luokka": null,
@@ -422,7 +422,8 @@
        "englanti": "fabricate",
        "suomi": [
         "sepittää",
-        "keksiä omasta päästä"
+        "keksiä",
+        "väärentää"
        ],
        "taivutus": [],
        "luokka": null,
@@ -1680,7 +1681,8 @@
        "englanti": "amend",
        "suomi": [
         "muuttaa",
-        "korjata"
+        "korjata",
+        "oikaista"
        ],
        "taivutus": [],
        "luokka": null,
@@ -5010,7 +5012,7 @@
        "englanti": "scribble",
        "suomi": [
         "raapustaa",
-        "kyhätä"
+        "kirjailla"
        ],
        "taivutus": [],
        "luokka": null,
@@ -16168,8 +16170,8 @@
        "sanaluokka": "adjektiivi",
        "englanti": "discrepant",
        "suomi": [
-        "ristiriitainen",
-        "eriävä"
+        "epäjohdonmukainen",
+        "yhtäpitämätön"
        ],
        "taivutus": [],
        "luokka": null,
@@ -16222,7 +16224,8 @@
        "sanaluokka": "adjektiivi",
        "englanti": "indisputable",
        "suomi": [
-        "kiistaton"
+        "kiistaton",
+        "kieltämätön"
        ],
        "taivutus": [],
        "luokka": null,
@@ -16275,7 +16278,7 @@
        "englanti": "supposed",
        "suomi": [
         "oletettu",
-        "muka"
+        "otaksuttu"
        ],
        "taivutus": [],
        "luokka": null,
@@ -16339,7 +16342,8 @@
        "englanti": "unprecedented",
        "suomi": [
         "ennennäkemätön",
-        "ennenkuulumaton"
+        "ennenkuulumaton",
+        "ennätysmäinen"
        ],
        "taivutus": [],
        "luokka": null,
@@ -16365,7 +16369,8 @@
        "sanaluokka": "adjektiivi",
        "englanti": "completely novel",
        "suomi": [
-        "täysin uusi"
+        "täysin uusi",
+        "uudenlainen"
        ],
        "taivutus": [],
        "luokka": null,
@@ -16391,8 +16396,7 @@
        "sanaluokka": "adjektiivi",
        "englanti": "flawed",
        "suomi": [
-        "virheellinen",
-        "puutteellinen"
+        "virheellinen"
        ],
        "taivutus": [],
        "luokka": null,
@@ -16418,7 +16422,9 @@
        "sanaluokka": "adjektiivi",
        "englanti": "erroneous",
        "suomi": [
-        "virheellinen"
+        "virheellinen",
+        "väärä",
+        "erheellinen"
        ],
        "taivutus": [],
        "luokka": null,
@@ -18783,8 +18789,8 @@
        "sanaluokka": "adjektiivi",
        "englanti": "affiliated",
        "suomi": [
-        "sidoksissa oleva",
-        "liitetty"
+        "liittyvä",
+        "sidoksissa oleva"
        ],
        "taivutus": [],
        "luokka": null,
@@ -18810,8 +18816,8 @@
        "sanaluokka": "adjektiivi",
        "englanti": "associated",
        "suomi": [
-        "yhdistetty",
-        "liitetty"
+        "liitännäinen",
+        "liittyvä"
        ],
        "taivutus": [],
        "luokka": null,

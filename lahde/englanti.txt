@@ -41,9 +41,9 @@ recognise  –  tunnustaa, tunnistaa ★
 tell, told, told  (epäsäänn.)  –  erottaa (toisistaan) ★
     Esiintymiä: 1
     erikoismerkitys: tell A from B / tell apart
-contrive  –  punoa, keksiä (juoni)
+contrive  –  keksiä, suunnitella
 	≈ fabricate
-fabricate  –  sepittää, keksiä omasta päästä
+fabricate  –  sepittää, keksiä, väärentää
 	≈ contrive
 
 1.2 Viestintä ja vuorovaikutus
@@ -181,7 +181,7 @@ lower  –  laskea, alentaa ★
 modify  –  muokata, muuttaa ★
     Esiintymiä: 1
 	≈ amend
-amend  –  muuttaa, korjata
+amend  –  muuttaa, korjata, oikaista
 	≈ modify
 precipitate  –  jouduttaa, laukaista ★
     Esiintymiä: 1
@@ -541,7 +541,7 @@ compose  –  säveltää, laatia ★
     Esiintymiä: 1
     erikoismerkitys: säveltää; be composed of = koostua jostakin
 	≈ scribble (merkityksessä kirjoittaa)
-scribble  –  raapustaa, kyhätä
+scribble  –  raapustaa, kirjailla
 	≈ compose
 conceal  –  piilottaa, kätkeä, salata ★
     Esiintymiä: 1
@@ -1722,27 +1722,27 @@ uncomplicated  –  mutkaton, yksinkertainen ★
 whopping  –  valtava, peräti ★
     Esiintymiä: 1
     puhekieltä; synonyymitehtävä: whopping ≈ massive
-discrepant  –  ristiriitainen, eriävä
+discrepant  –  epäjohdonmukainen, yhtäpitämätön
 	≈ contradictory
 contradictory  –  ristiriitainen, vastakkainen
 	≈ discrepant
-indisputable  –  kiistaton
+indisputable  –  kiistaton, kieltämätön
 	≈ self-evident
 self-evident  –  itsestään selvä
 	≈ indisputable
-supposed  –  oletettu, muka
+supposed  –  oletettu, otaksuttu
 	≈ alleged
 	eri merkitys: be supposed to = olla määrä, pitäisi, ks. 4.9
 alleged  –  väitetty, oletettu
 	≈ supposed
 	substantiivi allegation, ks. 2.1
-unprecedented  –  ennennäkemätön, ennenkuulumaton
+unprecedented  –  ennennäkemätön, ennenkuulumaton, ennätysmäinen
 	≈ completely novel
-completely novel  –  täysin uusi
+completely novel  –  täysin uusi, uudenlainen
 	≈ unprecedented
-flawed  –  virheellinen, puutteellinen
+flawed  –  virheellinen
 	≈ erroneous
-erroneous  –  virheellinen
+erroneous  –  virheellinen, väärä, erheellinen
 	≈ flawed
 unimpeachable  –  moitteeton, kiistaton
 	≈ trustworthy
@@ -1984,9 +1984,9 @@ wholesome  –  terveellinen, terve ★
 year-old  –  -vuotias ★
     Esiintymiä: 1
     attribuuttina yhdysviivoin ja yksikössä: a 1,800-year-old temple
-affiliated  –  sidoksissa oleva, liitetty
+affiliated  –  liittyvä, sidoksissa oleva
 	≈ associated
-associated  –  yhdistetty, liitetty
+associated  –  liitännäinen, liittyvä
 	≈ affiliated
 	verbinä be associated with, ks. 6.1
 

@@ -974,6 +974,9 @@ mark {
    eikä muuntimessa, koska se on ladonta-asia. */
 .kaava .sijoitusviiva { font-size: 2.1em; }
 .kaavavirhe      { color: var(--vaarin); font-family: ui-monospace, monospace; }
+/* \texttt ja \verb ovat yo-aineistossa laskinkomentoja, joten ne latoutuvat
+   kuten CAS-luvun komennot: tasalevyisenä, ei virheenä. */
+.kaavakoodi      { font-family: var(--kirjasin-koodi); font-size: 0.92em; }
 
 .teoriakappale   { margin: 0.5rem 0; }
 .valiotsikko     { margin: 1rem 0 0.3rem; color: var(--muste-2); }

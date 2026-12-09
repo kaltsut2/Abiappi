@@ -35,6 +35,9 @@ const OPERAATTORIT = {
   circ: "∘", degree: "°", forall: "∀", exists: "∃", nexists: "∄",
   land: "∧", wedge: "∧", lor: "∨", vee: "∨", neg: "¬", lnot: "¬",
   therefore: "∴", because: "∵", mid: "∣", colon: ":", prime: "′",
+  square: "□", star: "⋆", leadsto: "⇝", measuredangle: "∡",
+  vert: "|", lvert: "|", rvert: "|", lfloor: "⌊", rfloor: "⌋",
+  lceil: "⌈", rceil: "⌉",
   leqslant: "⩽", geqslant: "⩾", ll: "≪", gg: "≫",
   nmid: "∤", nleq: "≰", ngeq: "≱", nsubset: "⊄", ncong: "≇",
   nparallel: "∦",
@@ -74,6 +77,18 @@ const SULUT = { "(": "(", ")": ")", "[": "[", "]": "]", "|": "|",
                 "\\{": "{", "\\}": "}", "\\langle": "⟨", "\\rangle": "⟩",
                 "\\lvert": "|", "\\rvert": "|", "\\|": "‖", ".": "" };
 
+/* Määreitä, joille MathML tekee saman päätöksen rakenteesta: latoja ei
+   tarvitse kuunnella niitä. \hline kuuluu taulukkoon, jonka viivat tulevat
+   tyylistä. */
+const INFIKSIT = {
+  over:   { viiva: true,  sulut: false },
+  atop:   { viiva: false, sulut: false },
+  choose: { viiva: false, sulut: true },
+};
+
+const OHITETTAVAT = ["displaystyle", "textstyle", "scriptstyle",
+                     "scriptscriptstyle", "limits", "nolimits", "hline"];
+
 const VALIT = { ",": "0.17em", ";": "0.28em", ":": "0.22em", " ": "0.25em",
                 quad: "1em", qquad: "2em", "!": "-0.17em" };
 
@@ -106,6 +121,9 @@ class Lukija {
       const loput = this.teksti.slice(this.kohta + 1);
       const nimi = (loput.match(/^[A-Za-zÄÖäö]+/) || [])[0];
       if (nimi) { this.kohta += 1 + nimi.length; return { laji: "komento", arvo: nimi }; }
+      /* Lähdeaineistossa on rivinloppuisia irrallisia kenoviivoja. Ilman tätä
+         niistä tulisi komento nimeltä undefined. */
+      if (!loput.length) { this.kohta++; return { laji: "loppu" }; }
       // \{ \} \\ \, \; \! ja muut yksimerkkiset
       this.kohta += 2;
       return { laji: "komento", arvo: loput[0], yksimerkkinen: true };
@@ -154,6 +172,19 @@ function jasennaJono(lukija, lopettajat) {
     if (pala.laji === "loppumerkki") { lukija.ota(); break; }
     if (lopettajat && pala.laji === "komento" && lopettajat.includes(pala.arvo)) break;
     if (pala.laji === "sarake" || (pala.laji === "komento" && pala.arvo === "\\")) break;
+    /* TeXin infix-muodot: {a \over b}, {n \choose k}, {a \atop b}. Ne eivät
+       ota argumentteja vaan jakavat ympäröivän ryhmän kahtia, joten ne on
+       käsiteltävä täällä – komentokohtaisesti osia ei näkisi. */
+    if (pala.laji === "komento" && INFIKSIT[pala.arvo]) {
+      lukija.ota();
+      const muoto = INFIKSIT[pala.arvo];
+      const ylin = kaari(osat.splice(0, osat.length));
+      const alin = kaari(jasennaJono(lukija, lopettajat));
+      const jako = `<mfrac${muoto.viiva ? "" : ' linethickness="0"'}>${ylin}${alin}</mfrac>`;
+      return [muoto.sulut
+        ? `<mrow><mo>(</mo>${jako}<mo>)</mo></mrow>`
+        : jako];
+    }
     let osa = jasennaKorotettu(lukija);
     const edella = osat.length ? osat[osat.length - 1] : null;
     /* Lausekkeen alussa tai operaattorin jäljessä miinus on etumerkki eikä
@@ -276,8 +307,12 @@ function komentoAtomi(lukija, nimi) {
   }
   if (nimi === "operatorname" || nimi === "mathrm") {
     /* Yksikirjaiminen <mi> latoutuisi kursiiviksi, mutta esimerkiksi
-       derivointimerkintä D on taulukkokirjassa pystyssä. */
-    return `<mi mathvariant="normal">${suojaa(otaRaakaRyhma(lukija))}</mi>`;
+       derivointimerkintä D on taulukkokirjassa pystyssä. Siksi sisus
+       luetaan raakana. Jos siinä kuitenkin on komentoja – \mathrm{\frac12} –
+       raaka teksti näkyisi kenoviivoineen, joten se jäsennetään. */
+    const sisus = otaRaakaRyhma(lukija);
+    if (sisus.includes("\\")) return `<mrow>${kaavaSisus(sisus)}</mrow>`;
+    return `<mi mathvariant="normal">${suojaa(sisus)}</mi>`;
   }
   if (nimi === "text" || nimi === "textrm") {
     /* Selain tiivistää <mtext>:n reunavälilyönnit pois, jolloin \text{ ja }
@@ -338,6 +373,27 @@ function komentoAtomi(lukija, nimi) {
          + `<mspace width="0.25em"/>${jasennaRyhma(lukija)}<mo stretchy="false">)</mo>`;
   }
   if (nimi === "bmod") return `<mi>mod</mi>`;
+  /* Kokomääreet \big( \Bigl[ \bigg\{ ohitetaan: MathML venyttää sulut itse
+     sisältönsä mukaan, joten käsin annettu koko olisi vain ristiriita. Sulku
+     jää jäljelle ja latoutuu normaalisti. */
+  if (/^(?:b|B)ig{1,2}[lrm]?$/.test(nimi)) return "";
+  /* Tyyli- ja latomismääreet, joilla ei ole vastinetta: MathML tekee saman
+     päätöksen rakenteesta. */
+  if (OHITETTAVAT.includes(nimi)) return "";
+  if (nimi === "mathbf") {
+    return `<mi mathvariant="bold">${suojaa(otaRaakaRyhma(lukija))}</mi>`;
+  }
+  if (nimi === "texttt") {
+    return `<mtext class="kaavakoodi">${suojaa(otaRaakaRyhma(lukija))}</mtext>`;
+  }
+  if (nimi === "verb") {
+    /* \verb$teksti$ – erotin on mikä tahansa merkki, tässä aineistossa $. */
+    const erotin = lukija.teksti[lukija.kohta];
+    const loppu = lukija.teksti.indexOf(erotin, lukija.kohta + 1);
+    const teksti = loppu < 0 ? "" : lukija.teksti.slice(lukija.kohta + 1, loppu);
+    lukija.kohta = loppu < 0 ? lukija.teksti.length : loppu + 1;
+    return `<mtext class="kaavakoodi">${suojaa(teksti)}</mtext>`;
+  }
   if (nimi === "left") return venyvaPari(lukija);
   if (nimi === "right") return sulkumerkki(lukija, "right");
   if (nimi === "begin") return ymparisto(lukija, otaRaakaRyhma(lukija));
