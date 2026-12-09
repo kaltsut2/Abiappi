@@ -35,7 +35,7 @@ VALIOTSIKON_RAJA = 60     # tata pidempi rivi ilman erotinta on kappale, ei otsi
 # Luvun numero kertoo sanaluokan, kun luokkamerkintaa ei ole.
 LUVUN_SANALUOKKA = {1: "verbi", 2: "substantiivi", 3: "adjektiivi",
                     4: "ilmaus", 5: "ilmaus", 6: "prepositio",
-                    7: "sidosteisuus", 9: "ilmaus"}
+                    7: "sidosteisuus", 8: "synonyymi", 9: "ilmaus"}
 
 VERBILUOKAT = {"epäsäänn.", "epäsäänn. verbi", "säänn.", "verbi"}
 ADJLUOKAT = {"adj.", "adj. (epäsäänn.)", "part.", "taipumaton"}
@@ -200,6 +200,11 @@ def poimi_partikkeli(perusmuoto, luku_nro=0):
 
 
 def paattele_sanaluokka(luokka, ctx):
+    # Luku 8 ennen luokkamerkintoja: siella luokka kertoo mika sana on
+    # ("verbi", "adj."), mutta opeteltava asia on synonyymipari, ei sanaluokka.
+    # Jos tama olisi alempana, (verbi)-merkinta kaappaisi sanaluokan.
+    if ctx["luku_nro"] == 8:
+        return "synonyymi"
     if luokka == FRAASIVERBI or luokka in VERBILUOKAT:
         return "verbi"
     if luokka in ADVLUOKAT:

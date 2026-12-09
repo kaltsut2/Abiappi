@@ -1167,6 +1167,8 @@ const LUOKKAVARIT = {
   rektio: "var(--korostus-kirkas)",
   prepositioilmaus: "var(--huomio)",
   sidosteisuus: "var(--luokka-neutraali)",
+  /* Synonyymiparit: opeteltava asia on pari, ei sanaluokka. */
+  synonyymi: "var(--korostus)",
 };
 function luokkaVari(sanaluokka) { return LUOKKAVARIT[sanaluokka] || null; }
 
