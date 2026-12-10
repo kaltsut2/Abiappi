@@ -18,8 +18,11 @@ npx esbuild entry.js --bundle --minify --format=iife --target=es2020 \
   --define:process.env.NODE_ENV='"production"' \
   --loader:.woff=file --loader:.woff2=file --loader:.ttf=file \
   --loader:.otf=file --loader:.eot=file --loader:.svg=file \
-  --asset-names='fontit/[name]' --public-path=kirjastot \
+  --asset-names='fontit/[name]' \
   --outfile=abitti-editori.js
 cp abitti-editori.js abitti-editori.css "$OLDPWD/kirjastot/"
 cp fontit/Symbola.woff fontit/Symbola.woff2 "$OLDPWD/kirjastot/fontit/"
-echo "Valmis. Muista karsia vanhat fonttimuodot CSS:n @font-face-säännöstä."
+echo "Valmis. Kaksi käsityötä jää vielä:"
+echo "  1. Karsi CSS:n @font-face-säännöstä eot/svg/ttf – vain woff2 ja woff kopioidaan."
+echo "  2. Tarkista, että fonttipolut ovat muotoa fontit/Symbola.woff2:"
+echo "     CSS:n url() ratkeaa CSS-tiedoston sijainnista, ei sivun juuresta."

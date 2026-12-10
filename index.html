@@ -890,6 +890,68 @@ body[data-yolevea] main { max-width: 74rem; }
 }
 .yo-vastausnakyma img { vertical-align: middle; max-width: 100%; }
 
+/* Koontinäkymä */
+.yo-karki { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1rem; align-items: stretch; }
+.yo-laskuri { margin: 0; font-size: 2rem; letter-spacing: -0.01em; }
+.yo-seuraava {
+  display: flex; flex-direction: column; gap: 0.3rem; text-align: left;
+  font: inherit; cursor: pointer; padding: 1rem 1.25rem;
+  border: 0; border-radius: var(--yo-pyoristys);
+  background: var(--yo-muste); color: var(--yo-pinta);
+}
+.yo-seuraava:hover { filter: brightness(1.25); }
+.yo-seuraava .yo-silmakulma { color: var(--yo-lime); }
+.yo-seuraava-nimi { display: flex; align-items: center; gap: 0.5rem; font-size: 1.15rem; font-weight: 700; }
+.yo-seuraava-tiedot { color: #b9bfcc; }
+:root[data-teema="tumma"] .yo-seuraava-tiedot { color: var(--yo-haalea); }
+.yo-seuraava-tyhja {
+  cursor: default; background: var(--yo-pinta); color: var(--yo-haalea);
+  border: 1px solid var(--yo-viiva); justify-content: center;
+}
+
+.yo-luvut { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.yo-luku {
+  display: flex; flex-direction: column; padding: 0.8rem 1rem;
+  background: var(--yo-pinta); border: 1px solid var(--yo-viiva);
+  border-radius: var(--yo-pyoristys);
+}
+.yo-luku-arvo { font-size: 1.7rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.yo-kortin-otsikko { margin: 0; font-size: 1.1rem; }
+
+.yo-kurssitaulu { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+.yo-kurssitaulu th {
+  text-align: left; font-size: 0.75rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.05em; color: var(--yo-haalea);
+  border-bottom: 1px solid var(--yo-viiva); padding: 0.4rem 0.5rem;
+}
+.yo-kurssitaulu td {
+  border-bottom: 1px solid var(--yo-viiva); padding: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+.yo-kurssitaulu tbody tr { cursor: pointer; }
+.yo-kurssitaulu tbody tr:hover { background: var(--yo-paperi); }
+.yo-kurssitaulu tbody tr[data-tyhja="1"] { opacity: 0.55; }
+.yo-palkki {
+  width: 110px; height: 8px; border-radius: 99px; overflow: hidden;
+  background: var(--yo-viiva);
+}
+.yo-palkki-tayte { height: 100%; background: var(--yo-lime-muste); }
+
+.yo-lokirivi {
+  display: flex; align-items: baseline; gap: 0.75rem; width: 100%;
+  font: inherit; text-align: left; cursor: pointer;
+  background: none; border: 0; border-bottom: 1px solid var(--yo-viiva);
+  padding: 0.5rem 0; color: var(--yo-muste);
+}
+.yo-lokirivi:last-child { border-bottom: 0; }
+.yo-lokirivi:hover { background: var(--yo-paperi); }
+.yo-lokirivi-nimi { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+@media (max-width: 60rem) {
+  .yo-karki { grid-template-columns: 1fr; }
+  .yo-luvut { grid-template-columns: repeat(2, 1fr); }
+}
+
 /* Omat tehtävät */
 .yo-osiovalitsin { display: flex; gap: 0.3rem; }
 .yo-osiovalitsin button {
@@ -1713,6 +1775,7 @@ body[data-aine][data-yolevea]:not(.etusivulla) {
 <script src="yotehtavat.js"></script>
 <script src="yokoe.js"></script>
 <script src="yoomat.js"></script>
+<script src="yokoonti.js"></script>
 <script src="matikka.js"></script>
 </body>
 </html>

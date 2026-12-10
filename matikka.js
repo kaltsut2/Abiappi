@@ -903,7 +903,7 @@ rekisteroiAine({
   aineisto: "matikka.json",
   latausvirhe: "Matematiikan aineistoa ei saatu ladattua",
   latausteksti: "Ladataan matematiikan aineistoa…",
-  oletusValilehti: "teoria",
+  oletusValilehti: "koonti",
   kohdistusEtuliite: "saanto-",
 
   /* Sama järjestys kuin kielissä: tekeminen ensin, lähde sen jälkeen,
@@ -912,6 +912,10 @@ rekisteroiAine({
     /* Yo-tehtävät ovat matematiikan pääasia, joten ne ovat ensin. Treeni on
        nykyinen monivalintaharjoittelu: eri asia kuin yo-tehtävä, joten eri
        nimi ja oma paikkansa. */
+    { id: "koonti", nimi: "Tilanne", piirra: yoKoontiSivu, levea: true,
+      kuvake: '<path d="M4 19.5h16"/><rect x="5.5" y="11" width="3.4" height="6" rx="1"/>'
+            + '<rect x="10.3" y="7" width="3.4" height="10" rx="1"/>'
+            + '<rect x="15.1" y="13" width="3.4" height="4" rx="1"/>' },
     { id: "yotehtavat", nimi: "Tehtävät", piirra: yoTehtavatSivu, levea: true,
       kuvake: '<path d="M5 3.5h11.5L20 7v13.5H5z"/><path d="M16 3.5V7h4"/>'
             + '<path d="M8.5 12.5h7M8.5 16h4.5"/>' },
