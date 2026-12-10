@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-<rect width="1024" height="1024" fill="#111A2B"/>
+<!-- Pyöristys on selainta varten: välilehden favicon näytetään
+     sellaisenaan, ja terävä neliö erottuu muista ikoneista töksähtäen.
+     22 % vastaa iOS:n ja Androidin omaa kulmaa. -->
+<rect width="1024" height="1024" rx="224" fill="#111A2B"/>
 <path d="M452 196 L572 196 L828 828 L700 828 L512 352 L324 828 L196 828 Z" fill="#F5F3EA" stroke="#F5F3EA" stroke-width="40" stroke-linejoin="round"/>
 <circle cx="226" cy="566" r="74" fill="#111A2B"/>
 <polyline points="226,566 402,716 760,388" fill="none" stroke="#111A2B" stroke-width="148" stroke-linejoin="round" stroke-linecap="butt"/>
