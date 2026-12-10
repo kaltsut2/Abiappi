@@ -568,6 +568,14 @@ textarea.laatikko {
      vaalealla pohjalla eikä tummu liikaa tummalla. */
   color: color-mix(in srgb, var(--laatanvari) 74%, var(--muste));
 }
+/* Täytetty laatta kantaa värinsä sellaisenaan eikä sekoitettuna. Sääntö on
+   täällä pohjalla eikä yhden näkymän sisällä: aiemmin se oli etusivun
+   säännöissä, ja kun etusivu kirjoitettiin uusiksi, matematiikan laatta
+   putosi takaisin sekoitukseen ja muuttui harmaaksi. */
+.laatta.tayte {
+  background: var(--laatanvari);
+  color: var(--aksentti);
+}
 /* Numerolaatassa väri kantaa tekstiä, ei kuvaketta: sävyä vähennetään, jotta
    kurssitunnus pysyy luettavana myös vaaleimmilla pastelleilla. */
 .laatta.numero {
@@ -784,10 +792,6 @@ body[data-yolevea="2"] main { max-width: 87.5rem; }
   .ainetunnus .laatta {
     width: 1.6rem; height: 1.6rem; border-radius: 5px; overflow: hidden;
   }
-  /* Täytetty laatta on määritelty etusivun säännössä, joten palkissa se
-     putosi oletukseen, jossa väri sekoitetaan valkoiseen – matematiikan
-     muste muuttui harmaaksi. Sama täyttö myös tänne. */
-  .ainetunnus .laatta.tayte { background: var(--laatanvari); }
   /* Tummaa palkkia vasten tumma laatta katoaa taustaan, joten sen reuna
      piirretään hiusviivalla – muuten merkki näyttää leijuvan ilman laattaa
      eivätkä aineet lue samanmuotoisina. */
@@ -1754,6 +1758,10 @@ mark {
 /* Etusivu on sovelluksen kansilehti eikä sivu muiden joukossa: tasainen
    sininen, valkoinen lava ja hahmot. Siksi se saa oman värimaailmansa, joka ei
    vuoda aineisiin – ne alkavat vasta kortin takaa. */
+/* Etusivun oletusaksentti. Aineen oma sääntö on tarkempi ja voittaa tämän,
+   mutta ilman tätä valitsematta jätetty sivu jäisi kokonaan ilman aksenttia
+   ja tunnuksen kynä värittyisi tekstin värillä. */
+.etusivulla { --aksentti: #b8e34d; }
 body.etusivulla {
   background: var(--etusivu-tausta); color: var(--etusivu-muste);
   transition: background-color 450ms ease;
@@ -1764,7 +1772,7 @@ body.etusivulla {
    jätetty sivu pysyy siinä. */
 body.etusivulla[data-etusivu-aine="ruotsi"]   { --etusivu-tausta: #11295e; }
 body.etusivulla[data-etusivu-aine="englanti"] { --etusivu-tausta: #5c1220; }
-body.etusivulla[data-etusivu-aine="matikka"]  { --etusivu-tausta: #1b3d14; }
+body.etusivulla[data-etusivu-aine="matikka"]  { --etusivu-tausta: #355214; }
 
 /* Aineen oma maa. Sävy on valittu suoraan eikä johdettu tunnusvärin ja
    taustan sekoituksesta: tumma kylläinen sinivihreä lämpimään kermaan
@@ -1795,13 +1803,15 @@ body[data-aine="matikka"]:not(.etusivulla)  { --tausta: #e7efe7; }
   --aksentti-muste:  #3f6a06;
   --aksentti-reuna:  #cfe7a0;
 }
-[data-aine="englanti"] {
+[data-aine="englanti"],
+body.etusivulla[data-etusivu-aine="englanti"] {
   --aksentti:        #e5484d;
   --aksentti-pehmea: #fdeaea;
   --aksentti-muste:  #a3242a;
   --aksentti-reuna:  #f3bfc0;
 }
-[data-aine="ruotsi"] {
+[data-aine="ruotsi"],
+body.etusivulla[data-etusivu-aine="ruotsi"] {
   --aksentti:        #f5c344;
   --aksentti-pehmea: #fdf3da;
   --aksentti-muste:  #7a5a00;
@@ -1810,10 +1820,12 @@ body[data-aine="matikka"]:not(.etusivulla)  { --tausta: #e7efe7; }
 :root[data-teema="tumma"] [data-aine] {
   --aksentti-pehmea: #24331a; --aksentti-muste: #c3e86a; --aksentti-reuna: #3c5222;
 }
-:root[data-teema="tumma"] [data-aine="englanti"] {
+:root[data-teema="tumma"] [data-aine="englanti"],
+:root[data-teema="tumma"] body.etusivulla[data-etusivu-aine="englanti"] {
   --aksentti-pehmea: #351a1b; --aksentti-muste: #f08f92; --aksentti-reuna: #5a2b2d;
 }
-:root[data-teema="tumma"] [data-aine="ruotsi"] {
+:root[data-teema="tumma"] [data-aine="ruotsi"],
+:root[data-teema="tumma"] body.etusivulla[data-etusivu-aine="ruotsi"] {
   --aksentti-pehmea: #352a12; --aksentti-muste: #f0cf7a; --aksentti-reuna: #574b22;
 }
 
@@ -1945,7 +1957,9 @@ body[data-aine]:not(.etusivulla) .sivuotsikko {
   width: 100%; max-width: 30rem;
   display: flex; flex-direction: column; align-items: center; gap: 0.65rem;
 }
-.etusivu-merkki { border-radius: 16px; }
+/* Tunnuksen aksentti seuraa valintaa samoin kuin maa: valinta näkyy
+   yhtenä eleenä eikä kahtena eri asiana. */
+.etusivu-merkki { border-radius: 16px; color: var(--aksentti); }
 .etusivu .tunnus {
   margin: 0.35rem 0 0; font-size: 2rem; letter-spacing: -0.02em;
   color: #ffffff; font-family: var(--kirjasin-otsikko);
@@ -1990,7 +2004,10 @@ body[data-aine]:not(.etusivulla) .sivuotsikko {
 .ainekortti:hover .ainekortti-nuoli { color: #f3efe6; }
 .ainekortti .laatta { width: 2.4rem; height: 2.4rem; border-radius: 9px; overflow: hidden; }
 .ainekortti .laatta svg { width: 100%; height: 100%; }
-.ainekortti .laatta.tayte { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16); }
+/* Etusivun maa on tumma, joten musteen värinen laatta katoaisi siihen.
+   Kortilla laatta käännetään ympäri: aineen väri kantaa ja merkki on
+   musteella. Sama pari, toisin päin. */
+.ainekortti .laatta.tayte { background: var(--aksentti); color: #10192b; }
 .etusivu .versiorivi { margin-top: 1.2rem; color: #6f7889; }
 
 .asetussivu { padding-top: 0.2rem; }

@@ -1028,7 +1028,7 @@ function naytaTeksti(otsikko, teksti) {
    1.5 = sanasto ennen yo-listaa, 1.6 = ylioppilaskokeiden 2020–2026 sanasto,
    1.7 = jako moottoriin ja ainemoduuleihin, 2.0 = matematiikka ruotsin rinnalle.
    Päänumero vaihtui, koska sovellus ei ole enää yhden aineen sovellus. */
-const VERSIO = "2.0";
+const VERSIO = "3.0";
 
 /* Sovellus avautuu aina Teoriaan: sanakirja on se, mitä kesken lukemisen
    halutaan auki, eikä edellinen välilehti ole seuraavalla kerralla oikea. */
@@ -1186,6 +1186,9 @@ function ainevalitsin() {
     const rivi = el("button", "ainevalikko-rivi");
     rivi.type = "button";
     rivi.setAttribute("role", "menuitem");
+    /* Rivi kantaa oman aineensa värin: muuten se perisi auki olevan aineen
+       aksentin ja englannin laskuri näkyisi matematiikan limellä. */
+    rivi.dataset.aine = moduuli.id;
     lisaa(rivi, ainetunnus(moduuli));
     lisaa(rivi, el("span", "kasvaa", moduuli.nimi));
     const merkki = laskurimerkki(moduuli, "palkin-laskuri pieni");
