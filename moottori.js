@@ -1122,7 +1122,7 @@ function piirraYlapalkki() {
      ylärivi. Puhelimessa sama tila tarvitaan sivun otsikolle. */
   const vanhaMerkki = $(".palkin-merkki", nimi);
   if (vanhaMerkki) vanhaMerkki.remove();
-  if (leveaRuutu.matches) {
+  if (limesIho()) {
     const merkki = ikoni('<rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="currentColor" stroke="none"/>'
       + '<path d="M7 8.2h3.4c.9 0 1.6.7 1.6 1.6v6.4c0-.7-.6-1.3-1.3-1.3H7z" fill="#10192b" stroke="none"/>'
       + '<path d="M17 8.2h-3.4c-.9 0-1.6.7-1.6 1.6v6.4c0-.7.6-1.3 1.3-1.3H17z" fill="#10192b" stroke="none"/>', 24);
@@ -1147,7 +1147,7 @@ function piirraYlapalkki() {
   }
   /* Laskuri kokeeseen on Limesin ylärivin oikea reuna. Se näytetään vain
      aineella, jonka koepäivä tiedetään. */
-  if (leveaRuutu.matches && aine.laskuri) {
+  if (limesIho() && aine.laskuri) {
     const paivia = Math.ceil((aine.laskuri.paiva.getTime() - Date.now()) / 86400000);
     const merkki = el("span", "palkin-laskuri", `${paivia} pv`);
     merkki.title = `${aine.laskuri.nimi} ${aine.laskuri.paiva.toLocaleDateString("fi-FI")}`;
@@ -1155,7 +1155,9 @@ function piirraYlapalkki() {
   }
 
   if (lehti && lehti.haku) {
-    nimi.hidden = true;
+    /* Työpöydällä tunnus pysyy paikallaan myös hakusivuilla: palkki on
+       sovelluksen ylärivi, ei sivun otsikkopalkki. */
+    nimi.hidden = !limesIho();
     const haku = el("div", "hakupalkki");
     const luuppi = ikoni('<circle cx="11" cy="11" r="6.5"/><path d="m20 20-3.6-3.6"/>', 17);
     luuppi.classList.add("luuppi");
@@ -1191,26 +1193,38 @@ function piirraYlapalkki() {
     if (lehti && lehti.levea && teksti === lehti.nimi) teksti = aine.nimi;
     /* Työpöydällä palkki on sovelluksen tunnus, ei sivun otsikko: nimi on
        aina Abiappi, ja mistä ollaan kertoo valittu välilehti. */
-    if (leveaRuutu.matches) teksti = "Abiappi";
+    if (limesIho()) teksti = "Abiappi";
     $(".nimi", nimi).textContent = teksti;
     /* Kun sisällön alussa on iso otsikko, palkissa ei toisteta samaa sanaa.
        Työpöydällä palkissa on sovelluksen tunnus, joka ei koskaan katoa. */
-    nimi.hidden = !leveaRuutu.matches && Boolean(isonOtsikonTeksti());
+    nimi.hidden = !limesIho() && Boolean(isonOtsikonTeksti());
   }
 }
 
-function piirraSisalto() {
-  const lehti = kaikkiValilehdet().find((v) => v.id === valilehti) || aine.valilehdet[0];
-  const sisalto = lehti.piirra();
-
-  naytto.textContent = "";
-  /* Leveä välilehti piirtää oman otsikkonsa ja käyttää koko ruudun leveyden.
-     Yo-tehtäviä tehdään tietokoneella, eikä 40rem riitä niille. */
-  if (lehti.levea) {
+/* Leveä välilehti käyttää koko ruudun leveyden ja Limesin ulkoasun. Tieto
+   asetetaan ennen palkkien piirtoa, koska myös yläpalkin ilme riippuu siitä. */
+function paivitaLeveys() {
+  const lehti = nykyinenLehti();
+  if (lehti && lehti.levea) {
     document.body.dataset.yolevea = lehti.leveampi && lehti.leveampi() ? "2" : "1";
   } else {
     delete document.body.dataset.yolevea;
   }
+}
+
+function nykyinenLehti() {
+  return kaikkiValilehdet().find((v) => v.id === valilehti) || aine.valilehdet[0];
+}
+
+/* Ylärivi on sama kaikilla aineilla: sovelluksen tunnus, välilehdet ja
+   laskuri. Sisältöalueen ulkoasu sen sijaan vaihtelee aineittain. */
+const limesIho = () => leveaRuutu.matches;
+
+function piirraSisalto() {
+  const lehti = nykyinenLehti();
+  const sisalto = lehti.piirra();
+
+  naytto.textContent = "";
   const iso = lehti.omaOtsikko ? null : isonOtsikonTeksti();
   if (iso) naytto.appendChild(el("h2", "sivuotsikko", iso));
   naytto.appendChild(sisalto);
@@ -1239,6 +1253,7 @@ function korostaHetkeksi(solmu) {
 }
 
 function piirra() {
+  paivitaLeveys();
   piirraYlapalkki();
   piirraAlapalkki();
   piirraSisalto();
