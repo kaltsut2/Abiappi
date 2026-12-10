@@ -3,14 +3,14 @@
 #
 #   1. Tallenna alkuperäinen kuva nimellä ikoni-lahde.png projektin juureen
 #      (neliö, mieluiten vähintään 1024 × 1024). SVG:stä sen saa:
-#      qlmanage -t -s 1024 -o /tmp ikoni-v2.svg && cp /tmp/ikoni-v2.svg.png ikoni-lahde.png
+#      qlmanage -t -s 1024 -o /tmp ikoni-v3.svg && cp /tmp/ikoni-v3.svg.png ikoni-lahde.png
 #   2. sh tyokalut/tee_ikonit.sh
 #
 # VERSIONUMERO: Safari välimuistittaa kotinäytön ikonin tiedostonimen mukaan,
 # eikä huomaa sisällön muuttumista. Kun ikoni vaihdetaan, nosta VERSIO ja
 # päivitä sama numero index.html:ään ja manifest.webmanifest-tiedostoon.
 set -e
-VERSIO=v2
+VERSIO=v3
 JUURI=$(cd "$(dirname "$0")/.." && pwd)
 LAHDE="$JUURI/ikoni-lahde.png"
 
