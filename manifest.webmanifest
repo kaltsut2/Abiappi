@@ -1,7 +1,7 @@
 {
   "name": "Abiappi",
   "short_name": "Abiappi",
-  "description": "Ruotsin ja pitkän matematiikan teoriapankki ylioppilaskoetta varten",
+  "description": "Ruotsin, englannin ja pitkän matematiikan harjoittelu ylioppilaskoetta varten",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -10,9 +10,9 @@
   "background_color": "#f4f1ea",
   "theme_color": "#f4f1ea",
   "icons": [
-    { "src": "ikoni-192-v1.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "ikoni-512-v1.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "ikoni-1024-v1.png", "sizes": "1024x1024", "type": "image/png" },
-    { "src": "ikoni-512-v1.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "ikoni-192-v2.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "ikoni-512-v2.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "ikoni-1024-v2.png", "sizes": "1024x1024", "type": "image/png" },
+    { "src": "ikoni-maskable-512-v2.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
