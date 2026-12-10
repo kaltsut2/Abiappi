@@ -861,6 +861,35 @@ body[data-yolevea] main { max-width: 74rem; }
 .synkkaohje ol { margin: 0.3rem 0; padding-left: 1.3rem; }
 .synkkaohje li { margin: 0.25rem 0; }
 
+/* Vastauskenttä: YTL:n editori sovituksena Abiapin ulkoasuun. Editorin oma
+   CSS tulee kirjastot/abitti-editori.css:stä; tässä vain kehys ja palkki. */
+.vastauskentta { display: flex; flex-direction: column; gap: 0.4rem; }
+.vastauskentan-palkki:empty { display: none; }
+.vastauskentta .rich-text-editor {
+  min-height: 12rem; padding: 0.6rem 0.7rem;
+  background: var(--yo-pinta); color: var(--yo-muste);
+  border: 1px solid var(--yo-viiva); border-radius: 8px;
+  font: inherit; line-height: 1.6;
+}
+.vastauskentta .rich-text-editor:focus { outline: none; border-color: var(--yo-muste); }
+/* Editorin työkalupalkki on position: fixed ruudun ylälaidassa, jossa on jo
+   sovelluksen oma yläpalkki. Palkki siirretään sen alapuolelle ja nostetaan
+   päällimmäiseksi, muuten se jää kokonaan piiloon. */
+.rich-text-editor-toolbar-root > div,
+.vastauskentan-palkki > div {
+  top: calc(var(--ylapalkki) + env(safe-area-inset-top)) !important;
+  z-index: 40 !important;
+  box-shadow: 0 2px 8px rgba(16, 25, 43, 0.12);
+}
+.vastauskentta img { vertical-align: middle; max-width: 100%; }
+/* Tallennettu vastaus näytetään samalla ladonnalla kuin kirjoitettaessa. */
+.yo-vastausnakyma {
+  background: var(--yo-paperi); border-radius: 8px;
+  padding: 0.6rem 0.8rem; margin-top: 0.4rem;
+  max-height: 22rem; overflow: auto;
+}
+.yo-vastausnakyma img { vertical-align: middle; max-width: 100%; }
+
 /* Omat tehtävät */
 .yo-osiovalitsin { display: flex; gap: 0.3rem; }
 .yo-osiovalitsin button {
@@ -1679,6 +1708,7 @@ body[data-aine][data-yolevea]:not(.etusivulla) {
 <script src="piirturi.js"></script>
 <script src="ruotsi.js"></script>
 <script src="englanti.js"></script>
+<script src="vastauskentta.js"></script>
 <script src="synkka.js"></script>
 <script src="yotehtavat.js"></script>
 <script src="yokoe.js"></script>

@@ -208,12 +208,11 @@ function yoOmaSivu(oma) {
 
   const vastauskortti = el("div", "yo-kortti");
   lisaa(vastauskortti, el("span", "yo-silmakulma", "Oma vastaus"));
-  const vastaus = yoTekstikentta(10,
-    "Kirjoita ratkaisusi. Kaavat LaTeXina $…$-merkkien väliin.",
-    typeof oma.luonnos === "string" ? oma.luonnos : "");
-  vastaus.setAttribute("aria-label", "Oma vastaus");
-  vastaus.addEventListener("input", () => { oma.luonnos = vastaus.value; muuttui(); });
-  lisaa(vastauskortti, vastaus);
+  const vastaus = vastauskentta(oma.luonnos || "", "Kirjoita ratkaisusi.");
+  lisaa(vastauskortti, vastaus.solmu);
+  const talleta = () => { oma.luonnos = vastaus.html(); muuttui(); };
+  setInterval(() => { if (document.contains(vastaus.solmu)) talleta(); }, 5000);
+  vastaus.solmu.addEventListener("focusout", talleta);
 
   const napit = el("div", "yo-linkit");
   const kopioi = el("button", "yo-nappi", "Kopioi Claude-prompti");
@@ -221,7 +220,7 @@ function yoOmaSivu(oma) {
   kopioi.dataset.laji = "tumma";
   kopioi.addEventListener("click", async () => {
     try {
-      await navigator.clipboard.writeText(yoOmaPrompti(oma, vastaus.value));
+      await navigator.clipboard.writeText(yoOmaPrompti(oma, vastaus.teksti()));
       kopioi.textContent = "Kopioitu ✓";
       setTimeout(() => { kopioi.textContent = "Kopioi Claude-prompti"; }, 2500);
     } catch { kopioi.textContent = "Leikepöytä ei ole käytössä"; }
@@ -270,7 +269,11 @@ function yoOmaSivu(oma) {
         + (y.arvioija === "claude" ? "Claude" : "itsearvio")));
       lisaa(rivi, ots);
       if (y.puuttui) lisaa(rivi, el("p", "yo-pieni", y.puuttui));
-      if (y.vastaus) lisaa(rivi, el("pre", "yo-esimuotoiltu", y.vastaus));
+      if (y.vastaus) {
+        const nakyma = el("div", "yo-teksti yo-vastausnakyma");
+        nakyma.innerHTML = y.vastaus;
+        lisaa(rivi, nakyma);
+      }
       if (y.clauden) {
         const claude = el("details", "yo-avattava");
         lisaa(claude, el("summary", "yo-pieni", "Clauden arvio"));
@@ -379,7 +382,7 @@ async function yoKuvaPngksi(dataUrl) {
   });
 }
 
-function yoOmaPisteytys(oma, vastauskentta) {
+function yoOmaPisteytys(oma, vastaus) {
   const lohko = el("div", "yo-kortti");
   lisaa(lohko, el("span", "yo-silmakulma", "Pisteytys"));
 
@@ -426,7 +429,7 @@ function yoOmaPisteytys(oma, vastauskentta) {
       aika: Date.now(),
       pisteet: Math.max(0, Math.min(oma.pisteet, Math.round(Number(pisteet.value)))),
       maksimi: oma.pisteet,
-      vastaus: vastauskentta.value.trim(),
+      vastaus: vastaus.html(),
       puuttui: puuttui.value.trim(),
       clauden: clauden.value.trim(),
       arvioija: clauden.value.trim() ? "claude" : "itse",

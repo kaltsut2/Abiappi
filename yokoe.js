@@ -27,6 +27,13 @@ function yoKokeet() {
 
 function yoIstunto(koe) { return yoKokeet()[koe] || null; }
 
+/* Jokainen muutos leimataan, jotta synkronointi osaa valita tuoreimman
+   istunnon kahden laitteen välillä. */
+function yoKoeTallenna(istunto) {
+  istunto.muokattu = Date.now();
+  tallenna();
+}
+
 function yoAloitaKoe(koe) {
   const nyt = Date.now();
   yoKokeet()[koe] = {
@@ -48,12 +55,12 @@ function yoKulunut(istunto) {
 function yoTauolle(istunto) {
   istunto.kulunutSek = yoKulunut(istunto);
   istunto.kayntiin = null;
-  tallenna();
+  yoKoeTallenna(istunto);
 }
 
 function yoJatka(istunto) {
   istunto.kayntiin = Date.now();
-  tallenna();
+  yoKoeTallenna(istunto);
 }
 
 function yoAika(sekunnit) {
@@ -164,7 +171,7 @@ function yoKirjoitusNakyma(istunto) {
     palautaA.addEventListener("click", () => {
       if (!confirm("Palautetaanko A-osa? Sen vastauksia ei voi enää muokata.")) return;
       istunto.aPalautettu = Date.now();
-      tallenna();
+      yoKoeTallenna(istunto);
       piirra();
     });
     lisaa(ohjaus, palautaA);
@@ -176,7 +183,7 @@ function yoKirjoitusNakyma(istunto) {
   lopeta.addEventListener("click", () => {
     yoTauolle(istunto);
     istunto.vaihe = "valinta";
-    tallenna();
+    yoKoeTallenna(istunto);
     piirra();
     window.scrollTo(0, 0);
   });
@@ -254,30 +261,34 @@ function yoKoeTehtavaNakyma(istunto, t) {
   const lukittu = t.osa === "A" && istunto.aPalautettu;
   lisaa(vastauskortti, el("span", "yo-silmakulma",
     lukittu ? "Vastaus (A-osa palautettu)" : "Vastaus"));
-  const kentta = el("textarea");
-  kentta.rows = 12;
-  kentta.value = istunto.vastaukset[t.id] || "";
-  kentta.setAttribute("aria-label", "Vastaus");
   if (lukittu) {
-    kentta.readOnly = true;
-    kentta.classList.add("yo-lukittu");
+    /* Palautettua A-osaa ei voi muokata, joten se näytetään sellaisenaan
+       eikä editoria avata lainkaan. */
+    const nakyma = el("div", "yo-teksti yo-lukittu");
+    nakyma.innerHTML = istunto.vastaukset[t.id] || "<p>(tyhjä)</p>";
+    lisaa(vastauskortti, nakyma);
   } else {
-    kentta.placeholder = "Kirjoita ratkaisusi. Kaavat LaTeXina $…$-merkkien väliin.";
-    kentta.addEventListener("input", () => {
-      istunto.vastaukset[t.id] = kentta.value;
-      tallenna();
+    const kentta = vastauskentta(istunto.vastaukset[t.id] || "",
+      "Kirjoita ratkaisusi.");
+    lisaa(vastauskortti, kentta.solmu);
+    const talleta = () => {
+      istunto.vastaukset[t.id] = kentta.html();
+      yoKoeTallenna(istunto);
       /* Sisällyksen ✓ päivitetään suoraan, jottei koko näkymää tarvitse
-         piirtää uudelleen jokaisesta näppäimestä. */
+         piirtää uudelleen kesken kirjoittamisen. */
       const rivi = [...document.querySelectorAll(".yo-sisallys-rivi")]
         .find((r) => r.querySelector(".yo-sisallys-nimi")?.textContent === t.otsikko);
-      if (rivi && yoVastattu(kentta.value) && !rivi.querySelector(".yo-sisallys-merkki")) {
+      if (!rivi) return;
+      const merkki = rivi.querySelector(".yo-sisallys-merkki");
+      if (yoVastattu(istunto.vastaukset[t.id]) && !merkki) {
         lisaa(rivi, el("span", "yo-sisallys-merkki", "✓"));
-      } else if (rivi && !yoVastattu(kentta.value)) {
-        rivi.querySelector(".yo-sisallys-merkki")?.remove();
+      } else if (!yoVastattu(istunto.vastaukset[t.id]) && merkki) {
+        merkki.remove();
       }
-    });
+    };
+    setInterval(() => { if (document.contains(kentta.solmu)) talleta(); }, 5000);
+    kentta.solmu.addEventListener("focusout", talleta);
   }
-  lisaa(vastauskortti, kentta);
   lisaa(lohko, vastauskortti);
   return lohko;
 }
@@ -367,7 +378,7 @@ function yoValintaNakyma(istunto) {
     istunto.lasketut = [...valitut];
     istunto.aPalautettu = istunto.aPalautettu || Date.now();
     istunto.vaihe = "arvostelu";
-    tallenna();
+    yoKoeTallenna(istunto);
     piirra();
     window.scrollTo(0, 0);
   });
@@ -411,7 +422,9 @@ function yoArvosteluNakyma(istunto) {
 
     const vastaus = istunto.vastaukset[t.id] || "";
     lisaa(kortti, el("span", "yo-silmakulma", "Oma vastaus"));
-    lisaa(kortti, el("pre", "yo-esimuotoiltu", vastaus || "(tyhjä)"));
+    const vastausNakyma = el("div", "yo-teksti yo-vastausnakyma");
+    vastausNakyma.innerHTML = vastaus || "<p>(tyhjä)</p>";
+    lisaa(kortti, vastausNakyma);
 
     lisaa(kortti, yoKoeArviolohko(istunto, t, vastaus));
     lisaa(juuri, kortti);
@@ -441,7 +454,7 @@ function yoArvosteluNakyma(istunto) {
         arvioija: arvio.arvioija, lahde: "koe",
       });
     }
-    tallenna();
+    yoKoeTallenna(istunto);
     piirra();
     window.scrollTo(0, 0);
   });
@@ -514,7 +527,7 @@ function yoKoeArviolohko(istunto, t, vastaus) {
       clauden: clauden.value.trim(),
       arvioija: clauden.value.trim() ? "claude" : "itse",
     };
-    tallenna();
+    yoKoeTallenna(istunto);
     piirra();
   });
   lisaa(lohko, lisaa(el("div", "yo-linkit"), tallennaNappi));

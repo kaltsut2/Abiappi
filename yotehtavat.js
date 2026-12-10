@@ -396,7 +396,15 @@ function yoTekstiksi(html) {
   for (let solmu = kavelija.nextNode(); solmu; solmu = kavelija.nextNode()) {
     solmu.nodeValue = solmu.nodeValue.replace(/\s+/g, " ");
   }
-  juuri.querySelectorAll("img").forEach((k) => k.replaceWith("[kuva]"));
+  /* Kaava on vastauksessa kuvana, jonka alt-attribuutissa on LaTeX. Se
+     palautetaan dollarimerkkien väliin, jotta Claude lukee kaavan eikä
+     pelkkää merkintää "[kuva]". */
+  juuri.querySelectorAll("img").forEach((k) => {
+    const latex = k.getAttribute("alt");
+    const lahde = k.getAttribute("src") || "";
+    k.replaceWith(latex && (!lahde || lahde.startsWith("data:image/svg+xml"))
+      ? `$${latex}$` : "[kuva]");
+  });
   juuri.querySelectorAll("span[data-latex]").forEach((k) => {
     const latex = k.dataset.latex || "";
     k.replaceWith(k.classList.contains("lm-math-block") ? `\n$$${latex}$$\n` : `$${latex}$`);
@@ -484,23 +492,24 @@ function yoVastauslohko(t) {
      jotta synkronointi osaa valita tuoreemman; vanha muoto luetaan yhä. */
   const tallessa = (edistyminen.yoLuonnokset || {})[t.id];
   const luonnos = typeof tallessa === "string" ? tallessa : (tallessa?.teksti || "");
-  const vastaus = yoTekstikentta(10,
-    "Kirjoita ratkaisusi tähän. Kaavat voit kirjoittaa LaTeXina $…$-merkkien väliin.",
-    luonnos);
-  vastaus.setAttribute("aria-label", "Oma vastaus");
-  vastaus.addEventListener("input", () => {
+  const vastaus = vastauskentta(luonnos, "Kirjoita ratkaisusi tähän.");
+  lisaa(lohko, vastaus.solmu);
+  /* Luonnos tallennetaan hetken välein eikä joka näppäimestä: editori
+     ilmoittaa muutoksesta itse, mutta kirjoittaminen on tiheää. */
+  const tallennaLuonnos = () => {
     edistyminen.yoLuonnokset = edistyminen.yoLuonnokset || {};
-    edistyminen.yoLuonnokset[t.id] = { teksti: vastaus.value, muokattu: Date.now() };
+    edistyminen.yoLuonnokset[t.id] = { teksti: vastaus.html(), muokattu: Date.now() };
     tallenna();
-  });
-  lisaa(lohko, vastaus);
+  };
+  setInterval(() => { if (document.contains(vastaus.solmu)) tallennaLuonnos(); }, 5000);
+  vastaus.solmu.addEventListener("focusout", tallennaLuonnos);
 
   const napit = el("div", "yo-linkit");
   const kopioi = el("button", "yo-nappi", "Kopioi Claude-prompti");
   kopioi.type = "button";
   kopioi.dataset.laji = "tumma";
   kopioi.addEventListener("click", async () => {
-    const teksti = yoPrompti(t, vastaus.value);
+    const teksti = yoPrompti(t, vastaus.teksti());
     try {
       await navigator.clipboard.writeText(teksti);
       kopioi.textContent = "Kopioitu ✓";
@@ -526,7 +535,7 @@ function yoVastauslohko(t) {
   return { lohko, vastaus };
 }
 
-function yoPisteytyslohko(t, vastauskentta) {
+function yoPisteytyslohko(t, vastaus) {
   const lohko = el("div", "yo-kortti");
   lisaa(lohko, el("span", "yo-silmakulma", "Pisteytys"));
 
@@ -576,7 +585,7 @@ function yoPisteytyslohko(t, vastauskentta) {
       aika: Date.now(),
       pisteet: arvo,
       maksimi: t.pisteet,
-      vastaus: vastauskentta.value.trim(),
+      vastaus: vastaus.html(),
       puuttui: puuttui.value.trim(),
       clauden: clauden.value.trim(),
       /* Arvioijaksi merkitään Claude vain jos sen vastaus on oikeasti
@@ -610,8 +619,9 @@ function yoHistorialohko(t) {
     lisaa(rivi, otsikko);
     if (y.puuttui) lisaa(rivi, el("p", "yo-pieni", y.puuttui));
     if (y.vastaus) {
-      const vastaus = el("pre", "yo-esimuotoiltu", y.vastaus);
-      lisaa(rivi, vastaus);
+      const nakyma = el("div", "yo-teksti yo-vastausnakyma");
+      nakyma.innerHTML = y.vastaus;
+      lisaa(rivi, nakyma);
     }
     if (y.clauden) {
       const claude = el("details", "yo-avattava");
