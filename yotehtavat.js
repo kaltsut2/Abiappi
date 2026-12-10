@@ -54,7 +54,16 @@ function yoPankinTehtavat() {
   return yoKaikkiTehtavat().filter((t) => !t.varattu || suoritetut.has(t.koe));
 }
 
-function yoTila(tehtava) { return (edistyminen.yoTehtavat || {})[tehtava.id] || null; }
+/* Tehtävän tila on sen paras yritys: kerran osattu tehtävä ei muutu
+   osaamattomaksi siitä, että sen yrittää uudelleen huonommin. */
+function yoTila(tehtava) {
+  let paras = null;
+  for (const y of edistyminen.yoYritykset || []) {
+    if (y.tehtava !== tehtava.id) continue;
+    if (!paras || y.pisteet > paras.pisteet) paras = y;
+  }
+  return paras;
+}
 
 /* ==========================================================================
    Tehtävänannon latominen
@@ -219,7 +228,8 @@ function yoTehtavatSivu() {
     const meta = el("div", "yo-rivi-meta");
     for (const k of t.kurssit) lisaa(meta, yoSiru(k, "lime"));
     lisaa(meta, yoVaikeus(t.vaikeus));
-    lisaa(meta, yoSiru(`${t.pisteet} p.`));
+    const paras = yoTila(t);
+    lisaa(meta, yoSiru(paras ? `${paras.pisteet}/${t.pisteet} p.` : `${t.pisteet} p.`));
     lisaa(meta, yoTilamerkki(t));
     lisaa(rivi, meta);
 
@@ -246,7 +256,7 @@ function yoLatausNakyma() {
     const uudelleen = el("button", "yo-nappi", "Yritä uudelleen");
     uudelleen.type = "button";
     uudelleen.addEventListener("click", () => { yoLataus = null; piirra(); });
-    lisaa(kortti, el("div", "yo-linkit", uudelleen));
+    lisaa(kortti, lisaa(el("div", "yo-linkit"), uudelleen));
   } else {
     lisaa(kortti, el("p", "yo-haalea", "Ladataan yo-tehtäviä…"));
   }
@@ -326,9 +336,260 @@ function yoTehtavanSivu(t) {
     lisaa(sivu, lahteet);
   }
 
+  const { lohko: vastauslohko, vastaus } = yoVastauslohko(t);
+  lisaa(sivu, vastauslohko);
+  lisaa(sivu, yoPisteytyslohko(t, vastaus));
+  const historia = yoHistorialohko(t);
+  if (historia) lisaa(sivu, historia);
+
   lisaa(ruudukko, sivu);
   lisaa(juuri, ruudukko);
   return juuri;
+}
+
+/* ==========================================================================
+   Vastaaminen ja pisteytys
+
+   Pisteytys tapahtuu Claudella: sovellus kokoaa promptin, jossa on
+   tehtävänanto, YTL:n hyvän vastauksen piirteet ja opiskelijan vastaus, ja
+   lukee vastauksesta pisterivin. Mitään ei lähetetä mihinkään – prompti
+   menee leikepöydälle ja vastaus liitetään takaisin käsin.
+   ========================================================================== */
+
+/* HTML tekstiksi promptia varten: kaavat LaTeXina dollarimerkkien väliin,
+   taulukot putkimerkein, vastausviivat alaviivoina. Claude lukee tämän
+   paremmin kuin HTML:n, eikä merkkauksen sekaan huku mitään. */
+function yoTekstiksi(html) {
+  const asiakirja = new DOMParser().parseFromString(`<div id="r">${html}</div>`, "text/html");
+  const juuri = asiakirja.getElementById("r");
+
+  const kavelija = asiakirja.createTreeWalker(juuri, NodeFilter.SHOW_TEXT);
+  for (let solmu = kavelija.nextNode(); solmu; solmu = kavelija.nextNode()) {
+    solmu.nodeValue = solmu.nodeValue.replace(/\s+/g, " ");
+  }
+  juuri.querySelectorAll("img").forEach((k) => k.replaceWith("[kuva]"));
+  juuri.querySelectorAll("span[data-latex]").forEach((k) => {
+    const latex = k.dataset.latex || "";
+    k.replaceWith(k.classList.contains("lm-math-block") ? `\n$$${latex}$$\n` : `$${latex}$`);
+  });
+  juuri.querySelectorAll(".lm-blank").forEach((k) => k.replaceWith("____"));
+  juuri.querySelectorAll("li").forEach((k) => k.prepend("- "));
+  juuri.querySelectorAll("td, th").forEach((k) => k.append(" | "));
+  juuri.querySelectorAll("br").forEach((k) => k.replaceWith("\n"));
+  juuri.querySelectorAll("p, div, li, h4, h5, h6, tr, ul, ol, table").forEach((k) => {
+    k.prepend("\n"); k.append("\n");
+  });
+  return (juuri.textContent || "")
+    .split("\n").map((rivi) => rivi.replace(/[ \t ]+/g, " ").trim()).join("\n")
+    .replace(/\n{3,}/g, "\n\n").trim();
+}
+
+/* Promptin sanamuoto on Limesistä sellaisenaan: se on viritetty niin, että
+   Claude arvioi kuten sensori eikä anna pisteitä pelkästä lopputuloksesta. */
+function yoPrompti(t, vastaus) {
+  const cas = t.osa === "A" ? " A-osassa ei ole käytössä CAS-laskinta." : "";
+  const aineisto = t.liitteet.length
+    ? `\nTehtävään liittyy aineisto (${t.liitteet.map((l) => l.label).join(", ")}),`
+      + " jota ei ole liitetty tähän."
+    : "";
+  return `Toimi ylioppilastutkintolautakunnan matematiikan sensorina. Arvioi alla oleva vastaus tiukasti YTL:n lopullisten hyvän vastauksen piirteiden mukaan.
+
+Tehtävä ${t.numero}: ${t.otsikko} (${t.pisteet} p.), pitkä matematiikka ${yoKokeenNimi(t.koe)}, ${t.osa}-osa.${cas}${aineisto}
+
+<tehtava>
+${yoTekstiksi(t.tehtavaHtml)}
+</tehtava>
+
+<hyvan_vastauksen_piirteet>
+${yoTekstiksi(t.ohjeHtml)}
+</hyvan_vastauksen_piirteet>
+
+<opiskelijan_vastaus>
+${(vastaus || "").trim() || "(tyhjä vastaus)"}
+</opiskelijan_vastaus>
+
+Ohjeet:
+1. Käy pisteytysohje läpi kohta kohdalta. Kerro jokaisesta kohdasta, saako vastaus pisteet vai ei, ja miksi.
+2. Huomioi tehtäväkohtaiset erillisohjeet, tyyppivirheet ja pistekatot.
+3. Arvioi perustelut, välivaiheet, merkinnät ja vastauksen selkeys niin kuin sensori arvioisi. Pelkkä oikea lopputulos ei riitä.
+4. Anna kokonaispisteet omalla rivillään muodossa: PISTEET: x/${t.pisteet}
+5. Kerro lopuksi yhdellä lauseella, mikä yksittäinen muutos olisi nostanut pisteitä eniten.`;
+}
+
+/* Pisterivi luetaan vastauksen lopusta: Claude saattaa mainita välipisteitä
+   matkan varrella, ja viimeinen rivi on se lopullinen. */
+function yoLuePisteet(teksti, maksimi) {
+  const osumat = [...teksti.matchAll(
+    /PISTEET\s*[:：]\s*\**\s*(\d+(?:[.,]\d+)?)\s*\**\s*\/\s*(\d+)/gi)];
+  const viimeinen = osumat.at(-1);
+  if (!viimeinen) return null;
+  const luku = Number(viimeinen[1].replace(",", "."));
+  if (!Number.isFinite(luku)) return null;
+  return Math.max(0, Math.min(maksimi, Math.round(luku)));
+}
+
+function yoKentta(otsikko, solmu, vihje) {
+  const label = el("label", "yo-kentta");
+  lisaa(label, el("span", "yo-kentan-nimi", otsikko));
+  lisaa(label, solmu);
+  if (vihje) lisaa(label, vihje);
+  return label;
+}
+
+function yoTekstikentta(rivit, paikanpitaja, arvo) {
+  const kentta = el("textarea");
+  kentta.rows = rivit;
+  kentta.placeholder = paikanpitaja;
+  kentta.value = arvo || "";
+  return kentta;
+}
+
+/* Vastauslohko piirretään kerran. Näppäily ei saa kutsua piirra():ta, koska
+   koko näkymä rakennettaisiin uudelleen ja kirjoituskohta hyppäisi alkuun;
+   yksittäiset viestit päivitetään suoraan solmuun. */
+function yoVastauslohko(t) {
+  const lohko = el("div", "yo-kortti");
+  lisaa(lohko, el("span", "yo-silmakulma", "Oma vastaus"));
+
+  const luonnos = (edistyminen.yoLuonnokset || {})[t.id] || "";
+  const vastaus = yoTekstikentta(10,
+    "Kirjoita ratkaisusi tähän. Kaavat voit kirjoittaa LaTeXina $…$-merkkien väliin.",
+    luonnos);
+  vastaus.setAttribute("aria-label", "Oma vastaus");
+  vastaus.addEventListener("input", () => {
+    edistyminen.yoLuonnokset = edistyminen.yoLuonnokset || {};
+    edistyminen.yoLuonnokset[t.id] = vastaus.value;
+    tallenna();
+  });
+  lisaa(lohko, vastaus);
+
+  const napit = el("div", "yo-linkit");
+  const kopioi = el("button", "yo-nappi", "Kopioi Claude-prompti");
+  kopioi.type = "button";
+  kopioi.dataset.laji = "tumma";
+  kopioi.addEventListener("click", async () => {
+    const teksti = yoPrompti(t, vastaus.value);
+    try {
+      await navigator.clipboard.writeText(teksti);
+      kopioi.textContent = "Kopioitu ✓";
+    } catch {
+      /* Leikepöytä voi olla estetty. Silloin prompti näytetään, jotta sen
+         voi valita ja kopioida itse – nappi ei jää valehtelemaan. */
+      kopioi.textContent = "Kopioi teksti alta";
+      const varalla = yoTekstikentta(8, "", teksti);
+      varalla.readOnly = true;
+      lisaa(lohko, varalla);
+      varalla.select();
+    }
+    setTimeout(() => { kopioi.textContent = "Kopioi Claude-prompti"; }, 2500);
+  });
+  lisaa(napit, kopioi);
+  const claude = el("a", "yo-nappi", "Avaa Claude.ai ↗");
+  claude.dataset.laji = "vaalea";
+  claude.href = "https://claude.ai/new";
+  claude.target = "_blank"; claude.rel = "noopener";
+  lisaa(napit, claude);
+  lisaa(lohko, napit);
+
+  return { lohko, vastaus };
+}
+
+function yoPisteytyslohko(t, vastauskentta) {
+  const lohko = el("div", "yo-kortti");
+  lisaa(lohko, el("span", "yo-silmakulma", "Pisteytys"));
+
+  const pisteet = el("input");
+  pisteet.type = "number";
+  pisteet.min = "0"; pisteet.max = String(t.pisteet); pisteet.step = "1";
+  pisteet.className = "yo-pisteluku";
+
+  const viesti = el("span", "yo-pieni yo-viesti");
+  let claudenPisteet = null;
+
+  const clauden = yoTekstikentta(3,
+    `Liitä Clauden koko vastaus tähän. Pisteet luetaan rivistä "PISTEET: x/${t.pisteet}".`);
+  clauden.setAttribute("aria-label", "Clauden vastaus");
+  clauden.addEventListener("input", () => {
+    if (!clauden.value.trim()) { viesti.textContent = ""; claudenPisteet = null; return; }
+    claudenPisteet = yoLuePisteet(clauden.value, t.pisteet);
+    if (claudenPisteet === null) {
+      viesti.textContent = `Riviä "PISTEET: x/${t.pisteet}" ei löytynyt. Kirjoita pisteet itse.`;
+      viesti.dataset.savy = "varo";
+    } else {
+      viesti.textContent = `Clauden pisteet: ${claudenPisteet}/${t.pisteet}`;
+      viesti.dataset.savy = "ok";
+      pisteet.value = String(claudenPisteet);
+    }
+  });
+  lisaa(lohko, yoKentta("Clauden vastaus (valinnainen)", clauden, viesti));
+  lisaa(lohko, yoKentta(`Pisteet (0–${t.pisteet})`, pisteet));
+
+  const puuttui = yoTekstikentta(2, "esim. unohdin perustella merkkikaavion");
+  puuttui.setAttribute("aria-label", "Mikä jäi puuttumaan?");
+  lisaa(lohko, yoKentta("Mikä jäi puuttumaan?", puuttui));
+
+  const virhe = el("p", "yo-pieni yo-viesti");
+  virhe.dataset.savy = "varo";
+  lisaa(lohko, virhe);
+
+  const tallennaNappi = el("button", "yo-nappi", "Tallenna yritys");
+  tallennaNappi.type = "button";
+  tallennaNappi.dataset.laji = "tumma";
+  tallennaNappi.addEventListener("click", () => {
+    if (pisteet.value === "") { virhe.textContent = "Kirjoita pisteet ensin."; return; }
+    const arvo = Math.max(0, Math.min(t.pisteet, Math.round(Number(pisteet.value))));
+    edistyminen.yoYritykset = edistyminen.yoYritykset || [];
+    edistyminen.yoYritykset.push({
+      tehtava: t.id,
+      aika: Date.now(),
+      pisteet: arvo,
+      maksimi: t.pisteet,
+      vastaus: vastauskentta.value.trim(),
+      puuttui: puuttui.value.trim(),
+      clauden: clauden.value.trim(),
+      /* Arvioijaksi merkitään Claude vain jos sen vastaus on oikeasti
+         liitetty: muuten historiasta ei näe, mihin pisteet perustuvat. */
+      arvioija: clauden.value.trim() ? "claude" : "itse",
+      lahde: "pankki",
+    });
+    if (edistyminen.yoLuonnokset) delete edistyminen.yoLuonnokset[t.id];
+    tallenna();
+    piirra();
+    window.scrollTo(0, 0);
+  });
+  lisaa(lohko, lisaa(el("div", "yo-linkit"), tallennaNappi));
+  return lohko;
+}
+
+function yoHistorialohko(t) {
+  const yritykset = (edistyminen.yoYritykset || [])
+    .filter((y) => y.tehtava === t.id).slice().reverse();
+  if (!yritykset.length) return null;
+
+  const lohko = el("div", "yo-kortti");
+  lisaa(lohko, el("span", "yo-silmakulma", `Aiemmat yritykset (${yritykset.length})`));
+  for (const y of yritykset) {
+    const rivi = el("details", "yo-avattava");
+    const otsikko = el("summary");
+    lisaa(otsikko, el("span", "yo-pisteluku-teksti", `${y.pisteet}/${y.maksimi}`));
+    lisaa(otsikko, el("span", "yo-haalea yo-pieni",
+      ` ${new Date(y.aika).toLocaleDateString("fi-FI")} · `
+      + (y.arvioija === "claude" ? "Claude" : "itsearvio")));
+    lisaa(rivi, otsikko);
+    if (y.puuttui) lisaa(rivi, el("p", "yo-pieni", y.puuttui));
+    if (y.vastaus) {
+      const vastaus = el("pre", "yo-esimuotoiltu", y.vastaus);
+      lisaa(rivi, vastaus);
+    }
+    if (y.clauden) {
+      const claude = el("details", "yo-avattava");
+      lisaa(claude, el("summary", "yo-pieni", "Clauden arvio"));
+      lisaa(claude, el("pre", "yo-esimuotoiltu", y.clauden));
+      lisaa(rivi, claude);
+    }
+    lisaa(lohko, rivi);
+  }
+  return lohko;
 }
 
 /* ==========================================================================
@@ -344,11 +605,10 @@ function yoKokeetSivu() {
   lisaa(juuri, otsake);
 
   const selite = el("div", "yo-kortti");
-  lisaa(selite, el("p", "yo-haalea", null));
-  selite.firstChild.textContent =
+  lisaa(selite, el("p", "yo-haalea",
     "Kolme uusinta koetta on varattu koesimulaatioon: niiden tehtävät eivät ole "
     + "tehtäväpankissa ennen kuin koe on tehty. Muiden kokeiden tehtäviä olet "
-    + "voinut jo harjoitella, joten niistä saatu tulos näyttää todellista paremmalta.";
+    + "voinut jo harjoitella, joten niistä saatu tulos näyttää todellista paremmalta."));
   lisaa(juuri, selite);
 
   const suoritetut = yoSuoritetutKokeet();

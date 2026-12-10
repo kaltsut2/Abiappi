@@ -227,6 +227,11 @@ const oletusEdistyminen = () => ({
   asetukset: { aani: true, aaninimi: null, suodatin: null, naytaLuokka: true,
                treeniSuunta: "molemmat", treeniMaara: "20" },
   istunto: { paiva: null, maara: 0 },
+  /* Yo-tehtävien yritykset aikajärjestyksessä, uusin viimeisenä, ja
+     keskeneräiset vastaukset tehtävätunnuksen mukaan. */
+  yoYritykset: [],
+  yoLuonnokset: {},
+  yoKokeet: {},
 });
 
 let edistyminen = oletusEdistyminen();

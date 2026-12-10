@@ -812,6 +812,33 @@ body[data-yolevea] main { max-width: 74rem; }
 .yo-avattava > summary { cursor: pointer; font-weight: 600; padding: 0.35rem 0; }
 .yo-avattava[open] > summary { margin-bottom: 0.5rem; }
 .yo-linkit { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+
+/* Vastaus- ja pisteytyskentät */
+.yo-kentta { display: flex; flex-direction: column; gap: 0.3rem; margin-top: 0.75rem; }
+.yo-kentan-nimi { font-weight: 600; font-size: 0.9rem; }
+.yo-sivu textarea, .yo-sivu input[type="number"] {
+  font: inherit; color: var(--yo-muste);
+  background: var(--yo-pinta); border: 1px solid var(--yo-viiva);
+  border-radius: 8px; padding: 0.5rem 0.6rem; width: 100%;
+}
+.yo-sivu textarea { resize: vertical; line-height: 1.5; }
+.yo-sivu textarea:focus, .yo-sivu input[type="number"]:focus {
+  outline: none; border-color: var(--yo-muste);
+}
+.yo-pisteluku { max-width: 6rem; font-size: 1.2rem; font-weight: 700; }
+.yo-pisteluku-teksti { font-weight: 700; font-variant-numeric: tabular-nums; }
+.yo-viesti:empty { display: none; }
+.yo-viesti[data-savy="varo"] { color: var(--yo-varo); font-weight: 600; }
+.yo-viesti[data-savy="ok"]   { color: var(--yo-lime-muste); font-weight: 600; }
+.yo-nappi[data-laji="tumma"] { background: var(--yo-muste); color: var(--yo-paperi); }
+.yo-nappi[data-laji="tumma"]:hover { filter: brightness(1.25); }
+/* Vastaus ja Clauden arvio näytetään sellaisenaan: rivinvaihdot ovat osa
+   matematiikan ratkaisua eivätkä saa valua yhteen. */
+.yo-esimuotoiltu {
+  white-space: pre-wrap; font: inherit; font-size: 0.9rem;
+  background: var(--yo-paperi); border-radius: 8px;
+  padding: 0.6rem 0.8rem; margin: 0.4rem 0 0; max-height: 22rem; overflow: auto;
+}
 .yo-nappi {
   font: inherit; font-weight: 600; cursor: pointer; text-decoration: none;
   display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
