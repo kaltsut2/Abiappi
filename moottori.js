@@ -233,6 +233,7 @@ const oletusEdistyminen = () => ({
   yoLuonnokset: {},
   yoKokeet: {},
   yoOmat: [],
+  yoAikaSek: 0,
 });
 
 let edistyminen = oletusEdistyminen();

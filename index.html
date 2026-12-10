@@ -994,6 +994,14 @@ body[data-yolevea="2"] main { max-width: 87.5rem; }
 }
 .yo-vastausnakyma img { vertical-align: middle; max-width: 100%; }
 
+/* Tehtävän kello. Tauolla luku vaimenee, jottei pysähtynyttä kelloa lue
+   käyväksi. */
+.yo-ajanotto { display: flex; align-items: center; gap: 0.6rem; flex: none; }
+.yo-ajanotto-luku {
+  font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.yo-ajanotto[data-tauolla="1"] .yo-ajanotto-luku { color: var(--yo-haalea); }
+
 /* Koontinäkymä */
 .yo-karki { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1rem; align-items: stretch; }
 .yo-laskuri { margin: 0; font-size: 2rem; letter-spacing: -0.01em; }
@@ -1013,7 +1021,9 @@ body[data-yolevea="2"] main { max-width: 87.5rem; }
   border: 1px solid var(--yo-viiva); justify-content: center;
 }
 
-.yo-luvut { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+/* Tunnuslukuja on viisi, joten ne eivät jakaudu tasan neljään sarakkeeseen.
+   auto-fit antaa niiden asettua itse ruudun leveyden mukaan. */
+.yo-luvut { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1rem; }
 .yo-luku {
   display: flex; flex-direction: column; padding: 0.8rem 1rem;
   background: var(--yo-pinta); border: 1px solid var(--yo-viiva);

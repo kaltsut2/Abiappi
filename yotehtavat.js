@@ -262,7 +262,9 @@ function yoTehtavatSivu() {
     lisaa(meta, yoTilamerkki(t));
     lisaa(rivi, meta);
 
-    rivi.addEventListener("click", () => { yoAvoin = t.id; piirra(); window.scrollTo(0, 0); });
+    rivi.addEventListener("click", () => {
+      yoAvoin = t.id; yoTauolla = false; piirra(); window.scrollTo(0, 0);
+    });
     lisaa(kohta, rivi);
     lisaa(lista, kohta);
   }
@@ -315,6 +317,7 @@ function yoTehtavanSivu(t) {
   lisaa(meta, yoTilamerkki(t));
   lisaa(vasen, meta);
   lisaa(paa, vasen);
+  lisaa(paa, yoAjanottoLohko(t.id));
   lisaa(juuri, paa);
 
   const ruudukko = el("div", "yo-ratkaisu");
@@ -374,6 +377,89 @@ function yoTehtavanSivu(t) {
   lisaa(ruudukko, sivu);
   lisaa(juuri, ruudukko);
   return juuri;
+}
+
+/* ==========================================================================
+   Tekoaika
+
+   Mittaa, montako tuntia tehtävien parissa on istuttu. Kello käy niin kauan
+   kuin tehtävä on auki, myös silloin kun välilehti ei ole esillä: ratkaisu
+   kirjoitetaan paperille, lasketaan toisessa ohjelmassa tai tarkistutetaan
+   Claudella, eikä se aika ole vähemmän työtä kuin tämän ruudun katsominen.
+   Limes tekee saman eikä sekään katso näkyvyyttä.
+
+   Hinta on se, että auki unohtunut välilehti kerryttäisi aikaa ikuisesti.
+   Siksi tauko on oma painikkeensa, kuten Limesissä.
+
+   Mittaus on tikitys eikä aloitus–lopetus-kirjanpito: näkymästä poistutaan
+   monella tavalla eikä jokaista voi muistaa sulkea, mutta tikitys ei voi
+   unohtaa mitään, koska se kysyy tilan joka kerta uudelleen.
+   ========================================================================== */
+let yoTauolla = false;
+
+function yoAjanotonTunnus() {
+  if (!aine || aine.id !== "matikka" || valilehti !== "yotehtavat") return null;
+  if (yoAvoin) return yoAvoin;
+  if (yoAvoinOma) return `oma:${yoAvoinOma}`;
+  return null;
+}
+
+/* Koe mittaa oman aikansa itse, joten sitä ei tikitetä täällä. */
+setInterval(() => {
+  if (yoTauolla) return;
+  const tunnus = yoAjanotonTunnus();
+  if (!tunnus) return;
+  edistyminen.yoAjat = edistyminen.yoAjat || {};
+  const sekunnit = (edistyminen.yoAjat[tunnus] || 0) + 1;
+  edistyminen.yoAjat[tunnus] = sekunnit;
+  const naytto = document.getElementById("yo-ajanotto");
+  if (naytto) naytto.textContent = yoAika(sekunnit);
+  /* Levylle kymmenen sekunnin välein: tallennus herättää synkronoinnin,
+     eikä sitä kannata tehdä sekunnin välein. */
+  if (sekunnit % 10 === 0) tallenna();
+}, 1000);
+
+const yoKaytettyAika = (tunnus) => (edistyminen.yoAjat || {})[tunnus] || 0;
+
+/* Kello ja taukopainike tehtävän otsikkoriville. */
+function yoAjanottoLohko(tunnus) {
+  const lohko = el("div", "yo-ajanotto");
+  const luku = el("span", "yo-ajanotto-luku", yoAika(yoKaytettyAika(tunnus)));
+  luku.id = "yo-ajanotto";
+  lisaa(lohko, luku);
+  const nappi = el("button", "yo-nappi", yoTauolla ? "Jatka" : "Tauko");
+  nappi.type = "button";
+  nappi.dataset.laji = "vaalea";
+  nappi.addEventListener("click", () => {
+    yoTauolla = !yoTauolla;
+    nappi.textContent = yoTauolla ? "Jatka" : "Tauko";
+    lohko.dataset.tauolla = yoTauolla ? "1" : "";
+  });
+  if (yoTauolla) lohko.dataset.tauolla = "1";
+  lisaa(lohko, nappi);
+  return lohko;
+}
+
+/* Yhteenlaskettu aika: kirjatut yritykset, kesken olevat tehtävät ja
+   koeistunnot. Kesken oleva aika lasketaan mukaan, jottei luku hyppää
+   taaksepäin siinä vaiheessa kun yritys tallennetaan. */
+function yoAikaYhteensa() {
+  let sekunnit = 0;
+  for (const y of edistyminen.yoYritykset || []) sekunnit += y.kesto || 0;
+  for (const arvo of Object.values(edistyminen.yoAjat || {})) sekunnit += arvo;
+  for (const koe of Object.values(edistyminen.yoKokeet || {})) sekunnit += koe.kulunutSek || 0;
+  return sekunnit;
+}
+
+/* "3 h 20 min" tai "48 min". Tunnit ja minuutit erikseen, koska
+   desimaalituntia ei lue kukaan. */
+function yoKesto(sekunnit) {
+  const min = Math.round((sekunnit || 0) / 60);
+  if (!min) return "–";
+  if (min < 60) return `${min} min`;
+  const tunnit = Math.floor(min / 60);
+  const loput = min % 60;
+  return loput ? `${tunnit} h ${loput} min` : `${tunnit} h`;
 }
 
 /* ==========================================================================
@@ -586,6 +672,7 @@ function yoPisteytyslohko(t, vastaus) {
       pisteet: arvo,
       maksimi: t.pisteet,
       vastaus: vastaus.html(),
+      kesto: yoKaytettyAika(t.id),
       puuttui: puuttui.value.trim(),
       clauden: clauden.value.trim(),
       /* Arvioijaksi merkitään Claude vain jos sen vastaus on oikeasti
@@ -594,6 +681,12 @@ function yoPisteytyslohko(t, vastaus) {
       lahde: "pankki",
     });
     if (edistyminen.yoLuonnokset) delete edistyminen.yoLuonnokset[t.id];
+    /* Aika siirtyy yritykseen, joten kello alkaa seuraavalla kerralla
+       nollasta – mutta kokonaissumma ei muutu. */
+    if (edistyminen.yoAjat) delete edistyminen.yoAjat[t.id];
+    /* Yritys on kirjattu: kello pysähtyy, koska nyt luetaan palautetta eikä
+       ratkaista. Seuraava tehtävä käynnistää sen uudelleen. */
+    yoTauolla = true;
     tallenna();
     piirra();
     window.scrollTo(0, 0);

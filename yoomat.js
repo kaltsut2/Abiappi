@@ -153,7 +153,7 @@ function yoOmatSivu() {
     lisaa(rivi, meta);
 
     rivi.addEventListener("click", () => {
-      yoAvoinOma = oma.id; piirra(); window.scrollTo(0, 0);
+      yoAvoinOma = oma.id; yoTauolla = false; piirra(); window.scrollTo(0, 0);
     });
     lisaa(kohta, rivi);
     lisaa(rivit, kohta);
@@ -207,7 +207,10 @@ function yoOmaSivu(oma) {
   const sivu = el("div", "yo-sivusarake");
 
   const vastauskortti = el("div", "yo-kortti");
-  lisaa(vastauskortti, el("span", "yo-silmakulma", "Oma vastaus"));
+  const ylarivi = el("div", "yo-otsake");
+  lisaa(ylarivi, el("span", "yo-silmakulma", "Oma vastaus"));
+  lisaa(ylarivi, yoAjanottoLohko(yoOmanTunnus(oma)));
+  lisaa(vastauskortti, ylarivi);
   const vastaus = vastauskentta(oma.luonnos || "", "Kirjoita ratkaisusi.");
   lisaa(vastauskortti, vastaus.solmu);
   const talleta = () => { oma.luonnos = vastaus.html(); muuttui(); };
@@ -430,6 +433,7 @@ function yoOmaPisteytys(oma, vastaus) {
       pisteet: Math.max(0, Math.min(oma.pisteet, Math.round(Number(pisteet.value)))),
       maksimi: oma.pisteet,
       vastaus: vastaus.html(),
+      kesto: yoKaytettyAika(yoOmanTunnus(oma)),
       puuttui: puuttui.value.trim(),
       clauden: clauden.value.trim(),
       arvioija: clauden.value.trim() ? "claude" : "itse",
@@ -437,6 +441,10 @@ function yoOmaPisteytys(oma, vastaus) {
     });
     oma.luonnos = "";
     oma.muokattu = Date.now();
+    if (edistyminen.yoAjat) delete edistyminen.yoAjat[yoOmanTunnus(oma)];
+    /* Yritys on kirjattu: kello pysähtyy, koska nyt luetaan palautetta eikä
+       ratkaista. Seuraava tehtävä käynnistää sen uudelleen. */
+    yoTauolla = true;
     tallenna();
     piirra();
     window.scrollTo(0, 0);

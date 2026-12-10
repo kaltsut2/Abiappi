@@ -167,6 +167,7 @@ function yoKoontiSivu() {
   lisaa(luvut, yoLuku("Hallussa", `${hallussa}/${tehtavat.length}`,
     "vähintään 75 % pisteistä"));
   lisaa(luvut, yoLuku("Yrityksiä", String(yritykset.length), "yhteensä"));
+  lisaa(luvut, yoLuku("Aikaa", yoKesto(yoAikaYhteensa()), "tehtävien parissa"));
   lisaa(juuri, luvut);
 
   /* Kurssitaulukko */

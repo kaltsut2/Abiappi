@@ -183,6 +183,11 @@ function yhdistaEdistyminen(paikallinen, etainen) {
   }
   tulos.yoOmat = [...omat.values()];
 
+  /* Tekoaika on kertyvä luku. Kahden laitteen aikoja ei voi laskea yhteen,
+     koska molemmat sisältävät saman jo synkronoidun ajan; suurempi on
+     lähempänä totuutta kuin kumpikaan muu valinta. */
+  tulos.yoAikaSek = Math.max(paikallinen.yoAikaSek || 0, etainen.yoAikaSek || 0);
+
   const loki = new Map();
   for (const v of (etainen.virheloki || [])) loki.set(`${v.kortti}|${v.aika}`, v);
   for (const v of (paikallinen.virheloki || [])) loki.set(`${v.kortti}|${v.aika}`, v);
@@ -204,6 +209,7 @@ function synkkaRunko(e) {
     yoKokeet: e.yoKokeet || {},
     yoLuonnokset: e.yoLuonnokset || {},
     yoOmat: e.yoOmat || [],
+    yoAikaSek: e.yoAikaSek || 0,
   };
 }
 
