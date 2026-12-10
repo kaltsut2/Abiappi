@@ -697,7 +697,10 @@ body[data-yolevea="2"] main { max-width: 87.5rem; }
     position: static; inset: auto; padding: 0;
     flex: 1; min-width: 0; pointer-events: auto;
   }
-  body[data-palkki="ylha"] .alapalkki::before { display: none; }
+  body[data-palkki="ylha"] .alapalkki::before,
+  /* Alapalkin lasikiilto kuuluu kelluvaan pilleriin, ei ylärivin valikkoon:
+     työpöydällä se piirtyi vaaleana nauhana välilehtien taakse. */
+  body[data-palkki="ylha"] .alapalkki > .valilehdet::before { display: none; }
   body[data-palkki="ylha"] .alapalkki > .valilehdet {
     width: auto; max-width: none; margin: 0; padding: 0; gap: 0.15rem;
     background: none; box-shadow: none; border: 0;

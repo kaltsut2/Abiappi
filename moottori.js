@@ -1123,9 +1123,11 @@ function piirraYlapalkki() {
   const vanhaMerkki = $(".palkin-merkki", nimi);
   if (vanhaMerkki) vanhaMerkki.remove();
   if (limesIho()) {
-    const merkki = ikoni('<rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="currentColor" stroke="none"/>'
-      + '<path d="M7 8.2h3.4c.9 0 1.6.7 1.6 1.6v6.4c0-.7-.6-1.3-1.3-1.3H7z" fill="#10192b" stroke="none"/>'
-      + '<path d="M17 8.2h-3.4c-.9 0-1.6.7-1.6 1.6v6.4c0-.7.6-1.3 1.3-1.3H17z" fill="#10192b" stroke="none"/>', 24);
+    /* Viivapiirros, ei täytettyä laattaa: Limesin tunnus on ohut merkki
+       eikä logolaatikko, ja täytetty neliö huutaa palkissa liikaa. */
+    const merkki = ikoni('<path d="M12 7.6C10.4 6.4 8.5 5.8 6.4 5.8H4v11.1h2.4c2.1 0 4 .6 5.6 1.8"/>'
+      + '<path d="M12 7.6c1.6-1.2 3.5-1.8 5.6-1.8H20v11.1h-2.4c-2.1 0-4 .6-5.6 1.8"/>'
+      + '<path d="M12 7.6v11.1"/>', 24);
     merkki.classList.add("palkin-merkki");
     nimi.insertBefore(merkki, nimi.firstChild);
   }
