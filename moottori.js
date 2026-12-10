@@ -1067,6 +1067,9 @@ function piirraAlapalkki() {
   const palkki = el("div", "valilehdet");
   lisaa(juuri, palkki);
   for (const lehti of kaikkiValilehdet()) {
+    /* Piilotettu välilehti pysyy listassa, jotta siihen voi yhä siirtyä
+       ohjelmallisesti – se ei vain näy palkissa. */
+    if (lehti.piilossa) continue;
     const b = el("button", "valilehti");
     b.type = "button";
     const kuori = el("span");
@@ -1125,6 +1128,25 @@ function piirraYlapalkki() {
      ylärivi. Puhelimessa sama tila tarvitaan sivun otsikolle. */
   const vanhaMerkki = $(".palkin-merkki", nimi);
   if (vanhaMerkki) vanhaMerkki.remove();
+  /* Tunnus on työpöydällä myös reitti takaisin ainevalintaan, kuten
+     sivustoilla yleensä. Siksi erillistä kotipainiketta ei tarvita. */
+  nimi.onclick = null;
+  nimi.onkeydown = null;
+  if (limesIho() && AINEET.length > 1) {
+    nimi.setAttribute("role", "button");
+    nimi.tabIndex = 0;
+    nimi.title = "Päävalikkoon";
+    nimi.classList.add("palkin-brandi");
+    nimi.onclick = avaaEtusivu;
+    nimi.onkeydown = (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); avaaEtusivu(); }
+    };
+  } else {
+    nimi.removeAttribute("role");
+    nimi.removeAttribute("tabindex");
+    nimi.removeAttribute("title");
+    nimi.classList.remove("palkin-brandi");
+  }
   if (limesIho()) {
     /* Viivapiirros, ei täytettyä laattaa: Limesin tunnus on ohut merkki
        eikä logolaatikko, ja täytetty neliö huutaa palkissa liikaa. */
@@ -1139,7 +1161,7 @@ function piirraYlapalkki() {
 
   /* Etusivulle pääsee asetuksista yhdellä painalluksella yläkulmasta. Rivin
      levyinen nappi sivun keskellä olisi iso ele harvoin tarvittavalle asialle. */
-  if (valilehti === "asetukset" && AINEET.length > 1) {
+  if (valilehti === "asetukset" && AINEET.length > 1 && !limesIho()) {
     const koti = el("button", "kuvakenappi");
     koti.type = "button";
     koti.setAttribute("aria-label", "Etusivulle");
@@ -1441,6 +1463,11 @@ function asetustenSivu() {
      levyn avaamista, joten se jää paikalleen tyhjänä. */
   if (aine.asetukset) aine.asetukset(juuri, () => {});
   lisaa(juuri, synkkaAsetussivu());
+  if (AINEET.length > 1) {
+    const paluu = osio("Aine");
+    lisaa(paluu, nappi("Palaa päävalikkoon", "leve", avaaEtusivu));
+    lisaa(juuri, paluu);
+  }
   lisaa(juuri, el("p", "t-nano haalein versiorivi", `Abiappi versio ${VERSIO}`));
   return juuri;
 }

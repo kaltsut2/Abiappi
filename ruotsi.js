@@ -1640,7 +1640,10 @@ function avaaVarmuuskopiot() {
 const VALILEHDET = [
   /* Yksi Opi: erääntyneet ja uudet samalla sivulla. Merkkipallo kertoo
      erääntyneiden määrän, koska se on se luku, joka vaatii toimimaan. */
-  { id: "opi", nimi: "Opi", piirra: naytaOpi,
+  /* Opi ei ole palkissa: koko sanaston läpikäyntiä ei käytetä, vaan
+     harjoittelu aloitetaan teoriasta yksi kategoria kerrallaan. Näkymä on
+     yhä olemassa ja sinne pääsee Teorian Harjoittele-napista. */
+  { id: "opi", nimi: "Opi", piirra: naytaOpi, piilossa: true,
     merkki: () => kortit.filter(erääntyy).length,
     kuvake: '<path d="M12 20.6v-6.8"/><path d="M12 13.8c0-3.1 2.3-5.4 5.4-5.4 0 3.1-2.3 5.4-5.4 5.4z"/><path d="M12 16c0-2.6-2-4.6-4.6-4.6 0 2.6 2 4.6 4.6 4.6z"/>' },
   { id: "harjoitukset", nimi: "Harjoitukset", piirra: naytaHarjoitukset,
