@@ -484,7 +484,7 @@ function matikanTeoria() {
 }
 
 function kurssivalikko() {
-  const sisallys = el("div", "rivilista");
+  const sisallys = el("div", "rivilista sisallys-luvut");
   for (const [jarjestys, luku] of matikka.luvut.entries()) {
     const rivi = el("button", "rivi");
     rivi.type = "button";

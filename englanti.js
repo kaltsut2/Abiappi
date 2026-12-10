@@ -1332,7 +1332,7 @@ function naytaTeoria() {
   lisaa(juuri, osastonOtsikko(
     { nimi: "Luvut", vari: "var(--korostus-kirkas)", kuvake: KUVAKKEET.muodot }, sanojaYhteensa));
 
-  const sisallys = el("div", "rivilista");
+  const sisallys = el("div", "rivilista sisallys-luvut");
   for (const luku of sanasto.luvut) {
     const sanoja = luku.alaluvut.reduce(
       (summa, a) => summa + a.sisalto.filter((k) => k.tyyppi === "sana").length, 0);

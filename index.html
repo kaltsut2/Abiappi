@@ -759,6 +759,8 @@ body[data-yolevea="2"] main { max-width: 87.5rem; }
   body[data-palkki="ylha"] .valilehti[aria-current="page"] {
     color: #ffffff; background: rgba(255, 255, 255, 0.1);
   }
+  /* Laskuri on palkin viimeinen lapsi ja pysyy oikeassa reunassa. */
+  body[data-palkki="ylha"] .ylapalkki > .palkin-laskuri { margin-left: auto; flex: none; }
   body[data-palkki="ylha"] .palkin-laskuri {
     background: #b8e34d; color: #10192b;
     border-radius: 999px; padding: 0.2rem 0.6rem;
@@ -1765,6 +1767,16 @@ body[data-aine]:not(.etusivulla) .siru .luku { opacity: 0.6; }
 body[data-aine]:not(.etusivulla) .merkki,
 body[data-aine]:not(.etusivulla) .pilleri {
   border-radius: 6px;
+}
+/* Teorian hakemisto on luettava luettelo, ei taulukko: kapeampi palsta
+   keskellä on helpompi silmäillä kuin koko sivun levyinen rivi. */
+body[data-aine]:not(.etusivulla) .sisallys-luvut {
+  max-width: 44rem; margin-left: auto; margin-right: auto;
+}
+/* Otsikko kuuluu samaan palstaan kuin hakemisto, muuten se jää leijumaan
+   sen vasemmalle puolelle. */
+body[data-aine]:not(.etusivulla) main:has(.sisallys-luvut) > .sivuotsikko {
+  max-width: 44rem; margin-left: auto; margin-right: auto;
 }
 body[data-aine]:not(.etusivulla) .sivuotsikko {
   font-family: var(--kirjasin); font-size: 1.6rem; font-weight: 700;

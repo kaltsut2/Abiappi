@@ -1095,7 +1095,10 @@ function paluuToiminto() {
    Istunnon aikana ei otsikkoa: ruutu kuuluu tehtävälle. */
 function isonOtsikonTeksti() {
   const lehti = kaikkiValilehdet().find((v) => v.id === valilehti);
-  if (!lehti || lehti.haku || harjoitusIstunto) return null;
+  if (!lehti || harjoitusIstunto) return null;
+  /* Hakusivulla otsikko on palkissa – paitsi työpöydällä, jossa palkissa on
+     sovelluksen tunnus ja sivu tarvitsee oman otsikkonsa. */
+  if (lehti.haku && !limesIho()) return null;
   if (aine.istunnossa && aine.istunnossa()) return null;
   if (aine.palkinOtsikko && aine.palkinOtsikko(lehti)) return null;
   return lehti.nimi;
@@ -1147,19 +1150,23 @@ function piirraYlapalkki() {
     koti.addEventListener("click", avaaEtusivu);
     lisaa(lisa, koti);
   }
-  /* Laskuri kokeeseen on Limesin ylärivin oikea reuna. Se näytetään vain
-     aineella, jonka koepäivä tiedetään. */
+  /* Laskuri on palkin oikea reuna ja sillä on oma paikkansa: haku venyy
+     koko vapaan tilan, joten samassa laatikossa ne menisivät päällekkäin. */
+  const palkki = document.querySelector(".ylapalkki");
+  $(".palkin-laskuri", palkki)?.remove();
   if (limesIho() && aine.laskuri) {
     const paivia = Math.ceil((aine.laskuri.paiva.getTime() - Date.now()) / 86400000);
     const merkki = el("span", "palkin-laskuri", `${paivia} pv`);
     merkki.title = `${aine.laskuri.nimi} ${aine.laskuri.paiva.toLocaleDateString("fi-FI")}`;
-    lisaa(lisa, merkki);
+    palkki.appendChild(merkki);
   }
 
   if (lehti && lehti.haku) {
     /* Työpöydällä tunnus pysyy paikallaan myös hakusivuilla: palkki on
-       sovelluksen ylärivi, ei sivun otsikkopalkki. */
+       sovelluksen ylärivi, ei sivun otsikkopalkki. Teksti on asetettava
+       tässäkin haarassa, muuten siihen jää edellisen sivun nimi. */
     nimi.hidden = !limesIho();
+    if (limesIho()) $(".nimi", nimi).textContent = "Abiappi";
     const haku = el("div", "hakupalkki");
     const luuppi = ikoni('<circle cx="11" cy="11" r="6.5"/><path d="m20 20-3.6-3.6"/>', 17);
     luuppi.classList.add("luuppi");
