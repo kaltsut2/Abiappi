@@ -71,7 +71,7 @@ function naytaPikanappi(valinta, teksti) {
   pikaNappi.type = "button";
   const lyhyt = teksti.length > 22 ? `${teksti.slice(0, 20)}…` : teksti;
   lisaa(pikaNappi, ikoni('<path d="M12 5.5v13M5.5 12h13"/>', 15));
-  lisaa(pikaNappi, el("span", null, `Tallenna "${lyhyt}"`));
+  lisaa(pikaNappi, el("span", null, `${aineTeksti("koriTallenna", "Tallenna")} "${lyhyt}"`));
   pikaNappi.style.top = `${alue.bottom + window.scrollY + 8}px`;
   pikaNappi.style.left = `${alue.left + window.scrollX}px`;
 
@@ -132,7 +132,7 @@ function sanakorinSisallysrivi() {
   rivi.type = "button";
   lisaa(rivi, el("span", "lukutunnus pitka", "·"));
   const kasvaa = el("div", "kasvaa");
-  lisaa(kasvaa, el("div", "t-vali", "Sanakori"));
+  lisaa(kasvaa, el("div", "t-vali", aineTeksti("kori", "Sanakori")));
   lisaa(rivi, kasvaa);
   if (sanat.length) lisaa(rivi, el("span", "maara t-pieni", String(sanat.length)));
   const nuoli = ikoni('<path d="m9 6 6 6-6 6"/>', 18);
@@ -152,14 +152,15 @@ function sanakorinOsio() {
 
   const otsikko = el("h2", "luku t-otsikko");
   otsikko.id = SANAKORIN_TUNNISTE;
-  lisaa(otsikko, el("span", "kasvaa", "Sanakori"));
+  lisaa(otsikko, el("span", "kasvaa", aineTeksti("kori", "Sanakori")));
   lisaa(palasia, otsikko);
 
   if (!sanat.length) {
     lisaa(palasia, el("p", "t-pieni haalea",
-      "Maalaa sana mistä tahansa tekstistä, niin se tallentuu tänne "
-      + "ympäröivän lauseen kanssa. Korin sanat eivät ole vielä sanastossa: "
-      + "ne odottavat, että ne lajitellaan sanaluokkiin ja aiheisiin."));
+      aineTeksti("koriOhje",
+        "Maalaa sana mistä tahansa tekstistä, niin se tallentuu tänne "
+        + "ympäröivän lauseen kanssa. Korin sanat eivät ole vielä sanastossa: "
+        + "ne odottavat, että ne lajitellaan sanaluokkiin ja aiheisiin.")));
     return palasia;
   }
 
@@ -190,20 +191,21 @@ function sanakorinOsio() {
   /* Kopiointi on se kohta, jossa kori tyhjenee oikeasti: lista viedään
      keskusteluun, lajitellaan sanastoon ja vasta sitten tyhjennetään. */
   const napit = el("div", "napit");
-  lisaa(napit, nappi("Kopioi kaikki", "ensisijainen", async () => {
+  lisaa(napit, nappi(aineTeksti("koriKopioi", "Kopioi kaikki"), "ensisijainen", async () => {
     const teksti = omatSanat()
       .map((s) => (s.konteksti ? `${s.sana}  —  ${s.konteksti}` : s.sana))
       .join("\n");
     try {
       await navigator.clipboard.writeText(teksti);
-      naytaKuittaus(`${omatSanat().length} sanaa kopioitu leikepöydälle`);
+      naytaKuittaus(`${omatSanat().length} ${aineTeksti("koriKopioitu", "sanaa kopioitu leikepöydälle")}`);
     } catch {
-      naytaKuittaus("Leikepöytä ei ole käytössä");
+      naytaKuittaus(aineTeksti("koriEiLeikepoytaa", "Leikepöytä ei ole käytössä"));
     }
   }));
-  lisaa(napit, nappi("Tyhjennä kori", null, () => {
-    if (!confirm(`Tyhjennetäänkö kori? ${omatSanat().length} sanaa poistuu. `
-               + "Kopioi ne ensin, jos niitä ei ole vielä lisätty sanastoon.")) return;
+  lisaa(napit, nappi(aineTeksti("koriTyhjenna", "Tyhjennä kori"), null, () => {
+    if (!confirm(aineTeksti("koriVarmistus",
+      `Tyhjennetäänkö kori? ${omatSanat().length} sanaa poistuu. `
+      + "Kopioi ne ensin, jos niitä ei ole vielä lisätty sanastoon."))) return;
     edistyminen.omatSanat = [];
     tallenna();
     piirraSisalto();

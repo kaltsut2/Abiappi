@@ -189,9 +189,9 @@ const PAIVA = 86400000;
    ========================================================================== */
 const TEEMA_AVAIN = "abiappi.teema";
 const TEEMAT = [
-  { arvo: "jarjestelma", nimi: "Järjestelmä" },
-  { arvo: "vaalea",      nimi: "Vaalea" },
-  { arvo: "tumma",       nimi: "Tumma" },
+  { arvo: "jarjestelma", get nimi() { return aineTeksti("teemaJarjestelma", "Järjestelmä"); } },
+  { arvo: "vaalea",      get nimi() { return aineTeksti("teemaVaalea", "Vaalea"); } },
+  { arvo: "tumma",       get nimi() { return aineTeksti("teemaTumma", "Tumma"); } },
 ];
 const jarjestelmanTeema = window.matchMedia("(prefers-color-scheme: dark)");
 
@@ -1038,8 +1038,18 @@ const sijainnit = {};
 /* Asetukset on alapalkin viimeinen välilehti, ei päälle liukuva sivu. Niin
    siihen pätee sama paluu ja sama vieritysmuisti kuin muihinkin, eikä
    yläpalkkiin tarvita omaa nuolta pois asetuksista. */
+/* Aineen kieli. Englantia opiskellaan englanniksi, kuten laudissa: kun
+   koko tehtävä on englantia, suomenkielinen painike sen vieressä rikkoo
+   kielen. Moottorin jaetut tekstit kysytään tämän läpi, jotta ne kääntyvät
+   aineen mukana; aineen omat tiedostot kirjoittavat omalla kielellään
+   suoraan eivätkä tarvitse tätä. */
+function aineTeksti(avain, oletus) {
+  return (aine && aine.tekstit && aine.tekstit[avain]) || oletus;
+}
+
 const ASETUSLEHTI = {
-  id: "asetukset", nimi: "Asetukset", piirra: asetustenSivu,
+  id: "asetukset", get nimi() { return aineTeksti("asetukset", "Asetukset"); },
+  piirra: asetustenSivu,
   kuvake: '<circle cx="12" cy="12" r="3.3"/>'
         + '<path d="M19.2 14.6a1.5 1.5 0 0 0 .3 1.65l.06.06a1.8 1.8 0 1 1-2.55 2.55l-.06-.06a1.5 1.5 0 0 0-1.65-.3 1.5 1.5 0 0 0-.9 1.37V20a1.8 1.8 0 0 1-3.6 0v-.1a1.5 1.5 0 0 0-.98-1.37 1.5 1.5 0 0 0-1.65.3l-.06.06a1.8 1.8 0 1 1-2.55-2.55l.06-.06a1.5 1.5 0 0 0 .3-1.65 1.5 1.5 0 0 0-1.37-.9H4a1.8 1.8 0 0 1 0-3.6h.1a1.5 1.5 0 0 0 1.37-.98 1.5 1.5 0 0 0-.3-1.65l-.06-.06a1.8 1.8 0 1 1 2.55-2.55l.06.06a1.5 1.5 0 0 0 1.65.3h.07a1.5 1.5 0 0 0 .9-1.37V4a1.8 1.8 0 0 1 3.6 0v.1a1.5 1.5 0 0 0 .9 1.37 1.5 1.5 0 0 0 1.65-.3l.06-.06a1.8 1.8 0 1 1 2.55 2.55l-.06.06a1.5 1.5 0 0 0-.3 1.65v.07a1.5 1.5 0 0 0 1.37.9H20a1.8 1.8 0 0 1 0 3.6h-.1a1.5 1.5 0 0 0-1.37.9z"/>',
 };
@@ -1585,7 +1595,7 @@ function asetustenSivu() {
   /* Aine valitaan etusivulta, ei täältä: valinta on reitin alku, ei asetus.
      Etusivulle pääsee yläkulman kotikuvakkeesta. */
   const teema = el("div", "pino-tiivis");
-  lisaa(teema, el("p", "t-nano haalein", "Ulkoasu"));
+  lisaa(teema, el("p", "t-nano haalein", aineTeksti("ulkoasu", "Ulkoasu")));
   lisaa(teema, sirurivi(TEEMAT, teemavalinta(), asetaTeema));
   lisaa(juuri, teema);
 
@@ -1598,8 +1608,8 @@ function asetustenSivu() {
      tulevat sovelluksen mukana, joten siellä tätä ei tarvita. */
   if (aine.id === "englanti") lisaa(juuri, koesisaltoAsetussivu());
   if (AINEET.length > 1) {
-    const paluu = osio("Aine");
-    lisaa(paluu, nappi("Palaa päävalikkoon", "leve", avaaEtusivu));
+    const paluu = osio(aineTeksti("aine", "Aine"));
+    lisaa(paluu, nappi(aineTeksti("paavalikkoon", "Palaa päävalikkoon"), "leve", avaaEtusivu));
     lisaa(juuri, paluu);
   }
   lisaa(juuri, el("p", "t-nano haalein versiorivi", `Abiappi versio ${VERSIO}`));

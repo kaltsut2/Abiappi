@@ -35,14 +35,14 @@ async function haeKoetiedosto(nimi) {
   } catch { /* ei paikallista kopiota – jatketaan reposta */ }
 
   if (!synkkaValmis()) {
-    const virhe = new Error("Koesisältö on yksityisessä repossa. "
-      + "Ota synkronointi käyttöön asetuksista.");
+    const virhe = new Error("Exam content is in a private repository. "
+      + "Turn on syncing in Settings.");
     virhe.syy = "ei-tokenia";
     throw virhe;
   }
   const vastaus = await koerepoPyynto(nimi);
   if (vastaus.status === 404) {
-    throw new Error(`Tiedostoa ${nimi} ei ole repossa `
+    throw new Error(`File ${nimi} is not in `
       + `${synkkaAsetukset.repo}/${KOESISALLON_KANSIO}/.`);
   }
   if (!vastaus.ok) throw new Error(synkkaVirhe(vastaus.status, await vastaus.text()));
@@ -128,11 +128,10 @@ function koesisaltoAsetussivu() {
      se myös käynnistää latauksen – muuten tila näyttäisi tyhjältä vaikka
      kaikki olisi kunnossa. */
   if (!koeLuettelo && koesisallonTila.tila !== "lataa") lataaKoeluettelo();
-  const lohko = osio("Englannin koesisältö",
-    "Vanhojen yo-kokeiden tehtävät eivät ole sovelluksen mukana, vaan "
-    + "samassa yksityisessä repossa kuin edistyminen. Kuunteluiden "
-    + "litteroinnit ja luetun ymmärtämisen tekstit ovat tekijöidensä, "
-    + "eikä niitä levitetä eteenpäin.");
+  const lohko = osio("Exam content",
+    "Past exam tasks do not ship with the app; they live in the same "
+    + "private repository as your progress. Listening transcripts and "
+    + "reading passages belong to their authors and are not redistributed.");
 
   const tilarivi = el("div", "synkkatila");
   const pallo = el("span", "synkkapallo");
@@ -140,9 +139,9 @@ function koesisaltoAsetussivu() {
   lisaa(tilarivi, pallo);
   const kokeita = koeLuettelo ? koeLuettelo.kokeet.length : 0;
   lisaa(tilarivi, el("span", "t-pieni",
-    koesisallonTila.tila === "lataa" ? "Ladataan…"
-    : kokeita ? `${kokeita} koetta ladattu`
-    : "Ei koesisältöä"));
+    koesisallonTila.tila === "lataa" ? "Loading…"
+    : kokeita ? `${kokeita} exams loaded`
+    : "No exam content"));
   lisaa(lohko, tilarivi);
   if (koesisallonTila.virhe) {
     lisaa(lohko, el("p", "t-pieni synkkavirhe", koesisallonTila.virhe));
@@ -153,7 +152,7 @@ function koesisaltoAsetussivu() {
   }
 
   const napit = el("div", "napit");
-  lisaa(napit, nappi("Tarkista päivitykset", "ensisijainen", () => {
+  lisaa(napit, nappi("Check for updates", "ensisijainen", () => {
     koeLuettelo = null;
     koeValimuisti.clear();
     try { localStorage.removeItem(KOESISALTO_AVAIN); } catch { /* ei kriittinen */ }
@@ -162,18 +161,18 @@ function koesisaltoAsetussivu() {
   lisaa(lohko, napit);
 
   const ohje = el("details", "synkkaohje");
-  lisaa(ohje, el("summary", "t-pieni", "Miten sisältö viedään repoon"));
+  lisaa(ohje, el("summary", "t-pieni", "How to put the content in the repository"));
   const askeleet = el("ol", "t-pieni");
   for (const teksti of [
-    "Avaa sama yksityinen repo, jota käytät synkronointiin.",
-    `Luo sinne kansio ${KOESISALLON_KANSIO}.`,
-    "Vie sinne index.json ja koekohtaiset tiedostot (2021S.json ja muut).",
-    "Palaa tänne ja paina Tarkista päivitykset.",
+    "Open the same private repository you use for syncing.",
+    `Create a folder called ${KOESISALLON_KANSIO} in it.`,
+    "Upload index.json and the per-exam files (2021S.json and the rest).",
+    "Come back here and press Check for updates.",
   ]) lisaa(askeleet, el("li", null, teksti));
   lisaa(ohje, askeleet);
   lisaa(ohje, el("p", "t-pieni haalea",
-    "Tokeniin ei tarvita uusia oikeuksia: Contents: Read and write riittää "
-    + "sekä edistymiseen että sisällön lukemiseen."));
+    "The token needs no new permissions: Contents: Read and write covers "
+    + "both progress and reading the content."));
   lisaa(lohko, ohje);
   return lohko;
 }

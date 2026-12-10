@@ -342,7 +342,7 @@ function synkkaSitten(aika) {
 }
 
 function synkkaTilanTeksti() {
-  if (!synkkaValmis()) return "Ei käytössä";
+  if (!synkkaValmis()) return aineTeksti("synkkaEiKaytossa", "Ei käytössä");
   if (synkkaTila.tila === "kaynnissa") return "Synkronoidaan…";
   if (synkkaTila.tila === "virhe") return "Synkronointivirhe";
   if (synkkaTila.odottaa) return "Muutoksia odottaa";
@@ -372,10 +372,11 @@ function synkkaTekstikentta(arvo, paikanpitaja, tyyppi = "text") {
 }
 
 function synkkaAsetussivu() {
-  const lohko = osio("Edistyminen toisella laitteella",
-    "Edistyminen tallentuu tämän selaimen muistiin. Jos haluat saman tiedon "
-    + "myös toiselle koneelle, sovellus voi pitää sitä yksityisessä "
-    + "GitHub-repossa.");
+  const lohko = osio(aineTeksti("synkka", "Edistyminen toisella laitteella"),
+    aineTeksti("synkkaKuvaus",
+      "Edistyminen tallentuu tämän selaimen muistiin. Jos haluat saman tiedon "
+      + "myös toiselle koneelle, sovellus voi pitää sitä yksityisessä "
+      + "GitHub-repossa."));
 
   const tilarivi = el("div", "synkkatila");
   const pallo = el("span", "synkkapallo");
@@ -389,23 +390,24 @@ function synkkaAsetussivu() {
   }
 
   const repo = synkkaTekstikentta(synkkaAsetukset.repo, "kayttaja/abiappi-data");
-  lisaa(lohko, synkkaKenttarivi("Repo",
+  lisaa(lohko, synkkaKenttarivi("Repo", aineTeksti("synkkaRepo",
     "Muodossa käyttäjä/repo. Tee siitä yksityinen. Sama repo riittää "
-    + "kaikille aineille ja englannin koesisällölle.", repo));
+    + "kaikille aineille ja englannin koesisällölle."), repo));
 
   const token = synkkaTekstikentta(synkkaAsetukset.token, "github_pat_…", "password");
-  lisaa(lohko, synkkaKenttarivi("Token",
-    "Fine-grained token, jolla on oikeus vain tähän repoon.", token));
+  lisaa(lohko, synkkaKenttarivi("Token", aineTeksti("synkkaToken",
+    "Fine-grained token, jolla on oikeus vain tähän repoon."), token));
 
-  lisaa(lohko, kytkinrivi("Synkronoi automaattisesti",
-    "Muutokset viedään hetken kuluttua ja haetaan sovellusta avatessa.",
+  lisaa(lohko, kytkinrivi(aineTeksti("synkkaAuto", "Synkronoi automaattisesti"),
+    aineTeksti("synkkaAutoKuvaus",
+      "Muutokset viedään hetken kuluttua ja haetaan sovellusta avatessa."),
     synkkaAsetukset.auto, (arvo) => {
       synkkaAsetukset.auto = arvo;
       tallennaSynkkaAsetukset();
     }));
 
   const napit = el("div", "napit");
-  const tallennaNappi = nappi("Tallenna ja synkronoi nyt", "ensisijainen", () => {
+  const tallennaNappi = nappi(aineTeksti("synkkaTallenna", "Tallenna ja synkronoi nyt"), "ensisijainen", () => {
     synkkaAsetukset.repo = repo.value.trim().replace(/^https?:\/\/github\.com\//, "");
     synkkaAsetukset.token = token.value.trim();
     tallennaSynkkaAsetukset();
@@ -418,7 +420,7 @@ function synkkaAsetussivu() {
   lisaa(napit, tallennaNappi);
 
   if (synkkaValmis()) {
-    lisaa(napit, nappi("Poista käytöstä", null, () => {
+    lisaa(napit, nappi(aineTeksti("synkkaPois", "Poista käytöstä"), null, () => {
       if (!confirm("Poistetaanko synkronointi käytöstä? Token unohdetaan tästä "
                  + "selaimesta. Edistyminen säilyy sekä täällä että GitHubissa.")) return;
       synkkaAsetukset = { repo: "", token: "", auto: true, viimeksi: {} };
@@ -429,7 +431,7 @@ function synkkaAsetussivu() {
   lisaa(lohko, napit);
 
   const ohje = el("details", "synkkaohje");
-  lisaa(ohje, el("summary", "t-pieni", "Miten token tehdään"));
+  lisaa(ohje, el("summary", "t-pieni", aineTeksti("synkkaOhje", "Miten token tehdään")));
   const askeleet = el("ol", "t-pieni");
   for (const teksti of [
     "Tee GitHubiin uusi yksityinen repo, esimerkiksi abiappi-data.",

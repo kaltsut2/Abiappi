@@ -216,11 +216,11 @@ function hairiot(sana, suunta, maara = 3) {
    ========================================================================== */
 const ERAN_KOKO = 7;
 const VAIHEET = [
-  { nimi: "Esittely",   ohje: "Katso ja lue" },
-  { nimi: "Tunnistus",  ohje: "Englanti → suomi" },
-  { nimi: "Suunnanvaihto", ohje: "Suomi → englanti" },
-  { nimi: "Palautus",   ohje: "Kirjoita suomeksi" },
-  { nimi: "Tuottaminen", ohje: "Kirjoita englantiksi" },
+  { nimi: "Preview",    ohje: "Look and read" },
+  { nimi: "Recognise",  ohje: "English → Finnish" },
+  { nimi: "Reverse",    ohje: "Finnish → English" },
+  { nimi: "Recall",     ohje: "Write in Finnish" },
+  { nimi: "Produce",    ohje: "Write in English" },
 ];
 
 let oppiIstunto = null;
@@ -298,24 +298,24 @@ function opinAloitus() {
   const lohko = el("div", "pino");
 
   if (!eraantyvat.length && !uudet.length) {
-    lisaa(lohko, tyhjaNakyma("Kaikki ajan tasalla", seuraavaKertaus()
-      || "Jokainen sanastokohta on käyty läpi.", null, "✓"));
+    lisaa(lohko, tyhjaNakyma("All up to date", seuraavaKertaus()
+      || "Every vocabulary item has been covered.", null, "✓"));
     return lohko;
   }
 
   if (eraantyvat.length) {
     const kortti = el("div", "levealohko pino");
-    lisaa(kortti, el("p", "t-nano haalein", "Erääntynyt"));
+    lisaa(kortti, el("p", "t-nano haalein", "Due"));
     lisaa(kortti, el("p", "t-nayttava", String(eraantyvat.length)));
     lisaa(kortti, el("p", "t-pieni haalea",
       eraantyvat.length > ISTUNNON_PITUUS
-        ? `Istunnossa ${ISTUNNON_PITUUS} korttia kerrallaan, loput jäävät jonoon.`
-        : "Kaikki kirjoittamalla – tunnistaminen ja tuottaminen ovat eri taitoja."));
-    lisaa(kortti, nappi("Aloita kertaus", "ensisijainen leve",
+        ? `${ISTUNNON_PITUUS} cards per session, the rest stay in the queue.`
+        : "All by writing – recognising and producing are different skills."));
+    lisaa(kortti, nappi("Start review", "ensisijainen leve",
       () => { aloitaKertaus(eraantyvat); piirra(); }));
     lisaa(lohko, kortti);
   } else if (kortit.some((k) => tila(k))) {
-    lisaa(lohko, el("p", "t-pieni haalea", seuraavaKertaus() || "Ei kerrattavaa tänään."));
+    lisaa(lohko, el("p", "t-pieni haalea", seuraavaKertaus() || "Nothing to review today."));
   }
 
   if (uudet.length) {
@@ -323,15 +323,15 @@ function opinAloitus() {
     lisaa(kortti, el("p", "t-nano haalein", "Uusia sanoja"));
     lisaa(kortti, el("p", "t-nayttava", String(uudet.length)));
     lisaa(kortti, el("p", "t-pieni haalea",
-      "Erässä on seitsemän sanaa – suunnilleen se määrä, jonka työmuisti pitää kerralla "
-      + "hallussaan. Sanat kiertävät vaiheittain, kunnes kaikki on kirjoitettu englanniksi."));
-    lisaa(kortti, nappi(`Aloita erä (${Math.min(ERAN_KOKO, uudet.length)} sanaa)`,
+      "A batch holds seven words – roughly what working memory keeps at once. "
+      + "The words cycle through stages until all of them are written in English."));
+    lisaa(kortti, nappi(`Start batch (${Math.min(ERAN_KOKO, uudet.length)} words)`,
       eraantyvat.length ? "leve" : "ensisijainen leve",
       () => { aloitaEra(uudet); piirra(); }));
     lisaa(lohko, kortti);
     lisaa(lohko, seuraavatSanatLista(uudet.slice(0, ERAN_KOKO)));
   } else {
-    lisaa(lohko, el("p", "t-pieni haalea", "Kaikki sanat on aloitettu."));
+    lisaa(lohko, el("p", "t-pieni haalea", "Every word has been started."));
   }
   return lohko;
 }
@@ -342,7 +342,7 @@ function seuraavaKertaus() {
     .map(tila).filter((t) => t?.graduated && t.nextReview)
     .sort((a, b) => a.nextReview - b.nextReview)[0];
   return seuraava
-    ? "Seuraavat kortit erääntyvät " + new Date(seuraava.nextReview).toLocaleDateString("fi-FI") + "."
+    ? "Next cards are due " + new Date(seuraava.nextReview).toLocaleDateString("en-GB") + "."
     : null;
 }
 
@@ -355,15 +355,15 @@ function naytaOpi() {
     const opitut = oppiIstunto.kohteet.map((k) => k.sana);
     oppiIstunto = null;
     const lohko = el("div", "pino");
-    lisaa(lohko, tyhjaNakyma("Erä valmis",
-      "Sanat siirtyivät kertaukseen ja palaavat huomenna.", null, "✓"));
-    lisaa(lohko, seuraavatSanatLista(opitut, "Tämän erän sanat"));
+    lisaa(lohko, tyhjaNakyma("Batch done",
+      "The words moved to review and come back tomorrow.", null, "✓"));
+    lisaa(lohko, seuraavatSanatLista(opitut, "Words in this batch"));
     const napit = el("div", "napit");
     if (uusiaSanoja().length) {
-      lisaa(napit, nappi("Uusi erä", "ensisijainen", () => { aloitaEra(uusiaSanoja()); piirra(); }));
+      lisaa(napit, nappi("New batch", "ensisijainen", () => { aloitaEra(uusiaSanoja()); piirra(); }));
     }
     if (eraantyvatKortit().length) {
-      lisaa(napit, nappi("Kertaa erääntyneet", "",
+      lisaa(napit, nappi("Review due cards", "",
         () => { aloitaKertaus(eraantyvatKortit()); piirra(); }));
     }
     lisaa(lohko, napit);
@@ -394,7 +394,7 @@ function naytaOpi() {
   if (oppiIstunto.naytaVastaus || vaihe === 0) {
     // Esittely: ei arvausta, vain sana kokonaisuudessaan.
     lisaa(kortti, esittelyLohko(sana));
-    lisaa(kortti, nappi("Seuraava", "ensisijainen leve", () => {
+    lisaa(kortti, nappi("Next", "ensisijainen leve", () => {
       oppiIstunto.naytaVastaus = false;
       if (vaihe === 0) oppiVastaus(kohde, true);
       seuraavaOppiKohde();
@@ -436,7 +436,7 @@ function naytaOpi() {
         oppiVastaus(kohde, osuiViimeksi);
         return {
           tulos: tulos.tulos, oikea: tulos.oikeat[0], kirjoitettu: arvo,
-          lisatieto: tulos.syy === "tarkkeet" ? "Kirjainmerkki ratkaisee: kokeessa tämä on virhe." : null,
+          lisatieto: tulos.syy === "tarkkeet" ? "The accent matters: in the exam this is an error." : null,
           taivutus: taivutusMuodot(sana),
         };
       },
@@ -510,7 +510,7 @@ function esimerkkiLista(esimerkit) {
 }
 
 function teoriaLinkki(sana) {
-  const b = nappi("Näytä asiayhteydessä", "hiljainen leve", () => {
+  const b = nappi("Show in context", "hiljainen leve", () => {
     naytaTeoriassa(sana);
   });
   return b;
@@ -536,18 +536,18 @@ function eraantyvatKortit() {
 const TREENITILAT = [
   { id: "flashcard",   nimi: "Flashcards",         kuvaus: null,
     kuvake: "kortti",   vari: "var(--luokka-verbi)",        suunnat: null },
-  { id: "kirjoita-en", nimi: "Kirjoita englantiksi", kuvaus: "Suomesta englantiin",
+  { id: "kirjoita-en", nimi: "Write in English",   kuvaus: "Finnish to English",
     kuvake: "kyna",     vari: "var(--luokka-prepositio)",   suunnat: ["fi→en"] },
-  { id: "kirjoita-fi", nimi: "Kirjoita suomeksi",  kuvaus: "Englantista suomeen",
+  { id: "kirjoita-fi", nimi: "Write in Finnish",   kuvaus: "English to Finnish",
     kuvake: "kyna",     vari: "var(--luokka-substantiivi)", suunnat: ["en→fi"] },
-  { id: "monivalinta", nimi: "Monivalinta",        kuvaus: null,
+  { id: "monivalinta", nimi: "Multiple choice",    kuvaus: null,
     kuvake: "ruudukko", vari: "var(--huomio)",              suunnat: null },
 ];
 
 const SUUNTAVALINNAT = [
   { arvo: "molemmat", lyhyt: "Molemmat", pitka: "Molemmat suunnat" },
   { arvo: "fi→en",    lyhyt: "FI → EN",  pitka: "Suomesta englantiin" },
-  { arvo: "en→fi",    lyhyt: "EN → FI",  pitka: "Englantista suomeen" },
+  { arvo: "en→fi",    lyhyt: "EN → FI",  pitka: "English to Finnish" },
 ];
 const suunnanNimi = (arvo) =>
   (SUUNTAVALINNAT.find((v) => v.arvo === arvo) || SUUNTAVALINNAT[0]).pitka;
@@ -613,9 +613,9 @@ function naytaHarjoitusvalinta() {
 
   if (maaraVaihtoehdotLista.length > 1) {
     const maaralohko = el("div", "pino-tiivis");
-    lisaa(maaralohko, el("p", "t-nano haalein", "Määrä"));
+    lisaa(maaralohko, el("p", "t-nano haalein", "Amount"));
     lisaa(maaralohko, segmenttivalinta(maaraVaihtoehdotLista, maara,
-      "Harjoiteltavien sanojen määrä", (arvo) => {
+      "Number of words to practise", (arvo) => {
         edistyminen.asetukset.treeniMaara = arvo;
         tallenna();
         piirra();
@@ -652,7 +652,7 @@ function naytaHarjoitusvalinta() {
   }
   lisaa(lohko, ruudukko);
 
-  lisaa(lohko, nappi("Peruuta", "hiljainen leve", () => {
+  lisaa(lohko, nappi("Cancel", "hiljainen leve", () => {
     harjoitusValinta = null;
     vaihdaValilehti("teoria");
   }));
@@ -686,20 +686,20 @@ function naytaKertaa() {
 
     const lohko = el("div", "pino");
     lisaa(lohko, tyhjaNakyma("Istunto valmis",
-      `${oikein} oikein, ${vaarin} väärin.`, null, "✓"));
+      `${oikein} correct, ${vaarin} wrong.`, null, "✓"));
 
     if (vaarat.length) {
-      lisaa(lohko, nappi(`Harjoittele väärin menneet (${vaarat.length})`, "ensisijainen leve",
+      lisaa(lohko, nappi(`Practise the wrong ones (${vaarat.length})`, "ensisijainen leve",
         () => { aloitaKertaus(sekoita(vaarat), asetukset); piirra(); }));
     }
     const napit = el("div", "napit");
-    lisaa(napit, nappi("Kaikki uudelleen", vaarat.length ? "" : "ensisijainen",
+    lisaa(napit, nappi("All again", vaarat.length ? "" : "ensisijainen",
       () => { aloitaKertaus(sekoita(alkuperainen), asetukset); piirra(); }));
     if (lahde) {
       lisaa(napit, nappi("Vaihda tapaa", "",
         () => avaaHarjoitusvalinta(lahde.otsikko, lahde.sanat)));
     } else if (eraantyvatKortit().length) {
-      lisaa(napit, nappi("Jatka kertausta", "",
+      lisaa(napit, nappi("Continue review", "",
         () => { aloitaKertaus(eraantyvatKortit()); piirra(); }));
     } else {
       lisaa(napit, nappi("Harjoitukset", "", () => vaihdaValilehti("harjoitukset")));
@@ -724,9 +724,9 @@ function naytaKertaa() {
   const seuraava = () => { kertausIstunto.indeksi += 1; piirra(); };
 
   if (treenitila === "flashcard") {
-    lisaa(laatikko, kysymysLohko("Muista käännös", kysymysTeksti(sana, suunta),
+    lisaa(laatikko, kysymysLohko("Recall the translation", kysymysTeksti(sana, suunta),
       sanavihje(sana), suunta === SUUNNAT.ENFI ? sana.englanti : null, sana));
-    const paljasta = nappi("Näytä vastaus", "ensisijainen leve", () => {
+    const paljasta = nappi("Show answer", "ensisijainen leve", () => {
       paljasta.remove();
       const vastaus = el("div", "palaute saapuu");
       vastaus.style.background = "var(--pinta-2)";
@@ -764,7 +764,7 @@ function naytaKertaa() {
       }
       kirjaaKertausvastaus(kortti, osui ? 5 : 0, osui, valittu, oikea);
       if (sana.esimerkit.length) lisaa(laatikko, esimerkkiLista(sana.esimerkit.slice(0, 2)));
-      const jatka = nappi("Jatka", "ensisijainen leve", seuraava);
+      const jatka = nappi("Continue", "ensisijainen leve", seuraava);
       lisaa(laatikko, jatka);
       jatka.focus();
     }));
@@ -789,7 +789,7 @@ function naytaKertaa() {
         if (sana.esimerkit.length) lisaa(laatikko, esimerkkiLista(sana.esimerkit.slice(0, 2)));
         return {
           tulos: tulos.tulos, oikea: tulos.oikeat.join(" / "), kirjoitettu: arvo,
-          lisatieto: tulos.syy === "tarkkeet" ? "Kirjainmerkki ratkaisee: kokeessa tämä on virhe." : null,
+          lisatieto: tulos.syy === "tarkkeet" ? "The accent matters: in the exam this is an error." : null,
           taivutus: taivutusMuodot(sana),
           onHyvaksy: osui ? null : () => hyvaksyKertausvastaus(kortti, ennen),
         };
@@ -853,7 +853,7 @@ function taivutusTehtavat() {
     .map((sana) => ({
       tyyppi: "kentat",
       sana,
-      kehote: "Täydennä muodot",
+      kehote: "Complete the forms",
       kysymys: sana.englanti,
       vihje: [sana.sanaluokka,
               edistyminen.asetukset.naytaLuokka ? sana.luokka : null,
@@ -889,7 +889,7 @@ function rektioTehtavat() {
     tulos.push({
       tyyppi: "kirjoita",
       sana,
-      kehote: "Mikä prepositio?",
+      kehote: "Which preposition?",
       kysymys,
       vihje: (lause && lause.fi) ? lause.fi : sana.suomi.join(", "),
       paikanpitaja: "prepositio",
@@ -916,7 +916,7 @@ function fraasiverbiTehtavat() {
     tulos.push({
       tyyppi: "kirjoita",
       sana,
-      kehote: "Mikä partikkeli?",
+      kehote: "Which particle?",
       kysymys: osat.slice(0, -1).join(" ") + " ___",
       vihje: sana.suomi.join(", "),
       paikanpitaja: "partikkeli",
@@ -940,7 +940,7 @@ function prepositioilmausTehtavat() {
     tulos.push({
       tyyppi: "kirjoita",
       sana,
-      kehote: "Mikä prepositio?",
+      kehote: "Which preposition?",
       kysymys: "___ " + osat.slice(1).join(" "),
       vihje: sana.suomi.join(", "),
       paikanpitaja: "prepositio",
@@ -959,7 +959,7 @@ function vastakohtaTehtavat() {
     tulos.push({
       tyyppi: "kirjoita",
       sana: pari,
-      kehote: "Mikä on vastakohta?",
+      kehote: "What is the opposite?",
       kysymys: sana.englanti,
       vihje: sana.suomi.join(", ") + " ↔ " + pari.suomi.join(", "),
       paikanpitaja: "englanniksi",
@@ -979,7 +979,7 @@ function lauseTehtavat() {
       tulos.push({
         tyyppi: "kirjoita",
         sana,
-        kehote: "Käännä englanniksi",
+        kehote: "Translate into English",
         kysymys: esim.fi,
         vihje: "Avainsana: " + sana.englanti,
         paikanpitaja: "englanniksi",
@@ -992,29 +992,29 @@ function lauseTehtavat() {
 
 const HARJOITUKSET = [
   { id: "taivutus",    osasto: "Muodot",      vari: "var(--korostus-kirkas)",   kuvake: KUVAKKEET.taivutus,
-    nimi: "Epäsäännölliset", kuvaus: "Verbien ja vertailumuotojen muodot",            tee: taivutusTehtavat,
-    tyhjaSyy: "Aineistossa ei ole epäsäännöllisiä muotoja" },
+    nimi: "Irregular forms", kuvaus: "Verb and comparison forms",            tee: taivutusTehtavat,
+    tyhjaSyy: "No irregular forms in this material" },
   { id: "rektio",      osasto: "Prepositiot", vari: "var(--luokka-prepositio)", kuvake: KUVAKKEET.rektio,
-    nimi: "Rektioaukot",     kuvaus: "Verbi, adjektiivi tai substantiivi + prepositio", tee: rektioTehtavat,
+    nimi: "Preposition gaps", kuvaus: "Verb, adjective or noun + preposition", tee: rektioTehtavat,
     tyhjaSyy: "Aineistossa ei ole rektioita" },
   { id: "fraasiverbi", osasto: "Prepositiot", vari: "var(--huomio)",            kuvake: KUVAKKEET.muodot,
-    nimi: "Fraasiverbit",    kuvaus: "Verbi näkyy, partikkeli puuttuu",               tee: fraasiverbiTehtavat,
-    tyhjaSyy: "Aineistossa ei ole fraasiverbejä" },
+    nimi: "Phrasal verbs",   kuvaus: "The verb is shown, the particle is missing",               tee: fraasiverbiTehtavat,
+    tyhjaSyy: "No phrasal verbs in this material" },
   { id: "prepilmaus",  osasto: "Prepositiot", vari: "var(--luokka-ilmaus)",     kuvake: KUVAKKEET.paikka,
-    nimi: "Prepositioilmaukset", kuvaus: "Vakiintunut ilmaus, prepositio puuttuu alusta", tee: prepositioilmausTehtavat,
+    nimi: "Prepositional phrases", kuvaus: "Set phrase with the opening preposition missing", tee: prepositioilmausTehtavat,
     tyhjaSyy: "Aineistossa ei ole prepositioilmauksia" },
   { id: "vastakohta",  osasto: "Merkitys",    vari: "var(--luokka-adjektiivi)", kuvake: KUVAKKEET.vastakohta,
-    nimi: "Vastakohtaparit", kuvaus: "Näytä sana, kirjoita sen vastakohta",           tee: vastakohtaTehtavat,
+    nimi: "Opposites",       kuvaus: "See a word, write its opposite",           tee: vastakohtaTehtavat,
     tyhjaSyy: "Aineistossa ei ole vastakohtapareja" },
   { id: "lause",       osasto: "Merkitys",    vari: "var(--luokka-verbi)",      kuvake: KUVAKKEET.lause,
-    nimi: "Lauseesta sana",  kuvaus: "Suomenkielinen lause englanniksi",              tee: lauseTehtavat,
+    nimi: "Word from a sentence", kuvaus: "A Finnish sentence into English",              tee: lauseTehtavat,
     tyhjaSyy: "Aineistossa ei ole esimerkkilauseita" },
 ];
 
 const OSASTOT = [
-  { nimi: "Muodot",      vari: "var(--korostus-kirkas)",   kuvake: KUVAKKEET.taivutus },
-  { nimi: "Prepositiot", vari: "var(--luokka-prepositio)", kuvake: KUVAKKEET.paikka },
-  { nimi: "Merkitys",    vari: "var(--huomio)",            kuvake: KUVAKKEET.lause },
+  { nimi: "Forms",       vari: "var(--korostus-kirkas)",   kuvake: KUVAKKEET.taivutus },
+  { nimi: "Prepositions", vari: "var(--luokka-prepositio)", kuvake: KUVAKKEET.paikka },
+  { nimi: "Meaning",     vari: "var(--huomio)",            kuvake: KUVAKKEET.lause },
 ];
 
 function naytaHarjoitukset() {
@@ -1036,8 +1036,8 @@ function naytaHarjoitukset() {
         const tyhja = maarat[i] === 0;
         const selite = tyhja
           ? (edistyminen.asetukset.suodatin
-              ? "Ei tehtäviä rajauksella " + suodattimenNimi()
-              : maaritys.tyhjaSyy || "Aineistossa ei ole tähän sopivaa sanastoa")
+              ? "No tasks with the filter " + suodattimenNimi()
+              : maaritys.tyhjaSyy || "No suitable vocabulary in this material")
           : maaritys.kuvaus;
         lisaa(kasvaa, el("div", "t-pieni haalea", selite));
         const nuoli = ikoni('<path d="M8 5.5v13l11-6.5z"/>', 17);
@@ -1062,16 +1062,16 @@ function naytaHarjoitukset() {
 
     const lohko = el("div", "pino");
     lisaa(lohko, tyhjaNakyma(maaritys.nimi + " valmis",
-      `${oikein} oikein, ${vaarin} väärin.`, null, "✓"));
+      `${oikein} correct, ${vaarin} wrong.`, null, "✓"));
 
     if (vaarat.length) {
-      lisaa(lohko, nappi(`Harjoittele väärin menneet (${vaarat.length})`, "ensisijainen leve",
+      lisaa(lohko, nappi(`Practise the wrong ones (${vaarat.length})`, "ensisijainen leve",
         () => { aloitaHarjoitus(maaritys, vaarat); piirra(); }));
     }
     const napit = el("div", "napit");
-    lisaa(napit, nappi("Kaikki uudelleen", vaarat.length ? "" : "ensisijainen",
+    lisaa(napit, nappi("All again", vaarat.length ? "" : "ensisijainen",
       () => { aloitaHarjoitus(maaritys, kaikki); piirra(); }));
-    lisaa(napit, nappi("Uusi erä", "", () => { aloitaHarjoitus(maaritys); piirra(); }));
+    lisaa(napit, nappi("New batch", "", () => { aloitaHarjoitus(maaritys); piirra(); }));
     lisaa(napit, nappi("Muut harjoitukset", "", () => piirra()));
     lisaa(lohko, napit);
     return lohko;
@@ -1193,7 +1193,7 @@ function piirraSanaRivi(sana, haku) {
   const merkki = el("i", "osaaminen");
   const tilanne = osaamisenTila(sana);
   if (tilanne) merkki.dataset.tila = tilanne;
-  merkki.title = { opittava: "Opi-vaiheessa", valmis: "Valmistunut", vaikea: "Vaikea sana" }[tilanne] || "Ei aloitettu";
+  merkki.title = { opittava: "In the Learn stage", valmis: "Graduated", vaikea: "Difficult word" }[tilanne] || "Not started";
   lisaa(rivi, merkki);
 
   const sisus = el("div", "sisus");
@@ -1304,7 +1304,7 @@ function naytaTeoria() {
       }
     }
     if (!osumia) {
-      lisaa(juuri, tyhjaNakyma("Ei osumia", `Haulla “${haku}” ei löytynyt sanoja.`, null, "○"));
+      lisaa(juuri, tyhjaNakyma("No matches", `No words found for “${haku}”.`, null, "○"));
     } else {
       const laskuri = el("p", "t-nano haalein", osumia + " osumaa");
       juuri.insertBefore(laskuri, juuri.firstChild);
@@ -1330,7 +1330,7 @@ function naytaTeoria() {
   const sanojaYhteensa = sanasto.luvut.reduce((summa, luku) => summa + luku.alaluvut.reduce(
     (a, alaluku) => a + alaluku.sisalto.filter((k) => k.tyyppi === "sana").length, 0), 0);
   lisaa(juuri, osastonOtsikko(
-    { nimi: "Luvut", vari: "var(--korostus-kirkas)", kuvake: KUVAKKEET.muodot }, sanojaYhteensa));
+    { nimi: "Chapters", vari: "var(--korostus-kirkas)", kuvake: KUVAKKEET.muodot }, sanojaYhteensa));
 
   const sisallys = el("div", "rivilista sisallys-luvut");
   for (const luku of sanasto.luvut) {
@@ -1429,7 +1429,7 @@ function hakuosuma(sana, haku) {
   rivi.classList.add("osuma");
   rivi.setAttribute("role", "button");
   rivi.tabIndex = 0;
-  rivi.title = "Näytä teoriassa";
+  rivi.title = "Show in Theory";
   const avaa = () => naytaTeoriassa(sana);
   rivi.addEventListener("click", avaa);
   rivi.addEventListener("keydown", (tapahtuma) => {
@@ -1477,21 +1477,21 @@ function englanninAsetukset(sisus, sulje) {
 
   /* Vaikeustaso */
   lisaa(sisus, kytkinrivi(
-    "Näytä taivutusluokka",
-    "Piilota, kun haluat hakea muodot muistista.",
+    "Show inflection class",
+    "Hide it when you want to recall the forms from memory.",
     edistyminen.asetukset.naytaLuokka,
     (arvo) => { edistyminen.asetukset.naytaLuokka = arvo; tallenna(); piirra(); }));
 
   /* Ääni */
   if (window.speechSynthesis) {
     lisaa(sisus, kytkinrivi(
-      "Ääntämisnappi sanojen vieressä", null,
+      "Pronunciation button next to words", null,
       edistyminen.asetukset.aani,
       (arvo) => { edistyminen.asetukset.aani = arvo; tallenna(); piirra(); }));
     const aanet = englanninAanet();
     if (aanet.length) {
       const valinta = el("div", "pino-tiivis");
-      lisaa(valinta, el("p", "t-nano haalein", "Englannin ääni"));
+      lisaa(valinta, el("p", "t-nano haalein", "English voice"));
       const valikko = el("select", "kentta");
       for (const aani of aanet) {
         const kohta = el("option", null, aani.name + " (" + aani.lang + ")");
@@ -1506,11 +1506,11 @@ function englanninAsetukset(sisus, sulje) {
         puhu("This is the English voice.");
       });
       lisaa(valinta, valikko);
-      lisaa(valinta, nappi("Kokeile ääntä", "leve", () => puhu("This is the English voice.")));
+      lisaa(valinta, nappi("Try the voice", "leve", () => puhu("This is the English voice.")));
       lisaa(sisus, valinta);
     } else {
       lisaa(sisus, el("p", "t-pieni haalea",
-        "Englannin ääntä ei ole asennettuna – lausuminen menee suomalaisittain."));
+        "No English voice is installed – pronunciation will sound Finnish."));
     }
   }
 
@@ -1518,8 +1518,8 @@ function englanninAsetukset(sisus, sulje) {
   const kopiorivi = el("button", "rivi");
   kopiorivi.type = "button";
   const kopiokasvaa = el("div", "kasvaa");
-  lisaa(kopiokasvaa, el("div", "t-vali", "Varmuuskopiot"));
-  lisaa(kopiokasvaa, el("div", "t-pieni haalea", "Vie ja palauta edistyminen"));
+  lisaa(kopiokasvaa, el("div", "t-vali", "Backups"));
+  lisaa(kopiokasvaa, el("div", "t-pieni haalea", "Export and restore progress"));
   const kopionuoli = ikoni('<path d="m9 6 6 6-6 6"/>', 18);
   kopionuoli.classList.add("nuoli");
   lisaa(kopiorivi, kopiokasvaa, kopionuoli);
@@ -1532,7 +1532,7 @@ function englanninAsetukset(sisus, sulje) {
     const lohko = el("div", "pino-tiivis");
     lisaa(lohko, el("p", "t-nano haalein", `Vaikeat sanat (${vaikeat.length})`));
     lisaa(lohko, el("p", "t-pieni haalea",
-      "Väärin vähintään viisi kertaa. Kokeile esimerkkilausetta tai muistisääntöä."));
+      "Wrong at least five times. Try an example sentence or a mnemonic."));
     const nahdyt = new Set();
     for (const kortti of vaikeat.slice(0, 12)) {
       if (nahdyt.has(kortti.sana.id)) continue;
@@ -1542,7 +1542,7 @@ function englanninAsetukset(sisus, sulje) {
       const kasvaa = el("div", "kasvaa");
       lisaa(kasvaa, el("div", "t-vali", kortti.sana.englanti));
       lisaa(kasvaa, el("div", "t-pieni haalea", kortti.sana.suomi.join(", ")));
-      lisaa(rivi, kasvaa, el("span", "maara t-pieni", (tila(kortti)?.virheita || 0) + " virhettä"));
+      lisaa(rivi, kasvaa, el("span", "maara t-pieni", (tila(kortti)?.virheita || 0) + " errors"));
       rivi.addEventListener("click", () => { sulje(); naytaTeoriassa(kortti.sana); });
       lisaa(lohko, rivi);
     }
@@ -1552,12 +1552,12 @@ function englanninAsetukset(sisus, sulje) {
   /* Virheloki */
   if (edistyminen.virheloki.length) {
     const lohko = el("div", "pino-tiivis");
-    lisaa(lohko, el("p", "t-nano haalein", "Viimeisimmät virheet"));
+    lisaa(lohko, el("p", "t-nano haalein", "Latest errors"));
     for (const virhe of edistyminen.virheloki.slice(0, 12)) {
       const rivi = el("div", "sana-rivi");
       const sisus2 = el("div", "sisus");
       const yla = el("div", "t-pieni");
-      lisaa(yla, el("del", null, virhe.kirjoitettu || "(tyhjä)"));
+      lisaa(yla, el("del", null, virhe.kirjoitettu || "(empty)"));
       lisaa(yla, el("span", null, "  →  "));
       lisaa(yla, el("b", null, virhe.oikea));
       lisaa(sisus2, yla);
@@ -1569,8 +1569,8 @@ function englanninAsetukset(sisus, sulje) {
   }
 
   /* Nollaus */
-  const nollaus = nappi("Nollaa kaikki edistyminen", "", () => {
-    if (!confirm("Tämä poistaa kaikki laatikot, virhelokin ja välitoiston tiedot. Ei voi perua.")) return;
+  const nollaus = nappi("Reset all progress", "", () => {
+    if (!confirm("This deletes all boxes, the error log and spaced repetition data. Cannot be undone.")) return;
     edistyminen = oletusEdistyminen();
     oppiIstunto = kertausIstunto = harjoitusIstunto = null;
     tallenna(); sulje(); piirra();
@@ -1582,24 +1582,24 @@ function englanninAsetukset(sisus, sulje) {
   const valmiit = kortit.filter(onValmistunut).length;
   const aloitetut = kortit.filter((k) => tila(k)).length;
   lisaa(sisus, el("p", "t-nano haalein",
-    `${kortit.length} korttia · ${aloitetut} aloitettua · ${valmiit} välitoistossa`));
+    `${kortit.length} cards · ${aloitetut} started · ${valmiit} in spaced repetition`));
 }
 
 function avaaVarmuuskopiot() {
-  avaaLevy("Varmuuskopiot", (sisus, sulje) => {
+  avaaLevy("Backups", (sisus, sulje) => {
 
     /* --- Vie --- */
-    const vienti = osio("Vie edistyminen",
-      "Edistyminen elää vain tämän selaimen muistissa ja katoaa, jos selaimen tiedot " +
-      "tyhjennetään. Ota kopio silloin tällöin.");
+    const vienti = osio("Export progress",
+      "Progress lives only in this browser and disappears if its data is " +
+      "cleared. Take a copy now and then.");
     const vientiViesti = el("p", "t-pieni haalea");
     const vientiLaatikko = tekstilaatikko(JSON.stringify(edistyminen), true, 4);
     const vientiNapit = el("div", "napit");
-    lisaa(vientiNapit, nappi("Vie tiedostoon", "ensisijainen", () => {
+    lisaa(vientiNapit, nappi("Export to a file", "ensisijainen", () => {
       vientiViesti.textContent = vieEdistyminen()
         ? "Tiedosto tallennettu." : "Lataus ei onnistunut – kopioi teksti alta.";
     }));
-    lisaa(vientiNapit, nappi("Kopioi", "", () => {
+    lisaa(vientiNapit, nappi("Copy", "", () => {
       vientiLaatikko.select();
       kopioiLeikepoydalle(vientiLaatikko.value, (v) => { vientiViesti.textContent = v; });
     }));
@@ -1607,11 +1607,11 @@ function avaaVarmuuskopiot() {
     lisaa(sisus, vienti);
 
     /* --- Palauta --- */
-    const palautus = osio("Palauta varmuuskopiosta",
-      "Korvaa kaiken nykyisen edistymisen. Liitä varmuuskopion teksti tai valitse tiedosto.");
+    const palautus = osio("Restore from a backup",
+      "Replaces all current progress. Paste the backup text or choose a file.");
     const palautusViesti = el("p", "t-pieni haalea");
     const palautusLaatikko = tekstilaatikko("", false, 4);
-    palautusLaatikko.placeholder = "Liitä varmuuskopion JSON tähän";
+    palautusLaatikko.placeholder = "Paste the backup JSON here";
     const tiedosto = el("input");
     tiedosto.type = "file";
     tiedosto.accept = "application/json,.json";
@@ -1632,11 +1632,11 @@ function avaaVarmuuskopiot() {
       if (valittu) palautaTeksti(await valittu.text());
     });
     const palautusNapit = el("div", "napit");
-    lisaa(palautusNapit, nappi("Palauta liitetystä", "", () => {
-      if (!palautusLaatikko.value.trim()) { palautusViesti.textContent = "Laatikko on tyhjä."; return; }
-      if (confirm("Tämä korvaa kaiken nykyisen edistymisen. Jatketaanko?")) palautaTeksti(palautusLaatikko.value);
+    lisaa(palautusNapit, nappi("Restore from pasted", "", () => {
+      if (!palautusLaatikko.value.trim()) { palautusViesti.textContent = "The box is empty."; return; }
+      if (confirm("This replaces all current progress. Continue?")) palautaTeksti(palautusLaatikko.value);
     }));
-    lisaa(palautusNapit, nappi("Tuo tiedostosta", "", () => tiedosto.click()));
+    lisaa(palautusNapit, nappi("Import from a file", "", () => tiedosto.click()));
     lisaa(palautus, palautusLaatikko, palautusNapit, palautusViesti, tiedosto);
     lisaa(sisus, palautus);
 
@@ -1654,9 +1654,9 @@ function englanninKoonti() {
   lisaa(juuri, el("h1", null, "Tilanne"));
   const kortti = el("div", "yo-kortti");
   lisaa(kortti, el("p", "yo-haalea",
-    "Koonti rakennetaan myöhemmin. Siihen tulee sama näkymä kuin "
-    + "matematiikassa: mitä kannattaa tehdä seuraavaksi, miten kertaus "
-    + "etenee ja mitkä aiheet ovat heikoimmat."));
+    "The overview is coming later. It will show the same as in maths: "
+    + "what to do next, how review is progressing and which topics are "
+    + "weakest."));
   lisaa(juuri, kortti);
   return juuri;
 }
@@ -1664,14 +1664,14 @@ function englanninKoonti() {
 const VALILEHDET = [
   /* Yksi Opi: erääntyneet ja uudet samalla sivulla. Merkkipallo kertoo
      erääntyneiden määrän, koska se on se luku, joka vaatii toimimaan. */
-  { id: "koonti", nimi: "Tilanne", piirra: englanninKoonti, levea: true, omaOtsikko: true,
+  { id: "koonti", nimi: "Overview", piirra: englanninKoonti, levea: true, omaOtsikko: true,
     kuvake: '<path d="M4 19.5h16"/><rect x="5.5" y="11" width="3.4" height="6" rx="1"/>'
             + '<rect x="10.3" y="7" width="3.4" height="10" rx="1"/>'
             + '<rect x="15.1" y="13" width="3.4" height="4" rx="1"/>' },
   /* Opi ei ole palkissa: koko sanaston läpikäyntiä ei käytetä, vaan
      harjoittelu aloitetaan teoriasta yksi kategoria kerrallaan. Näkymä on
      yhä olemassa ja sinne pääsee Teorian Harjoittele-napista. */
-  { id: "opi", nimi: "Opi", piirra: naytaOpi, piilossa: true,
+  { id: "opi", nimi: "Learn", piirra: naytaOpi, piilossa: true,
     merkki: () => kortit.filter(erääntyy).length,
     kuvake: '<path d="M12 20.6v-6.8"/><path d="M12 13.8c0-3.1 2.3-5.4 5.4-5.4 0 3.1-2.3 5.4-5.4 5.4z"/><path d="M12 16c0-2.6-2-4.6-4.6-4.6 0 2.6 2 4.6 4.6 4.6z"/>' },
   /* Tehtävät ja Kokeet ovat vain työpöydällä, kuten matematiikassa: yhden
@@ -1679,16 +1679,16 @@ const VALILEHDET = [
      Piirtofunktio on kääritty, koska enkkutehtavat.js ladataan vasta tämän
      tiedoston jälkeen eikä nimi ole vielä olemassa tätä taulukkoa
      rakennettaessa. */
-  { id: "enkkutehtavat", nimi: "Tehtävät", piirra: () => enkkuTehtavatSivu(),
+  { id: "enkkutehtavat", nimi: "Tasks", piirra: () => enkkuTehtavatSivu(),
     levea: true, omaOtsikko: true,
     piilossa: () => !leveaRuutu.matches,
     leveampi: () => Boolean(enkkuAvoin),
     kuvake: '<path d="M5 3.5h11.5L20 7v13.5H5z"/><path d="M16 3.5V7h4"/>'
           + '<path d="M8.5 12.5h7M8.5 16h4.5"/>' },
-  { id: "harjoitukset", nimi: "Treeni", piirra: naytaHarjoitukset,
+  { id: "harjoitukset", nimi: "Practice", piirra: naytaHarjoitukset,
     kuvake: '<circle cx="6.4" cy="7.9" r="3"/><path d="M12 7.9h8.4"/><circle cx="6.4" cy="16.1" r="3"/><path d="m5.2 16.1 .9 .9 1.3-1.6" stroke-width="1.5"/><path d="M12 16.1h8.4"/>' },
-  { id: "teoria", nimi: "Teoria", piirra: naytaTeoria,
-    haku: true, hakuVihje: "Hae englantista tai suomesta",
+  { id: "teoria", nimi: "Theory", piirra: naytaTeoria,
+    haku: true, hakuVihje: "Search in English or Finnish",
     kuvake: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M8 8.5h7M8 12h7M8 15.5h4"/>' },
 ];
 /* ==========================================================================
@@ -1724,6 +1724,42 @@ rekisteroiAine({
   id: "englanti",
   nimi: "Englanti",
   kuvaus: "Yo-sanasto, rektiot ja fraasiverbit",
+  /* Englantia opiskellaan englanniksi, kuten laudissa. Nämä ovat moottorin
+     jaetut tekstit; englannin omat sivut kirjoittavat englantia suoraan. */
+  tekstit: {
+    asetukset: "Settings",
+    ulkoasu: "Appearance",
+    aine: "Subject",
+    paavalikkoon: "Back to main menu",
+    teemaJarjestelma: "System",
+    teemaVaalea: "Light",
+    teemaTumma: "Dark",
+    kori: "Word basket",
+    koriTallenna: "Save",
+    koriKopioi: "Copy all",
+    koriTyhjenna: "Empty the basket",
+    koriKopioitu: "words copied to the clipboard",
+    koriEiLeikepoytaa: "Clipboard is not available",
+    koriOhje: "Select a word in any text and it is saved here with the "
+      + "surrounding sentence. Words in the basket are not in the vocabulary "
+      + "yet: they are waiting to be sorted into word classes and topics.",
+    koriVarmistus: "Empty the basket? Every word in it will be removed. "
+      + "Copy them first if they are not in the vocabulary yet.",
+    synkka: "Progress on another device",
+    synkkaKuvaus: "Progress is stored in this browser. If you want the same "
+      + "data on another computer, the app can keep it in a private GitHub "
+      + "repository.",
+    synkkaRepo: "In the form user/repo. Make it private. One repository "
+      + "covers every subject and the English exam content.",
+    synkkaToken: "A fine-grained token with access to this repository only.",
+    synkkaAuto: "Sync automatically",
+    synkkaAutoKuvaus: "Changes are pushed shortly after, and pulled when the "
+      + "app opens.",
+    synkkaTallenna: "Save and sync now",
+    synkkaPois: "Turn off",
+    synkkaOhje: "How to create a token",
+    synkkaEiKaytossa: "Off",
+  },
   vari: "var(--luokka-substantiivi)",
   /* Etusivulla aine tunnistetaan lipusta; kuvake jää varalle, jos lippu
      joskus osoittautuu vääräksi tavaksi merkitä kieltä. */
