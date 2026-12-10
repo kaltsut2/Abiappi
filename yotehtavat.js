@@ -18,6 +18,10 @@ let yoAineisto = null;
 let yoLataus = null;          // "kesken" | "virhe" | null
 let yoAvoin = null;           // avoinna olevan tehtävän tunnus
 let yoOsio = "yo";            // "yo" | "omat"
+let yoNaytaVaratut = false;   // näytetäänkö koesimulaatioon varatut pankissa
+/* Varoituksen ohitus elää vain istunnon ajan: jokainen varattu tehtävä
+   kysytään erikseen, eikä päätös jää voimaan seuraavaan kertaan. */
+const yoVarattuVahvistettu = new Set();
 let yoSuodatin = { kurssi: "", osa: "", vaikeus: "", tila: "", koe: "" };
 
 function lataaYoAineisto() {
@@ -155,7 +159,12 @@ function yoTehtavatSivu() {
   }
 
   const juuri = el("div", "yo-sivu");
-  const kaikki = yoPankinTehtavat();
+  const suoritetut = yoSuoritetutKokeet();
+  const varatutPiilossa = yoKaikkiTehtavat()
+    .filter((t) => t.varattu && !suoritetut.has(t.koe));
+  const kaikki = yoNaytaVaratut
+    ? yoKaikkiTehtavat()
+    : yoPankinTehtavat();
 
   const sopii = (t, ohita) =>
     (ohita === "kurssi"  || !yoSuodatin.kurssi  || t.kurssit.includes(yoSuodatin.kurssi))
@@ -234,6 +243,21 @@ function yoTehtavatSivu() {
     (arvo) => { yoSuodatin.koe = arvo; piirra(); }));
   lisaa(juuri, suodattimet);
 
+  /* Varatut tehtävät saa näkyviin, mutta ei vahingossa: oletuksena ne ovat
+     piilossa ja avaaminen kysyy erikseen. */
+  if (varatutPiilossa.length) {
+    const rivi = el("div", "yo-varatutrivi");
+    lisaa(rivi, el("span", "yo-pieni yo-haalea",
+      `Koesimulaatioon on varattu ${varatutPiilossa.length} tehtävää.`));
+    const nappi = el("button", "yo-nappi",
+      yoNaytaVaratut ? "Piilota ne" : "Näytä ne silti");
+    nappi.type = "button";
+    nappi.dataset.laji = "vaalea";
+    nappi.addEventListener("click", () => { yoNaytaVaratut = !yoNaytaVaratut; piirra(); });
+    lisaa(rivi, nappi);
+    lisaa(juuri, rivi);
+  }
+
   if (!osuvat.length) {
     const tyhja = el("div", "yo-kortti");
     lisaa(tyhja, el("p", "yo-haalea", "Ei tehtäviä tällä rajauksella."));
@@ -258,6 +282,7 @@ function yoTehtavatSivu() {
     for (const k of t.kurssit) lisaa(meta, yoSiru(k, "lime"));
     lisaa(meta, yoVaikeus(t.vaikeus));
     const paras = yoTila(t);
+    if (t.varattu && !suoritetut.has(t.koe)) lisaa(meta, yoSiru("varattu"));
     lisaa(meta, yoSiru(paras ? `${paras.pisteet}/${t.pisteet} p.` : `${t.pisteet} p.`));
     lisaa(meta, yoTilamerkki(t));
     lisaa(rivi, meta);
@@ -269,6 +294,30 @@ function yoTehtavatSivu() {
     lisaa(lista, kohta);
   }
   lisaa(juuri, lista);
+  return juuri;
+}
+
+function yoVarattuVaroitus(t) {
+  const juuri = el("div", "yo-sivu");
+  const kortti = el("div", "yo-kortti");
+  lisaa(kortti, el("h1", null, "Varattu koeharjoitukseen"));
+  lisaa(kortti, el("p", null,
+    `${yoKokeenNimi(t.koe)} on säästetty kokonaiseksi harjoituskokeeksi. `
+    + "Jos avaat tehtävän nyt, menetät yhden aidon koeharjoituksen: "
+    + "tulos ei enää kerro, miten koe menisi kylmiltään."));
+  const napit = el("div", "yo-linkit");
+  const takaisin = el("button", "yo-nappi", "Takaisin");
+  takaisin.type = "button";
+  takaisin.dataset.laji = "tumma";
+  takaisin.addEventListener("click", () => { yoAvoin = null; piirra(); window.scrollTo(0, 0); });
+  lisaa(napit, takaisin);
+  const silti = el("button", "yo-nappi", "Avaa silti");
+  silti.type = "button";
+  silti.dataset.laji = "vaalea";
+  silti.addEventListener("click", () => { yoVarattuVahvistettu.add(t.id); piirra(); });
+  lisaa(napit, silti);
+  lisaa(kortti, napit);
+  lisaa(juuri, kortti);
   return juuri;
 }
 
@@ -302,6 +351,13 @@ function yoLatausNakyma() {
    ovat pisteytysohje ja lähteet.
    ========================================================================== */
 function yoTehtavanSivu(t) {
+  /* Varattu tehtävä kuuluu koesimulaatioon. Avaaminen ei ole kiellettyä,
+     mutta se maksaa yhden aidon koekerran, joten se sanotaan ääneen. */
+  if (t.varattu && !yoSuoritetutKokeet().has(t.koe)
+      && !yoVarattuVahvistettu.has(t.id)) {
+    return yoVarattuVaroitus(t);
+  }
+
   const juuri = el("div", "yo-sivu");
 
   const paa = el("div", "yo-paa");

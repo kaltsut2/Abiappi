@@ -994,6 +994,15 @@ body[data-yolevea="2"] main { max-width: 87.5rem; }
 }
 .yo-vastausnakyma img { vertical-align: middle; max-width: 100%; }
 
+/* Varattujen tehtävien esiinotto: rivi erottuu luettelosta, muttei huuda. */
+.yo-varatutrivi {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; flex-wrap: wrap;
+  background: var(--yo-varo-pehmea); color: var(--yo-varo);
+  border-radius: var(--yo-pyoristys); padding: 0.6rem 0.9rem;
+}
+.yo-varatutrivi .yo-haalea { color: inherit; }
+
 /* Tehtävän kello. Tauolla luku vaimenee, jottei pysähtynyttä kelloa lue
    käyväksi. */
 .yo-ajanotto { display: flex; align-items: center; gap: 0.6rem; flex: none; }
@@ -1029,7 +1038,12 @@ body[data-yolevea="2"] main { max-width: 87.5rem; }
   background: var(--yo-pinta); border: 1px solid var(--yo-viiva);
   border-radius: var(--yo-pyoristys);
 }
+.yo-luku-rivi { display: flex; align-items: center; gap: 0.4rem; }
 .yo-luku-arvo { font-size: 1.7rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+/* Liekki on palkinto, ei kuvitus: lämmin väri erottuu musteesta ja limestä,
+   eikä sitä voi sekoittaa tilamerkkiin. */
+.yo-liekki { display: inline-flex; color: #e8732a; }
+.yo-liekki svg { width: 1.7rem; height: 1.7rem; }
 .yo-kortin-otsikko { margin: 0; font-size: 1.1rem; }
 
 .yo-kurssitaulu { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }

@@ -97,12 +97,32 @@ function yoSeuraavaEhdotus(tilanne) {
   return { tehtava: tekemattomat.sort((a, b) => a.vaikeus - b.vaikeus)[0], syy: null };
 }
 
-function yoLuku(otsikko, arvo, vihje) {
+function yoLuku(otsikko, arvo, vihje, lisamerkki) {
   const laatta = el("div", "yo-luku");
   lisaa(laatta, el("span", "yo-silmakulma", otsikko));
-  lisaa(laatta, el("span", "yo-luku-arvo", arvo));
-  lisaa(laatta, el("span", "yo-pieni yo-haalea", vihje));
+  const rivi = el("span", "yo-luku-rivi");
+  lisaa(rivi, el("span", "yo-luku-arvo", arvo));
+  if (lisamerkki) lisaa(rivi, lisamerkki);
+  lisaa(laatta, rivi);
+  if (vihje) lisaa(laatta, el("span", "yo-pieni yo-haalea", vihje));
   return laatta;
+}
+
+/* Liekki palaa vain kun putki on päällä. Tyhjä putki ei ansaitse merkkiä –
+   jos liekki näkyisi aina, se ei kertoisi mitään. */
+function yoLiekki(putki) {
+  const merkki = el("span", "yo-liekki");
+  merkki.title = `${putki} päivää peräkkäin`;
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  svg.innerHTML = '<path fill="currentColor" d="M13.1 2.2c.4 2.6-.6 4-1.7 5.2-1.2 1.3-2.6 2.5-2.6 4.8 0 1 .4 2 1 2.7'
+    + '-.2-1.6.4-3 1.6-4.2-.3 2.3 1 3.3 2.2 4.6 1 1.1 1.3 2.6.8 4 1.8-1 3-3 3-5.3'
+    + ' 0-3.5-2.4-5.3-3.4-6.2.2 1.3-.2 2.4-.8 3C13.9 8 14.5 4.6 13.1 2.2z"/>'
+    + '<path fill="currentColor" opacity=".55" d="M12 22a6 6 0 0 1-6-6c0-1 .2-1.8.6-2.6'
+    + 'A7 7 0 0 0 12 22z"/>';
+  lisaa(merkki, svg);
+  return merkki;
 }
 
 function yoKoontiSivu() {
@@ -163,11 +183,12 @@ function yoKoontiSivu() {
     return paras && yoOsuus(paras) >= 0.75;
   }).length;
   lisaa(luvut, yoLuku("Tänään", String(tanaan.length), "tehtävää"));
-  lisaa(luvut, yoLuku("Putki", String(yoPutki(yritykset)), "päivää peräkkäin"));
+  const putki = yoPutki(yritykset);
+  lisaa(luvut, yoLuku("Putki", String(putki), "päivää peräkkäin",
+    putki > 0 ? yoLiekki(putki) : null));
   lisaa(luvut, yoLuku("Hallussa", `${hallussa}/${tehtavat.length}`,
     "vähintään 75 % pisteistä"));
-  lisaa(luvut, yoLuku("Yrityksiä", String(yritykset.length), "yhteensä"));
-  lisaa(luvut, yoLuku("Aikaa", yoKesto(yoAikaYhteensa()), "tehtävien parissa"));
+  lisaa(luvut, yoLuku("Opiskeluun käytetty aika", yoKesto(yoAikaYhteensa()), null));
   lisaa(juuri, luvut);
 
   /* Kurssitaulukko */
