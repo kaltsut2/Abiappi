@@ -1510,64 +1510,60 @@ let etusivunValinta = null;
 function piirraEtusivu() {
   document.body.classList.add("etusivulla");
   delete document.body.dataset.aine;
-  $("#palkin-nimi").hidden = true;
-  $("#alapalkki").textContent = "";
   if (!AINEET.some((a) => a.id === etusivunValinta)) {
     etusivunValinta = (AINEET.find((a) => a.id === tallennettuAine()) || AINEET[0]).id;
   }
-  /* Maa seuraa valintaa jo ennen kuin aine avataan: valinta tuntuu
-     siirtymältä, ei vain napin korostukselta. Arvo asetetaan myöhemmin
-     valitseAine()-kutsulla, kun valikko on rakennettu. */
+  $("#palkin-nimi").hidden = true;
+  $("#alapalkki").textContent = "";
 
+  /* Etusivu on sovelluksen kansi, ei sen sivu: sama muste kuin yläpalkissa
+     ja tunnuksessa, ja aineet kortteina samassa kielessä kuin kaikki muu.
+     Aiempi versio oli sininen aaltotausta, joka oli kaunis mutta puhui eri
+     kieltä kuin sovellus sen takana. */
   const juuri = el("div", "etusivu");
-  /* Aallot ovat kulmatiedostoina, koska ne pysyvät silloin kulmissa näytön
-     koosta riippumatta. Yläalueen pohjalla on häivytys, joka sulauttaa
-     vasemman alakulman aallot taustaan. */
-  const aallot = el("div", "aaltoalue");
-  for (const [tiedosto, luokka] of [["aallot-oikea-yla", "oikea"],
-                                    ["aallot-vasen-ala", "vasen"]]) {
-    const kuva = el("img", "aalto aalto--" + luokka);
-    kuva.src = `kuvat/${tiedosto}.svg`;
-    kuva.alt = "";
-    kuva.setAttribute("aria-hidden", "true");
-    lisaa(aallot, kuva);
-  }
-  lisaa(aallot, el("div", "aaltojen-haivytys"));
-  lisaa(juuri, aallot);
-
-  /* Valikko on aaltojen alle jäävässä tyhjässä tilassa, vieri vieressä: kolme
-     ainetta mahtuu riviin eikä yksikään ole toista tärkeämpi. Aloita avaa
-     valitun. Tunnus ladotaan kirjan omalla antiikvalla. */
   const sisus = el("div", "etusivu-sisus");
+
+  const merkki = tunnusmerkki(72);
+  merkki.classList.add("etusivu-merkki");
+  lisaa(sisus, merkki);
   lisaa(sisus, el("h1", "tunnus", sovelluksenNimi()));
 
-  const valikko = el("div", "ainerivi");
-  valikko.setAttribute("role", "radiogroup");
-  valikko.setAttribute("aria-label", "Mitä opiskelet");
+  /* Kortti kertoo heti, montako päivää aineen kokeeseen on. Se on se tieto,
+     jonka perusteella valinta oikeasti tehdään. */
+  const kortit = el("div", "ainekortit");
+  kortit.setAttribute("role", "radiogroup");
+  kortit.setAttribute("aria-label", "Mitä opiskelet");
   const ruudut = [];
   for (const moduuli of AINEET) {
-    const ruutu = el("button", "aineruutu");
-    ruutu.type = "button";
-    ruutu.setAttribute("role", "radio");
-    lisaa(ruutu, moduuli.lippu ? lippulaatta(moduuli.lippu) : tunnuslaatta(moduuli));
-    lisaa(ruutu, el("span", "nimi", moduuli.nimi));
-    /* Valinta päivittää vain tilan, ei piirrä sivua uudelleen. Uudelleenpiirto
-       vaihtaisi aallot uusiin elementteihin, jolloin niiden sävykierto alkaisi
-       valmiista arvosta eikä siirtyisi – maa liukuisi, aallot hyppäisivät. */
-    ruutu.addEventListener("click", () => valitseAine(moduuli.id));
-    ruudut.push([ruutu, moduuli]);
-    lisaa(valikko, ruutu);
+    const kortti = el("button", "ainekortti");
+    kortti.type = "button";
+    kortti.dataset.aine = moduuli.id;
+    lisaa(kortti, moduuli.lippu ? lippulaatta(moduuli.lippu) : tunnuslaatta(moduuli));
+
+    /* Vain nimi: päävalikossa valitaan aine, ei lueta sen kuvausta.
+       Laskuri on aineen sisällä, missä sillä on merkitystä. */
+    lisaa(kortti, el("span", "kasvaa ainekortti-nimi", moduuli.nimi));
+    kortti.setAttribute("role", "radio");
+    kortti.addEventListener("click", () => valitseAine(moduuli.id));
+    ruudut.push([kortti, moduuli]);
+    lisaa(kortit, kortti);
   }
+
+  /* Valinta vaihtaa koko sivun värin ennen kuin aineeseen mennään: valinta
+     tuntuu siirtymältä eikä vain napin korostukselta. Siksi tämä päivittää
+     vain tilan eikä piirrä sivua uudelleen – uudet elementit eivät
+     siirtyisi vaan ilmestyisivät valmiiseen väriin. */
   function valitseAine(id) {
     etusivunValinta = id;
     document.body.dataset.etusivuAine = id;
-    for (const [ruutu, moduuli] of ruudut) {
-      ruutu.setAttribute("aria-checked", String(moduuli.id === id));
+    for (const [kortti, moduuli] of ruudut) {
+      kortti.setAttribute("aria-checked", String(moduuli.id === id));
     }
   }
+  lisaa(sisus, kortit);
   valitseAine(etusivunValinta);
-  lisaa(sisus, valikko);
-  lisaa(sisus, nappi("Aloita", "ensisijainen leve", () => vaihdaAine(etusivunValinta)));
+  lisaa(sisus, nappi("Seuraava", "ensisijainen leve etusivu-nappi",
+                     () => vaihdaAine(etusivunValinta)));
   lisaa(sisus, el("p", "t-nano versiorivi", `Abiappi versio ${VERSIO}`));
   lisaa(juuri, sisus);
 

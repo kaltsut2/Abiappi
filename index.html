@@ -125,8 +125,8 @@
 
   /* Etusivun sininen on sama sävy kuin korostus, vain syvempi: kansi ja
      sisältö ovat samaa kirjaa, eivät kahta eri sovellusta. */
-  --etusivu-tausta: #0b2e7a;
-  --etusivu-muste:  #ffffff;
+  --etusivu-tausta: #10192b;   /* sama muste kuin yläpalkissa ja tunnuksessa */
+  --etusivu-muste:  #f3efe6;
   --etusivu-haalea: rgba(255, 255, 255, 0.76);
   --etusivu-lava:   #ffffff;
   /* Lava ja kortit ovat vaaleat myös tummassa tilassa, joten niiden muste ei
@@ -194,7 +194,7 @@
 
     /* Sama sininen hehkuisi pimeässä huoneessa, joten se syvenee. Lava ei
        mene valkoisesta – kaari on etusivun tunnistettavin muoto. */
-    --etusivu-tausta: #0b2e7a;
+    --etusivu-tausta: #10192b;
     --etusivu-lava:   #f3f1ec;
 
     --varjo:      0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -12px rgba(0, 0, 0, 0.7);
@@ -1758,19 +1758,13 @@ body.etusivulla {
   background: var(--etusivu-tausta); color: var(--etusivu-muste);
   transition: background-color 450ms ease;
 }
-/* Etusivun maa seuraa alustavaa valintaa: englanti punainen, matematiikka
-   liitutaulunvihreä, ruotsi laivastonsininen. Aallot kääntyvät mukana
-   sävykierrolla, koska ne on piirretty sinisiksi – sininen aalto punaisella
-   pohjalla riitelisi. Kierto on laskettu pohjavärien sävykulmista
-   (221° -> 347° ja 221° -> 160°). */
-body.etusivulla[data-etusivu-aine="englanti"] { --etusivu-tausta: #7a0f26; }
-body.etusivulla[data-etusivu-aine="matikka"]  { --etusivu-tausta: #194a12; }
-.aalto { transition: filter 450ms ease; }
-body.etusivulla[data-etusivu-aine="englanti"] .aalto { filter: hue-rotate(126deg); }
-body.etusivulla[data-etusivu-aine="matikka"]  .aalto { filter: hue-rotate(-110deg); }
-/* Häivytys maalataan currentColorilla, jotta sekin liukuu mukana: gradientti
-   ei siirry pehmeästi, mutta sen väri siirtyy. */
-.aaltojen-haivytys { color: var(--etusivu-tausta); transition: color 450ms ease; }
+/* Valinta vaihtaa koko sivun maan ennen kuin aineeseen mennään. Sävyt ovat
+   aineen omia ja syviä: ruotsi laivastonsininen, englanti viininpunainen,
+   matematiikka limenvihreä. Muste on niiden lähtökohta, ja valitsematta
+   jätetty sivu pysyy siinä. */
+body.etusivulla[data-etusivu-aine="ruotsi"]   { --etusivu-tausta: #11295e; }
+body.etusivulla[data-etusivu-aine="englanti"] { --etusivu-tausta: #5c1220; }
+body.etusivulla[data-etusivu-aine="matikka"]  { --etusivu-tausta: #1b3d14; }
 
 /* Aineen oma maa. Sävy on valittu suoraan eikä johdettu tunnusvärin ja
    taustan sekoituksesta: tumma kylläinen sinivihreä lämpimään kermaan
@@ -1795,31 +1789,31 @@ body[data-aine="matikka"]:not(.etusivulla)  { --tausta: #e7efe7; }
    tarvitsee lukea. Kaikki korostukset – laskuri, A-osan tunnus, palkit,
    tunnuksen kynä – tulevat näistä kolmesta tunnuksesta, eikä yhtäkään
    väriä kirjoiteta sääntöihin suoraan. */
-body[data-aine] {
+[data-aine] {
   --aksentti:        #b8e34d;
   --aksentti-pehmea: #eef8d6;
   --aksentti-muste:  #3f6a06;
   --aksentti-reuna:  #cfe7a0;
 }
-body[data-aine="englanti"] {
+[data-aine="englanti"] {
   --aksentti:        #e5484d;
   --aksentti-pehmea: #fdeaea;
   --aksentti-muste:  #a3242a;
   --aksentti-reuna:  #f3bfc0;
 }
-body[data-aine="ruotsi"] {
+[data-aine="ruotsi"] {
   --aksentti:        #f5c344;
   --aksentti-pehmea: #fdf3da;
   --aksentti-muste:  #7a5a00;
   --aksentti-reuna:  #ecd79a;
 }
-:root[data-teema="tumma"] body[data-aine] {
+:root[data-teema="tumma"] [data-aine] {
   --aksentti-pehmea: #24331a; --aksentti-muste: #c3e86a; --aksentti-reuna: #3c5222;
 }
-:root[data-teema="tumma"] body[data-aine="englanti"] {
+:root[data-teema="tumma"] [data-aine="englanti"] {
   --aksentti-pehmea: #351a1b; --aksentti-muste: #f08f92; --aksentti-reuna: #5a2b2d;
 }
-:root[data-teema="tumma"] body[data-aine="ruotsi"] {
+:root[data-teema="tumma"] [data-aine="ruotsi"] {
   --aksentti-pehmea: #352a12; --aksentti-muste: #f0cf7a; --aksentti-reuna: #574b22;
 }
 
@@ -1935,126 +1929,69 @@ body[data-aine]:not(.etusivulla) .sivuotsikko {
   padding: 0 0 calc(env(safe-area-inset-bottom) + 2rem);
 }
 
-/* Etusivu on yksi kenttä: aallot täyttävät taustan, ja valinta asettuu
-   niiden alle jäävään tyhjään tilaan. */
-/* Määrätty korkeus eikä vähimmäiskorkeus: niin yläalue osaa kutistua
-   sisällön alta. Vähimmäiskorkeudella laatikko vain kasvaisi, eikä mikään
-   antaisi periksi. */
+/* ==========================================================================
+   Etusivu
+
+   Sovelluksen kansi: sama muste kuin yläpalkissa ja tunnuksessa, aineet
+   kortteina samassa kielessä kuin kaikki muu. Jokainen kortti kantaa oman
+   aineensa aksentin, joten laskuri on sen värinen.
+   ========================================================================== */
 .etusivu {
-  position: relative; display: flex; flex-direction: column;
-  height: calc(100svh - env(safe-area-inset-bottom) - 2rem);
+  min-height: calc(100svh - env(safe-area-inset-bottom) - 2rem);
+  display: flex; align-items: center; justify-content: center;
+  padding: 2rem 1.25rem;
 }
-/* Yläalue on kaksi kolmasosaa ruudusta: aallot kulmissa ja häivytys pohjalla. */
-/* Korkeus on kaksi kolmasosaa ruudusta, mutta joustaa sisällön alta: jos
-   sisältö ei mahdu, yläalue kutistuu ennen kuin mitään leikkautuu. */
-.aaltoalue {
-  position: relative; flex: 0 1 64svh; min-height: 38svh; overflow: hidden;
-}
-/* Aallot mitoitetaan alueen korkeudesta, ei leveydestä. Sommitelma on
-   vinottainen: toinen aalto yläoikealla, toinen alavasemmalla, ja niiden
-   väliin jää pohjaa. Leveydestä mitoitettuna aallot kasvoivat levenevällä
-   ruudulla niin suuriksi, että molemmat täyttivät koko korkeuden – silloin
-   vinoutta ei näy, vaan ne lukevat kahtena vierekkäisenä laattana, joiden
-   välissä on terävä sauma. 64 % vastaa puhelimen mittasuhteita (210 / 390
-   leveydestä), joten kapealla ruudulla sommitelma pysyy ennallaan. */
-.aalto { position: absolute; height: 64%; width: auto; pointer-events: none; }
-/* Leveällä ruudulla kenttä on matala ja hyvin leveä. 64 % jättäisi aallot
-   pieniksi tarroiksi nurkkiin, joten ne venytetään koko korkeudelle: silloin
-   ne ovat kaksi reunaa, joiden väliin pohja jää. */
-@media (min-width: 60rem) {
-  .aalto { height: 100%; }
-}
-.aalto--oikea { top: 0; right: 0; }
-.aalto--vasen { bottom: 0; left: 0; }
-.aaltojen-haivytys {
-  position: absolute; left: 0; right: 0; bottom: 0; height: 140px;
-  background: linear-gradient(to bottom, transparent, currentColor);
-  pointer-events: none;
-}
-/* Etusivu on koko ruudun levyinen, jotta aallot yltävät reunoihin asti:
-   sommitelma on tausta, ei kuva palstan sisällä. Luettava sisältö pysyy
-   silti keskellä omassa mitassaan. */
-body.etusivulla main { max-width: none; padding-left: 0; padding-right: 0; }
 .etusivu-sisus {
-  position: relative; flex: none;
-  width: 100%; max-width: var(--leveys); margin: 0 auto;
-  padding: 1.4rem 1.25rem 0;
-  display: flex; flex-direction: column; gap: 1.1rem;
+  width: 100%; max-width: 30rem;
+  display: flex; flex-direction: column; align-items: center; gap: 0.65rem;
 }
-.tunnus {
-  margin: 0; text-align: center;
-  font-family: var(--kirjasin-otsikko);
-  font-size: clamp(2.1rem, 9vw, 2.7rem); font-weight: 600;
-  line-height: 1; letter-spacing: -0.03em;
-  color: var(--etusivu-muste);
+.etusivu-merkki { border-radius: 16px; }
+.etusivu .tunnus {
+  margin: 0.35rem 0 0; font-size: 2rem; letter-spacing: -0.02em;
+  color: #ffffff; font-family: var(--kirjasin-otsikko);
 }
 
-/* Kolme ainetta vieri vieressä: yhtä leveät, yhtä tärkeät. */
-.ainerivi { display: flex; gap: 0.6rem; }
-.aineruutu {
-  flex: 1; min-width: 0; border: 0; background: none; cursor: pointer;
-  font: inherit; color: var(--etusivu-muste);
-  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
-  padding: 0.7rem 0.3rem; border-radius: var(--pyoristys);
-  -webkit-tap-highlight-color: transparent;
-  transition: transform 140ms var(--liike-painallus), background-color 140ms linear;
+.ainekortit {
+  width: 100%; margin-top: 1.1rem;
+  display: flex; flex-direction: column; gap: 0.6rem;
 }
-.aineruutu:active { transform: scale(0.96); background: rgba(255, 255, 255, 0.08); }
-.aineruutu .nimi {
-  font-family: var(--kirjasin-otsikko); font-size: 1rem; font-weight: 600;
-  letter-spacing: -0.01em; white-space: nowrap;
+.ainekortti {
+  display: flex; align-items: center; gap: 0.9rem; width: 100%;
+  font: inherit; text-align: left; cursor: pointer;
+  padding: 0.95rem 1.1rem; border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f3efe6;
+  transition: border-color 140ms linear, background-color 140ms linear;
 }
-.aineruutu .laatta {
-  width: 3.4rem; height: 3.4rem; border-radius: 1.1rem;
-  background: color-mix(in srgb, var(--laatanvari) 48%, #fff);
-  transition: box-shadow 140ms linear;
+/* Aineen oma väri näkyy vasta kosketuksessa: kolme väriä yhtä aikaa
+   kilpailisi keskenään, mutta valittavana oleva kortti saa erottua. */
+.ainekortti:hover, .ainekortti:focus-visible {
+  outline: none;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.35);
 }
-/* Valittu aine: kehä laatan ympärillä ja täysi muste. Valitsematon himmenee,
-   mutta pysyy luettavana – se on silti valittavissa. */
-.aineruutu[aria-checked="false"] { opacity: 0.55; }
-.aineruutu[aria-checked="true"] .laatta {
-  box-shadow: 0 0 0 2.5px var(--etusivu-tausta), 0 0 0 5px #fff;
+/* Valittu kortti saa aineen oman värin reunaansa – sama väri, joka juuri
+   levisi koko sivulle, joten valinta ja maa kertovat samaa. */
+.ainekortti[aria-checked="true"] {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--aksentti);
+  box-shadow: inset 0 0 0 1px var(--aksentti);
 }
-/* Täytetyllä tunnuksella on oma sisäreunansa samassa ominaisuudessa, joten
-   kehä on kirjoitettava sen rinnalle – muuten tunnus jää ilman kehää. */
-.aineruutu[aria-checked="true"] .laatta.tayte {
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14),
-              0 0 0 2.5px var(--etusivu-tausta), 0 0 0 5px #fff;
-}
-/* Aloita on sivun ainoa toiminto: valkoinen pilleri sinisellä tekstillä. */
+/* Etusivun pohja on tumma, joten ensisijainen nappi kääntyy vaaleaksi:
+   musteen värinen nappi katoaisi musteen väriseen maahan. */
+.etusivu-nappi { margin-top: 1.2rem; }
 .etusivu .nappi.ensisijainen {
-  background: #fff; color: var(--etusivu-tausta); box-shadow: none;
+  background: #f3efe6; color: #10192b; border-color: transparent;
 }
-.etusivu .nappi.ensisijainen:active { filter: none; background: #eef2fb; }
-
-/* Lippulaatassa väri tulee lipusta, ei sävytetystä pohjasta. Hiusviiva pitää
-   valkoiset kentät erillään vaaleasta kortista. */
-.laatta.maalippu {
-  background: none; overflow: hidden; padding: 0;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14);
-}
-.laatta.maalippu svg { width: 100%; height: 100%; display: block; }
-
-/* Lipun rinnalla sävytetty laatta näyttää haalistuneelta, joten muillakin
-   aineilla on etusivulla täytetty tunnus: sama koko, sama reuna, sama paino.
-   Matematiikan sävy on liitutaulun tummanvihreä – se ei ole minkään maan
-   lippu eikä kilpaile sinisten kanssa. */
-/* Tarkkuus on oltava sama kuin .aineruutu .laatta -säännöllä, joka sävyttäisi
-   tunnuksen muuten valkoiseen 48-prosenttisesti. */
-.aineruutu .laatta.tayte {
-  background: var(--laatanvari); color: #fff;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14);
-}
-/* Ohut viiva katoaa tummalta pohjalta: reunojen pehmennys sekoittaa sen
-   taustaan, jolloin valkoinen lukee harmaana. Isompi merkki ja paksumpi viiva
-   korjaavat sen – väri on sama #fff, mutta nyt sitä on tarpeeksi. */
-.aineruutu .laatta.tayte svg {
-  width: 2.15rem; height: 2.15rem; stroke-width: 2.3;
-  stroke: #fff; color: #fff;
-}
-/* Matematiikan tunnus on Limesin limenvihreä tummalla musteella – sama pari
-   kuin yläpalkin tunnuksessa, jotta sovellus puhuu yhtä väriä. */
-.laatta.tayte[data-tunnus="matikka"] svg { stroke: #b8e34d; color: #b8e34d; }
+.etusivu .nappi.ensisijainen:hover { filter: brightness(0.94); }
+.ainekortti-nimi { font-size: 1.05rem; font-weight: 650; }
+.ainekortti-nuoli { color: #6f7889; flex: none; }
+.ainekortti:hover .ainekortti-nuoli { color: #f3efe6; }
+.ainekortti .laatta { width: 2.4rem; height: 2.4rem; border-radius: 9px; overflow: hidden; }
+.ainekortti .laatta svg { width: 100%; height: 100%; }
+.ainekortti .laatta.tayte { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16); }
+.etusivu .versiorivi { margin-top: 1.2rem; color: #6f7889; }
 
 .asetussivu { padding-top: 0.2rem; }
 .etusivu .versiorivi {
