@@ -1074,6 +1074,9 @@ function sijoitaValilehdet() {
    kadota palkista. Silloin palataan oletukseen sen sijaan, että jäätäisiin
    sivulle, jota ei enää pääse vaihtamaan. */
 leveaRuutu.addEventListener("change", () => {
+  /* Etusivulla ei ole ainetta eikä välilehtiä, mutta sen otsikko kertoo
+     kumpi koko on käytössä – se on piirrettävä uudelleen. */
+  if (!aine) { piirraEtusivu(); return; }
   const lehti = nykyinenLehti();
   if (lehti && lehtiPiilossa(lehti) && lehti.id !== "opi") {
     valilehti = aine.oletusValilehti || aine.valilehdet[0].id;
@@ -1456,6 +1459,7 @@ function tunnuslaatta(moduuli) {
   const solmu = laatta(moduuli.tunnusvari || moduuli.vari || "var(--korostus-kirkas)",
                        moduuli.kuvake || KUVAKKEET.muodot);
   if (moduuli.tunnusvari) solmu.classList.add("tayte");
+  solmu.dataset.tunnus = moduuli.id;
   return solmu;
 }
 

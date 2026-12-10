@@ -133,7 +133,7 @@
   --lava-muste-3:   #8d8578;
   /* Raikas liitutaulu, ei harmaa seinä: selvästi vihreä mutta yhä niin tumma,
      että valkoinen merkki kantaa päällä. */
-  --tunnus-matikka: #2f6b52;
+  --tunnus-matikka: #10192b;   /* Limesin muste: lime erottuu siitä parhaiten */
 
   --pyoristys:    22px;
   --pyoristys-s:  14px;
@@ -1849,14 +1849,20 @@ body[data-aine]:not(.etusivulla) .sivuotsikko {
   position: relative; display: flex; flex-direction: column;
   height: calc(100svh - env(safe-area-inset-bottom) - 2rem);
 }
-/* Yläalue on kaksi kolmasosaa ruudusta: aallot kulmissa ja häivytys pohjalla.
-   Leveys 54 % vastaa aineiston mittoja (210 / 390). */
+/* Yläalue on kaksi kolmasosaa ruudusta: aallot kulmissa ja häivytys pohjalla. */
 /* Korkeus on kaksi kolmasosaa ruudusta, mutta joustaa sisällön alta: jos
    sisältö ei mahdu, yläalue kutistuu ennen kuin mitään leikkautuu. */
 .aaltoalue {
   position: relative; flex: 0 1 64svh; min-height: 38svh; overflow: hidden;
 }
-.aalto { position: absolute; width: 54%; height: auto; pointer-events: none; }
+/* Aallot mitoitetaan alueen korkeudesta, ei leveydestä. Sommitelma on
+   vinottainen: toinen aalto yläoikealla, toinen alavasemmalla, ja niiden
+   väliin jää pohjaa. Leveydestä mitoitettuna aallot kasvoivat levenevällä
+   ruudulla niin suuriksi, että molemmat täyttivät koko korkeuden – silloin
+   vinoutta ei näy, vaan ne lukevat kahtena vierekkäisenä laattana, joiden
+   välissä on terävä sauma. 64 % vastaa puhelimen mittasuhteita (210 / 390
+   leveydestä), joten kapealla ruudulla sommitelma pysyy ennallaan. */
+.aalto { position: absolute; height: 64%; width: auto; pointer-events: none; }
 .aalto--oikea { top: 0; right: 0; }
 .aalto--vasen { bottom: 0; left: 0; }
 .aaltojen-haivytys {
@@ -1940,6 +1946,9 @@ body[data-aine]:not(.etusivulla) .sivuotsikko {
   width: 2.15rem; height: 2.15rem; stroke-width: 2.3;
   stroke: #fff; color: #fff;
 }
+/* Matematiikan tunnus on Limesin limenvihreä tummalla musteella – sama pari
+   kuin yläpalkin tunnuksessa, jotta sovellus puhuu yhtä väriä. */
+.laatta.tayte[data-tunnus="matikka"] svg { stroke: #b8e34d; color: #b8e34d; }
 
 .asetussivu { padding-top: 0.2rem; }
 .etusivu .versiorivi {
