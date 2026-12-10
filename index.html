@@ -1021,6 +1021,28 @@ body[data-yolevea="2"] main { max-width: 87.5rem; }
 }
 .yo-ajanotto[data-tauolla="1"] .yo-ajanotto-luku { color: var(--yo-haalea); }
 
+/* Pikatallennus: kelluva painike maalauksen viereen. */
+.pikatallennus {
+  position: absolute; z-index: 60;
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+  background: var(--muste); color: var(--pinta);
+  border: 0; border-radius: 8px; padding: 0.35rem 0.6rem;
+  box-shadow: 0 4px 14px rgba(16, 25, 43, 0.25);
+}
+.pikatallennus:hover { filter: brightness(1.2); }
+.pikakuittaus {
+  position: fixed; z-index: 70; left: 50%; bottom: 2rem; transform: translateX(-50%);
+  background: var(--muste); color: var(--pinta);
+  border-radius: 999px; padding: 0.5rem 1rem; font-size: 0.9rem; font-weight: 600;
+  box-shadow: 0 4px 14px rgba(16, 25, 43, 0.25);
+}
+.sanakorin-rivi {
+  display: flex; align-items: flex-start; gap: 0.75rem;
+  padding: 0.5rem 0; border-bottom: 1px solid var(--viiva);
+}
+.sanakorin-rivi:last-of-type { border-bottom: 0; }
+
 /* Koontinäkymä */
 .yo-karki { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1rem; align-items: stretch; }
 .yo-laskuri { margin: 0; font-size: 2rem; letter-spacing: -0.01em; }
@@ -2031,6 +2053,7 @@ body.etusivulla main { max-width: none; padding-left: 0; padding-right: 0; }
 <script src="piirturi.js"></script>
 <script src="ruotsi.js"></script>
 <script src="englanti.js"></script>
+<script src="omatsanat.js"></script>
 <script src="vastauskentta.js"></script>
 <script src="synkka.js"></script>
 <script src="yotehtavat.js"></script>

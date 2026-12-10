@@ -1643,9 +1643,10 @@ function avaaVarmuuskopiot() {
 function ruotsinKoonti() {
   const juuri = el("div", "yo-sivu");
   lisaa(juuri, el("h1", null, "Tilanne"));
+  lisaa(juuri, omatSanatLohko());
   const kortti = el("div", "yo-kortti");
   lisaa(kortti, el("p", "yo-haalea",
-    "Koonti rakennetaan myöhemmin. Siihen tulee sama näkymä kuin "
+    "Muu koonti rakennetaan myöhemmin. Siihen tulee sama näkymä kuin "
     + "matematiikassa: mitä kannattaa tehdä seuraavaksi, miten kertaus "
     + "etenee ja mitkä aiheet ovat heikoimmat."));
   lisaa(juuri, kortti);

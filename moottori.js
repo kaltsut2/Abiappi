@@ -234,6 +234,8 @@ const oletusEdistyminen = () => ({
   yoKokeet: {},
   yoOmat: [],
   yoAikaSek: 0,
+  /* Lukiessa maalatut sanat, odottavat kategorisointia sanastoon. */
+  omatSanat: [],
 });
 
 let edistyminen = oletusEdistyminen();
