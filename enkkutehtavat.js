@@ -48,9 +48,12 @@ const enkkuKuuntelut = new Map();
 /* ==========================================================================
    Aineisto
    ========================================================================== */
+/* Pankki jättää varatut kokeet pois, kunnes ne on tehty. Varaus on
+   koesimulaation puolella, koska se tietää mitkä kokeet on suoritettu. */
 function enkkuKaikkiTehtavat() {
-  return englanninKoetehtavat();
+  return englanninKoetehtavat().filter((t) => !enkkuVarattu(t.koe));
 }
+
 
 function enkkuKokeet() {
   return koeLuettelo ? koeLuettelo.kokeet : [];
@@ -189,6 +192,22 @@ function enkkuTehtavatSivu() {
         nimi: enkkuKokeenNimi(k.koe), arvo: k.koe, osuu: (t) => t.koe === k.koe }))),
     (arvo) => { enkkuSuodatin.koe = arvo; piirra(); }));
   lisaa(juuri, suodattimet);
+
+  /* Varatuista kerrotaan ääneen. Jos ne vain puuttuisivat, pankki
+     näyttäisi vajaalta eikä syytä näkisi mistään. */
+  const varattuja = englanninKoetehtavat().filter((t) => enkkuVarattu(t.koe)).length;
+  if (varattuja) {
+    const rivi = el("div", "yo-varatutrivi");
+    lisaa(rivi, el("span", "yo-pieni yo-haalea",
+      `${varattuja} tasks are reserved for exam simulation. They appear here `
+      + "once you have sat those exams."));
+    const siirry = el("button", "yo-nappi", "Go to Exams");
+    siirry.type = "button";
+    siirry.dataset.laji = "vaalea";
+    siirry.addEventListener("click", () => vaihdaValilehti("enkkukokeet"));
+    lisaa(rivi, siirry);
+    lisaa(juuri, rivi);
+  }
 
   if (!osuvat.length) {
     const tyhja = el("div", "yo-kortti");
@@ -514,19 +533,29 @@ function enkkuPisteytaKysymys(q, vastaus) {
   return 0;
 }
 
+/* Avointen maksimi ei ole niiden kysymysten pisteiden summa vaan se, mitä
+   tehtävän katosta jää koneellisten jälkeen. Kirjoitustehtävässä on neljä
+   vaihtoehtoista aihetta à 99 p., mutta kirjoitetaan yksi: summa olisi 396
+   ja koko kokeen maksimi 299. maxPoints on se, mitä tehtävästä voi saada. */
+function enkkuAvointenMaksimi(tehtava) {
+  const koneellistenKatto = (tehtava.order || [])
+    .map((n) => tehtava.questions[n])
+    .filter((q) => q && enkkuKoneellinen(q))
+    .reduce((summa, q) => summa + q.points, 0);
+  return Math.max(0, (tehtava.maxPoints || 0) - koneellistenKatto);
+}
+
 function enkkuTarkista(tehtava) {
   const kysymykset = {};
   let koneelliset = 0;
-  let avoimet = 0;
   for (const num of tehtava.order) {
     const q = tehtava.questions[num];
-    if (!q) continue;
-    if (!enkkuKoneellinen(q)) { avoimet += q.points; continue; }
+    if (!q || !enkkuKoneellinen(q)) continue;
     const pisteet = enkkuPisteytaKysymys(q, enkkuVastaukset[num]);
     kysymykset[num] = { pisteet, oikein: pisteet >= q.points && q.points > 0 };
     koneelliset += pisteet;
   }
-  enkkuTarkistus = { kysymykset, koneelliset, avoimet };
+  enkkuTarkistus = { kysymykset, koneelliset, avoimet: enkkuAvointenMaksimi(tehtava) };
 }
 
 /* ==========================================================================
@@ -807,13 +836,19 @@ function enkkuAvoimetLohko(t, tehtava) {
     claude.target = "_blank"; claude.rel = "noopener";
     lisaa(lohko, lisaa(el("div", "yo-linkit"), kopioi, claude));
 
+    /* Kun avoimia on yksi, sen katto on koko avointen osuus: niin
+       kirjoitustehtävän valittu aihe saa oikeat 99 pistettä eikä neljäsosaa.
+       Useammalla avoimella kysymyksellä kunkin oma pistemäärä pätee. */
+    const yksiAvoin = avoimet.length === 1;
     for (const q of avoimet) {
+      const katto = yksiAvoin ? enkkuTarkistus.avoimet : q.points;
       const kentta = el("input");
       kentta.type = "number";
-      kentta.min = "0"; kentta.max = String(q.points); kentta.step = "1";
+      kentta.min = "0"; kentta.max = String(katto); kentta.step = "1";
       kentta.className = "yo-pisteluku";
+      kentta.dataset.katto = String(katto);
       avoinPisteet.set(q.num, kentta);
-      lisaa(lohko, yoKentta(`Question ${q.num} (0–${q.points})`, kentta));
+      lisaa(lohko, yoKentta(`Question ${q.num} (0–${katto})`, kentta));
     }
   }
 
@@ -827,8 +862,7 @@ function enkkuAvoimetLohko(t, tehtava) {
     for (const [num, kentta] of avoinPisteet) {
       const pisteet = enkkuLuePisteet(clauden.value, num);
       if (pisteet === null) continue;
-      const q = tehtava.questions[num];
-      kentta.value = String(Math.max(0, Math.min(q.points, pisteet)));
+      kentta.value = String(Math.max(0, Math.min(Number(kentta.dataset.katto), pisteet)));
       loydetty++;
     }
     if (loydetty) {
@@ -859,8 +893,8 @@ function enkkuAvoimetLohko(t, tehtava) {
         virhe.textContent = `Question ${num} has no points yet.`;
         return;
       }
-      const q = tehtava.questions[num];
-      avoimetPisteet += Math.max(0, Math.min(q.points, Math.round(Number(kentta.value))));
+      avoimetPisteet += Math.max(0,
+        Math.min(Number(kentta.dataset.katto), Math.round(Number(kentta.value))));
     }
     const yhteensa = enkkuTarkistus.koneelliset + avoimetPisteet;
 

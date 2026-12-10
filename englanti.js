@@ -1728,6 +1728,12 @@ const VALILEHDET = [
     leveampi: () => Boolean(enkkuAvoin),
     kuvake: '<path d="M5 3.5h11.5L20 7v13.5H5z"/><path d="M16 3.5V7h4"/>'
           + '<path d="M8.5 12.5h7M8.5 16h4.5"/>' },
+  { id: "enkkukokeet", nimi: "Exams", piirra: () => enkkuKokeetSivu(),
+    levea: true, omaOtsikko: true,
+    piilossa: () => !leveaRuutu.matches,
+    leveampi: () => Boolean(enkkuAvoinKoeTunnus),
+    kuvake: '<rect x="3.2" y="4.2" width="17.6" height="15.6" rx="2.4"/>'
+          + '<path d="M3.2 9h17.6"/><path d="M8 13h8M8 16.2h5"/>' },
   { id: "harjoitukset", nimi: "Practice", piirra: naytaHarjoitukset,
     kuvake: '<circle cx="6.4" cy="7.9" r="3"/><path d="M12 7.9h8.4"/><circle cx="6.4" cy="16.1" r="3"/><path d="m5.2 16.1 .9 .9 1.3-1.6" stroke-width="1.5"/><path d="M12 16.1h8.4"/>' },
   { id: "teoria", nimi: "Theory", piirra: naytaTeoria,
@@ -1743,6 +1749,9 @@ const VALILEHDET = [
 function englanninPaluu() {
   if (valilehti === "enkkutehtavat" && enkkuAvoin) {
     return () => { enkkuSulje(); piirra(); window.scrollTo(0, 0); };
+  }
+  if (valilehti === "enkkukokeet" && enkkuAvoinKoeTunnus) {
+    return () => { enkkuSuljeKoe(); piirra(); window.scrollTo(0, 0); };
   }
   if (valilehti === "opi" && oppiIstunto) {
     return () => { oppiIstunto = null; piirra(); };
