@@ -781,6 +781,16 @@ body[data-yolevea="2"] main { max-width: 87.5rem; }
   .ainetunnus .laatta {
     width: 1.6rem; height: 1.6rem; border-radius: 5px; overflow: hidden;
   }
+  /* Täytetty laatta on määritelty etusivun säännössä, joten palkissa se
+     putosi oletukseen, jossa väri sekoitetaan valkoiseen – matematiikan
+     muste muuttui harmaaksi. Sama täyttö myös tänne. */
+  .ainetunnus .laatta.tayte { background: var(--laatanvari); }
+  /* Tummaa palkkia vasten tumma laatta katoaa taustaan, joten sen reuna
+     piirretään hiusviivalla – muuten merkki näyttää leijuvan ilman laattaa
+     eivätkä aineet lue samanmuotoisina. */
+  body[data-palkki="ylha"] .ainetunnus .laatta {
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  }
   .ainetunnus .laatta svg { width: 100%; height: 100%; }
   .ainevalikko {
     position: absolute; top: calc(100% + 0.5rem); right: 0; z-index: 50;
