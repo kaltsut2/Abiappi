@@ -1,0 +1,93 @@
+{
+ "exams": {
+  "2021S": {
+   "date": "2021-09-17",
+   "maxScore": 299,
+   "tasks": 17,
+   "questions": 92,
+   "answerKey": "yle",
+   "hash": "fe0b0468f7e7"
+  },
+  "2022K": {
+   "date": "2022-03-21",
+   "maxScore": 299,
+   "tasks": 18,
+   "questions": 89,
+   "answerKey": "final",
+   "hash": "8aeafdb8c71d"
+  },
+  "2022S": {
+   "date": "2022-09-16",
+   "maxScore": 299,
+   "tasks": 17,
+   "questions": 93,
+   "answerKey": "final",
+   "hash": "13fdc434156a"
+  },
+  "2023K": {
+   "date": "2023-03-20",
+   "maxScore": 299,
+   "tasks": 15,
+   "questions": 83,
+   "answerKey": "final",
+   "hash": "b5828c44f968"
+  },
+  "2023S": {
+   "date": "2023-09-15",
+   "maxScore": 299,
+   "tasks": 16,
+   "questions": 89,
+   "answerKey": "final",
+   "hash": "57a16361bbec"
+  },
+  "2024K": {
+   "date": "2024-03-18",
+   "maxScore": 299,
+   "tasks": 17,
+   "questions": 92,
+   "answerKey": "final",
+   "hash": "b36369972c1f"
+  },
+  "2024S": {
+   "date": "2024-09-20",
+   "maxScore": 299,
+   "tasks": 16,
+   "questions": 89,
+   "answerKey": "final",
+   "hash": "49858538f603"
+  },
+  "2025K": {
+   "date": "2025-03-17",
+   "maxScore": 299,
+   "tasks": 18,
+   "questions": 86,
+   "answerKey": "final",
+   "hash": "bed2b6b5026c"
+  },
+  "2025S": {
+   "date": "2025-09-19",
+   "maxScore": 299,
+   "tasks": 17,
+   "questions": 92,
+   "answerKey": "final",
+   "hash": "a7df1f354c4f"
+  },
+  "2026K": {
+   "date": "2026-03-16",
+   "maxScore": 299,
+   "tasks": 15,
+   "questions": 92,
+   "answerKey": "final",
+   "hash": "abaeb3373cd7"
+  },
+  "2026S": {
+   "date": "2026-09-18",
+   "maxScore": 299,
+   "tasks": 16,
+   "questions": 86,
+   "answerKey": "final",
+   "hash": "4bab47811e73"
+  }
+ },
+ "updatedAt": "2026-12-02T18:47:10.933Z"
+}
