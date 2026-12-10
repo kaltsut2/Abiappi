@@ -173,6 +173,16 @@ function yhdistaEdistyminen(paikallinen, etainen) {
     }
   }
 
+  /* Omat tehtävät ovat muokattavia asiakirjoja: tuorein versio voittaa,
+     mutta toisella laitteella luotu tehtävä ei katoa. */
+  const omat = new Map();
+  for (const o of (etainen.yoOmat || [])) omat.set(o.id, o);
+  for (const o of (paikallinen.yoOmat || [])) {
+    const toinen = omat.get(o.id);
+    if (!toinen || (o.muokattu || 0) >= (toinen.muokattu || 0)) omat.set(o.id, o);
+  }
+  tulos.yoOmat = [...omat.values()];
+
   const loki = new Map();
   for (const v of (etainen.virheloki || [])) loki.set(`${v.kortti}|${v.aika}`, v);
   for (const v of (paikallinen.virheloki || [])) loki.set(`${v.kortti}|${v.aika}`, v);
@@ -193,6 +203,7 @@ function synkkaRunko(e) {
     yoYritykset: e.yoYritykset || [],
     yoKokeet: e.yoKokeet || {},
     yoLuonnokset: e.yoLuonnokset || {},
+    yoOmat: e.yoOmat || [],
   };
 }
 

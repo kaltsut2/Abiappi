@@ -17,6 +17,7 @@ const VARATUT_KOKEET = ["2025S", "2026K", "2026S"];
 let yoAineisto = null;
 let yoLataus = null;          // "kesken" | "virhe" | null
 let yoAvoin = null;           // avoinna olevan tehtävän tunnus
+let yoOsio = "yo";            // "yo" | "omat"
 let yoSuodatin = { kurssi: "", osa: "", vaikeus: "", tila: "", koe: "" };
 
 function lataaYoAineisto() {
@@ -147,6 +148,11 @@ function yoTehtavatSivu() {
     if (tehtava) return yoTehtavanSivu(tehtava);
     yoAvoin = null;
   }
+  if (yoOsio === "omat" && yoAvoinOma) {
+    const oma = yoOmat().find((o) => o.id === yoAvoinOma);
+    if (oma) return yoOmaSivu(oma);
+    yoAvoinOma = null;
+  }
 
   const juuri = el("div", "yo-sivu");
   const kaikki = yoPankinTehtavat();
@@ -162,11 +168,34 @@ function yoTehtavatSivu() {
 
   const otsake = el("div", "yo-otsake");
   lisaa(otsake, el("h1", null, "Tehtävät"));
-  lisaa(otsake, el("span", "yo-haalea yo-pieni",
-    osuvat.length === kaikki.length
-      ? `${kaikki.length} tehtävää`
-      : `${osuvat.length} / ${kaikki.length} tehtävää`));
+  if (yoOsio === "yo") {
+    lisaa(otsake, el("span", "yo-haalea yo-pieni",
+      osuvat.length === kaikki.length
+        ? `${kaikki.length} tehtävää`
+        : `${osuvat.length} / ${kaikki.length} tehtävää`));
+  }
   lisaa(juuri, otsake);
+
+  /* Yo-tehtävät ja omat tehtävät ovat sama asia eri lähteestä, joten ne
+     ovat samalla sivulla osiovalitsimen takana eivätkä omina välilehtinään. */
+  const valitsin = el("div", "yo-osiovalitsin");
+  valitsin.setAttribute("role", "group");
+  for (const [tunnus, nimi, maara] of [
+    ["yo", "Yo-tehtävät", kaikki.length],
+    ["omat", "Omat tehtävät", yoOmat().length],
+  ]) {
+    const nappi = el("button", null, `${nimi} (${maara})`);
+    nappi.type = "button";
+    nappi.setAttribute("aria-pressed", String(yoOsio === tunnus));
+    nappi.addEventListener("click", () => { yoOsio = tunnus; piirra(); });
+    lisaa(valitsin, nappi);
+  }
+  lisaa(juuri, valitsin);
+
+  if (yoOsio === "omat") {
+    lisaa(juuri, yoOmatSivu());
+    return juuri;
+  }
 
   /* Valikon jokaisessa vaihtoehdossa on sen oma osumamäärä, jotta tyhjän
      rajauksen näkee ennen valintaa eikä vasta sen jälkeen. */

@@ -933,6 +933,9 @@ rekisteroiAine({
     if (valilehti === "yotehtavat" && yoAvoin) {
       return () => { yoAvoin = null; piirra(); window.scrollTo(0, 0); };
     }
+    if (valilehti === "yotehtavat" && yoAvoinOma) {
+      return () => { yoAvoinOma = null; piirra(); window.scrollTo(0, 0); };
+    }
     if (valilehti === "yokokeet" && yoAvoinKoe) {
       return () => { yoAvoinKoe = null; piirra(); window.scrollTo(0, 0); };
     }
@@ -965,10 +968,11 @@ rekisteroiAine({
     return null;
   },
 
-  istunnossa: () => Boolean(matikanIstunto || matikanValinta || yoAvoin || yoAvoinKoe),
+  istunnossa: () => Boolean(matikanIstunto || matikanValinta || yoAvoin || yoAvoinKoe
+                            || yoAvoinOma),
 
   nollaaIstunnot() {
     matikanIstunto = null; matikanValinta = null; avoinKurssi = null;
-    yoAvoin = null; yoAvoinKoe = null;
+    yoAvoin = null; yoAvoinKoe = null; yoAvoinOma = null;
   },
 });

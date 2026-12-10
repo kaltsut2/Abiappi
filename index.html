@@ -861,6 +861,41 @@ body[data-yolevea] main { max-width: 74rem; }
 .synkkaohje ol { margin: 0.3rem 0; padding-left: 1.3rem; }
 .synkkaohje li { margin: 0.25rem 0; }
 
+/* Omat tehtävät */
+.yo-osiovalitsin { display: flex; gap: 0.3rem; }
+.yo-osiovalitsin button {
+  font: inherit; font-weight: 600; cursor: pointer;
+  background: none; color: var(--yo-haalea);
+  border: 1px solid transparent; border-radius: 8px; padding: 0.35rem 0.8rem;
+}
+.yo-osiovalitsin button[aria-pressed="true"] {
+  background: var(--yo-pinta); color: var(--yo-muste); border-color: var(--yo-viiva);
+}
+.yo-pikkukuva {
+  width: 44px; height: 44px; flex: none; object-fit: cover;
+  border-radius: 6px; background: var(--yo-paperi);
+}
+.yo-tehtavakuva {
+  max-width: 100%; height: auto; display: block;
+  border: 1px solid var(--yo-viiva); border-radius: 8px;
+}
+.yo-kuvapudotus {
+  display: flex; flex-direction: column; align-items: center; gap: 0.25rem;
+  text-align: center; cursor: pointer;
+  background: var(--yo-paperi); border: 2px dashed var(--yo-viiva);
+  border-radius: var(--yo-pyoristys); padding: 1.6rem 1rem;
+  color: var(--yo-haalea);
+}
+.yo-kuvapudotus:focus-visible, .yo-kuvapudotus[data-ylla="1"] {
+  outline: none; border-color: var(--yo-muste); background: var(--yo-lime-pehmea);
+}
+.yo-sivu input[type="text"] {
+  font: inherit; width: 100%; color: var(--yo-muste);
+  background: var(--yo-pinta); border: 1px solid var(--yo-viiva);
+  border-radius: 8px; padding: 0.5rem 0.6rem;
+}
+.yo-sivu input[type="text"]:focus { outline: none; border-color: var(--yo-muste); }
+
 /* ==========================================================================
    Koesimulaatio
    ========================================================================== */
@@ -1647,6 +1682,7 @@ body[data-aine][data-yolevea]:not(.etusivulla) {
 <script src="synkka.js"></script>
 <script src="yotehtavat.js"></script>
 <script src="yokoe.js"></script>
+<script src="yoomat.js"></script>
 <script src="matikka.js"></script>
 </body>
 </html>

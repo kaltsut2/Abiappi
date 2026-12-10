@@ -232,6 +232,7 @@ const oletusEdistyminen = () => ({
   yoYritykset: [],
   yoLuonnokset: {},
   yoKokeet: {},
+  yoOmat: [],
 });
 
 let edistyminen = oletusEdistyminen();
