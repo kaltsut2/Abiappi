@@ -1863,6 +1863,12 @@ body[data-aine]:not(.etusivulla) .sivuotsikko {
    välissä on terävä sauma. 64 % vastaa puhelimen mittasuhteita (210 / 390
    leveydestä), joten kapealla ruudulla sommitelma pysyy ennallaan. */
 .aalto { position: absolute; height: 64%; width: auto; pointer-events: none; }
+/* Leveällä ruudulla kenttä on matala ja hyvin leveä. 64 % jättäisi aallot
+   pieniksi tarroiksi nurkkiin, joten ne venytetään koko korkeudelle: silloin
+   ne ovat kaksi reunaa, joiden väliin pohja jää. */
+@media (min-width: 60rem) {
+  .aalto { height: 100%; }
+}
 .aalto--oikea { top: 0; right: 0; }
 .aalto--vasen { bottom: 0; left: 0; }
 .aaltojen-haivytys {
@@ -1870,8 +1876,13 @@ body[data-aine]:not(.etusivulla) .sivuotsikko {
   background: linear-gradient(to bottom, transparent, currentColor);
   pointer-events: none;
 }
+/* Etusivu on koko ruudun levyinen, jotta aallot yltävät reunoihin asti:
+   sommitelma on tausta, ei kuva palstan sisällä. Luettava sisältö pysyy
+   silti keskellä omassa mitassaan. */
+body.etusivulla main { max-width: none; padding-left: 0; padding-right: 0; }
 .etusivu-sisus {
   position: relative; flex: none;
+  width: 100%; max-width: var(--leveys); margin: 0 auto;
   padding: 1.4rem 1.25rem 0;
   display: flex; flex-direction: column; gap: 1.1rem;
 }
