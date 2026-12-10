@@ -258,6 +258,8 @@ function tallenna() {
     } catch (virhe) {
       console.warn("Edistymistä ei voitu tallentaa:", virhe);
     }
+    /* Paikallinen tallennus on totuus; synkronointi on sen perässä. */
+    synkkaMuutos();
   }, 250);
 }
 
@@ -1385,6 +1387,7 @@ function asetustenSivu() {
      välilehtensä eikä sitä suljeta, mutta moduulit kutsuvat sitä ennen
      levyn avaamista, joten se jää paikalleen tyhjänä. */
   if (aine.asetukset) aine.asetukset(juuri, () => {});
+  lisaa(juuri, synkkaAsetussivu());
   lisaa(juuri, el("p", "t-nano haalein versiorivi", `Abiappi versio ${VERSIO}`));
   return juuri;
 }
@@ -1408,6 +1411,7 @@ function kaynnista() {
 
   document.body.dataset.aine = aine.id;
   lataaAineisto();
+  synkkaKaynnista();
 }
 
 function lataaAineisto() {

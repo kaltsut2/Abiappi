@@ -451,14 +451,17 @@ function yoVastauslohko(t) {
   const lohko = el("div", "yo-kortti");
   lisaa(lohko, el("span", "yo-silmakulma", "Oma vastaus"));
 
-  const luonnos = (edistyminen.yoLuonnokset || {})[t.id] || "";
+  /* Luonnos oli ennen pelkkä merkkijono. Muoto on nyt { teksti, muokattu },
+     jotta synkronointi osaa valita tuoreemman; vanha muoto luetaan yhä. */
+  const tallessa = (edistyminen.yoLuonnokset || {})[t.id];
+  const luonnos = typeof tallessa === "string" ? tallessa : (tallessa?.teksti || "");
   const vastaus = yoTekstikentta(10,
     "Kirjoita ratkaisusi tähän. Kaavat voit kirjoittaa LaTeXina $…$-merkkien väliin.",
     luonnos);
   vastaus.setAttribute("aria-label", "Oma vastaus");
   vastaus.addEventListener("input", () => {
     edistyminen.yoLuonnokset = edistyminen.yoLuonnokset || {};
-    edistyminen.yoLuonnokset[t.id] = vastaus.value;
+    edistyminen.yoLuonnokset[t.id] = { teksti: vastaus.value, muokattu: Date.now() };
     tallenna();
   });
   lisaa(lohko, vastaus);
