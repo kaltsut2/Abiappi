@@ -909,7 +909,16 @@ rekisteroiAine({
   /* Sama järjestys kuin kielissä: tekeminen ensin, lähde sen jälkeen,
      ja asetukset viimeisenä (moottori lisää sen). */
   valilehdet: [
-    { id: "harjoitukset", nimi: "Harjoitukset", piirra: matikanHarjoitukset,
+    /* Yo-tehtävät ovat matematiikan pääasia, joten ne ovat ensin. Treeni on
+       nykyinen monivalintaharjoittelu: eri asia kuin yo-tehtävä, joten eri
+       nimi ja oma paikkansa. */
+    { id: "yotehtavat", nimi: "Tehtävät", piirra: yoTehtavatSivu, levea: true,
+      kuvake: '<path d="M5 3.5h11.5L20 7v13.5H5z"/><path d="M16 3.5V7h4"/>'
+            + '<path d="M8.5 12.5h7M8.5 16h4.5"/>' },
+    { id: "yokokeet", nimi: "Kokeet", piirra: yoKokeetSivu, levea: true,
+      kuvake: '<rect x="3.2" y="4.2" width="17.6" height="15.6" rx="2.4"/>'
+            + '<path d="M3.2 9h17.6"/><path d="M8 13h8M8 16.2h5"/>' },
+    { id: "harjoitukset", nimi: "Treeni", piirra: matikanHarjoitukset,
       kuvake: '<circle cx="6.4" cy="7.9" r="3"/><path d="M12 7.9h8.4"/><circle cx="6.4" cy="16.1" r="3"/><path d="m5.2 16.1 .9 .9 1.3-1.6" stroke-width="1.5"/><path d="M12 16.1h8.4"/>' },
     { id: "teoria", nimi: "Teoria", piirra: matikanTeoria,
       haku: true, hakuVihje: "Hae säännöistä ja kaavoista",
@@ -921,6 +930,9 @@ rekisteroiAine({
   asetukset: matikanAsetukset,
 
   paluuToiminto() {
+    if (valilehti === "yotehtavat" && yoAvoin) {
+      return () => { yoAvoin = null; piirra(); window.scrollTo(0, 0); };
+    }
     if (valilehti === "teoria") {
       if (!avoinKurssi) return null;
       return () => { avoinKurssi = null; piirra(); window.scrollTo(0, 0); };
@@ -941,11 +953,18 @@ rekisteroiAine({
   palkinOtsikko() {
     if (matikanIstunto) return matikanIstunto.otsikko;
     if (matikanValinta) return matikanValinta.otsikko;
+    if (valilehti === "yotehtavat" && yoAvoin) {
+      const t = yoKaikkiTehtavat().find((x) => x.id === yoAvoin);
+      if (t) return `${yoKokeenNimi(t.koe)} · tehtävä ${t.numero}`;
+    }
     if (valilehti === "teoria" && avoinKurssi && !teoriaHaku) return avoinKurssi;
     return null;
   },
 
-  istunnossa: () => Boolean(matikanIstunto || matikanValinta),
+  istunnossa: () => Boolean(matikanIstunto || matikanValinta || yoAvoin),
 
-  nollaaIstunnot() { matikanIstunto = null; matikanValinta = null; avoinKurssi = null; },
+  nollaaIstunnot() {
+    matikanIstunto = null; matikanValinta = null; avoinKurssi = null;
+    yoAvoin = null;
+  },
 });

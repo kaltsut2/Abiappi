@@ -626,6 +626,230 @@ textarea.laatikko {
 }
 .siru[aria-pressed="true"] .luku { opacity: 0.75; }
 
+/* ==========================================================================
+   Yo-tehtävät – Limesin muotokieli, työpöydälle
+
+   Nämä sivut noudattavat Limesin omaa visuaalista kieltä eivätkä sovelluksen
+   muuta tyyliä: valkoinen kortti kermanvärisellä pohjalla, ohut viiva,
+   limenvihreä korostus ja tummansininen muste. Tunnukset ovat omassa
+   nimiavaruudessaan (--yo-*), joten ne eivät vuoda muualle sovellukseen.
+
+   Tehtäviä tehdään tietokoneen selaimessa, joten leiska on suunniteltu
+   leveälle ruudulle: tehtävänanto ja ohje vierekkäin, suodattimet yhdellä
+   rivillä. Kapealla ruudulla kaikki putoaa päällekkäin ja pysyy luettavana,
+   mutta sitä ei ole optimoitu.
+   ========================================================================== */
+.yo-sivu {
+  --yo-muste:      #10192b;
+  --yo-paperi:     #f7f5ef;
+  --yo-pinta:      #ffffff;
+  --yo-viiva:      #e4e1d8;
+  --yo-haalea:     #5e6472;
+  --yo-lime:       #b8e34d;
+  --yo-lime-pehmea:#eef8d6;
+  --yo-lime-muste: #3f6a06;
+  --yo-varo:       #b45309;
+  --yo-varo-pehmea:#fdf1e2;
+  --yo-sini-pehmea:#e8eefb;
+  --yo-pyoristys:  12px;
+  --yo-varjo: 0 1px 2px rgba(16, 25, 43, 0.06), 0 2px 8px rgba(16, 25, 43, 0.04);
+
+  color: var(--yo-muste);
+  font-family: var(--kirjasin);
+  line-height: 1.55;
+  display: flex; flex-direction: column; gap: 1rem;
+}
+/* Limesissä ei ole tummaa tilaa. Sävyt on käännetty niin, että suhteet
+   säilyvät: lime on yhä ainoa kirkas väri, pinta erottuu pohjasta. */
+:root[data-teema="tumma"] .yo-sivu {
+  --yo-muste:      #eceef3;
+  --yo-paperi:     #10151f;
+  --yo-pinta:      #19202d;
+  --yo-viiva:      #2b3340;
+  --yo-haalea:     #9aa3b4;
+  --yo-lime:       #b8e34d;
+  --yo-lime-pehmea:#24331a;
+  --yo-lime-muste: #c3e86a;
+  --yo-varo:       #e9a23b;
+  --yo-varo-pehmea:#352614;
+  --yo-sini-pehmea:#1b2437;
+  --yo-varjo: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+/* Yo-sivu ottaa koko ruudun leveyden: sovelluksen 40rem on puhelimen mitta.
+   Samalla koko sivun pohja vaihtuu Limesin kermanväriseksi – aineen oma
+   liitutaulunvihreä kuuluu teoriaan ja treeniin, ei tehtäviin. Pohja
+   annetaan --tausta-tunnuksen kautta, jotta myös ylä- ja alapalkin
+   häivytykset seuraavat mukana. */
+body[data-yolevea] main { max-width: 74rem; }
+
+/* ==========================================================================
+   Työpöytäleiska: välilehdet yläpalkkiin
+
+   Puhelimessa palkki on alhaalla peukalon ulottuvilla. Tietokoneen
+   selaimessa alareuna on kaukana ja hiiri on jo valmiiksi ylhäällä, joten
+   välilehdet siirtyvät otsikon viereen – ja sisältö saa alareunan takaisin.
+   ========================================================================== */
+@media (min-width: 60rem) {
+  body[data-palkki="ylha"] .alapalkki {
+    position: static; inset: auto; padding: 0;
+    flex: 1; min-width: 0; pointer-events: auto;
+  }
+  body[data-palkki="ylha"] .alapalkki::before { display: none; }
+  body[data-palkki="ylha"] .alapalkki > .valilehdet {
+    width: auto; max-width: none; margin: 0; padding: 0; gap: 0.15rem;
+    background: none; box-shadow: none; border: 0;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  body[data-palkki="ylha"] .valilehti {
+    flex: 0 0 auto; flex-direction: row; gap: 0.4rem;
+    min-height: 2.1rem; padding: 0.3rem 0.7rem;
+    border-radius: 8px;
+  }
+  body[data-palkki="ylha"] .valilehti .teksti { font-size: 0.9rem; }
+  /* Nimi on palkin kiintopiste: se ei saa kutistua välilehtien tieltä. */
+  /* Yläpalkissa ei ole pillereitä: valittu välilehti erottuu musteen
+     värillä ja lihavuudella, ei laatikolla. Palkki pysyy rauhallisena. */
+  body[data-palkki="ylha"] .valilehti[aria-current="page"] {
+    background: none; color: var(--muste); font-weight: 600;
+  }
+  body[data-palkki="ylha"] .valilehti:hover:not([aria-current="page"]) {
+    background: none; color: var(--muste-2);
+  }
+  body[data-palkki="ylha"] #palkin-nimi {
+    flex: none; margin-right: 0.75rem;
+    padding-right: 0.75rem; border-right: 1px solid var(--viiva);
+  }
+  body[data-palkki="ylha"] .valilehti svg { width: 18px; height: 18px; }
+  body[data-palkki="ylha"] main {
+    padding-bottom: 3rem;
+  }
+}
+
+.yo-otsake { display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; }
+.yo-otsake h1 { margin: 0; font-size: 1.6rem; letter-spacing: -0.01em; }
+.yo-haalea { color: var(--yo-haalea); }
+.yo-pieni { font-size: 0.85rem; }
+.yo-silmakulma {
+  display: block; font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--yo-haalea);
+  margin: 0 0 0.25rem;
+}
+
+.yo-kortti {
+  background: var(--yo-pinta); border: 1px solid var(--yo-viiva);
+  border-radius: var(--yo-pyoristys); box-shadow: var(--yo-varjo);
+  padding: 1.1rem 1.25rem;
+}
+
+.yo-suodattimet { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.yo-suodattimet select {
+  font: inherit; color: var(--yo-muste);
+  background: var(--yo-pinta); border: 1px solid var(--yo-viiva);
+  border-radius: 8px; padding: 0.4rem 0.6rem;
+}
+.yo-suodattimet select:focus-visible { outline: 2px solid var(--yo-muste); outline-offset: 1px; }
+
+.yo-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.yo-rivi {
+  width: 100%; font: inherit; text-align: left; cursor: pointer;
+  background: var(--yo-pinta); color: var(--yo-muste);
+  border: 1px solid var(--yo-viiva); border-radius: var(--yo-pyoristys);
+  display: flex; align-items: center; gap: 0.9rem; padding: 0.75rem 1rem;
+}
+.yo-rivi:hover:not(:disabled) { border-color: var(--yo-muste); }
+.yo-rivi:disabled { cursor: default; opacity: 0.75; }
+.yo-rivi-paa { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.yo-rivi-otsikko { font-weight: 650; }
+.yo-rivi-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.4rem; }
+
+/* Osa on tunnus, ei teksti: A-osa ilman CAS-laskinta erottuu limenä. */
+.yo-osa {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  min-width: 2.1rem; height: 1.6rem; border-radius: 6px;
+  font-size: 0.8rem; font-weight: 700;
+  background: var(--yo-muste); color: var(--yo-pinta);
+}
+.yo-osa[data-osa="A"]  { background: var(--yo-lime); color: #10192b; }
+.yo-osa[data-osa="B2"] { background: #4b2a6b; color: #fff; }
+
+.yo-siru {
+  background: var(--yo-paperi); border: 1px solid var(--yo-viiva);
+  border-radius: 6px; padding: 0.1rem 0.45rem;
+  font-size: 0.75rem; font-weight: 600;
+}
+.yo-siru[data-savy="lime"] {
+  background: var(--yo-lime-pehmea); color: var(--yo-lime-muste); border-color: #cfe7a0;
+}
+:root[data-teema="tumma"] .yo-siru[data-savy="lime"] { border-color: #3c5222; }
+
+.yo-tila { border-radius: 999px; padding: 0.15rem 0.5rem; font-size: 0.78rem; font-weight: 600; white-space: nowrap; }
+.yo-tila[data-tila="uusi"]   { background: var(--yo-paperi); color: var(--yo-haalea); }
+.yo-tila[data-tila="kertaa"] { background: var(--yo-varo-pehmea); color: var(--yo-varo); }
+.yo-tila[data-tila="osattu"] { background: var(--yo-lime-pehmea); color: var(--yo-lime-muste); }
+
+.vaikeus { display: inline-flex; gap: 2px; margin: 0 0.25rem; flex: none; }
+.vaikeus i { width: 6px; height: 6px; border-radius: 50%; background: var(--yo-viiva); }
+.vaikeus i[data-tayte] { background: var(--yo-muste); }
+
+/* Tehtävänäkymä: tehtävänanto vasemmalle, ohje ja lähteet oikealle.
+   Tehtävänanto jää näkyviin kun oikeaa saraketta vierittää. */
+.yo-ratkaisu { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.yo-ratkaisu > .yo-anto { position: sticky; top: calc(var(--ylapalkki) + 0.75rem); max-height: calc(100svh - var(--ylapalkki) - 1.5rem); overflow: auto; }
+.yo-sivusarake { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+@media (max-width: 60rem) {
+  .yo-ratkaisu { grid-template-columns: 1fr; }
+  .yo-ratkaisu > .yo-anto { position: static; max-height: none; }
+}
+
+.yo-paa { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
+.yo-paa h1 { margin: 0 0 0.3rem; font-size: 1.5rem; letter-spacing: -0.01em; }
+
+/* Pisteytysohje on Limesissä sinisellä pohjalla: se on YTL:n tekstiä,
+   ei tehtävänantoa, eikä niitä pidä sekoittaa toisiinsa. */
+.yo-ohje { background: var(--yo-sini-pehmea); border-radius: 10px; padding: 0.5rem 1rem; }
+.yo-ohje > summary { cursor: pointer; font-weight: 600; padding: 0.35rem 0; }
+/* Avattava lohko ilman sinistä pohjaa: sininen on varattu YTL:n ohjeelle. */
+.yo-avattava > summary { cursor: pointer; font-weight: 600; padding: 0.35rem 0; }
+.yo-avattava[open] > summary { margin-bottom: 0.5rem; }
+.yo-linkit { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+.yo-nappi {
+  font: inherit; font-weight: 600; cursor: pointer; text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+  padding: 0.5rem 0.9rem; border-radius: 8px;
+  border: 1px solid var(--yo-muste); background: var(--yo-pinta); color: var(--yo-muste);
+}
+.yo-nappi:hover { background: var(--yo-paperi); }
+.yo-nappi[data-laji="vaalea"] { border-color: var(--yo-viiva); }
+
+/* ==========================================================================
+   Tehtävänannon oma HTML
+
+   Teksti tulee YTL:n sivuilta: otsikot, taulukot ja vastausruudut latoutuvat
+   täällä eivätkä peri sovelluksen muita sääntöjä.
+   ========================================================================== */
+.yo-teksti p { margin: 0.4rem 0; }
+.yo-teksti h4 {
+  margin: 1.1rem 0 0.3rem; font-size: 1rem; font-weight: 650;
+  display: flex; align-items: baseline; gap: 0.4rem; flex-wrap: wrap;
+}
+.yo-teksti h5 { margin: 1rem 0 0.3rem; font-size: 0.95rem; }
+.yo-teksti ul, .yo-teksti ol { padding-left: 1.4rem; margin: 0.4rem 0; }
+.yo-teksti img { max-width: 100%; height: auto; border-radius: 8px; }
+.yo-teksti table { border-collapse: collapse; margin: 0.6rem 0; }
+.yo-teksti td, .yo-teksti th { border: 1px solid var(--yo-viiva); padding: 0.3rem 0.6rem; vertical-align: top; }
+.yo-teksti hr { border: 0; border-top: 1px solid var(--yo-viiva); margin: 1rem 0; }
+/* Osakohdan pisteet ovat tietoa rivin reunassa, eivät osa lausetta. */
+.yo-teksti .lm-points { margin-left: auto; font-size: 0.85rem; font-weight: 600; color: var(--yo-haalea); }
+.yo-teksti .lm-blank {
+  display: inline-block; min-width: 3.5rem; height: 1.1em; margin: 0 0.3rem;
+  border-bottom: 2px solid var(--yo-muste); vertical-align: text-bottom;
+}
+.yo-teksti .lm-options { list-style: upper-alpha; }
+.yo-teksti .lm-inline-options { font-family: var(--kirjasin-koodi); font-size: 0.85rem; color: var(--yo-haalea); }
+.yo-teksti .lm-attachment-ref { font-weight: 600; }
+.yo-teksti .lm-math-block { display: block; margin: 0.7rem 0; overflow-x: auto; }
+.yo-teksti math { font-family: "STIX Two Math", math; }
+
 ::selection { background: color-mix(in srgb, var(--korostus) 28%, transparent); color: var(--muste); }
 
 /* Viiva jatkaa tarrasta rivin loppuun: osaston alku näkyy silmäillen. */
@@ -1147,6 +1371,15 @@ body.etusivulla[data-etusivu-aine="matikka"]  .aalto { filter: hue-rotate(-61deg
 body[data-aine="ruotsi"]:not(.etusivulla)   { --tausta: #e6edf6; }
 body[data-aine="englanti"]:not(.etusivulla) { --tausta: #f7e9e4; }
 body[data-aine="matikka"]:not(.etusivulla)  { --tausta: #e7efe7; }
+
+/* Yo-sivujen pohja on Limesin kermanvärinen paperi, ei aineen oma sävy.
+   Tämä tulee aineen sävyn jälkeen ja samalla tarkkuudella, jotta se voittaa. */
+body[data-aine][data-yolevea]:not(.etusivulla) {
+  --tausta: #f7f5ef; --pinta: #ffffff; --viiva: #e4e1d8;
+}
+:root[data-teema="tumma"] body[data-aine][data-yolevea]:not(.etusivulla) {
+  --tausta: #10151f; --pinta: #19202d; --viiva: #2b3340;
+}
 /* Tummassa sävy on syvä mutta ei musta: sama suunta, eri kirkkaus. */
 :root[data-teema="tumma"] body[data-aine="ruotsi"]:not(.etusivulla)   { --tausta: #141a24; }
 :root[data-teema="tumma"] body[data-aine="englanti"]:not(.etusivulla) { --tausta: #221614; }
@@ -1296,6 +1529,7 @@ body[data-aine="matikka"]:not(.etusivulla)  { --tausta: #e7efe7; }
 <script src="piirturi.js"></script>
 <script src="ruotsi.js"></script>
 <script src="englanti.js"></script>
+<script src="yotehtavat.js"></script>
 <script src="matikka.js"></script>
 </body>
 </html>

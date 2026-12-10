@@ -1035,7 +1035,25 @@ const ASETUSLEHTI = {
 
 function kaikkiValilehdet() { return aine.valilehdet.concat([ASETUSLEHTI]); }
 
+/* Välilehtipalkin paikka riippuu ruudun leveydestä: tietokoneen selaimessa
+   se kuuluu yläpalkkiin otsikon viereen, puhelimessa peukalon ulottuville
+   alas. Sama nav-elementti siirretään, jottei samoja painikkeita ole
+   kahdesti DOM:ssa – ruudunlukija lukisi ne molemmat. */
+const leveaRuutu = window.matchMedia("(min-width: 60rem)");
+
+function sijoitaValilehdet() {
+  const palkki = $("#alapalkki");
+  const ylha = leveaRuutu.matches;
+  const kohde = ylha ? document.querySelector(".ylapalkki") : document.body;
+  const paikka = ylha ? document.getElementById("palkin-lisa") : null;
+  if (palkki.parentElement !== kohde) kohde.insertBefore(palkki, paikka);
+  else if (ylha && palkki.nextElementSibling !== paikka) kohde.insertBefore(palkki, paikka);
+  document.body.dataset.palkki = ylha ? "ylha" : "alha";
+}
+leveaRuutu.addEventListener("change", sijoitaValilehdet);
+
 function piirraAlapalkki() {
+  sijoitaValilehdet();
   const juuri = $("#alapalkki");
   juuri.textContent = "";
   const palkki = el("div", "valilehdet");
@@ -1139,6 +1157,9 @@ function piirraYlapalkki() {
     let teksti = lehti ? lehti.nimi : "";
     if (harjoitusIstunto) teksti = harjoitusIstunto.maaritys.nimi;
     else if (aine.palkinOtsikko) teksti = aine.palkinOtsikko(lehti) || teksti;
+    /* Leveä välilehti piirtää oman otsikkonsa sivulle, joten palkissa lukee
+       aineen nimi eikä sama sana kahdesti. */
+    if (lehti && lehti.levea && teksti === lehti.nimi) teksti = aine.nimi;
     $(".nimi", nimi).textContent = teksti;
     /* Kun sisällön alussa on iso otsikko, palkissa ei toisteta samaa sanaa. */
     nimi.hidden = Boolean(isonOtsikonTeksti());
@@ -1150,7 +1171,11 @@ function piirraSisalto() {
   const sisalto = lehti.piirra();
 
   naytto.textContent = "";
-  const iso = isonOtsikonTeksti();
+  /* Leveä välilehti piirtää oman otsikkonsa ja käyttää koko ruudun leveyden.
+     Yo-tehtäviä tehdään tietokoneella, eikä 40rem riitä niille. */
+  if (lehti.levea) document.body.dataset.yolevea = "1";
+  else delete document.body.dataset.yolevea;
+  const iso = lehti.levea ? null : isonOtsikonTeksti();
   if (iso) naytto.appendChild(el("h2", "sivuotsikko", iso));
   naytto.appendChild(sisalto);
 
