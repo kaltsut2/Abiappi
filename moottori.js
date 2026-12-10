@@ -1134,6 +1134,15 @@ function isonOtsikonTeksti() {
    joten luku lasketaan aineesta eikä sovelluksesta. */
 function laskurimerkki(moduuli, luokka = "palkin-laskuri") {
   if (!moduuli.laskuri) return null;
+  /* Kirjoitettu koe ei tarvitse laskuria. Merkki on silti paikallaan, jotta
+     aineiden rivi pysyy samanmuotoisena – mutta vaimeana, koska siinä ei ole
+     enää mitään tehtävää. */
+  if (moduuli.laskuri.tehty) {
+    const merkki = el("span", luokka, "tehty");
+    merkki.dataset.tila = "tehty";
+    merkki.title = `${moduuli.laskuri.nimi} – koe kirjoitettu`;
+    return merkki;
+  }
   const paivia = Math.ceil((moduuli.laskuri.paiva.getTime() - Date.now()) / 86400000);
   const merkki = el("span", luokka, `${paivia} pv`);
   merkki.title = `${moduuli.laskuri.nimi} ${moduuli.laskuri.paiva.toLocaleDateString("fi-FI")}`;

@@ -798,6 +798,15 @@ body[data-yolevea="2"] main { max-width: 87.5rem; }
   }
   .ainevalikko-rivi:hover { background: var(--pinta-2); }
   .palkin-laskuri.pieni { font-size: 0.75rem; padding: 0.1rem 0.45rem; }
+  /* Tehty koe on vaimea, ei limenvihreä: limellä on palkissa yksi tehtävä,
+     kertoa montako päivää on jäljellä. Tarkkuus on nostettava perussäännön
+     yli, muutoin lime jää voimaan. */
+  body[data-palkki="ylha"] .palkin-laskuri[data-tila="tehty"] {
+    background: rgba(255, 255, 255, 0.12); color: #cfd4dd; font-weight: 600;
+  }
+  body[data-palkki="ylha"] .ainevalikko .palkin-laskuri[data-tila="tehty"] {
+    background: var(--pinta-2); color: var(--muste-2);
+  }
   body[data-palkki="ylha"] .palkin-laskuri {
     background: #b8e34d; color: #10192b;
     border-radius: 999px; padding: 0.2rem 0.6rem;

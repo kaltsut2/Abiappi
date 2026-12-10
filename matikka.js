@@ -893,12 +893,13 @@ rekisteroiAine({
   /* Etusivulla aineen tunnus on täytetty laatta, koska naapureina on liput. */
   tunnusvari: "var(--tunnus-matikka)",
   /* Neljä merkkiä neljään nurkkaan. Merkit on levitetty kauas toisistaan ja
-     kasvatettu, joten viivanpäiden pyöristys ja merkkien väliin jäävä tila on
-     laskettu yhteen: viivan paksuus 2,3 kasvattaa jokaista päätä 1,15:llä. */
-  kuvake: '<path d="M2.6 6.2h7.2M6.2 2.6v7.2'
-        + 'M14.2 6.2h7.2'
-        + 'M3.6 15.2l5.2 5.2M8.8 15.2l-5.2 5.2'
-        + 'M14.2 15.6h7.2M14.2 20h7.2"/>',
+     Neljä laskumerkkiä nurkissa muuttui pikkuruudussa mössöksi, joten tunnus
+     on nyt yksi merkki: piin molemmat jalat kaartuvat ulospäin, mikä erottaa
+     sen suuresta pii-merkistä ja pöydältä. Yksi iso muoto kestää pienennyksen,
+     neljä pientä ei. */
+  kuvake: '<path d="M4.6 7.4h14.8"/>'
+        + '<path d="M9.3 7.4v6.5c0 1.4-.6 2.3-1.9 2.6"/>'
+        + '<path d="M14.7 7.4v6.3c0 1.6.8 2.5 2.2 2.6"/>',
   tallennusavain: MATIKAN_AVAIN,
   /* Yläpalkin laskuri. Kevään 2027 kirjoitukset, pitkä matematiikka. */
   laskuri: { nimi: "Pitkä matematiikka", paiva: new Date(2027, 2, 24) },

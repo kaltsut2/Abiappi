@@ -1705,8 +1705,9 @@ rekisteroiAine({
   /* Etusivulla aine tunnistetaan lipusta; kuvake jää varalle, jos lippu
      joskus osoittautuu vääräksi tavaksi merkitä kieltä. */
   lippu: "ruotsi",
-  /* Kevään 2027 kirjoitukset: toinen kotimainen kieli ke 31.3.2027. */
-  laskuri: { nimi: "Ruotsi, keskipitkä", paiva: new Date(2027, 2, 31) },
+  /* Ruotsin koe on jo kirjoitettu, joten laskuria ei ole: merkki kertoo
+     sen sijaan, että koe on tehty. */
+  laskuri: { nimi: "Ruotsi, keskipitkä", tehty: true },
   kuvake: '<path d="M20.5 13.4a2.5 2.5 0 0 1-2.5 2.5H9.2L4.5 19.5V6.5A2.5 2.5 0 0 1 7 4h11a2.5 2.5 0 0 1 2.5 2.5z"/>'
         + '<path d="M8.8 8.5h7.4"/><path d="M8.8 11.6h4.4"/>',
   tallennusavain: AVAIN,
