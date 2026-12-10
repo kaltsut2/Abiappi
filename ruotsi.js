@@ -1352,6 +1352,9 @@ function naytaTeoria() {
       lisaa(sisallys, lista);
     }
   }
+  /* Sanakori on sanaston viimeinen luku: lajittelematta jääneet sanat
+     kuuluvat sanastoon, mutta eivät kuratoidun aineiston sekaan. */
+  lisaa(sisallys, sanakorinSisallysrivi());
   lisaa(juuri, sisallys);
 
   for (const luku of sanasto.luvut) {
@@ -1378,6 +1381,7 @@ function naytaTeoria() {
       }
     }
   }
+  lisaa(juuri, sanakorinOsio());
   return juuri;
 }
 
@@ -1426,37 +1430,13 @@ function suodattimenNimi() {
 /* Ruotsin omat asetusrivit. Moottori piirtää aineen valinnan ja
    versionumeron tämän ympärille. */
 function ruotsinAsetukset(sisus, sulje) {
-  /* Rajaus */
-  const rajaus = el("div", "pino-tiivis");
-  lisaa(rajaus, el("p", "t-nano haalein", "Rajaa harjoittelu"));
-  const nyt = edistyminen.asetukset.suodatin;
-  const nykyinenArvo = nyt ? nyt.tyyppi + ":" + (nyt.arvo || "") : "";
-  const vaihtoehdot = [{ nimi: "Koko sanasto", arvo: "",
-                         maara: kaikkiSanat.filter(kelpaaKortiksi).length }];
-  const yoMaara = kaikkiSanat.filter((s) => s.yo && kelpaaKortiksi(s)).length;
-  if (yoMaara) vaihtoehdot.push({ nimi: "★ Yo-sanat", arvo: "yo:", maara: yoMaara });
-  const MONIKOT = { verbi: "Verbit", substantiivi: "Substantiivit",
-                    adjektiivi: "Adjektiivit", adverbi: "Adverbit",
-                    ilmaus: "Ilmaukset" };
-  for (const sanaluokka of Object.keys(MONIKOT)) {
-    const maara = kaikkiSanat.filter((s) => s.sanaluokka === sanaluokka && kelpaaKortiksi(s)).length;
-    if (maara) vaihtoehdot.push({ nimi: MONIKOT[sanaluokka], maara,
-                                  arvo: "sanaluokka:" + sanaluokka });
-  }
-  for (const luku of sanasto.luvut) {
-    const maara = luku.alaluvut.reduce(
-      (s, a) => s + a.sisalto.filter((k) => k.tyyppi === "sana" && kelpaaKortiksi(k)).length, 0);
-    if (maara) vaihtoehdot.push({ nimi: luku.otsikko, maara, arvo: "luku:" + luku.otsikko });
-  }
-  lisaa(rajaus, sirurivi(vaihtoehdot, nykyinenArvo, (arvo) => {
-    edistyminen.asetukset.suodatin = arvo
-      ? { tyyppi: arvo.slice(0, arvo.indexOf(":")), arvo: arvo.slice(arvo.indexOf(":") + 1) }
-      : null;
-    oppiIstunto = kertausIstunto = harjoitusIstunto = null;
+  /* Harjoittelun rajaus poistettiin: yhden kategorian treeni aloitetaan
+     Teorian Harjoittele-napista, joka antaa sanat suoraan. Vanha rajaus
+     nollataan, ettei se jää päälle ilman säädintä jolla sen saisi pois. */
+  if (edistyminen.asetukset.suodatin) {
+    edistyminen.asetukset.suodatin = null;
     tallenna();
-    piirra();
-  }));
-  lisaa(sisus, rajaus);
+  }
 
   /* Vaikeustaso */
   lisaa(sisus, kytkinrivi(
@@ -1643,10 +1623,9 @@ function avaaVarmuuskopiot() {
 function ruotsinKoonti() {
   const juuri = el("div", "yo-sivu");
   lisaa(juuri, el("h1", null, "Tilanne"));
-  lisaa(juuri, omatSanatLohko());
   const kortti = el("div", "yo-kortti");
   lisaa(kortti, el("p", "yo-haalea",
-    "Muu koonti rakennetaan myöhemmin. Siihen tulee sama näkymä kuin "
+    "Koonti rakennetaan myöhemmin. Siihen tulee sama näkymä kuin "
     + "matematiikassa: mitä kannattaa tehdä seuraavaksi, miten kertaus "
     + "etenee ja mitkä aiheet ovat heikoimmat."));
   lisaa(juuri, kortti);

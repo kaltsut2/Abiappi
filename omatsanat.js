@@ -117,32 +117,61 @@ document.addEventListener("scroll", piilotaPikanappi, true);
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") piilotaPikanappi(); });
 
 /* ==========================================================================
-   Sanakori Tilanne-sivulla
+   Sanakori sanaston omana lukuna
+
+   Kori on sanastossa eikä erillisellä sivulla, koska se on sanastoa – vain
+   lajittelematonta. Oma luku pitää sen erossa kuratoidusta aineistosta
+   sekoittamatta sitä muuhun näkymään.
    ========================================================================== */
-function omatSanatLohko() {
+const SANAKORIN_TUNNISTE = "sanakori";
+
+/* Rivi sisällysluetteloon, muiden lukujen perään. */
+function sanakorinSisallysrivi() {
+  const sanat = omatSanat();
+  const rivi = el("button", "rivi");
+  rivi.type = "button";
+  lisaa(rivi, el("span", "lukutunnus pitka", "·"));
+  const kasvaa = el("div", "kasvaa");
+  lisaa(kasvaa, el("div", "t-vali", "Sanakori"));
+  lisaa(rivi, kasvaa);
+  if (sanat.length) lisaa(rivi, el("span", "maara t-pieni", String(sanat.length)));
+  const nuoli = ikoni('<path d="m9 6 6 6-6 6"/>', 18);
+  nuoli.classList.add("nuoli");
+  lisaa(rivi, nuoli);
+  rivi.addEventListener("click", () => {
+    const kohde = document.getElementById(SANAKORIN_TUNNISTE);
+    if (kohde) kohde.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  return rivi;
+}
+
+/* Luku itse: otsikko ja sanat konteksteineen, lopussa kopiointi ja tyhjennys. */
+function sanakorinOsio() {
+  const palasia = document.createDocumentFragment();
   const sanat = omatSanat().slice().reverse();
-  const kortti = el("div", "yo-kortti");
-  const ylarivi = el("div", "yo-otsake");
-  lisaa(ylarivi, el("h2", "yo-kortin-otsikko", "Sanakori"));
-  lisaa(ylarivi, el("span", "yo-pieni yo-haalea",
-    sanat.length ? `${sanat.length} sanaa odottaa kategorisointia`
-                 : "Maalaa sana tekstistä, niin se tallentuu tähän"));
-  lisaa(kortti, ylarivi);
+
+  const otsikko = el("h2", "luku t-otsikko");
+  otsikko.id = SANAKORIN_TUNNISTE;
+  lisaa(otsikko, el("span", "kasvaa", "Sanakori"));
+  lisaa(palasia, otsikko);
 
   if (!sanat.length) {
-    lisaa(kortti, el("p", "yo-pieni yo-haalea",
-      "Lukiessa vastaan tulevat sanat kertyvät tänne ympäröivän lauseen "
-      + "kanssa. Ne eivät mene suoraan sanastoon, vaan odottavat että ne "
-      + "lajitellaan sanaluokkiin ja aiheisiin."));
-    return kortti;
+    lisaa(palasia, el("p", "t-pieni haalea",
+      "Maalaa sana mistä tahansa tekstistä, niin se tallentuu tänne "
+      + "ympäröivän lauseen kanssa. Korin sanat eivät ole vielä sanastossa: "
+      + "ne odottavat, että ne lajitellaan sanaluokkiin ja aiheisiin."));
+    return palasia;
   }
 
-  for (const sana of sanat.slice(0, 40)) {
+  lisaa(palasia, el("p", "t-pieni haalea",
+    `${sanat.length} sanaa odottaa lajittelua sanastoon.`));
+
+  for (const sana of sanat) {
     const rivi = el("div", "sanakorin-rivi");
     const teksti = el("div", "kasvaa");
     lisaa(teksti, el("div", "t-vali", sana.sana));
     if (sana.konteksti) {
-      lisaa(teksti, el("div", "yo-pieni yo-haalea", sana.konteksti));
+      lisaa(teksti, el("div", "t-pieni haalea", sana.konteksti));
     }
     lisaa(rivi, teksti);
     const poista = el("button", "kuvakenappi");
@@ -152,18 +181,14 @@ function omatSanatLohko() {
     poista.addEventListener("click", () => {
       edistyminen.omatSanat = omatSanat().filter((s) => s !== sana);
       tallenna();
-      piirra();
+      piirraSisalto();
     });
     lisaa(rivi, poista);
-    lisaa(kortti, rivi);
-  }
-  if (sanat.length > 40) {
-    lisaa(kortti, el("p", "yo-pieni yo-haalea",
-      `…ja ${sanat.length - 40} muuta. Kopioi kaikki alta.`));
+    lisaa(palasia, rivi);
   }
 
   /* Kopiointi on se kohta, jossa kori tyhjenee oikeasti: lista viedään
-     keskusteluun, kategorisoidaan sanastoon ja vasta sitten tyhjennetään. */
+     keskusteluun, lajitellaan sanastoon ja vasta sitten tyhjennetään. */
   const napit = el("div", "napit");
   lisaa(napit, nappi("Kopioi kaikki", "ensisijainen", async () => {
     const teksti = omatSanat()
@@ -181,8 +206,8 @@ function omatSanatLohko() {
                + "Kopioi ne ensin, jos niitä ei ole vielä lisätty sanastoon.")) return;
     edistyminen.omatSanat = [];
     tallenna();
-    piirra();
+    piirraSisalto();
   }));
-  lisaa(kortti, napit);
-  return kortti;
+  lisaa(palasia, napit);
+  return palasia;
 }
