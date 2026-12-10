@@ -11,14 +11,19 @@ echo "— aineistot —"
 python3 -c "
 import json, glob
 for f in ('sanasto.json','englanti.json','matikka.json','yotehtavat.json'): json.load(open(f))
-# Englannin kokeet ovat omina tiedostoinaan, ja luettelon on vastattava niitä:
-# puuttuva koe näkyisi sovelluksessa tyhjänä listana eikä virheenä.
-luettelo = json.load(open('englanti-kokeet/index.json'))
-tiedostot = {f.split('/')[-1][:-5] for f in glob.glob('englanti-kokeet/20*.json')}
-nimet = {k['koe'] for k in luettelo['kokeet']}
-assert nimet == tiedostot, f'luettelo ja tiedostot eroavat: {nimet ^ tiedostot}'
-for k in luettelo['kokeet']: json.load(open(f\"englanti-kokeet/{k['koe']}.json\"))
-print(f'  json ok ({len(nimet)} englannin koetta)')
+# Englannin koesisältö ei ole repossa vaan yksityisessä repossa, joten se
+# tarkistetaan vain jos se sattuu olemaan paikallisesti. Tuore kloonaus ei
+# saa kaatua siihen, ettei sisältöä ole.
+import os
+if os.path.exists('englanti-kokeet/index.json'):
+    luettelo = json.load(open('englanti-kokeet/index.json'))
+    tiedostot = {f.split('/')[-1][:-5] for f in glob.glob('englanti-kokeet/20*.json')}
+    nimet = {k['koe'] for k in luettelo['kokeet']}
+    assert nimet == tiedostot, f'luettelo ja tiedostot eroavat: {nimet ^ tiedostot}'
+    for k in luettelo['kokeet']: json.load(open(f\"englanti-kokeet/{k['koe']}.json\"))
+    print(f'  json ok ({len(nimet)} englannin koetta paikallisesti)')
+else:
+    print('  json ok (englannin koesisältö ei ole paikallisesti)')
 "
 echo "— yksikkötestit —"
 node tyokalut/testaa_kaavat.js

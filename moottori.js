@@ -1572,6 +1572,9 @@ function asetustenSivu() {
      levyn avaamista, joten se jää paikalleen tyhjänä. */
   if (aine.asetukset) aine.asetukset(juuri, () => {});
   lisaa(juuri, synkkaAsetussivu());
+  /* Koesisältö on toistaiseksi vain englannissa. Matematiikan tehtävät
+     tulevat sovelluksen mukana, joten siellä tätä ei tarvita. */
+  if (aine.id === "englanti") lisaa(juuri, koesisaltoAsetussivu());
   if (AINEET.length > 1) {
     const paluu = osio("Aine");
     lisaa(paluu, nappi("Palaa päävalikkoon", "leve", avaaEtusivu));

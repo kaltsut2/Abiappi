@@ -1,3 +1,12 @@
 .DS_Store
 .claude/
 muistiinpanot/
+
+# Englannin koesisältö ei kuulu julkiseen repoon: mukana on luetun
+# ymmärtämisen aineistotekstejä ja kuunteluiden litterointeja, joihin
+# oikeudet ovat alkuperäisillä tekijöillä. Sisältö asuu yksityisessä
+# repossa ja ladataan sieltä samalla tokenilla kuin edistyminen.
+# Matematiikka ei ole tässä mukana: sen tehtävänannot ovat YTL:n omaa
+# tekstiä ilman lainattuja artikkeleita, ja ne pysyvät sovelluksen mukana.
+englanti-kokeet/
+lahde/laud/

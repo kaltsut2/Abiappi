@@ -21,7 +21,12 @@ const SYNKKA_VIIVE_MS = 4000;
 
 /* Asetukset pidetään erillään edistymisestä, jotta token ei päädy
    varmuuskopioon eikä synkronoitavaan tiedostoon. */
-let synkkaAsetukset = { repo: "", polku: "", token: "", auto: true, viimeksi: 0 };
+/* Yksi repo riittää kaikille aineille: jokainen kirjoittaa omaan
+   tiedostoonsa ja englannin koesisältö on omassa kansiossaan. Tiedostonimi
+   ei ole säädettävissä, koska yhteinen nimi tarkoittaisi että aineet
+   kirjoittavat toistensa päälle. "viimeksi" on ainekohtainen, jottei
+   toisen aineen synkronointi näytä tämän aineen ajankohdalta. */
+let synkkaAsetukset = { repo: "", token: "", auto: true, viimeksi: {} };
 let synkkaTila = { tila: "pois", virhe: "", odottaa: false };
 let synkkaAjossa = null;
 let synkkaAjastin = null;
@@ -31,6 +36,9 @@ function lataaSynkkaAsetukset() {
   try {
     const teksti = localStorage.getItem(SYNKKA_AVAIN);
     if (teksti) Object.assign(synkkaAsetukset, JSON.parse(teksti));
+    /* Vanha asetus: yksi aikaleima ja käsin kirjoitettu tiedostonimi. */
+    if (typeof synkkaAsetukset.viimeksi !== "object") synkkaAsetukset.viimeksi = {};
+    delete synkkaAsetukset.polku;
   } catch { /* rikkinäinen asetus ei saa estää sovelluksen käynnistymistä */ }
   synkkaTila.tila = synkkaValmis() ? "valmis" : "pois";
 }
@@ -46,8 +54,7 @@ function tallennaSynkkaAsetukset() {
 const synkkaValmis = () =>
   Boolean(synkkaAsetukset.repo && synkkaAsetukset.token);
 
-const synkkaPolku = () =>
-  synkkaAsetukset.polku || `${aine.id}-edistyminen.json`;
+const synkkaPolku = () => `${aine.id}-edistyminen.json`;
 
 /* ==========================================================================
    GitHubin Contents-rajapinta
@@ -262,7 +269,7 @@ async function synkronoi() {
         if (!vastaus.ok) throw new Error(synkkaVirhe(vastaus.status, await vastaus.text()));
         break;
       }
-      synkkaAsetukset.viimeksi = Date.now();
+      synkkaAsetukset.viimeksi[aine.id] = Date.now();
       tallennaSynkkaAsetukset();
       paivitaSynkkaTila({ tila: "valmis", virhe: "", odottaa: false });
     } catch (virhe) {
@@ -296,7 +303,7 @@ function synkkaKaynnista() {
     if (!synkkaValmis() || !synkkaAsetukset.auto) return;
     if (document.visibilityState === "hidden" && synkkaTila.odottaa) synkronoi();
     if (document.visibilityState === "visible"
-        && Date.now() - synkkaAsetukset.viimeksi > 60000) synkronoi();
+        && Date.now() - (synkkaAsetukset.viimeksi[aine.id] || 0) > 60000) synkronoi();
   });
   window.addEventListener("online", () => {
     if (synkkaValmis() && synkkaAsetukset.auto) synkronoi();
@@ -318,7 +325,7 @@ function synkkaTilanTeksti() {
   if (synkkaTila.tila === "kaynnissa") return "Synkronoidaan…";
   if (synkkaTila.tila === "virhe") return "Synkronointivirhe";
   if (synkkaTila.odottaa) return "Muutoksia odottaa";
-  return `Synkronoitu ${synkkaSitten(synkkaAsetukset.viimeksi)}`;
+  return `Synkronoitu ${synkkaSitten(synkkaAsetukset.viimeksi[aine.id])}`;
 }
 
 /* ==========================================================================
@@ -361,11 +368,9 @@ function synkkaAsetussivu() {
   }
 
   const repo = synkkaTekstikentta(synkkaAsetukset.repo, "kayttaja/abiappi-data");
-  lisaa(lohko, synkkaKenttarivi("Repo", "Muodossa käyttäjä/repo. Tee siitä yksityinen.", repo));
-
-  const polku = synkkaTekstikentta(synkkaAsetukset.polku, synkkaPolku());
-  lisaa(lohko, synkkaKenttarivi("Tiedosto",
-    "Jätä tyhjäksi, niin jokainen aine saa oman tiedostonsa.", polku));
+  lisaa(lohko, synkkaKenttarivi("Repo",
+    "Muodossa käyttäjä/repo. Tee siitä yksityinen. Sama repo riittää "
+    + "kaikille aineille ja englannin koesisällölle.", repo));
 
   const token = synkkaTekstikentta(synkkaAsetukset.token, "github_pat_…", "password");
   lisaa(lohko, synkkaKenttarivi("Token",
@@ -381,7 +386,6 @@ function synkkaAsetussivu() {
   const napit = el("div", "napit");
   const tallennaNappi = nappi("Tallenna ja synkronoi nyt", "ensisijainen", () => {
     synkkaAsetukset.repo = repo.value.trim().replace(/^https?:\/\/github\.com\//, "");
-    synkkaAsetukset.polku = polku.value.trim();
     synkkaAsetukset.token = token.value.trim();
     tallennaSynkkaAsetukset();
     if (!synkkaValmis()) {
@@ -396,7 +400,7 @@ function synkkaAsetussivu() {
     lisaa(napit, nappi("Poista käytöstä", null, () => {
       if (!confirm("Poistetaanko synkronointi käytöstä? Token unohdetaan tästä "
                  + "selaimesta. Edistyminen säilyy sekä täällä että GitHubissa.")) return;
-      synkkaAsetukset = { repo: "", polku: "", token: "", auto: true, viimeksi: 0 };
+      synkkaAsetukset = { repo: "", token: "", auto: true, viimeksi: {} };
       tallennaSynkkaAsetukset();
       paivitaSynkkaTila({ tila: "pois", virhe: "", odottaa: false });
     }));
