@@ -1254,11 +1254,14 @@ function piirraYlapalkki() {
     nimi.classList.remove("palkin-brandi");
   }
   if (limesIho()) {
-    /* Viivapiirros, ei täytettyä laattaa: Limesin tunnus on ohut merkki
-       eikä logolaatikko, ja täytetty neliö huutaa palkissa liikaa. */
-    const merkki = ikoni('<path d="M12 7.6C10.4 6.4 8.5 5.8 6.4 5.8H4v11.1h2.4c2.1 0 4 .6 5.6 1.8"/>'
-      + '<path d="M12 7.6c1.6-1.2 3.5-1.8 5.6-1.8H20v11.1h-2.4c-2.1 0-4 .6-5.6 1.8"/>'
-      + '<path d="M12 7.6v11.1"/>', 24);
+    /* Sama tunnus kuin välilehden ikonissa ja kotinäytöllä: sovellus
+       tunnistetaan samasta kuvasta kaikkialla. Piirretty kuvake oli oma
+       tulkintansa, ja kaksi eri tunnusta on yksi liikaa. */
+    const merkki = el("img");
+    merkki.src = "ikoni-v3.svg";
+    merkki.width = 26;
+    merkki.height = 26;
+    merkki.alt = "";
     merkki.classList.add("palkin-merkki");
     nimi.insertBefore(merkki, nimi.firstChild);
   }
