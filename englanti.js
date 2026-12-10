@@ -1666,16 +1666,35 @@ function avaaVarmuuskopiot() {
 /* ==========================================================================
    15. Navigaatio ja piirto
    ========================================================================== */
+/* Tilanne-sivu on vasta varattu paikka: kielten koonti rakennetaan
+   myöhemmin. Tyhjä sivu kertoo sen suoraan sen sijaan, että välilehti
+   näyttäisi rikkinäiseltä. */
+function englanninKoonti() {
+  const juuri = el("div", "yo-sivu");
+  lisaa(juuri, el("h1", null, "Tilanne"));
+  const kortti = el("div", "yo-kortti");
+  lisaa(kortti, el("p", "yo-haalea",
+    "Koonti rakennetaan myöhemmin. Siihen tulee sama näkymä kuin "
+    + "matematiikassa: mitä kannattaa tehdä seuraavaksi, miten kertaus "
+    + "etenee ja mitkä aiheet ovat heikoimmat."));
+  lisaa(juuri, kortti);
+  return juuri;
+}
+
 const VALILEHDET = [
   /* Yksi Opi: erääntyneet ja uudet samalla sivulla. Merkkipallo kertoo
      erääntyneiden määrän, koska se on se luku, joka vaatii toimimaan. */
+  { id: "koonti", nimi: "Tilanne", piirra: englanninKoonti, levea: true, omaOtsikko: true,
+    kuvake: '<path d="M4 19.5h16"/><rect x="5.5" y="11" width="3.4" height="6" rx="1"/>'
+            + '<rect x="10.3" y="7" width="3.4" height="10" rx="1"/>'
+            + '<rect x="15.1" y="13" width="3.4" height="4" rx="1"/>' },
   /* Opi ei ole palkissa: koko sanaston läpikäyntiä ei käytetä, vaan
      harjoittelu aloitetaan teoriasta yksi kategoria kerrallaan. Näkymä on
      yhä olemassa ja sinne pääsee Teorian Harjoittele-napista. */
   { id: "opi", nimi: "Opi", piirra: naytaOpi, piilossa: true,
     merkki: () => kortit.filter(erääntyy).length,
     kuvake: '<path d="M12 20.6v-6.8"/><path d="M12 13.8c0-3.1 2.3-5.4 5.4-5.4 0 3.1-2.3 5.4-5.4 5.4z"/><path d="M12 16c0-2.6-2-4.6-4.6-4.6 0 2.6 2 4.6 4.6 4.6z"/>' },
-  { id: "harjoitukset", nimi: "Harjoitukset", piirra: naytaHarjoitukset,
+  { id: "harjoitukset", nimi: "Treeni", piirra: naytaHarjoitukset,
     kuvake: '<circle cx="6.4" cy="7.9" r="3"/><path d="M12 7.9h8.4"/><circle cx="6.4" cy="16.1" r="3"/><path d="m5.2 16.1 .9 .9 1.3-1.6" stroke-width="1.5"/><path d="M12 16.1h8.4"/>' },
   { id: "teoria", nimi: "Teoria", piirra: naytaTeoria,
     haku: true, hakuVihje: "Hae englantista tai suomesta",
@@ -1715,13 +1734,15 @@ rekisteroiAine({
   /* Etusivulla aine tunnistetaan lipusta; kuvake jää varalle, jos lippu
      joskus osoittautuu vääräksi tavaksi merkitä kieltä. */
   lippu: "uk",
+  /* Kevään 2027 kirjoitukset: englanti, pitkä oppimäärä ma 22.3.2027. */
+  laskuri: { nimi: "Englanti, pitkä", paiva: new Date(2027, 2, 22) },
   kuvake: '<path d="M20.5 13.4a2.5 2.5 0 0 1-2.5 2.5H9.2L4.5 19.5V6.5A2.5 2.5 0 0 1 7 4h11a2.5 2.5 0 0 1 2.5 2.5z"/>'
         + '<path d="M8.8 8.5h7.4"/><path d="M8.8 11.6h4.4"/>',
   tallennusavain: AVAIN,
   aineisto: "englanti.json",
   latausvirhe: "Englannin sanastoa ei saatu ladattua",
   latausteksti: "Ladataan englannin sanastoa…",
-  oletusValilehti: "teoria",
+  oletusValilehti: "koonti",
   valilehdet: VALILEHDET,
   kohdistusEtuliite: "sana-",
 

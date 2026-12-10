@@ -919,11 +919,13 @@ rekisteroiAine({
             + '<rect x="10.3" y="7" width="3.4" height="10" rx="1"/>'
             + '<rect x="15.1" y="13" width="3.4" height="4" rx="1"/>' },
     { id: "yotehtavat", nimi: "Tehtävät", piirra: yoTehtavatSivu, levea: true, omaOtsikko: true,
+      piilossa: () => !leveaRuutu.matches,
       /* Yksittäinen tehtävä tarvitsee kaksi saraketta, luettelo ei. */
       leveampi: () => Boolean(yoAvoin || yoAvoinOma),
       kuvake: '<path d="M5 3.5h11.5L20 7v13.5H5z"/><path d="M16 3.5V7h4"/>'
             + '<path d="M8.5 12.5h7M8.5 16h4.5"/>' },
     { id: "yokokeet", nimi: "Kokeet", piirra: yoKokeetSivu, levea: true, omaOtsikko: true,
+      piilossa: () => !leveaRuutu.matches,
       leveampi: () => Boolean(yoAvoinKoe),
       kuvake: '<rect x="3.2" y="4.2" width="17.6" height="15.6" rx="2.4"/>'
             + '<path d="M3.2 9h17.6"/><path d="M8 13h8M8 16.2h5"/>' },

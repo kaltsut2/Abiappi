@@ -1049,6 +1049,18 @@ function kaikkiValilehdet() { return aine.valilehdet.concat([ASETUSLEHTI]); }
    kahdesti DOM:ssa – ruudunlukija lukisi ne molemmat. */
 const leveaRuutu = window.matchMedia("(min-width: 60rem)");
 
+/* Sovelluksesta on kaksi kokoa. Puhelimessa näkyvät ne osat, joita
+   puhelimella oikeasti tekee: kertaus ja teoria. Yo-tehtävät ja koesimulaatio
+   vaativat näppäimistön, kaavaeditorin ja kaksi saraketta, joten ne ovat vain
+   työpöydällä – puolivillainen kosketusversio niistä olisi huonompi kuin ei
+   mitään. */
+const sovelluksenNimi = () => (leveaRuutu.matches ? "Abiappi Desktop" : "Abiappi Mobile");
+
+/* Välilehti voi olla piilossa joko aina tai vain toisessa koossa. */
+function lehtiPiilossa(lehti) {
+  return typeof lehti.piilossa === "function" ? lehti.piilossa() : Boolean(lehti.piilossa);
+}
+
 function sijoitaValilehdet() {
   const palkki = $("#alapalkki");
   const ylha = leveaRuutu.matches;
@@ -1058,7 +1070,18 @@ function sijoitaValilehdet() {
   else if (ylha && palkki.nextElementSibling !== paikka) kohde.insertBefore(palkki, paikka);
   document.body.dataset.palkki = ylha ? "ylha" : "alha";
 }
-leveaRuutu.addEventListener("change", sijoitaValilehdet);
+/* Ikkunan koko voi muuttua kesken käytön, jolloin auki oleva välilehti voi
+   kadota palkista. Silloin palataan oletukseen sen sijaan, että jäätäisiin
+   sivulle, jota ei enää pääse vaihtamaan. */
+leveaRuutu.addEventListener("change", () => {
+  const lehti = nykyinenLehti();
+  if (lehti && lehtiPiilossa(lehti) && lehti.id !== "opi") {
+    valilehti = aine.oletusValilehti || aine.valilehdet[0].id;
+  }
+  /* Palkki piirretään kokonaan uudelleen: välilehtijoukko eroaa kokojen
+     välillä, joten pelkkä siirto jättäisi väärät painikkeet paikalleen. */
+  piirra();
+});
 
 function piirraAlapalkki() {
   sijoitaValilehdet();
@@ -1069,7 +1092,7 @@ function piirraAlapalkki() {
   for (const lehti of kaikkiValilehdet()) {
     /* Piilotettu välilehti pysyy listassa, jotta siihen voi yhä siirtyä
        ohjelmallisesti – se ei vain näy palkissa. */
-    if (lehti.piilossa) continue;
+    if (lehtiPiilossa(lehti)) continue;
     const b = el("button", "valilehti");
     b.type = "button";
     const kuori = el("span");
@@ -1105,6 +1128,74 @@ function isonOtsikonTeksti() {
   if (aine.istunnossa && aine.istunnossa()) return null;
   if (aine.palkinOtsikko && aine.palkinOtsikko(lehti)) return null;
   return lehti.nimi;
+}
+
+/* Päivälaskuri aineen omaan kokeeseen. Jokaisella aineella on eri päivä,
+   joten luku lasketaan aineesta eikä sovelluksesta. */
+function laskurimerkki(moduuli, luokka = "palkin-laskuri") {
+  if (!moduuli.laskuri) return null;
+  const paivia = Math.ceil((moduuli.laskuri.paiva.getTime() - Date.now()) / 86400000);
+  const merkki = el("span", luokka, `${paivia} pv`);
+  merkki.title = `${moduuli.laskuri.nimi} ${moduuli.laskuri.paiva.toLocaleDateString("fi-FI")}`;
+  return merkki;
+}
+
+/* Aineen tunnus pikkuruutuna: liput kielille, oma merkki matematiikalle.
+   Samat tunnukset kuin etusivulla, jotta aine tunnistetaan samasta kuvasta. */
+function ainetunnus(moduuli) {
+  const kuori = el("span", "ainetunnus");
+  const sisus = moduuli.lippu ? lippulaatta(moduuli.lippu) : tunnuslaatta(moduuli);
+  lisaa(kuori, sisus);
+  return kuori;
+}
+
+/* Ainevalitsin: nykyinen aine ruutuna, ja painalluksesta muut aineet alle
+   omine laskureineen. Näin aineen vaihtaminen ei vaadi käyntiä etusivulla. */
+function ainevalitsin() {
+  const kuori = el("div", "ainevalitsin");
+  const nappi = el("button", "ainevalitsin-nappi");
+  nappi.type = "button";
+  nappi.setAttribute("aria-haspopup", "menu");
+  nappi.setAttribute("aria-expanded", "false");
+  nappi.setAttribute("aria-label", `Aine: ${aine.nimi}. Vaihda ainetta`);
+  nappi.title = `${aine.nimi} – vaihda ainetta`;
+  lisaa(nappi, ainetunnus(aine));
+  lisaa(nappi, ikoni('<path d="m6 9 6 6 6-6"/>', 14));
+  lisaa(kuori, nappi);
+
+  const valikko = el("div", "ainevalikko");
+  valikko.setAttribute("role", "menu");
+  valikko.hidden = true;
+  for (const moduuli of AINEET) {
+    if (moduuli.id === aine.id) continue;
+    const rivi = el("button", "ainevalikko-rivi");
+    rivi.type = "button";
+    rivi.setAttribute("role", "menuitem");
+    lisaa(rivi, ainetunnus(moduuli));
+    lisaa(rivi, el("span", "kasvaa", moduuli.nimi));
+    const merkki = laskurimerkki(moduuli, "palkin-laskuri pieni");
+    if (merkki) lisaa(rivi, merkki);
+    rivi.addEventListener("click", () => vaihdaAine(moduuli.id));
+    lisaa(valikko, rivi);
+  }
+  lisaa(kuori, valikko);
+
+  const sulje = () => {
+    valikko.hidden = true;
+    nappi.setAttribute("aria-expanded", "false");
+    document.removeEventListener("click", ulkopuolelta, true);
+  };
+  const ulkopuolelta = (e) => { if (!kuori.contains(e.target)) sulje(); };
+  nappi.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (valikko.hidden) {
+      valikko.hidden = false;
+      nappi.setAttribute("aria-expanded", "true");
+      document.addEventListener("click", ulkopuolelta, true);
+    } else { sulje(); }
+  });
+  kuori.addEventListener("keydown", (e) => { if (e.key === "Escape") sulje(); });
+  return kuori;
 }
 
 function piirraYlapalkki() {
@@ -1172,15 +1263,17 @@ function piirraYlapalkki() {
     koti.addEventListener("click", avaaEtusivu);
     lisaa(lisa, koti);
   }
-  /* Laskuri on palkin oikea reuna ja sillä on oma paikkansa: haku venyy
-     koko vapaan tilan, joten samassa laatikossa ne menisivät päällekkäin. */
+  /* Ainevalitsin ja laskuri ovat palkin oikea reuna ja niillä on oma
+     paikkansa: haku venyy koko vapaan tilan, joten samassa laatikossa ne
+     menisivät päällekkäin. */
   const palkki = document.querySelector(".ylapalkki");
-  $(".palkin-laskuri", palkki)?.remove();
-  if (limesIho() && aine.laskuri) {
-    const paivia = Math.ceil((aine.laskuri.paiva.getTime() - Date.now()) / 86400000);
-    const merkki = el("span", "palkin-laskuri", `${paivia} pv`);
-    merkki.title = `${aine.laskuri.nimi} ${aine.laskuri.paiva.toLocaleDateString("fi-FI")}`;
-    palkki.appendChild(merkki);
+  $(".palkin-oikea", palkki)?.remove();
+  if (limesIho()) {
+    const oikea = el("div", "palkin-oikea");
+    if (AINEET.length > 1) lisaa(oikea, ainevalitsin());
+    const merkki = laskurimerkki(aine);
+    if (merkki) lisaa(oikea, merkki);
+    palkki.appendChild(oikea);
   }
 
   if (lehti && lehti.haku) {
@@ -1188,7 +1281,7 @@ function piirraYlapalkki() {
        sovelluksen ylärivi, ei sivun otsikkopalkki. Teksti on asetettava
        tässäkin haarassa, muuten siihen jää edellisen sivun nimi. */
     nimi.hidden = !limesIho();
-    if (limesIho()) $(".nimi", nimi).textContent = "Abiappi";
+    if (limesIho()) $(".nimi", nimi).textContent = sovelluksenNimi();
     const haku = el("div", "hakupalkki");
     const luuppi = ikoni('<circle cx="11" cy="11" r="6.5"/><path d="m20 20-3.6-3.6"/>', 17);
     luuppi.classList.add("luuppi");
@@ -1224,7 +1317,7 @@ function piirraYlapalkki() {
     if (lehti && lehti.levea && teksti === lehti.nimi) teksti = aine.nimi;
     /* Työpöydällä palkki on sovelluksen tunnus, ei sivun otsikko: nimi on
        aina Abiappi, ja mistä ollaan kertoo valittu välilehti. */
-    if (limesIho()) teksti = "Abiappi";
+    if (limesIho()) teksti = sovelluksenNimi();
     $(".nimi", nimi).textContent = teksti;
     /* Kun sisällön alussa on iso otsikko, palkissa ei toisteta samaa sanaa.
        Työpöydällä palkissa on sovelluksen tunnus, joka ei koskaan katoa. */
@@ -1407,7 +1500,7 @@ function piirraEtusivu() {
      ainetta mahtuu riviin eikä yksikään ole toista tärkeämpi. Aloita avaa
      valitun. Tunnus ladotaan kirjan omalla antiikvalla. */
   const sisus = el("div", "etusivu-sisus");
-  lisaa(sisus, el("h1", "tunnus", "Abiappi"));
+  lisaa(sisus, el("h1", "tunnus", sovelluksenNimi()));
 
   const valikko = el("div", "ainerivi");
   valikko.setAttribute("role", "radiogroup");
