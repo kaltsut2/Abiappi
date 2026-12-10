@@ -900,6 +900,8 @@ rekisteroiAine({
         + 'M3.6 15.2l5.2 5.2M8.8 15.2l-5.2 5.2'
         + 'M14.2 15.6h7.2M14.2 20h7.2"/>',
   tallennusavain: MATIKAN_AVAIN,
+  /* Yläpalkin laskuri. Kevään 2027 kirjoitukset, pitkä matematiikka. */
+  laskuri: { nimi: "Pitkä matematiikka", paiva: new Date(2027, 2, 24) },
   aineisto: "matikka.json",
   latausvirhe: "Matematiikan aineistoa ei saatu ladattua",
   latausteksti: "Ladataan matematiikan aineistoa…",
@@ -912,19 +914,22 @@ rekisteroiAine({
     /* Yo-tehtävät ovat matematiikan pääasia, joten ne ovat ensin. Treeni on
        nykyinen monivalintaharjoittelu: eri asia kuin yo-tehtävä, joten eri
        nimi ja oma paikkansa. */
-    { id: "koonti", nimi: "Tilanne", piirra: yoKoontiSivu, levea: true,
+    { id: "koonti", nimi: "Tilanne", piirra: yoKoontiSivu, levea: true, omaOtsikko: true,
       kuvake: '<path d="M4 19.5h16"/><rect x="5.5" y="11" width="3.4" height="6" rx="1"/>'
             + '<rect x="10.3" y="7" width="3.4" height="10" rx="1"/>'
             + '<rect x="15.1" y="13" width="3.4" height="4" rx="1"/>' },
-    { id: "yotehtavat", nimi: "Tehtävät", piirra: yoTehtavatSivu, levea: true,
+    { id: "yotehtavat", nimi: "Tehtävät", piirra: yoTehtavatSivu, levea: true, omaOtsikko: true,
+      /* Yksittäinen tehtävä tarvitsee kaksi saraketta, luettelo ei. */
+      leveampi: () => Boolean(yoAvoin || yoAvoinOma),
       kuvake: '<path d="M5 3.5h11.5L20 7v13.5H5z"/><path d="M16 3.5V7h4"/>'
             + '<path d="M8.5 12.5h7M8.5 16h4.5"/>' },
-    { id: "yokokeet", nimi: "Kokeet", piirra: yoKokeetSivu, levea: true,
+    { id: "yokokeet", nimi: "Kokeet", piirra: yoKokeetSivu, levea: true, omaOtsikko: true,
+      leveampi: () => Boolean(yoAvoinKoe),
       kuvake: '<rect x="3.2" y="4.2" width="17.6" height="15.6" rx="2.4"/>'
             + '<path d="M3.2 9h17.6"/><path d="M8 13h8M8 16.2h5"/>' },
-    { id: "harjoitukset", nimi: "Treeni", piirra: matikanHarjoitukset,
+    { id: "harjoitukset", nimi: "Treeni", piirra: matikanHarjoitukset, levea: true,
       kuvake: '<circle cx="6.4" cy="7.9" r="3"/><path d="M12 7.9h8.4"/><circle cx="6.4" cy="16.1" r="3"/><path d="m5.2 16.1 .9 .9 1.3-1.6" stroke-width="1.5"/><path d="M12 16.1h8.4"/>' },
-    { id: "teoria", nimi: "Teoria", piirra: matikanTeoria,
+    { id: "teoria", nimi: "Teoria", piirra: matikanTeoria, levea: true,
       haku: true, hakuVihje: "Hae säännöistä ja kaavoista",
       kuvake: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M8 8.5h7M8 12h7M8 15.5h4"/>' },
   ],

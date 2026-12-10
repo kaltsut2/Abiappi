@@ -680,7 +680,10 @@ textarea.laatikko {
    liitutaulunvihreä kuuluu teoriaan ja treeniin, ei tehtäviin. Pohja
    annetaan --tausta-tunnuksen kautta, jotta myös ylä- ja alapalkin
    häivytykset seuraavat mukana. */
-body[data-yolevea] main { max-width: 74rem; }
+/* Limesin mitat: luettelot ja koonti 1040 px, yksittäinen tehtävä ja koe
+   1400 px – kahdelle sarakkeelle tarvitaan tilaa, listalle ei. */
+body[data-yolevea] main { max-width: 65rem; }
+body[data-yolevea="2"] main { max-width: 87.5rem; }
 
 /* ==========================================================================
    Työpöytäleiska: välilehdet yläpalkkiin
@@ -723,6 +726,46 @@ body[data-yolevea] main { max-width: 74rem; }
   body[data-palkki="ylha"] main {
     padding-bottom: 3rem;
   }
+
+  /* ========================================================================
+     Limesin ylärivi: tumma palkki, tunnus vasemmalla, tekstivalikko
+     keskellä ja laskuri oikealla. Kuvakkeet jäävät pois – rivi on
+     navigaatio, ei työkalupalkki.
+     ======================================================================== */
+  body[data-palkki="ylha"] .ylapalkki {
+    background: #10192b; color: #f3efe6;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    gap: 1.5rem; padding-left: 1.25rem; padding-right: 1.25rem;
+  }
+  body[data-palkki="ylha"] #palkin-nimi {
+    display: flex; align-items: center; gap: 0.5rem;
+    border-right: 0; padding-right: 0; margin-right: 0;
+    font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+  body[data-palkki="ylha"] .palkin-merkki { color: #b8e34d; flex: none; }
+  body[data-palkki="ylha"] .valilehti {
+    color: #cfd4dd; gap: 0; padding: 0.35rem 0.75rem;
+  }
+  body[data-palkki="ylha"] .valilehti svg { display: none; }
+  body[data-palkki="ylha"] .valilehti .teksti { font-size: 1rem; }
+  body[data-palkki="ylha"] .valilehti:hover:not([aria-current="page"]) {
+    color: #ffffff; background: rgba(255, 255, 255, 0.1);
+  }
+  body[data-palkki="ylha"] .valilehti[aria-current="page"] {
+    color: #ffffff; background: rgba(255, 255, 255, 0.1); font-weight: 600;
+  }
+  body[data-palkki="ylha"] .palkin-laskuri {
+    background: #b8e34d; color: #10192b;
+    border-radius: 999px; padding: 0.2rem 0.6rem;
+    font-size: 0.85rem; font-weight: 700; white-space: nowrap;
+  }
+  body[data-palkki="ylha"] .kuvakenappi { color: #cfd4dd; }
+  body[data-palkki="ylha"] .hakupalkki {
+    background: rgba(255, 255, 255, 0.1); border-color: transparent; color: #f3efe6;
+  }
+  body[data-palkki="ylha"] .hakupalkki input { color: #f3efe6; }
+  body[data-palkki="ylha"] .hakupalkki input::placeholder { color: #9aa3b4; }
 }
 
 .yo-otsake { display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; }
@@ -931,6 +974,7 @@ body[data-yolevea] main { max-width: 74rem; }
 .yo-kurssitaulu tbody tr { cursor: pointer; }
 .yo-kurssitaulu tbody tr:hover { background: var(--yo-paperi); }
 .yo-kurssitaulu tbody tr[data-tyhja="1"] { opacity: 0.55; }
+.yo-hallussa { display: flex; align-items: center; gap: 0.5rem; }
 .yo-palkki {
   width: 110px; height: 8px; border-radius: 99px; overflow: hidden;
   background: var(--yo-viiva);
@@ -1613,13 +1657,89 @@ body[data-aine="ruotsi"]:not(.etusivulla)   { --tausta: #e6edf6; }
 body[data-aine="englanti"]:not(.etusivulla) { --tausta: #f7e9e4; }
 body[data-aine="matikka"]:not(.etusivulla)  { --tausta: #e7efe7; }
 
-/* Yo-sivujen pohja on Limesin kermanvärinen paperi, ei aineen oma sävy.
-   Tämä tulee aineen sävyn jälkeen ja samalla tarkkuudella, jotta se voittaa. */
+/* ==========================================================================
+   Limes-iho matematiikan sivuille
+
+   Koko matematiikan puoli noudattaa Limesin visuaalista kieltä. Sitä ei tehdä
+   tyylittelemällä jokainen luokka uudelleen vaan vaihtamalla tunnukset, jotka
+   komponentit jo käyttävät – silloin myös teorian ja treenin syvemmät näkymät
+   seuraavat mukana ilman erillistä työtä.
+
+   Ruotsi ja englanti pitävät oman ulkoasunsa, koska sääntö on rajattu
+   data-yolevea-attribuuttiin. */
 body[data-aine][data-yolevea]:not(.etusivulla) {
-  --tausta: #f7f5ef; --pinta: #ffffff; --viiva: #e4e1d8;
+  --muste:        #10192b;
+  --muste-2:      #5e6472;
+  --muste-3:      #8a90a0;
+  --tausta:       #f7f5ef;
+  --tausta-perus: #f7f5ef;
+  --pinta:        #ffffff;
+  --pinta-2:      #f0ece2;
+  --viiva:        #e4e1d8;
+  --viiva-vahva:  #cfcbbf;
+  --lasi:         rgba(247, 245, 239, 0.82);
+  --lasi-palkki:  rgba(255, 255, 255, 0.6);
+  --korostus:        #10192b;
+  --korostus-2:      #10192b;
+  --korostus-kirkas: #3f6a06;
+  --korostus-syva:   #10192b;
+  --korostus-pehmea: rgba(184, 227, 77, 0.3);
+  --oikein:        #3f6a06;
+  --oikein-pehmea: #eef8d6;
+  --huomio:        #b45309;
+  --pyoristys:    12px;
+  --pyoristys-s:  8px;
+  --varjo: 0 1px 2px rgba(16, 25, 43, 0.06), 0 2px 8px rgba(16, 25, 43, 0.04);
+  --varjo-nostettu: 0 2px 10px rgba(16, 25, 43, 0.1);
 }
 :root[data-teema="tumma"] body[data-aine][data-yolevea]:not(.etusivulla) {
-  --tausta: #10151f; --pinta: #19202d; --viiva: #2b3340;
+  --muste:        #eceef3;
+  --muste-2:      #9aa3b4;
+  --muste-3:      #79818f;
+  --tausta:       #10151f;
+  --tausta-perus: #10151f;
+  --pinta:        #19202d;
+  --pinta-2:      #222b3a;
+  --viiva:        #2b3340;
+  --viiva-vahva:  #3b4454;
+  --lasi:         rgba(16, 21, 31, 0.82);
+  --lasi-palkki:  rgba(25, 32, 45, 0.7);
+  --korostus:        #eceef3;
+  --korostus-kirkas: #c3e86a;
+  --oikein:        #c3e86a;
+  --oikein-pehmea: #24331a;
+  --varjo: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+/* Limesin tunnusomainen muoto: luettelon rivi on oma korttinsa, ei viivalla
+   erotettu rivi. Tämä on se yksi asia, josta Limesin tunnistaa. */
+body[data-yolevea] .rivilista {
+  border-top: 0; gap: 0.5rem;
+}
+body[data-yolevea] .rivilista > .rivi {
+  background: var(--pinta); border: 1px solid var(--viiva);
+  border-radius: var(--pyoristys); box-shadow: var(--varjo);
+  padding: 0.75rem 1rem;
+}
+body[data-yolevea] .rivilista > .rivi:hover { border-color: var(--muste); }
+body[data-yolevea] .rivi .t-vali { font-family: var(--kirjasin); font-size: 1rem; font-weight: 650; }
+body[data-yolevea] .kortti {
+  border: 1px solid var(--viiva); box-shadow: var(--varjo); padding: 1.1rem 1.25rem;
+}
+body[data-yolevea] .laatta { border-radius: var(--pyoristys-s); }
+/* Osaston otsikko on Limesissä pieni yläteksti, ei iso väriotsikko. */
+body[data-yolevea] .osasto .nimi {
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--muste-2);
+}
+body[data-yolevea] .nappi {
+  border-radius: 8px; border: 1px solid var(--muste); font-weight: 600;
+}
+body[data-yolevea] .nappi.ensisijainen { background: var(--muste); color: var(--pinta); }
+body[data-yolevea] .nappi.hiljainen { border-color: transparent; }
+body[data-yolevea] .sivuotsikko {
+  font-family: var(--kirjasin); font-size: 1.6rem; font-weight: 700;
+  letter-spacing: -0.01em; margin-bottom: 0.5rem;
 }
 /* Tummassa sävy on syvä mutta ei musta: sama suunta, eri kirkkaus. */
 :root[data-teema="tumma"] body[data-aine="ruotsi"]:not(.etusivulla)   { --tausta: #141a24; }

@@ -53,9 +53,14 @@ function yoKurssitilanne() {
     }
   }
   for (const tila of kurssit.values()) {
+    tila.hallussa = 0;
+    tila.viimeksi = null;
     for (const t of tila.kaikki) {
       const paras = yoTila(t);
-      if (paras) tila.tehdyt.push(yoOsuus(paras));
+      if (!paras) continue;
+      tila.tehdyt.push(yoOsuus(paras));
+      if (yoOsuus(paras) >= 0.75) tila.hallussa++;
+      if (!tila.viimeksi || paras.aika > tila.viimeksi) tila.viimeksi = paras.aika;
     }
     tila.keskiarvo = tila.tehdyt.length
       ? tila.tehdyt.reduce((a, b) => a + b, 0) / tila.tehdyt.length : null;
@@ -178,7 +183,7 @@ function yoKoontiSivu() {
 
   const taulu = el("table", "yo-kurssitaulu");
   const otsikot = el("tr");
-  for (const teksti of ["Kurssi", "Tehty", "Keskiarvo", ""]) {
+  for (const teksti of ["Kurssi", "Hallussa", "Keskiarvo", "Viimeksi"]) {
     lisaa(otsikot, el("th", null, teksti));
   }
   lisaa(taulu, lisaa(el("thead"), otsikot));
@@ -186,17 +191,29 @@ function yoKoontiSivu() {
   for (const k of tilanne) {
     const rivi = el("tr");
     if (!k.tehdyt.length) rivi.dataset.tyhja = "1";
-    lisaa(rivi, el("td", null, k.kurssi));
-    lisaa(rivi, el("td", null, `${k.tehdyt.length}/${k.kaikki.length}`));
-    lisaa(rivi, el("td", null,
-      k.keskiarvo === null ? "–" : `${Math.round(k.keskiarvo * 100)} %`));
-    const palkkisolu = el("td");
+    const nimisolu = el("td");
+    lisaa(nimisolu, el("strong", null, k.kurssi));
+    const luku = (matikka?.luvut || []).find((l) => l.otsikko.startsWith(k.kurssi + " "));
+    if (luku) {
+      lisaa(nimisolu, el("span", "yo-haalea",
+        " " + luku.otsikko.slice(k.kurssi.length + 1)));
+    }
+    lisaa(rivi, nimisolu);
+
+    /* Hallussa-sarakkeessa palkki ja luku vierekkäin, kuten Limesissä. */
+    const hallussasolu = el("td", "yo-hallussa");
     const palkki = el("div", "yo-palkki");
     const tayte = el("div", "yo-palkki-tayte");
-    tayte.style.width = `${Math.round((k.tehdyt.length / k.kaikki.length) * 100)}%`;
+    tayte.style.width = `${Math.round((k.hallussa / k.kaikki.length) * 100)}%`;
     lisaa(palkki, tayte);
-    lisaa(palkkisolu, palkki);
-    lisaa(rivi, palkkisolu);
+    lisaa(hallussasolu, palkki);
+    lisaa(hallussasolu, el("span", null, `${k.hallussa}/${k.kaikki.length}`));
+    lisaa(rivi, hallussasolu);
+
+    lisaa(rivi, el("td", null,
+      k.keskiarvo === null ? "–" : `${Math.round(k.keskiarvo * 100)} %`));
+    lisaa(rivi, el("td", null,
+      k.viimeksi ? new Date(k.viimeksi).toLocaleDateString("fi-FI") : "–"));
     rivi.addEventListener("click", () => {
       yoOsio = "yo";
       yoSuodatin = { kurssi: k.kurssi, osa: "", vaikeus: "", tila: "", koe: "" };
