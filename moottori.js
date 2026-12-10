@@ -1213,6 +1213,30 @@ function ainevalitsin() {
   return kuori;
 }
 
+/* Sovelluksen tunnus SVG:nä eikä kuvana, jotta sen limenvihreät osat –
+   tarkistusmerkki, kynän kärki ja tähti – voivat seurata aineen aksenttia.
+   Kuvatiedostoa ei voi värittää CSS:llä. Muste ja valkoinen pysyvät aina
+   samoina, koska ne ovat tunnuksen muoto eivätkä korostus. */
+function tunnusmerkki(koko) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 1024 1024");
+  svg.setAttribute("width", koko);
+  svg.setAttribute("height", koko);
+  svg.setAttribute("aria-hidden", "true");
+  svg.innerHTML =
+      '<rect width="1024" height="1024" rx="224" fill="#111A2B"/>'
+    + '<path d="M452 196 L572 196 L828 828 L700 828 L512 352 L324 828 L196 828 Z" fill="#F5F3EA" stroke="#F5F3EA" stroke-width="40" stroke-linejoin="round"/>'
+    + '<circle cx="226" cy="566" r="74" fill="#111A2B"/>'
+    + '<polyline points="226,566 402,716 760,388" fill="none" stroke="#111A2B" stroke-width="148" stroke-linejoin="round" stroke-linecap="butt"/>'
+    + '<path d="M794 424 L726 351 L871 286 Z" fill="#111A2B" stroke="#111A2B" stroke-width="56" stroke-linejoin="round"/>'
+    + '<circle cx="226" cy="566" r="50" fill="currentColor"/>'
+    + '<polyline points="226,566 402,716 760,388" fill="none" stroke="currentColor" stroke-width="100" stroke-linejoin="round" stroke-linecap="butt"/>'
+    + '<path d="M794 424 L726 351 L871 286 Z" fill="#F5F3EA" stroke="#F5F3EA" stroke-width="16" stroke-linejoin="round"/>'
+    + '<path d="M848 328 L828 305 L871 286 Z" fill="currentColor" stroke="currentColor" stroke-width="10" stroke-linejoin="round"/>'
+    + '<path d="M925 140 L936 179 L975 190 L936 201 L925 240 L914 201 L875 190 L914 179 Z" fill="currentColor" stroke="currentColor" stroke-width="14" stroke-linejoin="round"/>';
+  return svg;
+}
+
 function piirraYlapalkki() {
   const paluupaikka = $("#palkin-paluu");
   paluupaikka.textContent = "";
@@ -1257,11 +1281,7 @@ function piirraYlapalkki() {
     /* Sama tunnus kuin välilehden ikonissa ja kotinäytöllä: sovellus
        tunnistetaan samasta kuvasta kaikkialla. Piirretty kuvake oli oma
        tulkintansa, ja kaksi eri tunnusta on yksi liikaa. */
-    const merkki = el("img");
-    merkki.src = "ikoni-v3.svg";
-    merkki.width = 26;
-    merkki.height = 26;
-    merkki.alt = "";
+    const merkki = tunnusmerkki(26);
     merkki.classList.add("palkin-merkki");
     nimi.insertBefore(merkki, nimi.firstChild);
   }

@@ -648,9 +648,9 @@ textarea.laatikko {
   --yo-pinta:      #ffffff;
   --yo-viiva:      #e4e1d8;
   --yo-haalea:     #5e6472;
-  --yo-lime:       #b8e34d;
-  --yo-lime-pehmea:#eef8d6;
-  --yo-lime-muste: #3f6a06;
+  --yo-lime:       var(--aksentti);
+  --yo-lime-pehmea:var(--aksentti-pehmea);
+  --yo-lime-muste: var(--aksentti-muste);
   --yo-varo:       #b45309;
   --yo-varo-pehmea:#fdf1e2;
   --yo-sini-pehmea:#e8eefb;
@@ -670,7 +670,7 @@ textarea.laatikko {
   --yo-pinta:      #19202d;
   --yo-viiva:      #2b3340;
   --yo-haalea:     #9aa3b4;
-  --yo-lime:       #b8e34d;
+  --yo-lime:       var(--aksentti);
   --yo-lime-pehmea:#24331a;
   --yo-lime-muste: #c3e86a;
   --yo-varo:       #e9a23b;
@@ -751,11 +751,11 @@ body[data-yolevea="2"] main { max-width: 87.5rem; }
     font-family: var(--kirjasin); font-size: 1.15rem; font-weight: 700;
     letter-spacing: -0.02em; color: #ffffff;
   }
-  body[data-palkki="ylha"] .palkin-merkki { color: #b8e34d; flex: none; }
+  body[data-palkki="ylha"] .palkin-merkki { color: var(--aksentti); flex: none; }
   body[data-palkki="ylha"] .palkin-brandi { cursor: pointer; }
-  body[data-palkki="ylha"] .palkin-brandi:hover { color: #b8e34d; }
+  body[data-palkki="ylha"] .palkin-brandi:hover { color: var(--aksentti); }
   body[data-palkki="ylha"] .palkin-brandi:focus-visible {
-    outline: 2px solid #b8e34d; outline-offset: 3px; border-radius: 4px;
+    outline: 2px solid var(--aksentti); outline-offset: 3px; border-radius: 4px;
   }
   body[data-palkki="ylha"] .valilehti {
     color: #cfd4dd; gap: 0; padding: 0.35rem 0.75rem;
@@ -821,7 +821,7 @@ body[data-yolevea="2"] main { max-width: 87.5rem; }
     background: var(--pinta-2); color: var(--muste-2);
   }
   body[data-palkki="ylha"] .palkin-laskuri {
-    background: #b8e34d; color: #10192b;
+    background: var(--aksentti); color: #10192b;
     border-radius: 999px; padding: 0.2rem 0.6rem;
     font-size: 0.85rem; font-weight: 700; white-space: nowrap;
   }
@@ -832,7 +832,7 @@ body[data-yolevea="2"] main { max-width: 87.5rem; }
     background: rgba(255, 255, 255, 0.1); border-color: transparent;
     border-radius: 8px; color: #f3efe6;
   }
-  body[data-palkki="ylha"] .hakupalkki input:focus { border-color: #b8e34d; }
+  body[data-palkki="ylha"] .hakupalkki input:focus { border-color: var(--aksentti); }
   body[data-palkki="ylha"] .hakupalkki input::placeholder { color: #9aa3b4; }
   body[data-palkki="ylha"] .hakupalkki .luuppi { color: #9aa3b4; }
   /* Tummassa tilassa palkki ja sivu ovat lähes samaa sävyä, joten raja
@@ -886,7 +886,7 @@ body[data-yolevea="2"] main { max-width: 87.5rem; }
   font-size: 0.8rem; font-weight: 700;
   background: var(--yo-muste); color: var(--yo-pinta);
 }
-.yo-osa[data-osa="A"]  { background: var(--yo-lime); color: #10192b; }
+.yo-osa[data-osa="A"]  { background: var(--aksentti); color: #10192b; }
 .yo-osa[data-osa="B2"] { background: #4b2a6b; color: #fff; }
 
 .yo-siru {
@@ -895,9 +895,9 @@ body[data-yolevea="2"] main { max-width: 87.5rem; }
   font-size: 0.75rem; font-weight: 600;
 }
 .yo-siru[data-savy="lime"] {
-  background: var(--yo-lime-pehmea); color: var(--yo-lime-muste); border-color: #cfe7a0;
+  background: var(--yo-lime-pehmea); color: var(--yo-lime-muste); border-color: var(--aksentti-reuna);
 }
-:root[data-teema="tumma"] .yo-siru[data-savy="lime"] { border-color: #3c5222; }
+:root[data-teema="tumma"] .yo-siru[data-savy="lime"] { border-color: var(--aksentti-reuna); }
 
 .yo-tila { border-radius: 999px; padding: 0.15rem 0.5rem; font-size: 0.78rem; font-weight: 600; white-space: nowrap; }
 .yo-tila[data-tila="uusi"]   { background: var(--yo-paperi); color: var(--yo-haalea); }
@@ -1790,6 +1790,39 @@ body[data-aine="matikka"]:not(.etusivulla)  { --tausta: #e7efe7; }
    syvemmät näkymät seuraavat mukana ilman erillistä työtä.
 
    Etusivu on tämän ulkopuolella: se on sovellukseen saapuminen, ei sen sivu. */
+/* Aineen oma aksentti. Limenvihreä on matematiikan väri; englanti saa
+   punaisen ja ruotsi keltaisen, jotta aineen tunnistaa ilman että sitä
+   tarvitsee lukea. Kaikki korostukset – laskuri, A-osan tunnus, palkit,
+   tunnuksen kynä – tulevat näistä kolmesta tunnuksesta, eikä yhtäkään
+   väriä kirjoiteta sääntöihin suoraan. */
+body[data-aine] {
+  --aksentti:        #b8e34d;
+  --aksentti-pehmea: #eef8d6;
+  --aksentti-muste:  #3f6a06;
+  --aksentti-reuna:  #cfe7a0;
+}
+body[data-aine="englanti"] {
+  --aksentti:        #e5484d;
+  --aksentti-pehmea: #fdeaea;
+  --aksentti-muste:  #a3242a;
+  --aksentti-reuna:  #f3bfc0;
+}
+body[data-aine="ruotsi"] {
+  --aksentti:        #f5c344;
+  --aksentti-pehmea: #fdf3da;
+  --aksentti-muste:  #7a5a00;
+  --aksentti-reuna:  #ecd79a;
+}
+:root[data-teema="tumma"] body[data-aine] {
+  --aksentti-pehmea: #24331a; --aksentti-muste: #c3e86a; --aksentti-reuna: #3c5222;
+}
+:root[data-teema="tumma"] body[data-aine="englanti"] {
+  --aksentti-pehmea: #351a1b; --aksentti-muste: #f08f92; --aksentti-reuna: #5a2b2d;
+}
+:root[data-teema="tumma"] body[data-aine="ruotsi"] {
+  --aksentti-pehmea: #352a12; --aksentti-muste: #f0cf7a; --aksentti-reuna: #574b22;
+}
+
 body[data-aine]:not(.etusivulla) {
   --muste:        #10192b;
   --muste-2:      #5e6472;
@@ -1804,11 +1837,11 @@ body[data-aine]:not(.etusivulla) {
   --lasi-palkki:  rgba(255, 255, 255, 0.6);
   --korostus:        #10192b;
   --korostus-2:      #10192b;
-  --korostus-kirkas: #3f6a06;
+  --korostus-kirkas: var(--aksentti-muste);
   --korostus-syva:   #10192b;
-  --korostus-pehmea: rgba(184, 227, 77, 0.3);
-  --oikein:        #3f6a06;
-  --oikein-pehmea: #eef8d6;
+  --korostus-pehmea: var(--aksentti-pehmea);
+  --oikein:        var(--aksentti-muste);
+  --oikein-pehmea: var(--aksentti-pehmea);
   --huomio:        #b45309;
   --pyoristys:    12px;
   --pyoristys-s:  8px;
@@ -1828,9 +1861,9 @@ body[data-aine]:not(.etusivulla) {
   --lasi:         rgba(16, 21, 31, 0.82);
   --lasi-palkki:  rgba(25, 32, 45, 0.7);
   --korostus:        #eceef3;
-  --korostus-kirkas: #c3e86a;
-  --oikein:        #c3e86a;
-  --oikein-pehmea: #24331a;
+  --korostus-kirkas: var(--aksentti-muste);
+  --oikein:        var(--aksentti-muste);
+  --oikein-pehmea: var(--aksentti-pehmea);
   --varjo: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 
