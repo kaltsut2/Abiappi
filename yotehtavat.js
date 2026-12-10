@@ -46,7 +46,7 @@ function yoKaikkiTehtavat() {
    sääntö on yhdessä paikassa. */
 function yoSuoritetutKokeet() {
   return new Set(Object.keys(edistyminen.yoKokeet || {})
-    .filter((k) => edistyminen.yoKokeet[k]?.valmis));
+    .filter((k) => edistyminen.yoKokeet[k]?.vaihe === "valmis"));
 }
 
 function yoPankinTehtavat() {
@@ -598,6 +598,7 @@ function yoHistorialohko(t) {
 function yoKokeetSivu() {
   const lataus = yoLatausNakyma();
   if (lataus) return lataus;
+  if (yoAvoinKoe) return yoKoeNakyma(yoAvoinKoe);
 
   const juuri = el("div", "yo-sivu");
   const otsake = el("div", "yo-otsake");
@@ -627,14 +628,33 @@ function yoKokeetSivu() {
     lisaa(nappi, paa);
 
     const meta = el("div", "yo-rivi-meta");
-    const varattu = VARATUT_KOKEET.includes(koe.koe) && !suoritetut.has(koe.koe);
-    if (varattu) {
-      lisaa(meta, yoSiru("koesimulaatio tulossa"));
-      nappi.disabled = true;
+    /* Varatun kokeen rivi aloittaa kokeen tai jatkaa kesken jäänyttä. */
+    const varattu = VARATUT_KOKEET.includes(koe.koe);
+    const istunto = yoIstunto(koe.koe);
+    if (varattu && (!istunto || istunto.vaihe !== "valmis")) {
+      const VAIHEEN_NIMI = {
+        kirjoitus: "kesken", valinta: "lopetus kesken", arvostelu: "arvostelu kesken",
+      };
+      lisaa(meta, yoSiru(
+        istunto ? (VAIHEEN_NIMI[istunto.vaihe] || "kesken") : "aloita koe", "lime"));
+      nappi.addEventListener("click", () => {
+        if (!istunto) {
+          if (!confirm(`Aloitetaanko koe ${yoKokeenNimi(koe.koe)}? Kello alkaa heti, `
+                     + "ja kokeen tehtävät siirtyvät tehtäväpankkiin vasta kun koe on tehty.")) return;
+          yoAloitaKoe(koe.koe);
+        }
+        yoAvoinKoe = koe.koe;
+        yoKoeTehtava = null;
+        piirra();
+        window.scrollTo(0, 0);
+      });
     } else if (suoritetut.has(koe.koe)) {
       const tehty = el("span", "yo-tila", "tehty");
       tehty.dataset.tila = "osattu";
       lisaa(meta, tehty);
+      nappi.addEventListener("click", () => {
+        yoAvoinKoe = koe.koe; piirra(); window.scrollTo(0, 0);
+      });
     } else {
       lisaa(meta, yoSiru("tehtävät pankissa", "lime"));
       nappi.addEventListener("click", () => {

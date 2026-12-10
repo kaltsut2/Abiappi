@@ -12,17 +12,20 @@
     {
      "osa": "A",
      "otsikko": "A-osa",
-     "ohje": "Vastaa neljään tehtävään."
+     "ohje": "Vastaa neljään tehtävään.",
+     "raja": 4
     },
     {
      "osa": "B1",
      "otsikko": "B1-osa",
-     "ohje": "Vastaa kolmeen tehtävään."
+     "ohje": "Vastaa kolmeen tehtävään.",
+     "raja": 3
     },
     {
      "osa": "B2",
      "otsikko": "B2-osa",
-     "ohje": "Vastaa kolmeen tehtävään."
+     "ohje": "Vastaa kolmeen tehtävään.",
+     "raja": 3
     }
    ],
    "tehtavat": [
@@ -339,17 +342,20 @@
     {
      "osa": "A",
      "otsikko": "A-osa",
-     "ohje": "Vastaa neljään tehtävään."
+     "ohje": "Vastaa neljään tehtävään.",
+     "raja": 4
     },
     {
      "osa": "B1",
      "otsikko": "B1-osa",
-     "ohje": "Vastaa kolmeen tehtävään."
+     "ohje": "Vastaa kolmeen tehtävään.",
+     "raja": 3
     },
     {
      "osa": "B2",
      "otsikko": "B2-osa",
-     "ohje": "Vastaa kolmeen tehtävään."
+     "ohje": "Vastaa kolmeen tehtävään.",
+     "raja": 3
     }
    ],
    "tehtavat": [
@@ -668,17 +674,20 @@
     {
      "osa": "A",
      "otsikko": "A-osa",
-     "ohje": "Vastaa neljään tehtävään."
+     "ohje": "Vastaa neljään tehtävään.",
+     "raja": 4
     },
     {
      "osa": "B1",
      "otsikko": "B1-osa",
-     "ohje": "Vastaa kolmeen tehtävään."
+     "ohje": "Vastaa kolmeen tehtävään.",
+     "raja": 3
     },
     {
      "osa": "B2",
      "otsikko": "B2-osa",
-     "ohje": "Vastaa kolmeen tehtävään."
+     "ohje": "Vastaa kolmeen tehtävään.",
+     "raja": 3
     }
    ],
    "tehtavat": [
@@ -985,17 +994,20 @@
     {
      "osa": "A",
      "otsikko": "A-osa",
-     "ohje": "Vastaa neljään tehtävään."
+     "ohje": "Vastaa neljään tehtävään.",
+     "raja": 4
     },
     {
      "osa": "B1",
      "otsikko": "B1-osa",
-     "ohje": "Vastaa kolmeen tehtävään."
+     "ohje": "Vastaa kolmeen tehtävään.",
+     "raja": 3
     },
     {
      "osa": "B2",
      "otsikko": "B2-osa",
-     "ohje": "Vastaa kolmeen tehtävään."
+     "ohje": "Vastaa kolmeen tehtävään.",
+     "raja": 3
     }
    ],
    "tehtavat": [
@@ -1323,17 +1335,20 @@
     {
      "osa": "A",
      "otsikko": "A-osa",
-     "ohje": "Vastaa neljään tehtävään."
+     "ohje": "Vastaa neljään tehtävään.",
+     "raja": 4
     },
     {
      "osa": "B1",
      "otsikko": "B1-osa",
-     "ohje": "Vastaa kolmeen tehtävään."
+     "ohje": "Vastaa kolmeen tehtävään.",
+     "raja": 3
     },
     {
      "osa": "B2",
      "otsikko": "B2-osa",
-     "ohje": "Vastaa kolmeen tehtävään."
+     "ohje": "Vastaa kolmeen tehtävään.",
+     "raja": 3
     }
    ],
    "tehtavat": [
@@ -1636,17 +1651,20 @@
     {
      "osa": "A",
      "otsikko": "A-osa",
-     "ohje": "Vastaa neljään tehtävään."
+     "ohje": "Vastaa neljään tehtävään.",
+     "raja": 4
     },
     {
      "osa": "B1",
      "otsikko": "B1-osa",
-     "ohje": "Vastaa kolmeen tehtävään."
+     "ohje": "Vastaa kolmeen tehtävään.",
+     "raja": 3
     },
     {
      "osa": "B2",
      "otsikko": "B2-osa",
-     "ohje": "Vastaa kolmeen tehtävään."
+     "ohje": "Vastaa kolmeen tehtävään.",
+     "raja": 3
     }
    ],
    "tehtavat": [
@@ -1960,17 +1978,20 @@
     {
      "osa": "A",
      "otsikko": "A-osa",
-     "ohje": "Vastaa viiteen tehtävään."
+     "ohje": "Vastaa viiteen tehtävään.",
+     "raja": 5
     },
     {
      "osa": "B1",
      "otsikko": "B1-osa",
-     "ohje": "Vastaa kolmeen tehtävään."
+     "ohje": "Vastaa kolmeen tehtävään.",
+     "raja": 3
     },
     {
      "osa": "B2",
      "otsikko": "B2-osa",
-     "ohje": "Vastaa kahteen tehtävään."
+     "ohje": "Vastaa kahteen tehtävään.",
+     "raja": 2
     }
    ],
    "tehtavat": [
@@ -2295,17 +2316,20 @@
     {
      "osa": "A",
      "otsikko": "A-osa",
-     "ohje": "Vastaa viiteen tehtävään."
+     "ohje": "Vastaa viiteen tehtävään.",
+     "raja": 5
     },
     {
      "osa": "B1",
      "otsikko": "B1-osa",
-     "ohje": "Vastaa kolmeen tehtävään."
+     "ohje": "Vastaa kolmeen tehtävään.",
+     "raja": 3
     },
     {
      "osa": "B2",
      "otsikko": "B2-osa",
-     "ohje": "Vastaa kahteen tehtävään."
+     "ohje": "Vastaa kahteen tehtävään.",
+     "raja": 2
     }
    ],
    "tehtavat": [
@@ -2632,17 +2656,20 @@
     {
      "osa": "A",
      "otsikko": "A-osa",
-     "ohje": "Vastaa viiteen tehtävään."
+     "ohje": "Vastaa viiteen tehtävään.",
+     "raja": 5
     },
     {
      "osa": "B1",
      "otsikko": "B1-osa",
-     "ohje": "Vastaa kolmeen tehtävään."
+     "ohje": "Vastaa kolmeen tehtävään.",
+     "raja": 3
     },
     {
      "osa": "B2",
      "otsikko": "B2-osa",
-     "ohje": "Vastaa kahteen tehtävään."
+     "ohje": "Vastaa kahteen tehtävään.",
+     "raja": 2
     }
    ],
    "tehtavat": [
@@ -2948,17 +2975,20 @@
     {
      "osa": "A",
      "otsikko": "A-osa",
-     "ohje": "Vastaa viiteen tehtävään."
+     "ohje": "Vastaa viiteen tehtävään.",
+     "raja": 5
     },
     {
      "osa": "B1",
      "otsikko": "B1-osa",
-     "ohje": "Vastaa kolmeen tehtävään."
+     "ohje": "Vastaa kolmeen tehtävään.",
+     "raja": 3
     },
     {
      "osa": "B2",
      "otsikko": "B2-osa",
-     "ohje": "Vastaa kahteen tehtävään."
+     "ohje": "Vastaa kahteen tehtävään.",
+     "raja": 2
     }
    ],
    "tehtavat": [
@@ -3283,17 +3313,20 @@
     {
      "osa": "A",
      "otsikko": "A-osa",
-     "ohje": "Vastaa viiteen tehtävään."
+     "ohje": "Vastaa viiteen tehtävään.",
+     "raja": 5
     },
     {
      "osa": "B1",
      "otsikko": "B1-osa",
-     "ohje": "Vastaa kolmeen tehtävään."
+     "ohje": "Vastaa kolmeen tehtävään.",
+     "raja": 3
     },
     {
      "osa": "B2",
      "otsikko": "B2-osa",
-     "ohje": "Vastaa kahteen tehtävään."
+     "ohje": "Vastaa kahteen tehtävään.",
+     "raja": 2
     }
    ],
    "tehtavat": [

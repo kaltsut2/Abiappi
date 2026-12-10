@@ -849,6 +849,81 @@ body[data-yolevea] main { max-width: 74rem; }
 .yo-nappi[data-laji="vaalea"] { border-color: var(--yo-viiva); }
 
 /* ==========================================================================
+   Koesimulaatio
+   ========================================================================== */
+/* Kello on kokeen tärkein yksittäinen tieto, joten se on isoin asia
+   ruudulla heti otsikon jälkeen. */
+.yo-kello {
+  display: flex; flex-direction: column; align-items: flex-end; gap: 0.1rem;
+  background: var(--yo-pinta); border: 1px solid var(--yo-viiva);
+  border-radius: var(--yo-pyoristys); padding: 0.6rem 0.9rem;
+}
+.yo-kello-luku { font-size: 1.6rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.yo-kello-luku[data-loppu="1"] { color: var(--yo-varo); }
+
+.yo-ilmoitus {
+  border-radius: var(--yo-pyoristys); padding: 0.6rem 1rem; font-weight: 600;
+  background: var(--yo-varo-pehmea); color: var(--yo-varo);
+}
+.yo-ilmoitus[data-savy="ok"] { background: var(--yo-lime-pehmea); color: var(--yo-lime-muste); }
+
+/* Sisällys pysyy näkyvissä, jotta tehtävästä toiseen pääsee ilman
+   vierittämistä – oikeassa kokeessa paperit ovat pöydällä yhtä aikaa. */
+.yo-koeruudukko { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 1rem; align-items: start; }
+.yo-sisallys {
+  position: sticky; top: calc(var(--ylapalkki) + 0.75rem);
+  max-height: calc(100svh - var(--ylapalkki) - 1.5rem); overflow: auto;
+  display: flex; flex-direction: column; gap: 0.15rem;
+  background: var(--yo-pinta); border: 1px solid var(--yo-viiva);
+  border-radius: var(--yo-pyoristys); padding: 0.75rem;
+}
+.yo-sisallys-osa { margin: 0.6rem 0 0.3rem; }
+.yo-sisallys-osa:first-child { margin-top: 0; }
+.yo-sisallys-rivi {
+  display: flex; align-items: baseline; gap: 0.4rem; width: 100%;
+  font: inherit; font-size: 0.9rem; text-align: left; cursor: pointer;
+  background: none; border: 0; border-radius: 6px; padding: 0.3rem 0.4rem;
+  color: var(--yo-muste);
+}
+.yo-sisallys-rivi:hover { background: var(--yo-paperi); }
+.yo-sisallys-rivi[data-auki="1"] { background: var(--yo-muste); color: var(--yo-pinta); }
+.yo-sisallys-numero { min-width: 1.4rem; font-weight: 700; }
+.yo-sisallys-nimi { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.yo-sisallys-merkki { color: var(--yo-lime-muste); font-weight: 700; }
+.yo-sisallys-rivi[data-auki="1"] .yo-sisallys-merkki { color: var(--yo-lime); }
+
+.yo-koetehtava { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+.yo-koetehtava-otsikko { margin: 0.3rem 0 0.5rem; font-size: 1.2rem; }
+.yo-lukittu { background: var(--yo-paperi); color: var(--yo-haalea); }
+
+.yo-valinta { display: flex; align-items: baseline; gap: 0.5rem; padding: 0.3rem 0; cursor: pointer; }
+.yo-valinta input { width: auto; }
+
+.yo-arvio > summary { cursor: pointer; display: flex; align-items: baseline; gap: 0.6rem; }
+.yo-arvio-nimi { flex: 1; font-weight: 650; }
+
+.yo-tulosrivi { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.yo-tulospisteet { font-size: 3rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
+.yo-tulosarvosana { text-align: right; }
+.yo-tulosarvosana strong { font-size: 3rem; line-height: 1; }
+.yo-rajat { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.9rem 0 0; }
+.yo-raja {
+  background: var(--yo-paperi); border-radius: 999px; padding: 0.2rem 0.6rem;
+  font-size: 0.85rem; font-variant-numeric: tabular-nums;
+}
+.yo-raja[data-saavutettu="1"] { background: var(--yo-muste); color: var(--yo-pinta); font-weight: 600; }
+.yo-hukkarivi {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+  padding: 0.45rem 0; border-bottom: 1px solid var(--yo-viiva);
+}
+.yo-hukkarivi:last-child { border-bottom: 0; }
+
+@media (max-width: 60rem) {
+  .yo-koeruudukko { grid-template-columns: 1fr; }
+  .yo-sisallys { position: static; max-height: none; }
+}
+
+/* ==========================================================================
    Tehtävänannon oma HTML
 
    Teksti tulee YTL:n sivuilta: otsikot, taulukot ja vastausruudut latoutuvat
@@ -1557,6 +1632,7 @@ body[data-aine][data-yolevea]:not(.etusivulla) {
 <script src="ruotsi.js"></script>
 <script src="englanti.js"></script>
 <script src="yotehtavat.js"></script>
+<script src="yokoe.js"></script>
 <script src="matikka.js"></script>
 </body>
 </html>

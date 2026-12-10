@@ -933,6 +933,9 @@ rekisteroiAine({
     if (valilehti === "yotehtavat" && yoAvoin) {
       return () => { yoAvoin = null; piirra(); window.scrollTo(0, 0); };
     }
+    if (valilehti === "yokokeet" && yoAvoinKoe) {
+      return () => { yoAvoinKoe = null; piirra(); window.scrollTo(0, 0); };
+    }
     if (valilehti === "teoria") {
       if (!avoinKurssi) return null;
       return () => { avoinKurssi = null; piirra(); window.scrollTo(0, 0); };
@@ -957,14 +960,15 @@ rekisteroiAine({
       const t = yoKaikkiTehtavat().find((x) => x.id === yoAvoin);
       if (t) return `${yoKokeenNimi(t.koe)} · tehtävä ${t.numero}`;
     }
+    if (valilehti === "yokokeet" && yoAvoinKoe) return yoKokeenNimi(yoAvoinKoe);
     if (valilehti === "teoria" && avoinKurssi && !teoriaHaku) return avoinKurssi;
     return null;
   },
 
-  istunnossa: () => Boolean(matikanIstunto || matikanValinta || yoAvoin),
+  istunnossa: () => Boolean(matikanIstunto || matikanValinta || yoAvoin || yoAvoinKoe),
 
   nollaaIstunnot() {
     matikanIstunto = null; matikanValinta = null; avoinKurssi = null;
-    yoAvoin = null;
+    yoAvoin = null; yoAvoinKoe = null;
   },
 });

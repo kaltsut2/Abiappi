@@ -56,6 +56,22 @@ def kurssit(moduulit, tehtava):
     return ulos
 
 
+SANALUVUT = {"yhteen": 1, "kahteen": 2, "kolmeen": 3, "neljään": 4,
+             "viiteen": 5, "kuuteen": 6, "seitsemään": 7}
+
+
+def vastausraja(ohje):
+    """Montako tehtävää osasta arvostellaan, esim. 'Vastaa neljään tehtävään.' -> 4.
+
+    Raja ei ole vakio: syksystä 2024 alkaen A-osasta vastataan viiteen ja
+    B2-osasta kahteen, kun aiemmin ne olivat neljä ja kolme. Jos rajaa ei
+    tunnisteta, se jää tyhjäksi eikä koesimulaatio rajoita valintaa – se on
+    parempi kuin arvattu luku.
+    """
+    osuma = re.search(r"vastaa\s+(\S+)\s+tehtävään", ohje.lower())
+    return SANALUVUT.get(osuma.group(1)) if osuma else None
+
+
 def korjaa_kuvat(html, tehtava):
     """Limesin kuvapolut ovat /content-assets/…; omat ovat kuvat/yo/…"""
     def vaihda(m):
@@ -104,7 +120,8 @@ def rakenna():
             "koe": koe["exam"],
             "paiva": koe["date"],
             "lahteet": koe["source"],
-            "osat": [{"osa": s["part"], "otsikko": s["title"], "ohje": s["instruction"]}
+            "osat": [{"osa": s["part"], "otsikko": s["title"], "ohje": s["instruction"],
+                      "raja": vastausraja(s["instruction"])}
                      for s in koe["sections"]],
             "tehtavat": tehtavat,
         })
