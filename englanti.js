@@ -1674,6 +1674,17 @@ const VALILEHDET = [
   { id: "opi", nimi: "Opi", piirra: naytaOpi, piilossa: true,
     merkki: () => kortit.filter(erääntyy).length,
     kuvake: '<path d="M12 20.6v-6.8"/><path d="M12 13.8c0-3.1 2.3-5.4 5.4-5.4 0 3.1-2.3 5.4-5.4 5.4z"/><path d="M12 16c0-2.6-2-4.6-4.6-4.6 0 2.6 2 4.6 4.6 4.6z"/>' },
+  /* Tehtävät ja Kokeet ovat vain työpöydällä, kuten matematiikassa: yhden
+     tehtävän aineisto, äänite ja vastauskentät eivät mahdu puhelimeen.
+     Piirtofunktio on kääritty, koska enkkutehtavat.js ladataan vasta tämän
+     tiedoston jälkeen eikä nimi ole vielä olemassa tätä taulukkoa
+     rakennettaessa. */
+  { id: "enkkutehtavat", nimi: "Tehtävät", piirra: () => enkkuTehtavatSivu(),
+    levea: true, omaOtsikko: true,
+    piilossa: () => !leveaRuutu.matches,
+    leveampi: () => Boolean(enkkuAvoin),
+    kuvake: '<path d="M5 3.5h11.5L20 7v13.5H5z"/><path d="M16 3.5V7h4"/>'
+          + '<path d="M8.5 12.5h7M8.5 16h4.5"/>' },
   { id: "harjoitukset", nimi: "Treeni", piirra: naytaHarjoitukset,
     kuvake: '<circle cx="6.4" cy="7.9" r="3"/><path d="M12 7.9h8.4"/><circle cx="6.4" cy="16.1" r="3"/><path d="m5.2 16.1 .9 .9 1.3-1.6" stroke-width="1.5"/><path d="M12 16.1h8.4"/>' },
   { id: "teoria", nimi: "Teoria", piirra: naytaTeoria,
@@ -1687,6 +1698,9 @@ const VALILEHDET = [
 /* Mihin paluunuoli vie englannin omista tiloista. Harjoitusistunnon paluun
    hoitaa moottori, koska se on sama kaikille aineille. */
 function englanninPaluu() {
+  if (valilehti === "enkkutehtavat" && enkkuAvoin) {
+    return () => { enkkuSulje(); piirra(); window.scrollTo(0, 0); };
+  }
   if (valilehti === "opi" && oppiIstunto) {
     return () => { oppiIstunto = null; piirra(); };
   }

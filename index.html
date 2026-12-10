@@ -1840,8 +1840,10 @@ body[data-aine]:not(.etusivulla) {
   --korostus-kirkas: var(--aksentti-muste);
   --korostus-syva:   #10192b;
   --korostus-pehmea: var(--aksentti-pehmea);
-  --oikein:        var(--aksentti-muste);
-  --oikein-pehmea: var(--aksentti-pehmea);
+  /* Oikein pysyy vihreänä eikä seuraa aksenttia. Kun aksentti oli kaikkialla
+     lime, limenvihreä oikein toimi; aineen omana värinä se tarkoittaisi, että
+     englannissa oikea vastaus olisi punainen – sama väri kuin väärä.
+     Oikein ja väärin ovat merkitys, eivät tunnus. */
   --huomio:        #b45309;
   --pyoristys:    12px;
   --pyoristys-s:  8px;
@@ -1862,8 +1864,10 @@ body[data-aine]:not(.etusivulla) {
   --lasi-palkki:  rgba(25, 32, 45, 0.7);
   --korostus:        #eceef3;
   --korostus-kirkas: var(--aksentti-muste);
-  --oikein:        var(--aksentti-muste);
-  --oikein-pehmea: var(--aksentti-pehmea);
+  /* Oikein pysyy vihreänä eikä seuraa aksenttia. Kun aksentti oli kaikkialla
+     lime, limenvihreä oikein toimi; aineen omana värinä se tarkoittaisi, että
+     englannissa oikea vastaus olisi punainen – sama väri kuin väärä.
+     Oikein ja väärin ovat merkitys, eivät tunnus. */
   --varjo: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 
@@ -2004,6 +2008,120 @@ body[data-aine]:not(.etusivulla) .sivuotsikko {
 .ainekortti .laatta.tayte { background: var(--aksentti); color: #10192b; }
 .etusivu .versiorivi { margin-top: 1.2rem; color: #6f7889; }
 
+/* ==========================================================================
+   Englannin yo-tehtävät
+
+   Tehtävänanto on valmista HTML:ää Ylen aineistosta, ja vastauspaikat ovat
+   siinä paikanpitäjinä. Tyylit nojaavat yo-luokkiin, jotta englanti ja
+   matematiikka näyttävät samalta – vain vastauskentät ovat omiaan.
+   ========================================================================== */
+.enkku-teksti .lm-instruction {
+  background: var(--pinta-2); border-radius: 10px;
+  padding: 0.7rem 0.9rem; margin: 0 0 1rem;
+}
+.enkku-teksti .lm-q {
+  border-top: 1px solid var(--reuna);
+  padding: 0.9rem 0 0.2rem;
+}
+.enkku-teksti .lm-q__head {
+  display: flex; align-items: baseline; gap: 0.5rem; margin-bottom: 0.5rem;
+}
+.enkku-teksti .lm-q__num { flex: none; font-weight: 700; }
+.enkku-teksti .lm-q__title { flex: 1; }
+.enkku-teksti .lm-q__pts { flex: none; color: var(--muste-2); font-size: 0.85rem; }
+.enkku-teksti .lm-figure { margin: 0 0 0.8rem; }
+.enkku-teksti .lm-figure img { max-width: 100%; height: auto; border-radius: 8px; }
+.enkku-teksti .lm-ref { font-size: 0.78rem; color: var(--muste-2); }
+.enkku-teksti .lm-answer { display: block; margin: 0.4rem 0 0.2rem; }
+/* Rivin sisäinen vastaus on osa lausetta, joten se ei saa katkaista sitä. */
+.enkku-teksti .lm-answer--inline { display: inline; margin: 0; }
+.enkku-aineisto { margin-top: 1.2rem; }
+
+.enkku-valinnat { display: flex; flex-direction: column; gap: 0.35rem; }
+.enkku-valinta {
+  display: flex; gap: 0.6rem; align-items: flex-start;
+  padding: 0.5rem 0.7rem; border-radius: 9px;
+  border: 1px solid var(--reuna); cursor: pointer;
+}
+.enkku-valinta:hover { background: var(--pinta-2); }
+.enkku-valinta input { margin-top: 0.2rem; flex: none; accent-color: var(--aksentti); }
+/* Tarkistuksen jälkeen oikea vaihtoehto näkyy aina, myös valitsematta
+   jäänyt: muuten virheestä ei oppisi mitään. */
+/* Merkintä ei jää värin varaan: vihreä ja punainen erottuvat huonosti
+   toisistaan vaalealla pohjalla, ja osa lukijoista ei erota niitä lainkaan.
+   Paksu reuna sivussa ja merkki perässä kertovat saman ilman väriä. */
+.enkku-valinta[data-tila] { padding-left: 0.5rem; }
+.enkku-valinta[data-tila]::after {
+  margin-left: auto; font-weight: 700; font-size: 0.95rem;
+}
+.enkku-valinta[data-tila="oikein"] {
+  border-color: var(--oikein); background: var(--oikein-pehmea);
+  border-left: 4px solid var(--oikein);
+}
+.enkku-valinta[data-tila="oikein"]::after { content: "✓"; color: var(--oikein); }
+.enkku-valinta[data-tila="vaarin"] {
+  border-color: var(--vaarin); background: var(--vaarin-pehmea);
+  border-left: 4px solid var(--vaarin);
+}
+.enkku-valinta[data-tila="vaarin"]::after { content: "✗"; color: var(--vaarin); }
+
+.enkku-inline { display: inline-flex; align-items: baseline; gap: 0.4rem; }
+.enkku-pudotus, .enkku-lyhyt {
+  font: inherit; padding: 0.15rem 0.4rem; border-radius: 6px;
+  border: 1px solid var(--reuna); background: var(--pinta);
+  color: var(--muste); max-width: 22rem;
+}
+.enkku-lyhyt { width: 11rem; }
+.enkku-pudotus[data-tila="oikein"], .enkku-lyhyt[data-tila="oikein"] {
+  border-color: var(--oikein); background: var(--oikein-pehmea);
+}
+.enkku-pudotus[data-tila="vaarin"], .enkku-lyhyt[data-tila="vaarin"] {
+  border-color: var(--vaarin); background: var(--vaarin-pehmea);
+}
+.enkku-oikea {
+  font-size: 0.85rem; font-weight: 600; color: var(--oikein);
+}
+.enkku-pisteet {
+  display: inline-block; margin-left: 0.5rem; font-size: 0.78rem;
+  font-weight: 700; padding: 0.05rem 0.4rem; border-radius: 999px;
+}
+.enkku-pisteet[data-tila="oikein"] { background: var(--oikein-pehmea); color: var(--oikein); }
+.enkku-pisteet[data-tila="vaarin"] { background: var(--vaarin-pehmea); color: var(--vaarin); }
+
+.enkku-tekstikentta {
+  width: 100%; font: inherit; padding: 0.5rem 0.6rem;
+  border: 1px solid var(--reuna); border-radius: 8px;
+  background: var(--pinta); color: var(--muste); resize: vertical;
+}
+.enkku-avoin { display: flex; flex-direction: column; gap: 0.4rem; }
+
+.enkku-summa { margin: 0.2rem 0 0.4rem; font-size: 1.05rem; font-weight: 650; }
+.enkku-palkki, .enkku-soitin-palkki {
+  height: 6px; border-radius: 999px; background: var(--pinta-2); overflow: hidden;
+}
+.enkku-palkki i, .enkku-soitin-palkki i {
+  /* Leveys on nolla, kunnes se asetetaan: ilman tätä lohkoelementti venyisi
+     täyteen leveyteen ja tyhjä palkki näyttäisi täydeltä. */
+  display: block; height: 100%; width: 0; background: var(--aksentti);
+}
+
+/* Äänite. Oma soitin eikä selaimen oma, koska kuuntelukertojen raja on osa
+   tehtävää eikä selaimen soitinta voi rajoittaa. */
+.enkku-soitin {
+  display: flex; flex-direction: column; gap: 0.5rem;
+  padding: 0.8rem; border: 1px solid var(--reuna); border-radius: 12px;
+  background: var(--pinta-2); margin: 0.8rem 0;
+}
+.enkku-soitin-rivi { display: flex; align-items: center; gap: 0.8rem; }
+.enkku-soitin-nappi {
+  flex: none; width: 2.6rem; height: 2.6rem; border-radius: 999px;
+  border: 0; cursor: pointer; display: grid; place-items: center;
+  background: var(--aksentti); color: #10192b;
+}
+.enkku-soitin-nappi:disabled { background: var(--reuna); color: var(--muste-2); cursor: not-allowed; }
+.enkku-soitin-otsikko { font-weight: 600; }
+.enkku-soitin audio { display: none; }
+
 .asetussivu { padding-top: 0.2rem; }
 .etusivu .versiorivi {
   margin-top: 1.5rem; text-align: center; color: var(--etusivu-haalea);
@@ -2041,6 +2159,7 @@ body[data-aine]:not(.etusivulla) .sivuotsikko {
 <script src="ruotsi.js"></script>
 <script src="englanti.js"></script>
 <script src="koesisalto.js"></script>
+<script src="enkkutehtavat.js"></script>
 <script src="omatsanat.js"></script>
 <script src="vastauskentta.js"></script>
 <script src="synkka.js"></script>

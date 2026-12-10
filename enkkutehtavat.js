@@ -1,0 +1,987 @@
+"use strict";
+
+/* ==========================================================================
+   Englannin yo-tehtävät
+
+   Rakenne seuraa matematiikan yotehtavat.js:ää, koska opiskelutapa on sama:
+   pankki, yksi tehtävä kerrallaan, yritys talteen. Ero on siinä, mitä
+   tehtävä on. Matematiikassa vastaus on yksi essee, jonka Claude arvioi.
+   Englannissa yhdessä tehtävässä on useita kysymyksiä, ja niistä 814/983 on
+   koneellisesti tarkistettavia: monivalinnat ja pudotusvalikot kantavat
+   pisteet vaihtoehdoissaan, lyhyet vastaukset hyväksyttyjen listan. Vain
+   169 avointa kysymystä tarvitsee Clauden.
+
+   Sisältö ei ole sovelluksen mukana vaan yksityisessä repossa – ks.
+   koesisalto.js. Tämä tiedosto ei tiedä mistä sisältö tulee.
+   ========================================================================== */
+
+/* Hallussa-raja on laudista: englannissa 0.9, kun matematiikassa 0.75.
+   Kielessä pistemäärät ovat pieniä ja vastaus joko on oikein tai ei, joten
+   raja on tiukempi. */
+const ENKKU_HALLUSSA = 0.9;
+
+const ENKKU_OSAT = {
+  listening:  { nimi: "Kuuntelu",  lyhyt: "KU" },
+  reading:    { nimi: "Luetun ymmärtäminen", lyhyt: "LU" },
+  grammar:    { nimi: "Sanasto ja rakenteet", lyhyt: "SR" },
+  production: { nimi: "Kirjoittaminen", lyhyt: "KI" },
+};
+
+let enkkuAvoin = null;          // avoinna olevan tehtävän tunnus
+let enkkuAvoinKoe = null;       // avoimen tehtävän koe ladattuna
+let enkkuLatausVirhe = "";
+let enkkuSuodatin = { koe: "", osa: "", tila: "" };
+
+/* Avoimen tehtävän vastaukset elävät näkymän ulkopuolella, jotta piirra()
+   ei pyyhi niitä. Avain on kysymyksen numero. */
+let enkkuVastaukset = {};
+let enkkuTarkistus = null;      // { kysymykset: {num: {pisteet, oikein}}, yhteensa }
+
+/* Esseekentät ovat editoriolioita, joilta sisältö kysytään vasta
+   tallennettaessa: editori ei kerro muutoksistaan joka näppäimellä. */
+const enkkuEsseekentat = new Map();
+
+/* Kuuntelukerrat ovat istuntokohtaisia: ne eivät kuulu edistymiseen, koska
+   ne kertovat vain tästä kerrasta. */
+const enkkuKuuntelut = new Map();
+
+/* ==========================================================================
+   Aineisto
+   ========================================================================== */
+function enkkuKaikkiTehtavat() {
+  return englanninKoetehtavat();
+}
+
+function enkkuKokeet() {
+  return koeLuettelo ? koeLuettelo.kokeet : [];
+}
+
+function enkkuKokeenNimi(tunnus) {
+  const kausi = tunnus.endsWith("K") ? "kevät" : "syksy";
+  return `${kausi} ${tunnus.slice(0, 4)}`;
+}
+
+/* Tehtävän tila on sen paras yritys: kerran osattu tehtävä ei muutu
+   osaamattomaksi siitä, että sen yrittää uudelleen huonommin. */
+function enkkuParas(tunnus) {
+  let paras = null;
+  for (const y of edistyminen.yoYritykset || []) {
+    if (y.tehtava !== tunnus) continue;
+    if (!paras || y.pisteet > paras.pisteet) paras = y;
+  }
+  return paras;
+}
+
+function enkkuTilanNimi(t) {
+  const paras = enkkuParas(t.id);
+  if (!paras) return "uusi";
+  return paras.pisteet / t.pisteet >= ENKKU_HALLUSSA ? "osattu" : "kertaa";
+}
+
+function enkkuTilamerkki(t) {
+  const nimi = enkkuTilanNimi(t);
+  const merkki = el("span", "yo-tila", nimi);
+  merkki.dataset.tila = nimi;
+  return merkki;
+}
+
+function enkkuOsatunnus(osa) {
+  const tiedot = ENKKU_OSAT[osa] || { nimi: osa, lyhyt: osa.slice(0, 2).toUpperCase() };
+  const merkki = el("span", "yo-osa", tiedot.lyhyt);
+  merkki.dataset.osa = osa;
+  merkki.title = tiedot.nimi;
+  return merkki;
+}
+
+/* ==========================================================================
+   Lataustilat
+
+   Luettelo riittää listaan. Yksittäisen kokeen sisältö haetaan vasta kun
+   sen tehtävä avataan, koska koko aineisto on megatavuja.
+   ========================================================================== */
+function enkkuLatausNakyma() {
+  if (koeLuettelo) return null;
+  const juuri = el("div", "yo-sivu");
+  const kortti = el("div", "yo-kortti");
+  if (koesisallonTila.tila === "lataa") {
+    lisaa(kortti, el("p", "yo-haalea", "Ladataan koesisältöä…"));
+  } else if (koesisallonTila.tila === "ei") {
+    lisaa(kortti, el("h2", null, "Koesisältö puuttuu"));
+    lisaa(kortti, el("p", "yo-haalea",
+      "Vanhojen yo-kokeiden tehtävät ovat yksityisessä repossa, koska "
+      + "aineistoteksteihin ja litterointeihin on tekijänoikeus. Ota "
+      + "synkronointi käyttöön asetuksista, niin tehtävät tulevat näkyviin."));
+    const napit = el("div", "yo-linkit");
+    const siirry = el("button", "yo-nappi", "Avaa asetukset");
+    siirry.type = "button";
+    siirry.dataset.laji = "tumma";
+    siirry.addEventListener("click", () => vaihdaValilehti("asetukset"));
+    lisaa(napit, siirry);
+    lisaa(kortti, napit);
+  } else {
+    lisaa(kortti, el("h2", null, "Koesisältöä ei saatu"));
+    lisaa(kortti, el("p", "yo-haalea", koesisallonTila.virhe || "Tuntematon virhe."));
+  }
+  lisaa(juuri, kortti);
+  if (!koeLuettelo && koesisallonTila.tila !== "lataa"
+      && koesisallonTila.tila !== "virhe") lataaKoeluettelo();
+  return juuri;
+}
+
+/* ==========================================================================
+   Tehtäväpankki
+   ========================================================================== */
+function enkkuTehtavatSivu() {
+  if (!koeLuettelo) {
+    const lataus = enkkuLatausNakyma();
+    if (lataus) return lataus;
+  }
+  if (enkkuAvoin) {
+    const tehtava = enkkuKaikkiTehtavat().find((t) => t.id === enkkuAvoin);
+    if (tehtava) return enkkuTehtavanSivu(tehtava);
+    enkkuAvoin = null;
+  }
+
+  const juuri = el("div", "yo-sivu");
+  const kaikki = enkkuKaikkiTehtavat();
+
+  const sopii = (t, ohita) =>
+    (ohita === "koe"  || !enkkuSuodatin.koe  || t.koe === enkkuSuodatin.koe)
+    && (ohita === "osa"  || !enkkuSuodatin.osa  || t.osa === enkkuSuodatin.osa)
+    && (ohita === "tila" || !enkkuSuodatin.tila || enkkuTilanNimi(t) === enkkuSuodatin.tila);
+  const osuvat = kaikki.filter((t) => sopii(t));
+
+  const otsake = el("div", "yo-otsake");
+  lisaa(otsake, el("h1", null, "Tehtävät"));
+  lisaa(otsake, el("span", "yo-haalea yo-pieni",
+    osuvat.length === kaikki.length
+      ? `${kaikki.length} tehtävää`
+      : `${osuvat.length} / ${kaikki.length} tehtävää`));
+  lisaa(juuri, otsake);
+
+  /* Jokaisessa vaihtoehdossa on sen oma osumamäärä, jotta tyhjän rajauksen
+     näkee ennen valintaa eikä vasta sen jälkeen. */
+  const maara = (nimi, osuu) => kaikki.filter((t) => sopii(t, nimi) && osuu(t)).length;
+  const vaihtoehdot = (nimi, kaikkiNimi, lista) =>
+    [{ nimi: `${kaikkiNimi} (${kaikki.filter((t) => sopii(t, nimi)).length})`, arvo: "" }]
+      .concat(lista.map((v) => ({ nimi: `${v.nimi} (${maara(nimi, v.osuu)})`, arvo: v.arvo })));
+
+  const suodattimet = el("div", "yo-suodattimet");
+  lisaa(suodattimet, yoValikko("Kokeen osa", enkkuSuodatin.osa,
+    vaihtoehdot("osa", "Kaikki osat",
+      Object.keys(ENKKU_OSAT).map((o) => ({
+        nimi: ENKKU_OSAT[o].nimi, arvo: o, osuu: (t) => t.osa === o }))),
+    (arvo) => { enkkuSuodatin.osa = arvo; piirra(); }));
+  lisaa(suodattimet, yoValikko("Tila", enkkuSuodatin.tila,
+    vaihtoehdot("tila", "Kaikki tilat",
+      ["uusi", "kertaa", "osattu"].map((x) => ({
+        nimi: x[0].toUpperCase() + x.slice(1), arvo: x, osuu: (t) => enkkuTilanNimi(t) === x }))),
+    (arvo) => { enkkuSuodatin.tila = arvo; piirra(); }));
+  lisaa(suodattimet, yoValikko("Koe", enkkuSuodatin.koe,
+    vaihtoehdot("koe", "Kaikki kokeet",
+      enkkuKokeet().map((k) => ({
+        nimi: enkkuKokeenNimi(k.koe), arvo: k.koe, osuu: (t) => t.koe === k.koe }))),
+    (arvo) => { enkkuSuodatin.koe = arvo; piirra(); }));
+  lisaa(juuri, suodattimet);
+
+  if (!osuvat.length) {
+    const tyhja = el("div", "yo-kortti");
+    lisaa(tyhja, el("p", "yo-haalea", "Ei tehtäviä tällä rajauksella."));
+    lisaa(juuri, tyhja);
+    return juuri;
+  }
+
+  const lista = el("ul", "yo-lista");
+  for (const t of osuvat) {
+    const kohta = el("li");
+    const rivi = el("button", "yo-rivi");
+    rivi.type = "button";
+    lisaa(rivi, enkkuOsatunnus(t.osa));
+
+    const paa = el("div", "yo-rivi-paa");
+    lisaa(paa, el("span", "yo-rivi-otsikko", t.otsikko));
+    lisaa(paa, el("span", "yo-haalea yo-pieni",
+      `${enkkuKokeenNimi(t.koe)} · tehtävä ${t.numero}`));
+    lisaa(rivi, paa);
+
+    const meta = el("div", "yo-rivi-meta");
+    if (t.aanitteita) lisaa(meta, yoSiru(`${t.aanitteita} ääntä`));
+    if (t.esseita) lisaa(meta, yoSiru(`${t.esseita} essee`, "lime"));
+    else if (t.kysymyksia) lisaa(meta, yoSiru(`${t.kysymyksia} kysymystä`));
+    const paras = enkkuParas(t.id);
+    lisaa(meta, yoSiru(paras ? `${paras.pisteet}/${t.pisteet} p.` : `${t.pisteet} p.`));
+    lisaa(meta, enkkuTilamerkki(t));
+    lisaa(rivi, meta);
+
+    rivi.addEventListener("click", () => enkkuAvaa(t));
+    lisaa(kohta, rivi);
+    lisaa(lista, kohta);
+  }
+  lisaa(juuri, lista);
+  return juuri;
+}
+
+/* Avaaminen hakee kokeen sisällön. Lataus on näkyvä tila eikä tyhjä ruutu,
+   koska tiedosto on satoja kilotavuja ja tulee verkosta. */
+function enkkuAvaa(t) {
+  enkkuAvoin = t.id;
+  enkkuVastaukset = {};
+  enkkuTarkistus = null;
+  enkkuLatausVirhe = "";
+  enkkuAvoinKoe = koeValimuisti.get(t.koe) || null;
+  piirra();
+  window.scrollTo(0, 0);
+  if (enkkuAvoinKoe) return;
+  lataaKoe(t.koe).then((koe) => {
+    if (enkkuAvoin !== t.id) return;
+    enkkuAvoinKoe = koe;
+    piirra();
+  }).catch((virhe) => {
+    if (enkkuAvoin !== t.id) return;
+    enkkuLatausVirhe = virhe.message;
+    piirra();
+  });
+}
+
+/* ==========================================================================
+   Äänite
+
+   Kokeessa kuuntelukertoja on rajattu, ja rajoitus on osa tehtävää: jos
+   nauhan saa soittaa kymmenesti, tehtävä on eri tehtävä. Raja on siksi
+   voimassa myös harjoitellessa, mutta sen saa nollata erikseen – tämä on
+   harjoittelua, ei koe.
+   ========================================================================== */
+function enkkuAanitteenAvain(src) { return src; }
+
+function enkkuSoitin(solmu) {
+  const src = solmu.dataset.src;
+  if (!src) return;
+  const kertoja = Number(solmu.dataset.times || 0);
+  const otsikko = solmu.querySelector(".lm-audio__title")?.textContent?.trim() || "Äänite";
+  const avain = enkkuAanitteenAvain(src);
+
+  solmu.textContent = "";
+  solmu.classList.add("enkku-soitin");
+
+  const aani = document.createElement("audio");
+  aani.src = src;
+  aani.preload = "none";
+
+  const rivi = el("div", "enkku-soitin-rivi");
+  const nappi = el("button", "enkku-soitin-nappi");
+  nappi.type = "button";
+  const merkki = ikoni('<polygon points="6,4 19,12 6,20"/>', 18);
+  lisaa(nappi, merkki);
+  lisaa(rivi, nappi);
+
+  const tiedot = el("div", "kasvaa");
+  lisaa(tiedot, el("div", "enkku-soitin-otsikko", otsikko));
+  const tila = el("div", "yo-pieni yo-haalea");
+  lisaa(tiedot, tila);
+  lisaa(rivi, tiedot);
+
+  const palkki = el("div", "enkku-soitin-palkki");
+  const tayte = el("i");
+  lisaa(palkki, tayte);
+
+  /* Nollaus on oma nappinsa eikä rajan ohitus vahingossa: sen painaminen on
+     tietoinen päätös poiketa koetilanteesta. */
+  const nollaa = el("button", "yo-nappi", "Nollaa kuuntelukerrat");
+  nollaa.type = "button";
+  nollaa.dataset.laji = "vaalea";
+  nollaa.hidden = true;
+  nollaa.addEventListener("click", () => {
+    enkkuKuuntelut.set(avain, 0);
+    paivita();
+  });
+
+  const kaytetty = () => enkkuKuuntelut.get(avain) || 0;
+  const loppu = () => kertoja > 0 && kaytetty() >= kertoja;
+
+  function paivita() {
+    if (!kertoja) {
+      tila.textContent = "Kuuntelukertoja ei ole rajattu";
+    } else {
+      const jaljella = Math.max(0, kertoja - kaytetty());
+      tila.textContent = jaljella
+        ? `Kuuntelukertoja jäljellä: ${jaljella}/${kertoja}`
+        : `Kuuntelukerrat käytetty (${kertoja})`;
+    }
+    nappi.disabled = loppu() && aani.paused;
+    nollaa.hidden = !loppu();
+  }
+
+  nappi.addEventListener("click", () => {
+    if (aani.paused) {
+      if (loppu()) return;
+      /* Kerta lasketaan soiton alkaessa eikä sen loputtua: kokeessakin
+         kerta kuluu, vaikka nauhan keskeyttäisi. */
+      if (aani.currentTime === 0 || aani.ended) {
+        enkkuKuuntelut.set(avain, kaytetty() + 1);
+      }
+      aani.play().catch(() => {
+        tila.textContent = "Äänitettä ei saatu soimaan. Se haetaan Ylen palvelimelta.";
+      });
+    } else {
+      aani.pause();
+    }
+    paivita();
+  });
+
+  aani.addEventListener("play", () => {
+    merkki.innerHTML = '<rect x="7" y="5" width="3.5" height="14" rx="1"/>'
+                     + '<rect x="13.5" y="5" width="3.5" height="14" rx="1"/>';
+    paivita();
+  });
+  const seis = () => {
+    merkki.innerHTML = '<polygon points="6,4 19,12 6,20"/>';
+    paivita();
+  };
+  aani.addEventListener("pause", seis);
+  aani.addEventListener("ended", () => { aani.currentTime = 0; seis(); });
+  aani.addEventListener("timeupdate", () => {
+    if (!aani.duration) return;
+    tayte.style.width = `${(aani.currentTime / aani.duration) * 100}%`;
+  });
+
+  lisaa(solmu, rivi);
+  lisaa(solmu, palkki);
+  lisaa(solmu, nollaa);
+  lisaa(solmu, aani);
+  paivita();
+}
+
+/* ==========================================================================
+   Vastauskentät
+
+   Kysymys tietää itse, mitä siltä kysytään. Monivalinta ja pudotusvalikko
+   kantavat pisteet vaihtoehdoissaan, lyhyt vastaus hyväksyttyjen listan, ja
+   avoin kysymys ei kanna mitään – sen arvioi Claude tai lukija itse.
+   ========================================================================== */
+function enkkuVastauskentta(q) {
+  if (q.kind === "choice")   return enkkuMonivalinta(q);
+  if (q.kind === "dropdown") return enkkuPudotus(q);
+  if (q.kind === "scored")   return enkkuLyhyt(q);
+  return enkkuAvoinKentta(q);
+}
+
+function enkkuTulos(q) {
+  return enkkuTarkistus ? enkkuTarkistus.kysymykset[q.num] : null;
+}
+
+function enkkuMonivalinta(q) {
+  const lohko = el("div", "enkku-valinnat");
+  const tulos = enkkuTulos(q);
+  for (const v of q.options) {
+    const label = el("label", "enkku-valinta");
+    const nappi = el("input");
+    nappi.type = "radio";
+    nappi.name = `enkku-${q.num}`;
+    nappi.value = v.id;
+    nappi.checked = enkkuVastaukset[q.num] === v.id;
+    nappi.disabled = Boolean(tulos);
+    nappi.addEventListener("change", () => { enkkuVastaukset[q.num] = v.id; });
+    lisaa(label, nappi);
+    const teksti = el("span");
+    teksti.innerHTML = v.html;
+    lisaa(label, teksti);
+    /* Tarkistuksen jälkeen oikea vaihtoehto näkyy aina, myös silloin kun se
+       jäi valitsematta: muuten virheestä ei oppisi mitään. */
+    if (tulos) {
+      if (v.score > 0) label.dataset.tila = "oikein";
+      else if (enkkuVastaukset[q.num] === v.id) label.dataset.tila = "vaarin";
+    }
+    lisaa(lohko, label);
+  }
+  return lohko;
+}
+
+function enkkuPudotus(q) {
+  const tulos = enkkuTulos(q);
+  const valitsin = el("select", "enkku-pudotus");
+  valitsin.setAttribute("aria-label", `Kysymys ${q.num}`);
+  valitsin.disabled = Boolean(tulos);
+  const tyhja = el("option", null, "– valitse –");
+  tyhja.value = "";
+  lisaa(valitsin, tyhja);
+  for (const v of q.options) {
+    const kohta = el("option", null, (v.html || "").replace(/<[^>]*>/g, ""));
+    kohta.value = v.id;
+    if (enkkuVastaukset[q.num] === v.id) kohta.selected = true;
+    lisaa(valitsin, kohta);
+  }
+  valitsin.addEventListener("change", () => { enkkuVastaukset[q.num] = valitsin.value; });
+  if (tulos) valitsin.dataset.tila = tulos.oikein ? "oikein" : "vaarin";
+  if (!tulos) return valitsin;
+
+  const kuori = el("span", "enkku-inline");
+  lisaa(kuori, valitsin);
+  const oikea = q.options.find((v) => v.score > 0);
+  if (oikea && !tulos.oikein) {
+    lisaa(kuori, el("span", "enkku-oikea", (oikea.html || "").replace(/<[^>]*>/g, "")));
+  }
+  return kuori;
+}
+
+function enkkuLyhyt(q) {
+  const tulos = enkkuTulos(q);
+  const kuori = el("span", "enkku-inline");
+  const kentta = el("input", "enkku-lyhyt");
+  kentta.type = "text";
+  kentta.setAttribute("aria-label", `Kysymys ${q.num}`);
+  if (q.hint) kentta.placeholder = q.hint;
+  kentta.value = enkkuVastaukset[q.num] || "";
+  kentta.disabled = Boolean(tulos);
+  kentta.addEventListener("input", () => { enkkuVastaukset[q.num] = kentta.value; });
+  if (tulos) kentta.dataset.tila = tulos.oikein ? "oikein" : "vaarin";
+  lisaa(kuori, kentta);
+  if (tulos && !tulos.oikein) {
+    lisaa(kuori, el("span", "enkku-oikea",
+      (q.accepted || []).filter((v) => v.score > 0).map((v) => v.text).join(" / ")));
+  }
+  return kuori;
+}
+
+/* Avoin kysymys: esseelle Abitin editori, muille tavallinen tekstikenttä.
+   Esseessä muotoilu on osa vastausta, lyhyessä se ei ole. */
+function enkkuAvoinKentta(q) {
+  const lohko = el("div", "enkku-avoin");
+  if (q.essay) {
+    const kentta = vastauskentta(enkkuVastaukset[q.num] || "",
+      "Kirjoita vastauksesi tähän.");
+    kentta.solmu.addEventListener("focusout", () => {
+      enkkuVastaukset[q.num] = kentta.html();
+    });
+    enkkuEsseekentat.set(q.num, kentta);
+    lisaa(lohko, kentta.solmu);
+  } else {
+    const kentta = el("textarea", "enkku-tekstikentta");
+    kentta.rows = q.singleLine ? 2 : 4;
+    kentta.value = enkkuVastaukset[q.num] || "";
+    kentta.setAttribute("aria-label", `Kysymys ${q.num}`);
+    kentta.addEventListener("input", () => { enkkuVastaukset[q.num] = kentta.value; });
+    lisaa(lohko, kentta);
+  }
+  lisaa(lohko, el("p", "yo-pieni yo-haalea",
+    "Avoin vastaus: pisteet tulevat Clauden arviosta tai omasta arviostasi."));
+  return lohko;
+}
+
+/* ==========================================================================
+   Konetarkistus
+
+   983 kysymyksestä 814 kantaa oikean vastauksen mukanaan: monivalinnat ja
+   pudotusvalikot vaihtoehtojensa pisteissä, lyhyet vastaukset hyväksyttyjen
+   listassa. Ne tarkistetaan heti eikä niistä tarvitse kysyä keneltäkään.
+   ========================================================================== */
+
+/* Lyhyen vastauksen vertailu on armollinen muodolle mutta ei sisällölle:
+   isot kirjaimet, välimerkit ja ylimääräiset välilyönnit eivät ole se asia,
+   jota kysymys mittaa. */
+function enkkuNormaali(teksti) {
+  return (teksti || "")
+    .toLowerCase()
+    .replace(/[’´`]/g, "'")
+    .replace(/[.,!?;:"]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function enkkuKoneellinen(q) {
+  return q.kind === "choice" || q.kind === "dropdown" || q.kind === "scored";
+}
+
+function enkkuPisteytaKysymys(q, vastaus) {
+  if (q.kind === "choice" || q.kind === "dropdown") {
+    const valittu = (q.options || []).find((v) => v.id === vastaus);
+    return valittu ? valittu.score : 0;
+  }
+  if (q.kind === "scored") {
+    const annettu = enkkuNormaali(vastaus);
+    if (!annettu) return 0;
+    let paras = 0;
+    for (const v of q.accepted || []) {
+      if (enkkuNormaali(v.text) === annettu) paras = Math.max(paras, v.score);
+    }
+    return paras;
+  }
+  return 0;
+}
+
+function enkkuTarkista(tehtava) {
+  const kysymykset = {};
+  let koneelliset = 0;
+  let avoimet = 0;
+  for (const num of tehtava.order) {
+    const q = tehtava.questions[num];
+    if (!q) continue;
+    if (!enkkuKoneellinen(q)) { avoimet += q.points; continue; }
+    const pisteet = enkkuPisteytaKysymys(q, enkkuVastaukset[num]);
+    kysymykset[num] = { pisteet, oikein: pisteet >= q.points && q.points > 0 };
+    koneelliset += pisteet;
+  }
+  enkkuTarkistus = { kysymykset, koneelliset, avoimet };
+}
+
+/* ==========================================================================
+   Yksittäinen tehtävä
+   ========================================================================== */
+function enkkuTehtavanSivu(t) {
+  const juuri = el("div", "yo-sivu");
+
+  const paa = el("div", "yo-paa");
+  const vasen = el("div");
+  lisaa(vasen, el("span", "yo-silmakulma",
+    `${enkkuKokeenNimi(t.koe)} · tehtävä ${t.numero}`));
+  lisaa(vasen, el("h1", null, t.otsikko));
+  const meta = el("div", "yo-rivi-meta");
+  lisaa(meta, enkkuOsatunnus(t.osa));
+  lisaa(meta, yoSiru(`${t.pisteet} p.`));
+  if (t.kysymyksia) lisaa(meta, yoSiru(`${t.kysymyksia} kysymystä`));
+  lisaa(meta, enkkuTilamerkki(t));
+  lisaa(vasen, meta);
+  lisaa(paa, vasen);
+  lisaa(paa, yoAjanottoLohko(t.id));
+  lisaa(juuri, paa);
+
+  if (enkkuLatausVirhe) {
+    const kortti = el("div", "yo-kortti");
+    lisaa(kortti, el("h2", null, "Tehtävää ei saatu ladattua"));
+    lisaa(kortti, el("p", "yo-haalea", enkkuLatausVirhe));
+    lisaa(juuri, kortti);
+    return juuri;
+  }
+  if (!enkkuAvoinKoe) {
+    const kortti = el("div", "yo-kortti");
+    lisaa(kortti, el("p", "yo-haalea", "Ladataan tehtävää…"));
+    lisaa(juuri, kortti);
+    return juuri;
+  }
+
+  const tehtava = enkkuAvoinKoe.tasks.find((x) => x.id === t.id);
+  if (!tehtava) {
+    const kortti = el("div", "yo-kortti");
+    lisaa(kortti, el("p", "yo-haalea", `Tehtävää ${t.id} ei ole kokeen tiedostossa.`));
+    lisaa(juuri, kortti);
+    return juuri;
+  }
+
+  const ruudukko = el("div", "yo-ratkaisu");
+
+  const anto = el("div", "yo-kortti yo-anto");
+  lisaa(anto, enkkuSisalto(tehtava));
+  lisaa(ruudukko, anto);
+
+  const sivu = el("div", "yo-sivusarake");
+  lisaa(sivu, enkkuTarkistuslohko(t, tehtava));
+  const litteroinnit = enkkuLitterointilohko(tehtava);
+  if (litteroinnit) lisaa(sivu, litteroinnit);
+  const avoimet = enkkuAvoimetLohko(t, tehtava);
+  if (avoimet) lisaa(sivu, avoimet);
+  lisaa(sivu, enkkuLahdelohko(t));
+  const historia = enkkuHistorialohko(t);
+  if (historia) lisaa(sivu, historia);
+  lisaa(ruudukko, sivu);
+
+  lisaa(juuri, ruudukko);
+  return juuri;
+}
+
+/* Tehtävänanto on valmista HTML:ää omasta aineistosta. Vastauspaikat ja
+   äänitteet ovat siinä tyhjinä paikanpitäjinä, jotka täytetään tässä. */
+function enkkuSisalto(tehtava) {
+  const lohko = el("div", "yo-teksti enkku-teksti");
+  lohko.innerHTML = tehtava.html;
+
+  for (const solmu of lohko.querySelectorAll(".lm-audio")) enkkuSoitin(solmu);
+
+  for (const solmu of lohko.querySelectorAll(".lm-answer")) {
+    const num = solmu.dataset.q;
+    const q = tehtava.questions[num];
+    if (!q) continue;
+    solmu.textContent = "";
+    lisaa(solmu, enkkuVastauskentta(q));
+    const tulos = enkkuTulos(q);
+    if (tulos) {
+      const merkki = el("span", "enkku-pisteet",
+        `${tulos.pisteet}/${q.points} p.`);
+      merkki.dataset.tila = tulos.oikein ? "oikein" : "vaarin";
+      lisaa(solmu, merkki);
+    }
+  }
+
+  /* Aineistotekstit ovat tehtävän osa, mutta ne vievät paljon tilaa, joten
+     ne avautuvat erikseen silloin kun niitä luetaan. */
+  for (const materiaali of tehtava.materials || []) {
+    const avattava = el("details", "yo-avattava enkku-aineisto");
+    avattava.open = true;
+    lisaa(avattava, el("summary", null, materiaali.title || materiaali.label || "Aineisto"));
+    const sisus = el("div", "yo-teksti");
+    sisus.innerHTML = materiaali.html;
+    lisaa(avattava, sisus);
+    lisaa(lohko, avattava);
+  }
+  return lohko;
+}
+
+function enkkuLitterointilohko(tehtava) {
+  if (!(tehtava.transcripts || []).length) return null;
+  const lohko = el("div", "yo-kortti");
+  lisaa(lohko, el("span", "yo-silmakulma", "Litteroinnit"));
+  lisaa(lohko, el("p", "yo-pieni yo-haalea",
+    "Avaa vasta kuuntelun jälkeen: teksti kertoo vastaukset."));
+  for (const litterointi of tehtava.transcripts) {
+    const avattava = el("details", "yo-avattava");
+    lisaa(avattava, el("summary", "yo-pieni", litterointi.title || "Litterointi"));
+    const sisus = el("div", "yo-teksti");
+    sisus.innerHTML = litterointi.html;
+    lisaa(avattava, sisus);
+    lisaa(lohko, avattava);
+  }
+  return lohko;
+}
+
+function enkkuLahdelohko(t) {
+  const koe = enkkuKokeet().find((k) => k.koe === t.koe);
+  const lohko = el("div", "yo-kortti");
+  lisaa(lohko, el("span", "yo-silmakulma", "Lähteet"));
+  const linkit = el("div", "yo-linkit");
+  const lisaaLinkki = (teksti, url) => {
+    if (!url) return;
+    const a = el("a", "yo-nappi", teksti);
+    a.dataset.laji = "vaalea";
+    a.href = url; a.target = "_blank"; a.rel = "noopener";
+    lisaa(linkit, a);
+  };
+  lisaaLinkki("Koe Abitreeneissä", koe?.lahteet?.yle);
+  lisaaLinkki("YTL:n pisteytysohje", koe?.lahteet?.hvp);
+  lisaa(lohko, linkit);
+  return lohko;
+}
+
+/* ==========================================================================
+   Tarkistus ja yritys
+   ========================================================================== */
+function enkkuTarkistuslohko(t, tehtava) {
+  const lohko = el("div", "yo-kortti");
+  lisaa(lohko, el("span", "yo-silmakulma", "Tarkistus"));
+
+  const koneellisia = tehtava.order
+    .filter((n) => tehtava.questions[n] && enkkuKoneellinen(tehtava.questions[n])).length;
+  const avoimia = tehtava.order.length - koneellisia;
+
+  if (!enkkuTarkistus) {
+    lisaa(lohko, el("p", "yo-pieni yo-haalea",
+      koneellisia && avoimia
+        ? `${koneellisia} kysymystä tarkistuu heti, ${avoimia} tarvitsee arvion.`
+        : koneellisia
+          ? `${koneellisia} kysymystä tarkistuu heti.`
+          : "Tehtävässä on vain avoimia kysymyksiä."));
+    if (koneellisia) {
+      const nappi = el("button", "yo-nappi", "Tarkista vastaukset");
+      nappi.type = "button";
+      nappi.dataset.laji = "tumma";
+      nappi.addEventListener("click", () => {
+        enkkuKeraaEsseet();
+        enkkuTarkista(tehtava);
+        piirra();
+      });
+      lisaa(lohko, lisaa(el("div", "yo-linkit"), nappi));
+      return lohko;
+    }
+    enkkuTarkista(tehtava);
+  }
+
+  const { koneelliset, avoimet } = enkkuTarkistus;
+  const koneenMaksimi = t.pisteet - avoimet;
+  if (koneenMaksimi > 0) {
+    lisaa(lohko, el("p", "enkku-summa",
+      `${koneelliset}/${koneenMaksimi} p. koneellisesti tarkistetuista`));
+    lisaa(lohko, enkkuPalkki(koneelliset, koneenMaksimi));
+  }
+  if (avoimet > 0) {
+    lisaa(lohko, el("p", "yo-pieni yo-haalea",
+      `Avoimista kysymyksistä on jaossa ${avoimet} p. Arvioi ne alla.`));
+  }
+  return lohko;
+}
+
+function enkkuPalkki(arvo, maksimi) {
+  const palkki = el("div", "enkku-palkki");
+  const tayte = el("i");
+  tayte.style.width = `${maksimi ? (arvo / maksimi) * 100 : 0}%`;
+  lisaa(palkki, tayte);
+  return palkki;
+}
+
+/* Editori ei kerro muutoksistaan joka näppäimellä, joten esseiden sisältö
+   kysytään kentiltä erikseen ennen jokaista tarkistusta ja tallennusta. */
+function enkkuKeraaEsseet() {
+  for (const [num, kentta] of enkkuEsseekentat) {
+    enkkuVastaukset[num] = kentta.html();
+  }
+}
+
+/* ==========================================================================
+   Avoimet kysymykset
+
+   Promptin muoto on laudista: VIRHE-rivit kertyvät virhelokiin ja
+   ILMAUS-rivit sanastoon, joten arvio ei jää yhteen lukuun.
+   ========================================================================== */
+function enkkuPrompti(t, tehtava) {
+  const avoimet = tehtava.order
+    .map((n) => tehtava.questions[n])
+    .filter((q) => q && !enkkuKoneellinen(q));
+  if (!avoimet.length) return "";
+
+  const osa = ENKKU_OSAT[t.osa]?.nimi || t.osa;
+  const kysymykset = avoimet.map((q) => {
+    const vastaus = (enkkuVastaukset[q.num] || "").trim();
+    return `<kysymys numero="${q.num}" pisteet="${q.points}">\n`
+      + `${yoTekstiksi(q.titleHtml || "")}\n`
+      + `<vastaus>\n${vastaus ? yoTekstiksi(vastaus) : "(tyhjä vastaus)"}\n</vastaus>\n`
+      + `</kysymys>`;
+  }).join("\n\n");
+
+  const maksimi = avoimet.reduce((s, q) => s + q.points, 0);
+  return `Toimi ylioppilastutkintolautakunnan englannin sensorina. Arvioi alla olevat vastaukset tiukasti YTL:n arvostelun mukaan.
+
+Tehtävä ${t.numero}: ${t.otsikko}, englanti pitkä, ${enkkuKokeenNimi(t.koe)}, ${osa}.
+
+<tehtavananto>
+${yoTekstiksi(tehtava.html).slice(0, 4000)}
+</tehtavananto>
+
+${kysymykset}
+
+Ohjeet:
+1. Arvioi jokainen kysymys erikseen: vastaako se kysyttyyn, onko sisältö oikein, ja onko kieli ymmärrettävää. Kuuntelussa ja luetun ymmärtämisessä kieliasu ei vaikuta pisteisiin, kirjoittamisessa vaikuttaa.
+2. Kirjoita jokaisesta selvästä kielivirheestä oma rivinsä muodossa:
+   VIRHE: <virheellinen ilmaus> → <korjattu> (<mikä sääntö>)
+3. Kirjoita jokaisesta ilmauksesta, joka olisi nostanut vastausta, oma rivinsä muodossa:
+   ILMAUS: <englanniksi> = <suomeksi>
+4. Anna kysymyskohtaiset pisteet muodossa: PISTEET 1.1: x/y
+5. Anna lopuksi yhteispisteet omalla rivillään muodossa: PISTEET: x/${maksimi}
+6. Kerro yhdellä lauseella, mikä yksittäinen muutos olisi nostanut pisteitä eniten.`;
+}
+
+function enkkuAvoimetLohko(t, tehtava) {
+  const avoimet = tehtava.order
+    .map((n) => tehtava.questions[n])
+    .filter((q) => q && !enkkuKoneellinen(q));
+  if (!avoimet.length && !enkkuTarkistus) return null;
+
+  const lohko = el("div", "yo-kortti");
+  lisaa(lohko, el("span", "yo-silmakulma",
+    avoimet.length ? "Avoimet kysymykset" : "Yritys"));
+
+  const avoinPisteet = new Map();
+  if (avoimet.length) {
+    const kopioi = el("button", "yo-nappi", "Kopioi Claude-prompti");
+    kopioi.type = "button";
+    kopioi.dataset.laji = "tumma";
+    kopioi.addEventListener("click", async () => {
+      enkkuKeraaEsseet();
+      const teksti = enkkuPrompti(t, tehtava);
+      try {
+        await navigator.clipboard.writeText(teksti);
+        kopioi.textContent = "Kopioitu ✓";
+      } catch {
+        kopioi.textContent = "Kopioi teksti alta";
+        const varalla = yoTekstikentta(8, "", teksti);
+        varalla.readOnly = true;
+        lisaa(lohko, varalla);
+        varalla.select();
+      }
+      setTimeout(() => { kopioi.textContent = "Kopioi Claude-prompti"; }, 2500);
+    });
+    const claude = el("a", "yo-nappi", "Avaa Claude.ai ↗");
+    claude.dataset.laji = "vaalea";
+    claude.href = "https://claude.ai/new";
+    claude.target = "_blank"; claude.rel = "noopener";
+    lisaa(lohko, lisaa(el("div", "yo-linkit"), kopioi, claude));
+
+    for (const q of avoimet) {
+      const kentta = el("input");
+      kentta.type = "number";
+      kentta.min = "0"; kentta.max = String(q.points); kentta.step = "1";
+      kentta.className = "yo-pisteluku";
+      avoinPisteet.set(q.num, kentta);
+      lisaa(lohko, yoKentta(`Kysymys ${q.num} (0–${q.points})`, kentta));
+    }
+  }
+
+  const clauden = yoTekstikentta(3,
+    'Liitä Clauden koko vastaus tähän. Pisteet luetaan riveistä "PISTEET 1.1: x/y".');
+  clauden.setAttribute("aria-label", "Clauden vastaus");
+  const viesti = el("span", "yo-pieni yo-viesti");
+  clauden.addEventListener("input", () => {
+    if (!clauden.value.trim()) { viesti.textContent = ""; return; }
+    let loydetty = 0;
+    for (const [num, kentta] of avoinPisteet) {
+      const pisteet = enkkuLuePisteet(clauden.value, num);
+      if (pisteet === null) continue;
+      const q = tehtava.questions[num];
+      kentta.value = String(Math.max(0, Math.min(q.points, pisteet)));
+      loydetty++;
+    }
+    if (loydetty) {
+      viesti.textContent = `Luettiin pisteet ${loydetty} kysymykselle.`;
+      viesti.dataset.savy = "ok";
+    } else {
+      viesti.textContent = 'Rivejä "PISTEET 1.1: x/y" ei löytynyt. Kirjoita pisteet itse.';
+      viesti.dataset.savy = "varo";
+    }
+  });
+  if (avoimet.length) {
+    lisaa(lohko, yoKentta("Clauden vastaus (valinnainen)", clauden, viesti));
+  }
+
+  const virhe = el("p", "yo-pieni yo-viesti");
+  virhe.dataset.savy = "varo";
+  lisaa(lohko, virhe);
+
+  const tallennaNappi = el("button", "yo-nappi", "Tallenna yritys");
+  tallennaNappi.type = "button";
+  tallennaNappi.dataset.laji = "tumma";
+  tallennaNappi.addEventListener("click", () => {
+    enkkuKeraaEsseet();
+    if (!enkkuTarkistus) enkkuTarkista(tehtava);
+    let avoimetPisteet = 0;
+    for (const [num, kentta] of avoinPisteet) {
+      if (kentta.value === "") {
+        virhe.textContent = `Kysymykseltä ${num} puuttuvat pisteet.`;
+        return;
+      }
+      const q = tehtava.questions[num];
+      avoimetPisteet += Math.max(0, Math.min(q.points, Math.round(Number(kentta.value))));
+    }
+    const yhteensa = enkkuTarkistus.koneelliset + avoimetPisteet;
+
+    edistyminen.yoYritykset = edistyminen.yoYritykset || [];
+    edistyminen.yoYritykset.push({
+      tehtava: t.id,
+      aika: Date.now(),
+      pisteet: yhteensa,
+      maksimi: t.pisteet,
+      kesto: yoKaytettyAika(t.id),
+      koneelliset: enkkuTarkistus.koneelliset,
+      avoimet: avoimetPisteet,
+      vastaukset: { ...enkkuVastaukset },
+      clauden: clauden.value.trim(),
+      arvioija: clauden.value.trim() ? "claude" : "itse",
+      lahde: "pankki",
+    });
+    if (clauden.value.trim()) enkkuPoimiPalaute(t, clauden.value);
+    if (edistyminen.yoAjat) delete edistyminen.yoAjat[t.id];
+    yoTauolla = true;
+    tallenna();
+    enkkuAvoin = null;
+    enkkuVastaukset = {};
+    enkkuTarkistus = null;
+    enkkuEsseekentat.clear();
+    piirra();
+    window.scrollTo(0, 0);
+  });
+  lisaa(lohko, lisaa(el("div", "yo-linkit"), tallennaNappi));
+  return lohko;
+}
+
+/* Kysymyskohtainen pisterivi. Numero on muotoa 1.1, joten piste on
+   suojattava – muuten se osuisi mihin tahansa merkkiin. */
+function enkkuLuePisteet(teksti, numero) {
+  const suojattu = numero.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const osumat = [...teksti.matchAll(
+    new RegExp(`PISTEET\\s*${suojattu}\\s*[:：]\\s*\\**\\s*(\\d+(?:[.,]\\d+)?)`, "gi"))];
+  const viimeinen = osumat.at(-1);
+  if (!viimeinen) return null;
+  const luku = Number(viimeinen[1].replace(",", "."));
+  return Number.isFinite(luku) ? Math.round(luku) : null;
+}
+
+function enkkuHistorialohko(t) {
+  const yritykset = (edistyminen.yoYritykset || [])
+    .filter((y) => y.tehtava === t.id).slice().reverse();
+  if (!yritykset.length) return null;
+
+  const lohko = el("div", "yo-kortti");
+  lisaa(lohko, el("span", "yo-silmakulma", `Aiemmat yritykset (${yritykset.length})`));
+  for (const y of yritykset) {
+    const rivi = el("details", "yo-avattava");
+    const otsikko = el("summary");
+    lisaa(otsikko, el("span", "yo-pisteluku-teksti", `${y.pisteet}/${y.maksimi}`));
+    lisaa(otsikko, el("span", "yo-haalea yo-pieni",
+      ` ${new Date(y.aika).toLocaleDateString("fi-FI")} · `
+      + (y.arvioija === "claude" ? "Claude" : "itsearvio")));
+    lisaa(rivi, otsikko);
+    if (typeof y.koneelliset === "number") {
+      lisaa(rivi, el("p", "yo-pieni yo-haalea",
+        `Koneellisesti ${y.koneelliset} p. · avoimista ${y.avoimet || 0} p.`));
+    }
+    if (y.clauden) {
+      const claude = el("details", "yo-avattava");
+      lisaa(claude, el("summary", "yo-pieni", "Clauden arvio"));
+      lisaa(claude, el("pre", "yo-esimuotoiltu", y.clauden));
+      lisaa(rivi, claude);
+    }
+    lisaa(lohko, rivi);
+  }
+  return lohko;
+}
+
+/* ==========================================================================
+   Palautteen poiminta
+
+   Clauden arvio on pitkä teksti, ja ilman poimintaa se jäisi yhdeksi
+   luvuksi historiaan. VIRHE-rivit menevät virhelokiin, jossa ne näkyvät
+   tilannesivulla, ja ILMAUS-rivit sanastokoriin, josta ne kategorisoidaan
+   myöhemmin varsinaiseen sanastoon.
+   ========================================================================== */
+function enkkuPoimiPalaute(t, teksti) {
+  const mista = `${enkkuKokeenNimi(t.koe)} · tehtävä ${t.numero}`;
+
+  for (const rivi of teksti.matchAll(/^\s*VIRHE\s*[:：]\s*(.+)$/gim)) {
+    const sisalto = rivi[1].trim();
+    if (!sisalto) continue;
+    /* Nuolen molemmat puolet talteen erikseen: virheloki näyttää mitä
+       kirjoitettiin ja mikä olisi ollut oikein, kuten harjoituksissakin. */
+    const jako = sisalto.split(/\s*(?:→|->|=>)\s*/);
+    edistyminen.virheloki.unshift({
+      aika: Date.now(),
+      kortti: `yo:${t.id}:${Date.now()}:${Math.random().toString(36).slice(2, 7)}`,
+      sana: (jako[0] || sisalto).slice(0, 80),
+      suunta: "yo",
+      kirjoitettu: (jako[0] || "").trim().slice(0, 80),
+      oikea: (jako[1] || sisalto).trim().slice(0, 120),
+      mista,
+    });
+  }
+  edistyminen.virheloki = edistyminen.virheloki.slice(0, 200);
+
+  for (const rivi of teksti.matchAll(/^\s*ILMAUS\s*[:：]\s*(.+)$/gim)) {
+    const sisalto = rivi[1].trim();
+    if (!sisalto) continue;
+    const jako = sisalto.split(/\s*=\s*/);
+    const sana = (jako[0] || "").trim();
+    if (!sana) continue;
+    /* Sama ilmaus ei kerry koriin kahdesti, vaikka se nousisi useasta
+       arviosta: korissa on tarkoitus olla työlista, ei loki. */
+    if (omatSanat().some((s) => s.sana.toLowerCase() === sana.toLowerCase())) continue;
+    omatSanat().push({
+      sana,
+      konteksti: (jako[1] || "").trim(),
+      mista: `${aine.nimi} · ${mista}`,
+      aika: Date.now(),
+    });
+  }
+}
+
+/* Tehtävästä poistuminen tyhjentää vastaukset: kesken jäänyt vastaus ei ole
+   luonnos vaan yritys, jota ei viety loppuun. Käytetty aika jää talteen. */
+function enkkuSulje() {
+  enkkuAvoin = null;
+  enkkuAvoinKoe = null;
+  enkkuVastaukset = {};
+  enkkuTarkistus = null;
+  enkkuEsseekentat.clear();
+}
