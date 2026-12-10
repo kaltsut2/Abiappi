@@ -195,6 +195,13 @@ function yhdistaEdistyminen(paikallinen, etainen) {
      lähempänä totuutta kuin kumpikaan muu valinta. */
   tulos.yoAikaSek = Math.max(paikallinen.yoAikaSek || 0, etainen.yoAikaSek || 0);
 
+  /* Sanakori on tapahtumalista kuten yrityksetkin: lukiessa poimitut sanat
+     eivät saa kadota siksi, että toinen laite synkronoi ensin. */
+  const sanat = new Map();
+  for (const x of (etainen.omatSanat || [])) sanat.set(`${x.sana}|${x.aika}`, x);
+  for (const x of (paikallinen.omatSanat || [])) sanat.set(`${x.sana}|${x.aika}`, x);
+  tulos.omatSanat = [...sanat.values()].sort((a, b) => a.aika - b.aika);
+
   const loki = new Map();
   for (const v of (etainen.virheloki || [])) loki.set(`${v.kortti}|${v.aika}`, v);
   for (const v of (paikallinen.virheloki || [])) loki.set(`${v.kortti}|${v.aika}`, v);
@@ -217,10 +224,24 @@ function synkkaRunko(e) {
     yoLuonnokset: e.yoLuonnokset || {},
     yoOmat: e.yoOmat || [],
     yoAikaSek: e.yoAikaSek || 0,
+    omatSanat: e.omatSanat || [],
   };
 }
 
 const synkkaSisalto = (e) => JSON.stringify(synkkaRunko(e));
+
+/* Commit-viesti kertoo mitä tiedostossa on. Sama repo sisältää kolmen
+   aineen tiedostot, joten pelkkä "abiappi" ei erottaisi niitä toisistaan. */
+function synkkaMuutosTiivistelma() {
+  const osat = [];
+  const yrityksia = (edistyminen.yoYritykset || []).length;
+  const kortteja = Object.keys(edistyminen.kortit || {}).length;
+  const sanoja = (edistyminen.omatSanat || []).length;
+  if (yrityksia) osat.push(`${yrityksia} yritystä`);
+  if (kortteja) osat.push(`${kortteja} korttia`);
+  if (sanoja) osat.push(`${sanoja} sanaa korissa`);
+  return osat.join(", ") || "ei vielä edistymistä";
+}
 
 /* ==========================================================================
    Synkronointi
@@ -261,7 +282,7 @@ async function synkronoi() {
           break;
         }
         const vastaus = await synkkaPyynto("PUT", {
-          message: `abiappi: ${(edistyminen.yoYritykset || []).length} yritystä`,
+          message: `abiappi/${aine.id}: ${synkkaMuutosTiivistelma()}`,
           content: synkkaBase64(JSON.stringify(synkkaRunko(edistyminen), null, 1)),
           ...(etainen.sha ? { sha: etainen.sha } : {}),
         });
