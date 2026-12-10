@@ -1649,16 +1649,59 @@ function avaaVarmuuskopiot() {
 /* Tilanne-sivu on vasta varattu paikka: kielten koonti rakennetaan
    myöhemmin. Tyhjä sivu kertoo sen suoraan sen sijaan, että välilehti
    näyttäisi rikkinäiseltä. */
+/* Overview on kahden puolen yhteenveto. Tehtäväpuolen piirtää
+   enkkutehtavat.js, koska se tuntee kokeet; sanaston puoli on täällä,
+   koska vain tämä tiedosto tuntee kortit. */
 function englanninKoonti() {
-  const juuri = el("div", "yo-sivu");
-  lisaa(juuri, el("h1", null, "Tilanne"));
-  const kortti = el("div", "yo-kortti");
-  lisaa(kortti, el("p", "yo-haalea",
-    "The overview is coming later. It will show the same as in maths: "
-    + "what to do next, how review is progressing and which topics are "
-    + "weakest."));
-  lisaa(juuri, kortti);
+  const juuri = enkkuKoontiSivu();
+  const sanasto = englanninSanastokortti();
+  if (sanasto) {
+    /* Sanasto tulee laskurin jälkeen mutta ennen osataulukkoa: erääntyneet
+       kortit ovat päivän työ, osataulukko on pidemmän ajan kuva. */
+    const kohta = juuri.querySelector(".yo-luvut");
+    if (kohta) kohta.after(sanasto); else lisaa(juuri, sanasto);
+  }
   return juuri;
+}
+
+function englanninSanastokortti() {
+  if (!kortit.length) return null;
+  const eraantyneet = kortit.filter(erääntyy).length;
+  const aloitetut = kortit.filter((k) => tila(k)).length;
+  const valmiit = kortit.filter((k) => tila(k)?.vaihe === "valmis").length;
+
+  const kortti = el("div", "yo-kortti");
+  const ylarivi = el("div", "yo-otsake");
+  lisaa(ylarivi, el("h2", "yo-kortin-otsikko", "Vocabulary"));
+  lisaa(ylarivi, el("span", "yo-pieni yo-haalea",
+    `${aloitetut}/${kortit.length} started · ${valmiit} in spaced repetition`));
+  lisaa(kortti, ylarivi);
+
+  const palkki = el("div", "yo-palkki");
+  const tayte = el("div", "yo-palkki-tayte");
+  tayte.style.width = `${Math.round((valmiit / kortit.length) * 100)}%`;
+  lisaa(palkki, tayte);
+  lisaa(kortti, palkki);
+
+  lisaa(kortti, el("p", "yo-pieni yo-haalea", eraantyneet
+    ? `${eraantyneet} cards are due today.`
+    : (seuraavaKertaus() || "Nothing to review today.")));
+
+  const napit = el("div", "yo-linkit");
+  if (eraantyneet) {
+    const nappi = el("button", "yo-nappi", `Review ${eraantyneet} cards`);
+    nappi.type = "button";
+    nappi.dataset.laji = "tumma";
+    nappi.addEventListener("click", () => vaihdaValilehti("opi"));
+    lisaa(napit, nappi);
+  }
+  const treeni = el("button", "yo-nappi", "Practice");
+  treeni.type = "button";
+  treeni.dataset.laji = "vaalea";
+  treeni.addEventListener("click", () => vaihdaValilehti("harjoitukset"));
+  lisaa(napit, treeni);
+  lisaa(kortti, napit);
+  return kortti;
 }
 
 const VALILEHDET = [

@@ -991,3 +991,224 @@ function enkkuSulje() {
   enkkuTarkistus = null;
   enkkuEsseekentat.clear();
 }
+
+/* ==========================================================================
+   Overview
+
+   Sama näkymä kuin matematiikassa, mutta kurssien tilalla kokeen osat:
+   englannissa ei ole kursseja, vaan kuuntelu, luetun ymmärtäminen, sanasto
+   ja kirjoittaminen. Ne ovat se jako, jolla heikkous kannattaa löytää,
+   koska koe pisteyttää ne erikseen.
+   ========================================================================== */
+const ENKKU_KOEPAIVA = new Date(2027, 2, 22);
+const ENKKU_KIRJOITUSTEN_ALKU = new Date(2027, 2, 16);
+
+function enkkuYrityksetUusinEnsin() {
+  return (edistyminen.yoYritykset || []).slice().sort((a, b) => b.aika - a.aika);
+}
+
+const enkkuOsuus = (y) => (y.maksimi ? y.pisteet / y.maksimi : 0);
+
+function enkkuOsatilanne() {
+  const osat = new Map();
+  for (const t of enkkuKaikkiTehtavat()) {
+    if (!osat.has(t.osa)) osat.set(t.osa, { osa: t.osa, kaikki: [], tehdyt: [] });
+    osat.get(t.osa).kaikki.push(t);
+  }
+  for (const tila of osat.values()) {
+    tila.hallussa = 0;
+    tila.viimeksi = null;
+    for (const t of tila.kaikki) {
+      const paras = enkkuParas(t.id);
+      if (!paras) continue;
+      tila.tehdyt.push(enkkuOsuus(paras));
+      if (enkkuOsuus(paras) >= ENKKU_HALLUSSA) tila.hallussa++;
+      if (!tila.viimeksi || paras.aika > tila.viimeksi) tila.viimeksi = paras.aika;
+    }
+    tila.keskiarvo = tila.tehdyt.length
+      ? tila.tehdyt.reduce((a, b) => a + b, 0) / tila.tehdyt.length : null;
+  }
+  const jarjestys = Object.keys(ENKKU_OSAT);
+  return [...osat.values()].sort(
+    (a, b) => jarjestys.indexOf(a.osa) - jarjestys.indexOf(b.osa));
+}
+
+/* Heikoin osa on se, jossa on tehty tarpeeksi sanoakseen mitään ja
+   keskiarvo on matalin. Yksi huono yritys ei tee osasta heikointa. */
+function enkkuHeikoimmat(tilanne, montako = 2) {
+  return tilanne.filter((o) => o.tehdyt.length >= 2)
+    .sort((a, b) => a.keskiarvo - b.keskiarvo)
+    .slice(0, montako);
+}
+
+/* Seuraava ehdotus: tekemätön tehtävä heikoimmasta osasta. Jos heikointa ei
+   vielä tiedetä, pienin tehtävä – aloittaminen on tärkeämpää kuin
+   optimointi. Englannissa ei ole vaikeustasoa, joten pisteet kertovat
+   koon. */
+function enkkuSeuraavaEhdotus(tilanne) {
+  const tekemattomat = enkkuKaikkiTehtavat().filter((t) => !enkkuParas(t.id));
+  if (!tekemattomat.length) return null;
+  const heikoin = enkkuHeikoimmat(tilanne, 1)[0];
+  if (heikoin) {
+    const osuvat = tekemattomat.filter((t) => t.osa === heikoin.osa);
+    if (osuvat.length) {
+      return { tehtava: osuvat.sort((a, b) => a.pisteet - b.pisteet)[0],
+               syy: `weakest section: ${ENKKU_OSAT[heikoin.osa].nimi.toLowerCase()}` };
+    }
+  }
+  return { tehtava: tekemattomat.sort((a, b) => a.pisteet - b.pisteet)[0], syy: null };
+}
+
+function enkkuKoontiSivu() {
+  const juuri = el("div", "yo-sivu");
+  if (!koeLuettelo) {
+    /* Laskuri näkyy ilman koesisältöäkin: päivät kokeeseen eivät riipu
+       siitä, onko tehtäväaineisto ladattu. */
+    lisaa(juuri, enkkuLaskurilohko());
+    const kortti = el("div", "yo-kortti");
+    lisaa(kortti, el("p", "yo-haalea",
+      koesisallonTila.tila === "lataa"
+        ? "Loading exam content…"
+        : "Task statistics appear once the exam content loads."));
+    lisaa(juuri, kortti);
+    if (koesisallonTila.tila !== "lataa") lataaKoeluettelo();
+    return juuri;
+  }
+
+  const yritykset = enkkuYrityksetUusinEnsin();
+  const tilanne = enkkuOsatilanne();
+  const tehtavat = enkkuKaikkiTehtavat();
+
+  const karki = el("div", "yo-karki");
+  lisaa(karki, enkkuLaskurilohko());
+
+  const ehdotus = enkkuSeuraavaEhdotus(tilanne);
+  if (ehdotus) {
+    const kortti = el("button", "yo-seuraava");
+    kortti.type = "button";
+    lisaa(kortti, el("span", "yo-silmakulma", "Up next"));
+    const nimi = el("span", "yo-seuraava-nimi");
+    lisaa(nimi, enkkuOsatunnus(ehdotus.tehtava.osa));
+    lisaa(nimi, el("span", null, ehdotus.tehtava.otsikko));
+    lisaa(kortti, nimi);
+    lisaa(kortti, el("span", "yo-pieni yo-seuraava-tiedot",
+      `${enkkuKokeenNimi(ehdotus.tehtava.koe)} · task ${ehdotus.tehtava.numero}`
+      + (ehdotus.syy ? ` · ${ehdotus.syy}` : "")));
+    kortti.addEventListener("click", () => {
+      enkkuAvaa(ehdotus.tehtava);
+      vaihdaValilehti("enkkutehtavat");
+    });
+    lisaa(karki, kortti);
+  } else {
+    const tyhja = el("div", "yo-seuraava yo-seuraava-tyhja");
+    lisaa(tyhja, el("span", null, "Every task has been done."));
+    lisaa(karki, tyhja);
+  }
+  lisaa(juuri, karki);
+
+  const luvut = el("div", "yo-luvut");
+  const tanaan = yritykset.filter((y) => paivaAvain(y.aika) === paivaAvain(Date.now()));
+  const hallussa = tehtavat.filter((t) => {
+    const paras = enkkuParas(t.id);
+    return paras && enkkuOsuus(paras) >= ENKKU_HALLUSSA;
+  }).length;
+  lisaa(luvut, yoLuku("Today", String(tanaan.length), "tasks"));
+  const putki = yoPutki(yritykset);
+  lisaa(luvut, yoLuku("Streak", String(putki), "days in a row",
+    putki > 0 ? yoLiekki(putki) : null));
+  lisaa(luvut, yoLuku("Mastered", `${hallussa}/${tehtavat.length}`,
+    `at least ${Math.round(ENKKU_HALLUSSA * 100)} % of the points`));
+  lisaa(luvut, yoLuku("Time spent studying", yoKesto(yoAikaYhteensa()), null));
+  lisaa(juuri, luvut);
+
+  lisaa(juuri, enkkuOsataulukko(tilanne));
+
+  if (yritykset.length) {
+    const loki = el("div", "yo-kortti");
+    lisaa(loki, el("h2", "yo-kortin-otsikko", "Latest"));
+    for (const y of yritykset.slice(0, 10)) {
+      const rivi = el("button", "yo-lokirivi");
+      rivi.type = "button";
+      lisaa(rivi, el("span", "yo-pisteluku-teksti", `${y.pisteet}/${y.maksimi}`));
+      const tehtava = tehtavat.find((t) => t.id === y.tehtava);
+      lisaa(rivi, el("span", "yo-lokirivi-nimi", tehtava ? tehtava.otsikko : y.tehtava));
+      lisaa(rivi, el("span", "yo-pieni yo-haalea",
+        `${new Date(y.aika).toLocaleDateString("en-GB")} · `
+        + (y.arvioija === "claude" ? "Claude" : "self-assessed")
+        + (y.lahde === "koe" ? " · exam" : "")));
+      if (tehtava) {
+        rivi.addEventListener("click", () => {
+          enkkuAvaa(tehtava);
+          vaihdaValilehti("enkkutehtavat");
+        });
+      }
+      lisaa(loki, rivi);
+    }
+    lisaa(juuri, loki);
+  }
+  return juuri;
+}
+
+function enkkuLaskurilohko() {
+  const laskuri = el("div");
+  lisaa(laskuri, el("span", "yo-silmakulma",
+    `English, advanced · ${ENKKU_KOEPAIVA.toLocaleDateString("en-GB")}`));
+  const otsikko = el("h1", "yo-laskuri");
+  lisaa(otsikko, el("span", null, String(paiviaJaljella(ENKKU_KOEPAIVA))));
+  lisaa(otsikko, el("span", "yo-haalea", " days to the English exam"));
+  lisaa(laskuri, otsikko);
+  lisaa(laskuri, el("p", "yo-pieni yo-haalea",
+    `The exam period starts ${ENKKU_KIRJOITUSTEN_ALKU.toLocaleDateString("en-GB")}`
+    + `, in ${paiviaJaljella(ENKKU_KIRJOITUSTEN_ALKU)} days.`));
+  return laskuri;
+}
+
+function enkkuOsataulukko(tilanne) {
+  const kortti = el("div", "yo-kortti");
+  const ylarivi = el("div", "yo-otsake");
+  lisaa(ylarivi, el("h2", "yo-kortin-otsikko", "Sections"));
+  const heikoimmat = enkkuHeikoimmat(tilanne);
+  if (heikoimmat.length) {
+    lisaa(ylarivi, el("span", "yo-pieni yo-haalea", "Weakest: "
+      + heikoimmat.map((o) => `${ENKKU_OSAT[o.osa].nimi} (${Math.round(o.keskiarvo * 100)} %)`)
+        .join(", ")));
+  }
+  lisaa(kortti, ylarivi);
+
+  const taulu = el("table", "yo-kurssitaulu");
+  const otsikot = el("tr");
+  for (const teksti of ["Section", "Mastered", "Average", "Last"]) {
+    lisaa(otsikot, el("th", null, teksti));
+  }
+  lisaa(taulu, lisaa(el("thead"), otsikot));
+  const runko = el("tbody");
+  for (const o of tilanne) {
+    const rivi = el("tr");
+    if (!o.tehdyt.length) rivi.dataset.tyhja = "1";
+    const nimisolu = el("td");
+    lisaa(nimisolu, el("strong", null, ENKKU_OSAT[o.osa].nimi));
+    lisaa(rivi, nimisolu);
+
+    const hallussasolu = el("td", "yo-hallussa");
+    const palkki = el("div", "yo-palkki");
+    const tayte = el("div", "yo-palkki-tayte");
+    tayte.style.width = `${Math.round((o.hallussa / o.kaikki.length) * 100)}%`;
+    lisaa(palkki, tayte);
+    lisaa(hallussasolu, palkki);
+    lisaa(hallussasolu, el("span", null, `${o.hallussa}/${o.kaikki.length}`));
+    lisaa(rivi, hallussasolu);
+
+    lisaa(rivi, el("td", null,
+      o.keskiarvo === null ? "–" : `${Math.round(o.keskiarvo * 100)} %`));
+    lisaa(rivi, el("td", null,
+      o.viimeksi ? new Date(o.viimeksi).toLocaleDateString("en-GB") : "–"));
+    rivi.addEventListener("click", () => {
+      enkkuSuodatin = { koe: "", osa: o.osa, tila: "" };
+      vaihdaValilehti("enkkutehtavat");
+    });
+    lisaa(runko, rivi);
+  }
+  lisaa(taulu, runko);
+  lisaa(kortti, taulu);
+  return kortti;
+}

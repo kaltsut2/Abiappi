@@ -1054,7 +1054,12 @@ const ASETUSLEHTI = {
         + '<path d="M19.2 14.6a1.5 1.5 0 0 0 .3 1.65l.06.06a1.8 1.8 0 1 1-2.55 2.55l-.06-.06a1.5 1.5 0 0 0-1.65-.3 1.5 1.5 0 0 0-.9 1.37V20a1.8 1.8 0 0 1-3.6 0v-.1a1.5 1.5 0 0 0-.98-1.37 1.5 1.5 0 0 0-1.65.3l-.06.06a1.8 1.8 0 1 1-2.55-2.55l.06-.06a1.5 1.5 0 0 0 .3-1.65 1.5 1.5 0 0 0-1.37-.9H4a1.8 1.8 0 0 1 0-3.6h.1a1.5 1.5 0 0 0 1.37-.98 1.5 1.5 0 0 0-.3-1.65l-.06-.06a1.8 1.8 0 1 1 2.55-2.55l.06.06a1.5 1.5 0 0 0 1.65.3h.07a1.5 1.5 0 0 0 .9-1.37V4a1.8 1.8 0 0 1 3.6 0v.1a1.5 1.5 0 0 0 .9 1.37 1.5 1.5 0 0 0 1.65-.3l.06-.06a1.8 1.8 0 1 1 2.55 2.55l-.06.06a1.5 1.5 0 0 0-.3 1.65v.07a1.5 1.5 0 0 0 1.37.9H20a1.8 1.8 0 0 1 0 3.6h-.1a1.5 1.5 0 0 0-1.37.9z"/>',
 };
 
-function kaikkiValilehdet() { return aine.valilehdet.concat([ASETUSLEHTI]); }
+/* Etusivulla ei ole ainetta eikä siten välilehtiä. Ilman tätä ruudun koon
+   muutos etusivulla kaatuu, koska kokomuutoksen käsittelijä kysyy
+   nykyistä lehteä. */
+function kaikkiValilehdet() {
+  return aine ? aine.valilehdet.concat([ASETUSLEHTI]) : [];
+}
 
 /* Välilehtipalkin paikka riippuu ruudun leveydestä: tietokoneen selaimessa
    se kuuluu yläpalkkiin otsikon viereen, puhelimessa peukalon ulottuville
