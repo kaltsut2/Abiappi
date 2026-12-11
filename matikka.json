@@ -10727,103 +10727,365 @@
    "saanto": "pyorahdys-erotus"
   },
   {
-   "id": "maa7-saanto-kombinaatio",
+   "id": "maa7-saanto-keskiluku-valinta",
    "tyyppi": "laskusaanto",
-   "alaluku": "7.5 Kombinatoriikka",
-   "perustelu": "Järjestyksellä ei ole väliä, joten kyse on kombinaatioista.",
+   "alaluku": "7.1 Keskiluvut",
+   "perustelu": "Keskiarvo lasketaan kaikista havainnoista, joten yksikin poikkeava arvo vetää sitä mukanaan: miljardöörin muutto kylään nostaa keskituloa, vaikka kenenkään muun tulot eivät muutu. Mediaani on järjestyksen keskimmäinen havainto, joten sen siirtämiseen tarvitsee muuttaa havaintojen määrää keskikohdan ympärillä – yksittäisen arvon suuruus ei vaikuta siihen lainkaan. Siksi tulotilastoissa raportoidaan mediaani.",
    "vaihtoehdot": [
     {
      "oikein": true,
-     "kaava": "\\binom{n}{k} = \\frac{n!}{k!\\,(n-k)!}"
+     "teksti": "Mediaani, koska se ei reagoi yksittäisiin poikkeaviin havaintoihin."
     },
     {
-     "miksi": "Variaatio laskisi myös järjestykset, jolloin tulos olisi $k!$-kertainen.",
-     "kaava": "(n)_k = \\frac{n!}{(n-k)!}"
+     "miksi": "Keskiarvo on juuri se tunnusluku, jota poikkeava havainto siirtää. Se lasketaan summasta, johon suuri arvo vaikuttaa koko painollaan.",
+     "teksti": "Keskiarvo, koska se käyttää kaikkia havaintoja."
     },
     {
-     "miksi": "Permutaatio järjestäisi kaikki $n$ alkiota.",
-     "kaava": "n!"
+     "miksi": "Moodi on yleisin arvo, ja se voi olla mitä tahansa – pienessä aineistossa sitä ei välttämättä ole lainkaan tai niitä on useita.",
+     "teksti": "Moodi, koska se on yleisin arvo."
     },
     {
-     "miksi": "Potenssi kuvaisi valintaa takaisinpanolla.",
-     "kaava": "n^k"
+     "miksi": "Vaihteluväli on suurimman ja pienimmän erotus, joten poikkeava havainto vaikuttaa siihen enemmän kuin mihinkään muuhun tunnuslukuun.",
+     "teksti": "Vaihteluvälin pituus, koska se kuvaa koko aineistoa."
     }
    ],
-   "kysymys": "Joukosta valitaan $k$ alkiota, eikä järjestyksellä ole väliä. Mikä kaava?",
-   "saanto": "kombinaatio"
+   "kysymys": "Aineistossa on yksi hyvin suuri poikkeava havainto. Mikä keskiluku kuvaa tyypillistä arvoa parhaiten?",
+   "saanto": "mediaani"
   },
   {
-   "id": "maa7-saanto-yhteenlasku",
-   "tyyppi": "laskusaanto",
-   "alaluku": "7.6 Todennäköisyyden laskusäännöt",
-   "perustelu": "Yhteenlaskusäännössä leikkaus vähennetään, jottei sitä lasketa kahdesti.",
+   "id": "maa7-valivaihe-mediaani",
+   "tyyppi": "valivaihe",
+   "alaluku": "7.1 Keskiluvut",
+   "perustelu": "Mediaani on järjestetyn aineiston keskimmäinen havainto, joten ensin on järjestettävä: $2, 3, 5, 7, 8, 11$. Havaintoja on kuusi eli parillinen määrä, jolloin yhtä keskimmäistä ei ole. Silloin mediaani on kahden keskimmäisen keskiarvo: $\\frac{5+7}{2} = 6$. Huomaa, että mediaanin ei tarvitse olla mikään aineiston arvoista.",
    "vaihtoehdot": [
     {
      "oikein": true,
-     "kaava": "P(A) + P(B) - P(A \\cap B)"
+     "kaava": "\\mathrm{Md} = \\frac{5+7}{2} = 6"
     },
     {
-     "miksi": "Ilman leikkauksen vähentämistä yhteinen osa tulee lasketuksi kahdesti.",
-     "kaava": "P(A) + P(B)"
+     "miksi": "Järjestäminen on jäänyt tekemättä. Mediaani luetaan järjestetystä aineistosta, ei siinä järjestyksessä jossa luvut sattuvat olemaan.",
+     "kaava": "\\mathrm{Md} = \\frac{3+8}{2} = 5{,}5"
     },
     {
-     "miksi": "Tulo kuuluu leikkaukselle, ei yhdisteelle.",
-     "kaava": "P(A) \\cdot P(B)"
+     "miksi": "Tämä on keskiarvo, ei mediaani. Keskiarvo $\\frac{36}{6} = 6$ sattuu tässä olemaan sama luku, mutta se on eri tunnusluku ja lasketaan eri tavalla.",
+     "kaava": "\\overline{x} = \\frac{5+3+8+2+11+7}{6}"
     },
     {
-     "miksi": "Leikkaus vähennetään, ei lisätä.",
-     "kaava": "P(A) + P(B) + P(A \\cap B)"
+     "miksi": "Parillisella havaintomäärällä yksi keskimmäinen ei riitä: kumpi kahdesta keskimmäisestä valittaisiin? Siksi otetaan niiden keskiarvo.",
+     "kaava": "\\mathrm{Md} = 5"
     }
    ],
-   "kysymys": "Mikä on $P(A \\cup B)$?",
-   "saanto": "yhteenlaskusaanto"
+   "kysymys": "Mikä on aineiston $5, 3, 8, 2, 11, 7$ mediaani?",
+   "saanto": "mediaani"
   },
   {
-   "id": "maa7-perustelu-riippumattomuus",
+   "id": "maa7-valivaihe-painotettu-keskiarvo",
+   "tyyppi": "valivaihe",
+   "alaluku": "7.1 Keskiluvut",
+   "perustelu": "Kun sama arvo esiintyy useasti, jokaista ei tarvitse kirjoittaa erikseen: arvo kerrotaan frekvenssillään. Summa on $3 \\cdot 2 + 4 \\cdot 5 + 5 \\cdot 3 = 6 + 20 + 15 = 41$, ja havaintoja on yhteensä $2+5+3 = 10$. Keskiarvo on siis $\\frac{41}{10} = 4{,}1$. Jakajana on havaintojen kokonaismäärä, ei eri arvojen lukumäärä – tämä on yleisin virhe frekvenssitaulukoissa.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "\\overline{x} = \\frac{3 \\cdot 2 + 4 \\cdot 5 + 5 \\cdot 3}{2+5+3} = \\frac{41}{10} = 4{,}1"
+    },
+    {
+     "miksi": "Jakajana on eri arvojen määrä, ei havaintojen määrä. Tämä olisi oikein vain jos jokainen arvo esiintyisi kerran.",
+     "kaava": "\\overline{x} = \\frac{3+4+5}{3} = 4"
+    },
+    {
+     "miksi": "Frekvenssit on unohdettu osoittajasta mutta otettu nimittäjään. Painotus on tehtävä molemmissa tai ei kummassakaan.",
+     "kaava": "\\overline{x} = \\frac{3+4+5}{10} = 1{,}2"
+    },
+    {
+     "miksi": "Nimittäjään on laskettu frekvenssien sijaan arvot. Jakajan on oltava havaintojen lukumäärä $10$.",
+     "kaava": "\\overline{x} = \\frac{41}{12}"
+    }
+   ],
+   "kysymys": "Arvo $3$ esiintyy $2$ kertaa, arvo $4$ viisi kertaa ja arvo $5$ kolme kertaa. Mikä on keskiarvo?",
+   "saanto": "keskiarvo"
+  },
+  {
+   "id": "maa7-valivaihe-vaihteluvali",
+   "tyyppi": "valivaihe",
+   "alaluku": "7.1 Keskiluvut",
+   "perustelu": "Vaihteluvälin pituus on suurimman ja pienimmän havainnon erotus: $19 - 4 = 15$. Se kertoo, kuinka leveälle alueelle havainnot levittäytyvät, muttei mitään siitä miten ne jakautuvat sen sisällä. Kaksi hyvin erilaista aineistoa voi saada saman vaihteluvälin, minkä vuoksi hajontaa kuvataan yleensä keskihajonnalla.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "\\Delta = 19 - 4 = 15"
+    },
+    {
+     "miksi": "Vaihteluvälin pituus on erotus, ei summa. Summalla ei ole tulkintaa aineiston levinneisyydelle.",
+     "kaava": "\\Delta = 19 + 4 = 23"
+    },
+    {
+     "miksi": "Tämä on suurin havainto, ei havaintojen etäisyys toisistaan. Yksinään se ei kerro mitään aineiston leveydestä.",
+     "kaava": "\\Delta = 19"
+    },
+    {
+     "miksi": "Erotus on laskettu väärinpäin. Pituus ei voi olla negatiivinen, joten suuremmasta vähennetään pienempi.",
+     "kaava": "\\Delta = 4 - 19 = -15"
+    }
+   ],
+   "kysymys": "Aineiston pienin havainto on $4$ ja suurin $19$. Mikä on vaihteluvälin pituus?",
+   "saanto": "vaihteluvali"
+  },
+  {
+   "id": "maa7-perustelu-mediaani-kestavyys",
    "tyyppi": "perustelu",
-   "alaluku": "7.6 Todennäköisyyden laskusäännöt",
-   "perustelu": "Ilman takaisinpanoa ensimmäinen nosto muuttaa toisen nostotodennäköisyyttä.",
+   "alaluku": "7.1 Keskiluvut",
+   "perustelu": "Keskiarvo lasketaan kaavasta $\\frac{\\sum x_i}{n}$, jossa jokainen havainto vaikuttaa suuruutensa mukaan: yhden arvon kasvattaminen miljoonalla kasvattaa keskiarvoa $\\frac{1\\,000\\,000}{n}$. Mediaani sen sijaan määräytyy pelkästä järjestyksestä. Suurimman havainnon kasvattaminen ei muuta sen asemaa järjestyksessä – se on yhä suurin – joten keskimmäinen havainto pysyy samana.",
    "vaihtoehdot": [
     {
      "oikein": true,
-     "teksti": "Tapahtumat eivät ole riippumattomia, koska nosto tehdään ilman takaisinpanoa."
+     "teksti": "Mediaani riippuu vain havaintojen järjestyksestä, ei niiden suuruudesta."
     },
     {
-     "miksi": "Tulosääntö on oikea sääntö – ongelma on riippumattomuusoletus.",
-     "teksti": "Tulosääntö ei koske todennäköisyyksiä."
+     "miksi": "Mediaani kyllä käyttää kaikkia havaintoja järjestyksen muodostamiseen. Ero on siinä, että se ei käytä niiden lukuarvoja vaan paikkoja.",
+     "teksti": "Mediaani ei käytä kaikkia havaintoja."
     },
     {
-     "miksi": "Tapahtumat voivat hyvin tapahtua yhtä aikaa.",
-     "teksti": "Tapahtumat ovat erillisiä."
+     "miksi": "Mediaani on hyvin määritelty myös parillisella havaintomäärällä: silloin se on kahden keskimmäisen keskiarvo.",
+     "teksti": "Mediaani on määritelty vain parittomalle havaintomäärälle."
     },
     {
-     "miksi": "Klassinen todennäköisyys toimii tässä hyvin.",
-     "teksti": "Alkeistapaukset eivät ole yhtä todennäköisiä."
+     "miksi": "Mediaani ei ole keskiarvoa tarkempi tai epätarkempi – ne mittaavat eri asioita. Kyse ei ole tarkkuudesta vaan herkkyydestä poikkeaville arvoille.",
+     "teksti": "Mediaani on keskiarvoa tarkempi tunnusluku."
     }
    ],
-   "kysymys": "Miksi $P(A \\cap B) = P(A)P(B)$ ei päde, kun pussista nostetaan kaksi palloa ilman takaisinpanoa?",
-   "saanto": "tulosaanto"
+   "kysymys": "Miksi aineiston suurimman havainnon kasvattaminen ei muuta mediaania?",
+   "saanto": "mediaani"
+  },
+  {
+   "id": "maa7-miten-keskiluku",
+   "tyyppi": "lahestymistapa",
+   "alaluku": "7.1 Keskiluvut",
+   "tehtavananto": "Yrityksen kymmenen työntekijän palkat ovat 2500–3200 euroa, paitsi toimitusjohtajan, joka saa 25 000 euroa. Mikä tunnusluku kuvaa tyypillistä palkkaa?",
+   "kysymys": "Miten etenet?",
+   "perustelu": "Aineistossa on yksi selvästi poikkeava havainto, joka on lähes kymmenkertainen muihin nähden. Keskiarvo nousisi sen takia yli 5 000 euroon, vaikka yhdeksän kymmenestä ansaitsee alle 3 200. Mediaani jää kahden keskimmäisen palkan väliin eli noin 2 800 euroon, mikä kuvaa tyypillistä työntekijää todenmukaisesti. Juuri tästä syystä palkkatilastoissa käytetään mediaania.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Mediaani, koska poikkeava havainto ei siirrä sitä."
+    },
+    {
+     "miksi": "Keskiarvo olisi yli 5 000 euroa, jota kukaan kymmenestä ei ansaitse – yhdeksän alittaa sen reilusti ja yksi ylittää moninkertaisesti.",
+     "teksti": "Keskiarvo, koska se huomioi kaikki palkat."
+    },
+    {
+     "miksi": "Vaihteluväli kertoo pienimmän ja suurimman erotuksen eli noin 22 500 euroa. Se kuvaa hajontaa, ei tyypillistä arvoa.",
+     "teksti": "Vaihteluvälin pituus, koska se näyttää palkkojen erot."
+    },
+    {
+     "miksi": "Keskihajonta mittaa sitä, kuinka paljon havainnot poikkeavat keskiarvosta. Se on hajontaluku eikä vastaa kysymykseen tyypillisestä palkasta.",
+     "teksti": "Keskihajonta, koska se kertoo palkkojen vaihtelusta."
+    }
+   ],
+   "saanto": "mediaani"
+  },
+  {
+   "id": "maa7-saanto-keskihajonta",
+   "tyyppi": "laskusaanto",
+   "alaluku": "7.2 Hajonta",
+   "perustelu": "Keskihajonta mittaa, kuinka kaukana havainnot keskimäärin ovat keskiarvosta. Poikkeamat $x_i - \\overline{x}$ korotetaan neliöön kahdesta syystä: muuten positiiviset ja negatiiviset kumoaisivat toisensa ja summa olisi aina nolla, ja neliöinti painottaa suuria poikkeamia. Lopuksi otetaan neliöjuuri, jotta tulos olisi samassa yksikössä kuin alkuperäiset havainnot – ilman sitä kyseessä olisi varianssi.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "s_n = \\sqrt{\\frac{\\sum (x_i - \\overline{x})^2}{n}}"
+    },
+    {
+     "miksi": "Ilman neliöintiä poikkeamien summa on aina tasan nolla, koska keskiarvo on määritelmänsä mukaan juuri se piste, jossa ne kumoavat toisensa.",
+     "kaava": "s_n = \\frac{\\sum (x_i - \\overline{x})}{n}"
+    },
+    {
+     "miksi": "Tämä on varianssi eli keskihajonnan neliö. Se on käyttökelpoinen suure, mutta sen yksikkö on alkuperäisen neliö – euroja neliössä ei voi tulkita.",
+     "kaava": "s_n^2 = \\frac{\\sum (x_i - \\overline{x})^2}{n}"
+    },
+    {
+     "miksi": "Itseisarvoilla saisi kyllä mielekkään hajontaluvun, mutta se ei ole keskihajonta. Keskihajonnan määritelmässä käytetään neliöitä.",
+     "kaava": "s_n = \\frac{\\sum |x_i - \\overline{x}|}{n}"
+    }
+   ],
+   "kysymys": "Millä lasketaan perusjoukon keskihajonta?",
+   "saanto": "keskihajonta"
+  },
+  {
+   "id": "maa7-ehto-otoskeskihajonta",
+   "tyyppi": "maarittelyehto",
+   "alaluku": "7.2 Hajonta",
+   "perustelu": "Jakajan valinta riippuu siitä, mitä aineisto edustaa. Jos havainnot kattavat koko tutkittavan joukon, käytetään $n$:ää. Jos ne ovat otos suuremmasta joukosta ja halutaan arvioida koko joukon hajontaa, käytetään $n-1$:tä. Syy on se, että otoksen oma keskiarvo on laskettu samoista havainnoista, jolloin poikkeamat jäävät systemaattisesti liian pieniksi – pienempi jakaja korjaa tämän. Laskimessa nämä ovat $\\sigma_x$ ja $s_x$.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Kun aineisto on otos suuremmasta perusjoukosta."
+    },
+    {
+     "miksi": "Koko perusjoukolle käytetään jakajaa $n$. Silloin keskiarvo on todellinen eikä arviota tarvitse korjata.",
+     "teksti": "Kun aineisto kattaa koko perusjoukon."
+    },
+    {
+     "miksi": "Havaintojen määrä ei ratkaise jakajaa. Sekä pienelle että suurelle otokselle käytetään $n-1$:tä – suurella $n$:llä ero vain käy merkityksettömäksi.",
+     "teksti": "Kun havaintoja on vähän."
+    },
+    {
+     "miksi": "Poikkeavat havainnot eivät vaikuta jakajan valintaan. Ne kasvattavat keskihajontaa riippumatta siitä, kumpaa kaavaa käytetään.",
+     "teksti": "Kun aineistossa on poikkeavia havaintoja."
+    }
+   ],
+   "kysymys": "Milloin käytetään otoskeskihajontaa $s_{n-1}$ eikä $s_n$:ää?",
+   "saanto": "otoskeskihajonta"
+  },
+  {
+   "id": "maa7-valivaihe-varianssi",
+   "tyyppi": "valivaihe",
+   "alaluku": "7.2 Hajonta",
+   "perustelu": "Varianssi on keskihajonnan neliö, joten keskihajonta saadaan varianssin neliöjuurena: $s_n = \\sqrt{16} = 4$. Suunnan muistaa yksiköistä: jos havainnot ovat senttimetrejä, varianssi on neliösenttimetrejä ja keskihajonta taas senttimetrejä. Vain keskihajontaa voi siis verrata suoraan havaintoihin.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "s_n = \\sqrt{16} = 4"
+    },
+    {
+     "miksi": "Varianssi on keskihajonnan neliö, joten suunta on päinvastainen: neliöinti veisi keskihajonnasta varianssiin, ei toisin päin.",
+     "kaava": "s_n = 16^2 = 256"
+    },
+    {
+     "miksi": "Puolittaminen ei kumoa neliöön korotusta. Neliön vastatoimitus on neliöjuuri.",
+     "kaava": "s_n = \\frac{16}{2} = 8"
+    },
+    {
+     "miksi": "Varianssi ja keskihajonta ovat eri suureita eri yksiköissä, joten ne eivät voi olla sama luku – paitsi jos arvo on $0$ tai $1$.",
+     "kaava": "s_n = 16"
+    }
+   ],
+   "kysymys": "Aineiston varianssi on $16$. Mikä on keskihajonta?",
+   "saanto": "varianssi"
+  },
+  {
+   "id": "maa7-perustelu-nelioonkorotus",
+   "tyyppi": "perustelu",
+   "alaluku": "7.2 Hajonta",
+   "perustelu": "Keskiarvo on määritelmänsä mukaan se luku, jonka ympärillä poikkeamat tasapainottuvat: $\\sum (x_i - \\overline{x}) = 0$ aina, oli aineisto mikä tahansa. Pelkkien poikkeamien summa ei siis voisi mitata hajontaa, koska se on vakio. Neliöinti tekee kaikista termeistä positiivisia, jolloin ne eivät kumoa toisiaan, ja samalla se painottaa suuria poikkeamia enemmän kuin pieniä.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Poikkeamien summa on aina nolla, joten neliöinti estää positiivisia ja negatiivisia kumoamasta toisiaan."
+    },
+    {
+     "miksi": "Neliöinti ei tee laskusta helpompaa – päinvastoin, se lisää vaiheen ja vaatii lopuksi neliöjuuren. Syy on matemaattinen, ei käytännöllinen.",
+     "teksti": "Neliöinti tekee laskusta helpomman."
+    },
+    {
+     "miksi": "Neliöinti ei poista poikkeavia havaintoja vaan korostaa niitä: kaksinkertainen poikkeama saa nelinkertaisen painon.",
+     "teksti": "Neliöinti poistaa poikkeavien havaintojen vaikutuksen."
+    },
+    {
+     "miksi": "Yksikkö nimenomaan muuttuu neliöinnissä, ja juuri siksi lopuksi otetaan neliöjuuri – jotta päästään takaisin alkuperäiseen yksikköön.",
+     "teksti": "Neliöinti pitää yksikön samana kuin havainnoilla."
+    }
+   ],
+   "kysymys": "Miksi keskihajonnassa poikkeamat korotetaan neliöön?",
+   "saanto": "keskihajonta"
+  },
+  {
+   "id": "maa7-miten-hajonta-vertailu",
+   "tyyppi": "lahestymistapa",
+   "alaluku": "7.2 Hajonta",
+   "tehtavananto": "Kahden koeryhmän pistekeskiarvot ovat samat, mutta ryhmän A keskihajonta on 3 ja ryhmän B 12. Mitä tästä voi päätellä?",
+   "kysymys": "Miten etenet?",
+   "perustelu": "Sama keskiarvo tarkoittaa, että ryhmät ovat keskimäärin yhtä hyviä. Keskihajonta kertoo erikseen, kuinka kaukana yksittäiset tulokset ovat keskiarvosta. Ryhmässä A hajonta on pieni, joten tulokset ovat tiiviisti keskiarvon ympärillä; ryhmässä B hajonta on nelinkertainen, joten siellä on sekä selvästi parempia että selvästi heikompia suorituksia. Keskiarvo yksin ei paljastaisi tätä eroa lainkaan.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Ryhmän B tulokset ovat levinneet laajemmalle, vaikka keskitaso on sama."
+    },
+    {
+     "miksi": "Keskiarvot ovat samat, joten kumpikaan ryhmä ei ole keskimäärin parempi. Hajonta kertoo vaihtelusta, ei tasosta.",
+     "teksti": "Ryhmä B on keskimäärin parempi, koska sen hajonta on suurempi."
+    },
+    {
+     "miksi": "Hajonta ei kerro ryhmän koosta mitään. Pieni ryhmä voi olla yhtenäinen tai hajanainen, samoin suuri.",
+     "teksti": "Ryhmässä B on enemmän opiskelijoita."
+    },
+    {
+     "miksi": "Suuri hajonta on aineiston ominaisuus, ei merkki virheestä. Se kuvaa todellista vaihtelua tuloksissa.",
+     "teksti": "Ryhmän B tuloksissa on laskuvirhe, koska hajonta ei voi olla näin suuri."
+    }
+   ],
+   "saanto": "keskihajonta"
+  },
+  {
+   "id": "maa7-saanto-korrelaatio",
+   "tyyppi": "laskusaanto",
+   "alaluku": "7.3 Korrelaatio ja regressio",
+   "perustelu": "Korrelaatiokerroin on kovarianssi jaettuna keskihajontojen tulolla: $r = \\frac{s_{xy}}{s_x s_y}$. Jako normittaa tuloksen välille $[-1, 1]$, jolloin eri yksiköissä mitattuja aineistoja voi verrata keskenään. Pelkkä kovarianssi kertoisi saman suunnan mutta sen suuruus riippuisi siitä, mitataanko pituus senttimetreinä vai metreinä.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "r = \\frac{s_{xy}}{s_x s_y}"
+    },
+    {
+     "miksi": "Tämä on kovarianssi ilman normitusta. Sen arvo riippuu mittayksiköistä, joten sitä ei voi tulkita suoraan eikä verrata toiseen aineistoon.",
+     "kaava": "r = s_{xy}"
+    },
+    {
+     "miksi": "Nimittäjässä on keskihajontojen tulo, ei summa. Summalla tulos ei rajoittuisi välille $[-1,1]$.",
+     "kaava": "r = \\frac{s_{xy}}{s_x + s_y}"
+    },
+    {
+     "miksi": "Tämä on regressiosuoran yhtälö, joka kuvaa yhteyden muotoa. Korrelaatiokerroin on luku, joka kuvaa yhteyden voimakkuutta.",
+     "kaava": "r = kx + b"
+    }
+   ],
+   "kysymys": "Millä lasketaan korrelaatiokerroin?",
+   "saanto": "korrelaatiokerroin"
+  },
+  {
+   "id": "maa7-ehto-korrelaatio-rajat",
+   "tyyppi": "maarittelyehto",
+   "alaluku": "7.3 Korrelaatio ja regressio",
+   "perustelu": "Normitus takaa, että korrelaatiokerroin on aina välillä $-1 \\leq r \\leq 1$. Arvo $1$ tarkoittaa täydellistä nousevaa suoraa yhteyttä, $-1$ täydellistä laskevaa ja $0$ sitä, ettei lineaarista yhteyttä ole. Tämän välin ulkopuolinen tulos on aina laskuvirhe. Huomaa myös, että $r = 0$ ei tarkoita ettei yhteyttä olisi lainkaan – se voi olla vahva mutta epälineaarinen, esimerkiksi paraabelin muotoinen.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "-1 \\leq r \\leq 1"
+    },
+    {
+     "miksi": "Korrelaatio voi hyvin olla negatiivinen: se tarkoittaa, että toisen muuttujan kasvaessa toinen pienenee. Negatiivinen arvo on yhtä informatiivinen kuin positiivinen.",
+     "kaava": "0 \\leq r \\leq 1"
+    },
+    {
+     "miksi": "Yläraja on $1$, ei $100$. Prosenttiluvut liittyvät selitysasteeseen $r^2$, joka sekin on korkeintaan $1$ eli $100\\,\\%$.",
+     "kaava": "0 \\leq r \\leq 100"
+    },
+    {
+     "miksi": "Korrelaatiokerroin on rajattu. Rajaamaton suure olisi kovarianssi, jonka arvo riippuu yksiköistä.",
+     "kaava": "r \\in \\mathbb{R}"
+    }
+   ],
+   "kysymys": "Millä välillä korrelaatiokerroin $r$ on?",
+   "saanto": "korrelaatio-tulkinta"
   },
   {
    "id": "maa7-perustelu-korrelaatio",
    "tyyppi": "perustelu",
    "alaluku": "7.3 Korrelaatio ja regressio",
-   "perustelu": "Korrelaatio kertoo vain lineaarisesta yhteydestä, ei syystä ja seurauksesta.",
+   "perustelu": "Korrelaatio mittaa vain sitä, kulkevatko kaksi muuttujaa yhdessä. Se ei kerro mitään siitä, kumpi vaikuttaa kumpaan vai vaikuttaako kumpikaan. Jäätelön myynti ja hukkumiset korreloivat, koska molempien takana on sama kolmas tekijä: helteinen sää. Tällaista tekijää kutsutaan sekoittavaksi muuttujaksi. Muita selityksiä korrelaatiolle ovat käänteinen syysuunta ja pelkkä sattuma. Syy-yhteys voidaan osoittaa vain kokeellisella asetelmalla, ei havaintoaineistosta laskemalla.",
    "vaihtoehdot": [
     {
      "oikein": true,
      "teksti": "Korrelaatio ei osoita syy-seuraussuhdetta."
     },
     {
-     "miksi": "Korrelaatiokerroin voi hyvin olla lähellä yhtä ilman syy-yhteyttä.",
+     "miksi": "Kerroin on päinvastoin suuri – juuri se tekee esimerkistä havainnollisen. Vahvakaan korrelaatio ei silti todista syy-yhteyttä.",
      "teksti": "Korrelaatiokerroin on liian pieni."
     },
     {
-     "miksi": "Otoskoko ei poista tätä ongelmaa.",
+     "miksi": "Otoskoon kasvattaminen tekee korrelaatiosta luotettavamman mutta ei muuta sitä syy-yhteydeksi. Miljoonankin havainnon aineistossa sää olisi yhä todellinen syy.",
      "teksti": "Otos on liian pieni."
     },
     {
-     "miksi": "Regressiosuora voidaan laskea, mutta se ei sekään todista syy-yhteyttä.",
+     "miksi": "Regressiosuoran voi laskea, ja se kuvaisi yhteyden muotoa. Sekään ei kerro suunnasta: suoran voi sovittaa kumpaan tahansa järjestykseen.",
      "teksti": "Regressiosuoraa ei ole laskettu."
     }
    ],
@@ -10831,103 +11093,51 @@
    "saanto": "korrelaatio-tulkinta"
   },
   {
-   "id": "maa7-valivaihe-binomi",
+   "id": "maa7-valivaihe-regressio-ennuste",
    "tyyppi": "valivaihe",
-   "alaluku": "7.8 Binomijakauma",
-   "perustelu": "Binomitodennäköisyydessä $n = 5$, $k = 2$ ja $p = \\frac{1}{6}$.",
+   "alaluku": "7.3 Korrelaatio ja regressio",
+   "perustelu": "Regressiosuora on tavallinen suoran yhtälö, joten ennuste saadaan sijoittamalla: $y = 2{,}5 \\cdot 10 + 12 = 37$. Suora kuvaa aineiston keskimääräistä kulkua, joten tulos on arvio eikä tarkka arvo. Ennuste on luotettavimmillaan aineiston sisällä – kaukana sen ulkopuolella ekstrapolointi on epävarmaa, koska yhteys voi muuttua.",
    "vaihtoehdot": [
     {
      "oikein": true,
-     "kaava": "\\binom{5}{2} \\left( \\frac{1}{6} \\right)^2 \\left( \\frac{5}{6} \\right)^3"
+     "kaava": "y = 2{,}5 \\cdot 10 + 12 = 37"
     },
     {
-     "miksi": "Kombinaatiokerroin puuttuu: kaksi kuutosta voi osua eri heittoihin.",
-     "kaava": "\\left( \\frac{1}{6} \\right)^2 \\left( \\frac{5}{6} \\right)^3"
+     "miksi": "Vakiotermi on unohtunut. Suora ei kulje origon kautta, vaan leikkaa $y$-akselin kohdassa $12$.",
+     "kaava": "y = 2{,}5 \\cdot 10 = 25"
     },
     {
-     "miksi": "Eksponentit ovat vaihtaneet paikkaa.",
-     "kaava": "\\binom{5}{2} \\left( \\frac{1}{6} \\right)^3 \\left( \\frac{5}{6} \\right)^2"
+     "miksi": "Kulmakerroin ja vakiotermi ovat vaihtaneet paikkaa. Yhtälössä $y = kx + b$ kerroin $k$ kertoo $x$:n, ei vakion.",
+     "kaava": "y = 12 \\cdot 10 + 2{,}5"
     },
     {
-     "miksi": "Epäonnistumisten todennäköisyys on $1 - p$, ei $p$.",
-     "kaava": "\\binom{5}{2} \\left( \\frac{1}{6} \\right)^5"
+     "miksi": "Luvut on laskettu yhteen kertomisen sijaan. Kulmakerroin kertoo, paljonko $y$ muuttuu kun $x$ kasvaa yhdellä, joten se kerrotaan.",
+     "kaava": "y = 2{,}5 + 10 + 12"
     }
    ],
-   "kysymys": "Noppaa heitetään 5 kertaa. Mikä on todennäköisyys saada täsmälleen 2 kuutosta?",
-   "saanto": "binomijakauma"
-  },
-  {
-   "id": "maa7-valivaihe-vastatapahtuma",
-   "tyyppi": "valivaihe",
-   "alaluku": "7.4 Todennäköisyyden käsite",
-   "perustelu": "”Ainakin yksi” on helpointa laskea vastatapahtuman kautta.",
-   "vaihtoehdot": [
-    {
-     "oikein": true,
-     "kaava": "P(\\text{ainakin yksi}) = 1 - P(\\text{ei yhtään})"
-    },
-    {
-     "miksi": "Suora summa laskisi useamman onnistumisen tapaukset moneen kertaan.",
-     "kaava": "P(\\text{ainakin yksi}) = n \\cdot p"
-    },
-    {
-     "miksi": "Tämä olisi todennäköisyys, että kaikki onnistuvat.",
-     "kaava": "P(\\text{ainakin yksi}) = p^n"
-    },
-    {
-     "miksi": "Vastatapahtuma on ”ei yhtään”, ei ”täsmälleen yksi”.",
-     "kaava": "P(\\text{ainakin yksi}) = 1 - P(\\text{täsmälleen yksi})"
-    }
-   ],
-   "kysymys": "Mikä on tehokkain tapa laskea ”ainakin yksi onnistuu”?",
-   "saanto": "vastatapahtuma"
-  },
-  {
-   "id": "maa7-ehto-ehdollinen",
-   "tyyppi": "maarittelyehto",
-   "alaluku": "7.6 Todennäköisyyden laskusäännöt",
-   "perustelu": "Ehdollisessa todennäköisyydessä jaetaan ehdon todennäköisyydellä.",
-   "vaihtoehdot": [
-    {
-     "oikein": true,
-     "kaava": "P(B) > 0"
-    },
-    {
-     "miksi": "Tapahtuman $A$ todennäköisyys saa olla nolla.",
-     "kaava": "P(A) > 0"
-    },
-    {
-     "miksi": "Leikkaus saa olla tyhjä – silloin ehdollinen todennäköisyys on nolla.",
-     "kaava": "P(A \\cap B) > 0"
-    },
-    {
-     "miksi": "Riippumattomuutta ei vaadita, päinvastoin.",
-     "kaava": "P(A \\cap B) = P(A)P(B)"
-    }
-   ],
-   "kysymys": "Millä ehdolla $P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}$ on määritelty?",
-   "saanto": "ehdollinen-tn"
+   "kysymys": "Regressiosuora on $y = 2{,}5x + 12$. Mikä on ennuste, kun $x = 10$?",
+   "saanto": "regressiosuora"
   },
   {
    "id": "maa7-kuvaaja-regressio",
    "tyyppi": "kuvaaja",
    "alaluku": "7.3 Korrelaatio ja regressio",
-   "perustelu": "Negatiivinen korrelaatio tarkoittaa laskevaa regressiosuoraa.",
+   "perustelu": "Korrelaatiokertoimen merkki kertoo suoran suunnan: negatiivinen $r$ tarkoittaa, että toisen muuttujan kasvaessa toinen pienenee, eli regressiosuora laskee. Arvo $-0{,}9$ on itseisarvoltaan lähellä ykköstä, joten yhteys on voimakas ja pisteet asettuvat tiiviisti suoran ympärille. Regressiosuora on aina suora – käyrä ei tule kysymykseen, vaikka yhteys olisi epälineaarinen.",
    "vaihtoehdot": [
     {
      "oikein": true,
      "lauseke": "-0.8*x+3"
     },
     {
-     "miksi": "Nouseva suora vastaisi positiivista korrelaatiota.",
+     "miksi": "Nouseva suora vastaisi positiivista korrelaatiota. Miinusmerkki kertoimessa $r$ tarkoittaa, että suunta on laskeva.",
      "lauseke": "0.8*x+3"
     },
     {
-     "miksi": "Vaakasuora vastaisi korrelaatiota nolla.",
+     "miksi": "Vaakasuora tarkoittaisi, ettei $x$ vaikuta $y$:hyn lainkaan eli $r = 0$. Arvo $-0{,}9$ kertoo päinvastoin hyvin voimakkaasta yhteydestä.",
      "lauseke": "3"
     },
     {
-     "miksi": "Regressiosuora on suora, ei käyrä.",
+     "miksi": "Lineaarinen regressio sovittaa aineistoon suoran. Paraabeli olisi toisen asteen sovite, eikä korrelaatiokerroin kuvaa sitä.",
      "lauseke": "-x^2+3"
     }
    ],
@@ -10941,31 +11151,108 @@
    }
   },
   {
-   "id": "maa7-miten-ryhma",
-   "tyyppi": "lahestymistapa",
-   "alaluku": "7.5 Kombinatoriikka",
-   "tehtavananto": "Kurssilla on 20 opiskelijaa. Kuinka monella tavalla heistä voidaan valita kolmen hengen ryhmä?",
-   "kysymys": "Miten etenet?",
-   "perustelu": "Ryhmässä järjestyksellä ei ole merkitystä, joten kyse on kombinaatioista.",
+   "id": "maa7-saanto-klassinen",
+   "tyyppi": "laskusaanto",
+   "alaluku": "7.4 Todennäköisyyden käsite",
+   "perustelu": "Klassinen todennäköisyys on suotuisien alkeistapausten osuus kaikista: $P(A) = \\frac{\\text{suotuisat}}{\\text{kaikki}}$. Kaava edellyttää, että alkeistapaukset ovat yhtä todennäköisiä – noppa ja korttipakka täyttävät ehdon, mutta esimerkiksi sää ei. Juuri tämä ehto unohtuu helposti, ja silloin kaava antaa väärän tuloksen.",
    "vaihtoehdot": [
     {
      "oikein": true,
-     "teksti": "Laske kombinaatioiden lukumäärä: valitaan 3 alkiota 20:stä ilman järjestystä."
+     "kaava": "P(A) = \\frac{\\text{suotuisat}}{\\text{kaikki}}"
     },
     {
-     "miksi": "Variaatio laskisi myös järjestykset, jolloin jokainen ryhmä tulisi mukaan kuusi kertaa.",
-     "teksti": "Laske variaatioiden lukumäärä, koska valittavia on kolme."
+     "miksi": "Osamäärä on ylösalaisin. Tällä tavoin tulos olisi ykköstä suurempi aina kun suotuisia on vähemmän kuin kaikkia – mahdotonta todennäköisyydelle.",
+     "kaava": "P(A) = \\frac{\\text{kaikki}}{\\text{suotuisat}}"
     },
     {
-     "miksi": "Permutaatio järjestäisi kaikki 20 opiskelijaa.",
-     "teksti": "Laske permutaatioiden lukumäärä $20!$."
+     "miksi": "Erotus ei ole osuus eikä se rajoitu välille $[0,1]$. Todennäköisyys on nimenomaan suhdeluku.",
+     "kaava": "P(A) = \\text{kaikki} - \\text{suotuisat}"
     },
     {
-     "miksi": "Potenssi vastaisi valintaa takaisinpanolla, jolloin sama henkilö voisi tulla valituksi uudestaan.",
-     "teksti": "Laske $20^3$."
+     "miksi": "Tämä on epäsuotuisten osuus eli vastatapahtuman todennäköisyys $P(\\overline{A})$.",
+     "kaava": "P(A) = \\frac{\\text{kaikki} - \\text{suotuisat}}{\\text{kaikki}}"
     }
    ],
-   "saanto": "kombinaatio"
+   "kysymys": "Miten klassinen todennäköisyys lasketaan?",
+   "saanto": "klassinen-tn"
+  },
+  {
+   "id": "maa7-valivaihe-vastatapahtuma",
+   "tyyppi": "valivaihe",
+   "alaluku": "7.4 Todennäköisyyden käsite",
+   "perustelu": "Ilmaus ”ainakin yksi” kattaa monta tapausta: täsmälleen yksi, täsmälleen kaksi ja niin edelleen. Niiden laskeminen erikseen olisi työlästä. Vastatapahtuma ”ei yhtään” on sen sijaan yksi ainoa tapaus, ja koska nämä kaksi kattavat yhdessä kaiken, pätee $P(\\text{ainakin yksi}) = 1 - P(\\text{ei yhtään})$. Tunnusmerkki kokeessa: sanat ”ainakin”, ”vähintään yksi” tai ”ei yksikään” kannattaa lukea kehotuksena siirtyä vastatapahtumaan.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "P(\\text{ainakin yksi}) = 1 - P(\\text{ei yhtään})"
+    },
+    {
+     "miksi": "Todennäköisyyksien suora kertominen toistomäärällä voi antaa ykköstä suuremman luvun: kuudella nopanheitolla saataisiin $6 \\cdot \\frac{1}{6} = 1$, eli varmuus – mikä on selvästi väärin.",
+     "kaava": "P(\\text{ainakin yksi}) = n \\cdot p"
+    },
+    {
+     "miksi": "Tämä on todennäköisyys, että kaikki onnistuvat. Se on paljon pienempi kuin ”ainakin yksi”.",
+     "kaava": "P(\\text{ainakin yksi}) = p^n"
+    },
+    {
+     "miksi": "Vastatapahtuma on ”ei yhtään”, ei ”täsmälleen yksi”. Täsmälleen yksi sisältyy itse asiassa tapahtumaan ”ainakin yksi”.",
+     "kaava": "P(\\text{ainakin yksi}) = 1 - P(\\text{täsmälleen yksi})"
+    }
+   ],
+   "kysymys": "Mikä on tehokkain tapa laskea ”ainakin yksi onnistuu”?",
+   "saanto": "vastatapahtuma"
+  },
+  {
+   "id": "maa7-valivaihe-klassinen-luku",
+   "tyyppi": "valivaihe",
+   "alaluku": "7.4 Todennäköisyyden käsite",
+   "perustelu": "Pakassa on $52$ korttia ja niistä $4$ on ässiä, joten suotuisia alkeistapauksia on $4$ ja kaikkia $52$. Todennäköisyys on $\\frac{4}{52} = \\frac{1}{13}$. Kaava pätee, koska korttipakka on sekoitettu eli jokainen kortti on yhtä todennäköinen – juuri tämä ehto klassinen todennäköisyys vaatii.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "P = \\frac{4}{52} = \\frac{1}{13}"
+    },
+    {
+     "miksi": "Maita on neljä, mutta kysymys koskee ässiä. Osamäärä $\\frac{1}{4}$ olisi todennäköisyys saada tietyn maan kortti.",
+     "kaava": "P = \\frac{1}{4}"
+    },
+    {
+     "miksi": "Osamäärä on ylösalaisin, jolloin tulos on $13$ – todennäköisyys ei voi olla ykköstä suurempi.",
+     "kaava": "P = \\frac{52}{4} = 13"
+    },
+    {
+     "miksi": "Ässiä on neljä, ei yksi. Jokaisessa maassa on oma ässänsä.",
+     "kaava": "P = \\frac{1}{52}"
+    }
+   ],
+   "kysymys": "Sekoitetusta korttipakasta nostetaan yksi kortti. Mikä on todennäköisyys saada ässä?",
+   "saanto": "klassinen-tn"
+  },
+  {
+   "id": "maa7-ehto-tn-rajat",
+   "tyyppi": "maarittelyehto",
+   "alaluku": "7.4 Todennäköisyyden käsite",
+   "perustelu": "Todennäköisyys on osuus, joten se on aina välillä $0 \\leq P(A) \\leq 1$. Nolla tarkoittaa mahdotonta tapahtumaa ja yksi varmaa. Tämän välin ulkopuolinen tulos on merkki laskuvirheestä, ja se on hyödyllinen tarkistus kokeessa: jos vastaukseksi tulee $1{,}3$ tai negatiivinen luku, virhe kannattaa etsiä heti. Tavallisin syy on todennäköisyyksien laskeminen yhteen silloin kun tapahtumat eivät ole erillisiä.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "0 \\leq P(A) \\leq 1"
+    },
+    {
+     "miksi": "Nolla on sallittu arvo: se tarkoittaa mahdotonta tapahtumaa, kuten seiskan saamista tavallisella nopalla.",
+     "kaava": "0 < P(A) \\leq 1"
+    },
+    {
+     "miksi": "Prosentit ovat eri asteikko. Todennäköisyys ilmoitetaan yleensä lukuna välillä $0$–$1$, ja $100\\,\\%$ vastaa lukua $1$.",
+     "kaava": "0 \\leq P(A) \\leq 100"
+    },
+    {
+     "miksi": "Negatiivinen todennäköisyys ei tarkoita mitään. Osuus kaikista tapauksista ei voi olla nollaa pienempi.",
+     "kaava": "-1 \\leq P(A) \\leq 1"
+    }
+   ],
+   "kysymys": "Millä välillä todennäköisyys $P(A)$ on?",
+   "saanto": "tn-rajat"
   },
   {
    "id": "maa7-miten-vahintaan",
@@ -10973,47 +11260,780 @@
    "alaluku": "7.4 Todennäköisyyden käsite",
    "tehtavananto": "Noppaa heitetään 10 kertaa. Mikä on todennäköisyys saada vähintään yksi kuutonen?",
    "kysymys": "Miten etenet?",
-   "perustelu": "”Vähintään yksi” on suoraan laskettuna monta tapausta, mutta vastatapahtumana yksi.",
+   "perustelu": "”Vähintään yksi” kattaa kymmenen eri tapausta: yksi kuutonen, kaksi kuutosta ja niin edelleen kymmeneen asti. Niiden laskeminen erikseen olisi pitkä urakka. Vastatapahtuma on sen sijaan yksi tapaus: ei yhtään kuutosta, jonka todennäköisyys on $\\left(\\frac{5}{6}\\right)^{10}$, koska jokaisen heiton on osuttava johonkin muuhun kuin kuutoseen. Vastaus on siis $1 - \\left(\\frac{5}{6}\\right)^{10} \\approx 0{,}84$.",
    "vaihtoehdot": [
     {
      "oikein": true,
      "teksti": "Laske vastatapahtuman ”ei yhtään kuutosta” todennäköisyys ja vähennä se ykkösestä."
     },
     {
-     "miksi": "Täsmälleen yksi on eri tapahtuma kuin vähintään yksi.",
+     "miksi": "Täsmälleen yksi on vain yksi niistä kymmenestä tapauksesta, jotka ”vähintään yksi” sisältää. Vastaus jäisi selvästi liian pieneksi.",
      "teksti": "Laske binomijakaumalla todennäköisyys saada täsmälleen yksi kuutonen."
     },
     {
-     "miksi": "Todennäköisyyksien kertominen kymmenellä voi antaa ykköstä suuremman luvun.",
+     "miksi": "Kertominen antaisi $10 \\cdot \\frac{1}{6} = 1{,}67$, mikä on ykköstä suurempi eikä siis kelpaa todennäköisyydeksi. Virhe syntyy, koska päällekkäiset tapaukset lasketaan moneen kertaan.",
      "teksti": "Kerro yhden heiton todennäköisyys heittojen määrällä."
     },
     {
-     "miksi": "Tämä on todennäköisyys, että kaikki kymmenen ovat kuutosia.",
+     "miksi": "Tämä on todennäköisyys, että kaikki kymmenen heittoa ovat kuutosia – häviävän pieni luku, noin $1{,}7 \\cdot 10^{-8}$.",
      "teksti": "Laske $\\left(\\frac{1}{6}\\right)^{10}$."
     }
    ],
    "saanto": "vastatapahtuma"
   },
   {
+   "id": "maa7-saanto-kombinaatio",
+   "tyyppi": "laskusaanto",
+   "alaluku": "7.5 Kombinatoriikka",
+   "perustelu": "Ratkaiseva kysymys on aina sama: merkitseekö järjestys? Jos ei merkitse, kyse on kombinaatioista ja kaava on $\\binom{n}{k} = \\frac{n!}{k!(n-k)!}$. Nimittäjän $k!$ on juuri se, mikä poistaa järjestykset: jokainen $k$:n alkion joukko voidaan järjestää $k!$ eri tavalla, ja ne kaikki ovat sama valinta. Variaatiosta kombinaatioon päästään siis jakamalla $k!$:lla.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "\\binom{n}{k} = \\frac{n!}{k!\\,(n-k)!}"
+    },
+    {
+     "miksi": "Variaatio laskee myös järjestykset, joten tulos on $k!$-kertainen. Kolmen alkion valinnassa jokainen joukko tulisi mukaan kuusi kertaa.",
+     "kaava": "(n)_k = \\frac{n!}{(n-k)!}"
+    },
+    {
+     "miksi": "Permutaatio järjestää kaikki $n$ alkiota. Tässä valitaan vain $k$ niistä, eikä loppuja järjestetä lainkaan.",
+     "kaava": "n!"
+    },
+    {
+     "miksi": "Potenssi vastaa valintaa takaisinpanolla, jolloin sama alkio voi tulla valituksi uudestaan. Ryhmää valitessa näin ei ole.",
+     "kaava": "n^k"
+    }
+   ],
+   "kysymys": "Joukosta valitaan $k$ alkiota, eikä järjestyksellä ole väliä. Mikä kaava?",
+   "saanto": "kombinaatio"
+  },
+  {
+   "id": "maa7-saanto-variaatio",
+   "tyyppi": "laskusaanto",
+   "alaluku": "7.5 Kombinatoriikka",
+   "perustelu": "Kun järjestys merkitsee, kyse on variaatioista: $(n)_k = \\frac{n!}{(n-k)!}$. Kaavan voi johtaa suoraan ajattelemalla: ensimmäiselle paikalle on $n$ vaihtoehtoa, toiselle $n-1$ ja niin edelleen $k$ paikan verran. Tunnusmerkkejä kokeessa ovat sanat kuten kilpailun sijoitukset, tehtävänjako tai salasana – kaikissa on väliä, mikä tulee mihinkin kohtaan.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "(n)_k = \\frac{n!}{(n-k)!}"
+    },
+    {
+     "miksi": "Kombinaatio jättää järjestyksen huomiotta, joten tulos olisi $k!$ kertaa liian pieni. Kilpailussa kulta ja hopea eri henkilöillä on eri lopputulos.",
+     "kaava": "\\binom{n}{k} = \\frac{n!}{k!(n-k)!}"
+    },
+    {
+     "miksi": "Permutaatio järjestää koko joukon. Tässä valitaan ja järjestetään vain osa.",
+     "kaava": "n!"
+    },
+    {
+     "miksi": "Potenssi sallisi saman alkion toistumisen. Variaatiossa alkiot valitaan ilman takaisinpanoa.",
+     "kaava": "n^k"
+    }
+   ],
+   "kysymys": "Joukosta valitaan $k$ alkiota ja järjestyksellä on väliä. Mikä kaava?",
+   "saanto": "variaatio"
+  },
+  {
+   "id": "maa7-valivaihe-kombinaatio-luku",
+   "tyyppi": "valivaihe",
+   "alaluku": "7.5 Kombinatoriikka",
+   "perustelu": "Kolmen hengen ryhmässä järjestyksellä ei ole merkitystä, joten lasketaan kombinaatio: $\\binom{10}{3} = \\frac{10!}{3! \\cdot 7!} = \\frac{10 \\cdot 9 \\cdot 8}{3 \\cdot 2 \\cdot 1} = 120$. Laskun voi lyhentää huomaamalla, että $\\frac{10!}{7!}$ supistuu tuloksi $10 \\cdot 9 \\cdot 8$ – koko kertomaa ei tarvitse laskea auki.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "\\binom{10}{3} = \\frac{10 \\cdot 9 \\cdot 8}{3 \\cdot 2 \\cdot 1} = 120"
+    },
+    {
+     "miksi": "Tämä on variaatio, joka laskee myös järjestykset. Jokainen ryhmä tulisi mukaan $3! = 6$ kertaa, joten tulos on kuusinkertainen.",
+     "kaava": "(10)_3 = 10 \\cdot 9 \\cdot 8 = 720"
+    },
+    {
+     "miksi": "Potenssi sallisi saman henkilön valitsemisen useaan kertaan. Ryhmään kukin kuuluu vain kerran.",
+     "kaava": "10^3 = 1000"
+    },
+    {
+     "miksi": "Tämä järjestäisi kaikki kymmenen henkilöä jonoon. Tehtävässä valitaan vain kolme.",
+     "kaava": "10! = 3\\,628\\,800"
+    }
+   ],
+   "kysymys": "Kymmenestä henkilöstä valitaan kolmen hengen ryhmä. Monellako tavalla?",
+   "saanto": "kombinaatio"
+  },
+  {
+   "id": "maa7-valivaihe-variaatio-luku",
+   "tyyppi": "valivaihe",
+   "alaluku": "7.5 Kombinatoriikka",
+   "perustelu": "Kilpailussa sijoitukset ovat eri asemassa, joten järjestys merkitsee ja kyse on variaatiosta: $(8)_3 = 8 \\cdot 7 \\cdot 6 = 336$. Päättelyn voi tehdä myös suoraan: kultamitalille on kahdeksan ehdokasta, hopealle jäljelle jääneistä seitsemän ja pronssille kuusi.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "(8)_3 = 8 \\cdot 7 \\cdot 6 = 336"
+    },
+    {
+     "miksi": "Kombinaatio jättää järjestyksen huomiotta, jolloin kulta ja hopea eri henkilöillä laskettaisiin samaksi tulokseksi. Kilpailussa ne ovat eri asia.",
+     "kaava": "\\binom{8}{3} = 56"
+    },
+    {
+     "miksi": "Potenssi sallisi saman kilpailijan saada useamman mitalin. Jokainen saa korkeintaan yhden.",
+     "kaava": "8^3 = 512"
+    },
+    {
+     "miksi": "Luvut on laskettu yhteen kertomisen sijaan. Peräkkäiset valinnat kerrotaan keskenään, koska jokainen ensimmäinen vaihtoehto voidaan yhdistää jokaiseen toiseen.",
+     "kaava": "8 + 7 + 6 = 21"
+    }
+   ],
+   "kysymys": "Kahdeksan kilpailijan joukosta jaetaan kulta, hopea ja pronssi. Monellako tavalla?",
+   "saanto": "variaatio"
+  },
+  {
+   "id": "maa7-perustelu-jarjestys",
+   "tyyppi": "perustelu",
+   "alaluku": "7.5 Kombinatoriikka",
+   "perustelu": "Variaatio laskee valinnat järjestyksineen, kombinaatio ilman. Sama $k$:n alkion joukko voidaan järjestää $k!$ eri tavalla, ja variaatio laskee ne kaikki erikseen, kun taas kombinaatio laskee ne yhdeksi. Siksi variaatioita on tasan $k!$ kertaa enemmän, ja kaavoissa ero on juuri jakaja $k!$. Tämän ymmärtäminen auttaa valitsemaan oikean kaavan: riittää kysyä, tuottaako järjestyksen vaihtaminen eri lopputuloksen.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Sama joukko voidaan järjestää $k!$ tavalla, ja variaatio laskee jokaisen järjestyksen erikseen."
+    },
+    {
+     "miksi": "Kumpikin valitsee alkiot ilman takaisinpanoa. Ero ei ole siinä, montako alkiota valitaan, vaan siinä lasketaanko järjestykset.",
+     "teksti": "Variaatiossa alkioita valitaan enemmän kuin kombinaatiossa."
+    },
+    {
+     "miksi": "Takaisinpano ei liity kumpaankaan: molemmat olettavat, ettei samaa alkiota voi valita kahdesti. Takaisinpano johtaisi potenssiin $n^k$.",
+     "teksti": "Variaatiossa sama alkio voidaan valita useasti."
+    },
+    {
+     "miksi": "Kombinaatio ei ole approksimaatio vaan tarkka luku. Molemmat kaavat antavat täsmällisen tuloksen omaan kysymykseensä.",
+     "teksti": "Kombinaatio on likiarvo variaatiosta."
+    }
+   ],
+   "kysymys": "Miksi variaatioita on aina enemmän kuin kombinaatioita samoilla luvuilla $n$ ja $k$?",
+   "saanto": "variaatio"
+  },
+  {
+   "id": "maa7-miten-ryhma",
+   "tyyppi": "lahestymistapa",
+   "alaluku": "7.5 Kombinatoriikka",
+   "tehtavananto": "Kurssilla on 20 opiskelijaa. Kuinka monella tavalla heistä voidaan valita kolmen hengen ryhmä?",
+   "kysymys": "Miten etenet?",
+   "perustelu": "Ensimmäinen kysymys on aina järjestys: muuttuuko lopputulos, jos samat kolme henkilöä valitaan eri järjestyksessä? Ryhmässä ei muutu – kyseessä on sama ryhmä – joten lasketaan kombinaatio $\\binom{20}{3} = \\frac{20 \\cdot 19 \\cdot 18}{3 \\cdot 2 \\cdot 1} = 1140$. Jos tehtävässä olisi kysytty puheenjohtajaa, sihteeriä ja rahastonhoitajaa, roolit tekisivät järjestyksestä merkitsevän ja vastaus olisi variaatio.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Laske kombinaatioiden lukumäärä: valitaan 3 alkiota 20:stä ilman järjestystä."
+    },
+    {
+     "miksi": "Variaatio laskisi myös järjestykset, jolloin jokainen ryhmä tulisi mukaan $3! = 6$ kertaa ja tulos olisi $6840$ eikä $1140$.",
+     "teksti": "Laske variaatioiden lukumäärä, koska valittavia on kolme."
+    },
+    {
+     "miksi": "Permutaatio järjestäisi kaikki 20 opiskelijaa jonoon. Tehtävässä valitaan vain kolme eikä loppuja järjestetä.",
+     "teksti": "Laske permutaatioiden lukumäärä $20!$."
+    },
+    {
+     "miksi": "Potenssi vastaisi valintaa takaisinpanolla, jolloin sama henkilö voisi tulla valituksi kolmesti. Ryhmään kukin kuuluu kerran.",
+     "teksti": "Laske $20^3$."
+    }
+   ],
+   "saanto": "kombinaatio"
+  },
+  {
+   "id": "maa7-saanto-yhteenlasku",
+   "tyyppi": "laskusaanto",
+   "alaluku": "7.6 Todennäköisyyden laskusäännöt",
+   "perustelu": "Yhdiste $A \\cup B$ tarkoittaa, että ainakin toinen tapahtuu. Jos vain lasketaan $P(A) + P(B)$, leikkausalue tulee mukaan kahdesti – kerran kummankin tapahtuman osana. Siksi se vähennetään: $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$. Venn-kaaviossa tämän näkee suoraan: päällekkäinen alue on maalattu kahteen kertaan. Jos tapahtumat ovat erillisiä, leikkaus on tyhjä ja korjaustermi häviää.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "P(A) + P(B) - P(A \\cap B)"
+    },
+    {
+     "miksi": "Ilman korjausta yhteinen osa lasketaan kahdesti, jolloin tulos on liian suuri – joskus jopa ykköstä suurempi, mikä paljastaa virheen heti.",
+     "kaava": "P(A) + P(B)"
+    },
+    {
+     "miksi": "Tulo antaa leikkauksen todennäköisyyden riippumattomille tapahtumille, ei yhdistettä. Yhdiste on suurempi kuin kumpikaan osa, tulo pienempi.",
+     "kaava": "P(A) \\cdot P(B)"
+    },
+    {
+     "miksi": "Leikkaus vähennetään, koska se on laskettu kahdesti. Lisääminen tekisi virheestä vielä suuremman.",
+     "kaava": "P(A) + P(B) + P(A \\cap B)"
+    }
+   ],
+   "kysymys": "Mikä on $P(A \\cup B)$?",
+   "saanto": "yhteenlaskusaanto"
+  },
+  {
+   "id": "maa7-valivaihe-yhteenlasku-luku",
+   "tyyppi": "valivaihe",
+   "alaluku": "7.6 Todennäköisyyden laskusäännöt",
+   "perustelu": "Sijoitetaan yhteenlaskusääntöön: $P(A \\cup B) = 0{,}5 + 0{,}4 - 0{,}2 = 0{,}7$. Leikkauksen vähentäminen on olennaista: ilman sitä tulos olisi $0{,}9$, mikä laskisi yhteisen osan kahdesti. Tuloksen järkevyyden voi tarkistaa siitä, että yhdisteen on oltava vähintään yhtä suuri kuin suurempi osista ($0{,}5$) ja korkeintaan yksi.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "P(A \\cup B) = 0{,}5 + 0{,}4 - 0{,}2 = 0{,}7"
+    },
+    {
+     "miksi": "Leikkaus on jäänyt vähentämättä, jolloin yhteinen osa on laskettu kahdesti ja tulos on liian suuri.",
+     "kaava": "0{,}5 + 0{,}4 = 0{,}9"
+    },
+    {
+     "miksi": "Tämä on leikkauksen todennäköisyys riippumattomille tapahtumille, mutta se on annettu tehtävässä eri arvona $0{,}2$ – tapahtumat eivät siis ole riippumattomia.",
+     "kaava": "0{,}5 \\cdot 0{,}4 = 0{,}2"
+    },
+    {
+     "miksi": "Leikkaus vähennetään kerran, ei kahdesti. Yhdisteen on oltava vähintään yhtä suuri kuin kumpikin osa erikseen.",
+     "kaava": "0{,}5 + 0{,}4 - 2 \\cdot 0{,}2 = 0{,}5"
+    }
+   ],
+   "kysymys": "Olkoon $P(A) = 0{,}5$, $P(B) = 0{,}4$ ja $P(A \\cap B) = 0{,}2$. Mikä on $P(A \\cup B)$?",
+   "saanto": "yhteenlaskusaanto"
+  },
+  {
+   "id": "maa7-perustelu-riippumattomuus",
+   "tyyppi": "perustelu",
+   "alaluku": "7.6 Todennäköisyyden laskusäännöt",
+   "perustelu": "Tulosääntö $P(A \\cap B) = P(A)P(B)$ pätee vain riippumattomille tapahtumille, eli silloin kun ensimmäisen toteutuminen ei muuta toisen todennäköisyyttä. Ilman takaisinpanoa nostettaessa ensimmäinen pallo poistuu pussista, jolloin sekä jäljellä olevien kokonaismäärä että suotuisien määrä muuttuvat – toisen noston todennäköisyys on siis eri riippuen siitä, mitä ensin nostettiin. Oikea työkalu on silloin ehdollinen todennäköisyys: $P(A \\cap B) = P(A) \\cdot P(B \\mid A)$.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Tapahtumat eivät ole riippumattomia, koska nosto tehdään ilman takaisinpanoa."
+    },
+    {
+     "miksi": "Tulosääntö on täysin pätevä sääntö – se vain edellyttää riippumattomuutta. Ongelma on oletuksessa, ei säännössä.",
+     "teksti": "Tulosääntö ei koske todennäköisyyksiä."
+    },
+    {
+     "miksi": "Erillisyys tarkoittaa, etteivät tapahtumat voi sattua yhtä aikaa. Tässä molemmat nostot tapahtuvat varmasti, joten ne eivät ole erillisiä.",
+     "teksti": "Tapahtumat ovat erillisiä."
+    },
+    {
+     "miksi": "Alkeistapaukset ovat kyllä yhtä todennäköisiä: jokainen pallo on yhtä todennäköinen nostaa. Ongelma on nostojen välisessä riippuvuudessa.",
+     "teksti": "Alkeistapaukset eivät ole yhtä todennäköisiä."
+    }
+   ],
+   "kysymys": "Miksi $P(A \\cap B) = P(A)P(B)$ ei päde, kun pussista nostetaan kaksi palloa ilman takaisinpanoa?",
+   "saanto": "tulosaanto"
+  },
+  {
+   "id": "maa7-ehto-ehdollinen",
+   "tyyppi": "maarittelyehto",
+   "alaluku": "7.6 Todennäköisyyden laskusäännöt",
+   "perustelu": "Ehdollisessa todennäköisyydessä $P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}$ jaetaan ehdon todennäköisyydellä, joten se ei saa olla nolla. Tällä on myös merkitys: $P(B) = 0$ tarkoittaisi, ettei $B$ voi tapahtua, jolloin kysymys ”mikä on $A$:n todennäköisyys, kun $B$ on tapahtunut” ei tarkoittaisi mitään. Jakolaskun este ja asian mielekkyys loppuvat siis samassa kohdassa.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "P(B) > 0"
+    },
+    {
+     "miksi": "Tapahtuman $A$ todennäköisyys saa olla nolla. Silloin myös leikkaus on nolla ja ehdollinen todennäköisyys on nolla – täysin kelvollinen tulos.",
+     "kaava": "P(A) > 0"
+    },
+    {
+     "miksi": "Leikkaus saa olla tyhjä. Silloin $A$ ja $B$ eivät voi sattua yhdessä ja $P(A \\mid B) = 0$, mikä on mielekäs vastaus.",
+     "kaava": "P(A \\cap B) > 0"
+    },
+    {
+     "miksi": "Riippumattomuutta ei vaadita – päinvastoin, ehdollista todennäköisyyttä tarvitaan nimenomaan silloin kun tapahtumat ovat riippuvia. Riippumattomilla $P(A \\mid B) = P(A)$.",
+     "kaava": "P(A \\cap B) = P(A)P(B)"
+    }
+   ],
+   "kysymys": "Millä ehdolla $P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}$ on määritelty?",
+   "saanto": "ehdollinen-tn"
+  },
+  {
+   "id": "maa7-miten-nostot",
+   "tyyppi": "lahestymistapa",
+   "alaluku": "7.6 Todennäköisyyden laskusäännöt",
+   "tehtavananto": "Pussissa on 5 punaista ja 3 sinistä palloa. Nostetaan kaksi palloa ilman takaisinpanoa. Mikä on todennäköisyys, että molemmat ovat punaisia?",
+   "kysymys": "Miten etenet?",
+   "perustelu": "Ilman takaisinpanoa nostot ovat riippuvia, joten tulosääntöä ei voi käyttää sellaisenaan. Oikea muoto on $P(A \\cap B) = P(A) \\cdot P(B \\mid A)$: ensimmäisen noston todennäköisyys on $\\frac{5}{8}$, ja sen jälkeen pussissa on $7$ palloa joista $4$ punaista, joten toinen nosto on $\\frac{4}{7}$. Tulos on $\\frac{5}{8} \\cdot \\frac{4}{7} = \\frac{5}{14}$. Huomaa, että sekä osoittaja että nimittäjä pienenivät yhdellä – juuri tämä tekee tapahtumista riippuvia.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Kerro ensimmäisen noston todennäköisyys toisen ehdollisella todennäköisyydellä, jossa pussin sisältö on muuttunut."
+    },
+    {
+     "miksi": "Tämä olettaisi nostot riippumattomiksi, mikä pätisi vain takaisinpanolla. Tulos $\\frac{25}{64}$ olisi liian suuri, koska punaisia on toisella nostolla suhteessa vähemmän.",
+     "teksti": "Kerro $\\frac{5}{8} \\cdot \\frac{5}{8}$, koska kummallakin nostolla on sama todennäköisyys."
+    },
+    {
+     "miksi": "Yhteenlaskusääntö koskee yhdistettä eli tapausta ”ainakin toinen”. Tässä kysytään molempia yhtä aikaa, mikä on leikkaus.",
+     "teksti": "Laske $P(A) + P(B) - P(A \\cap B)$."
+    },
+    {
+     "miksi": "Vastatapahtuma ”ei kumpikaan punainen” ei ole sama kuin ”molemmat punaisia” käännettynä: väliin jää tapaus, jossa toinen on punainen ja toinen sininen.",
+     "teksti": "Laske vastatapahtuman todennäköisyys ja vähennä ykkösestä."
+    }
+   ],
+   "saanto": "tulosaanto"
+  },
+  {
+   "id": "maa7-saanto-odotusarvo",
+   "tyyppi": "laskusaanto",
+   "alaluku": "7.7 Diskreetti jakauma ja odotusarvo",
+   "perustelu": "Odotusarvo on todennäköisyyksillä painotettu keskiarvo: jokainen arvo kerrotaan sen todennäköisyydellä ja tulot lasketaan yhteen, $E(X) = \\sum p_i x_i$. Se kuvaa pitkän ajan keskiarvoa: jos koe toistetaan tuhansia kertoja, havaintojen keskiarvo lähestyy odotusarvoa. Painotus on olennainen – tavallinen keskiarvo olettaisi kaikki arvot yhtä todennäköisiksi.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "E(X) = \\sum_{i=1}^{n} p_i x_i"
+    },
+    {
+     "miksi": "Tämä on arvojen tavallinen keskiarvo, joka olettaa kaikki yhtä todennäköisiksi. Painotettu arpajaisvoitto olisi aivan eri luku kuin voittojen keskiarvo.",
+     "kaava": "E(X) = \\frac{\\sum x_i}{n}"
+    },
+    {
+     "miksi": "Todennäköisyyksien summa on aina $1$, joten tämä antaisi pelkän arvojen summan riippumatta jakaumasta.",
+     "kaava": "E(X) = \\sum x_i \\cdot \\sum p_i"
+    },
+    {
+     "miksi": "Jako todennäköisyyksien summalla on turhaa, koska summa on $1$. Lisäksi osoittajasta puuttuu painotus.",
+     "kaava": "E(X) = \\frac{\\sum x_i}{\\sum p_i}"
+    }
+   ],
+   "kysymys": "Millä lasketaan diskreetin satunnaismuuttujan odotusarvo?",
+   "saanto": "odotusarvo"
+  },
+  {
+   "id": "maa7-valivaihe-odotusarvo-luku",
+   "tyyppi": "valivaihe",
+   "alaluku": "7.7 Diskreetti jakauma ja odotusarvo",
+   "perustelu": "Kerrotaan jokainen arvo todennäköisyydellään ja lasketaan yhteen: $0 \\cdot 0{,}2 + 1 \\cdot 0{,}5 + 2 \\cdot 0{,}3 = 0 + 0{,}5 + 0{,}6 = 1{,}1$. Odotusarvo ei ole mikään mahdollisista arvoista, eikä sen tarvitsekaan olla – se on pitkän ajan keskiarvo. Tarkista aina ensin, että todennäköisyydet summautuvat ykköseen: $0{,}2+0{,}5+0{,}3 = 1$.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "E(X) = 0 \\cdot 0{,}2 + 1 \\cdot 0{,}5 + 2 \\cdot 0{,}3 = 1{,}1"
+    },
+    {
+     "miksi": "Tämä on arvojen keskiarvo ilman painotusta. Se olisi oikein vain jos kaikki arvot olisivat yhtä todennäköisiä eli todennäköisyydet olisivat kaikki $\\frac{1}{3}$.",
+     "kaava": "E(X) = \\frac{0+1+2}{3} = 1"
+    },
+    {
+     "miksi": "Todennäköisyydet on laskettu yhteen arvojen sijaan. Summa on aina $1$, joten tämä ei riipu arvoista lainkaan.",
+     "kaava": "E(X) = 0{,}2+0{,}5+0{,}3 = 1"
+    },
+    {
+     "miksi": "Arvot ja todennäköisyydet menivät ristiin: arvo kerrotaan omalla todennäköisyydellään, ei toisen arvon todennäköisyydellä.",
+     "kaava": "E(X) = 0 \\cdot 0{,}3 + 1 \\cdot 0{,}5 + 2 \\cdot 0{,}2 = 0{,}9"
+    }
+   ],
+   "kysymys": "Satunnaismuuttuja saa arvot $0$, $1$ ja $2$ todennäköisyyksillä $0{,}2$, $0{,}5$ ja $0{,}3$. Mikä on odotusarvo?",
+   "saanto": "odotusarvo"
+  },
+  {
+   "id": "maa7-ehto-jakauma-summa",
+   "tyyppi": "maarittelyehto",
+   "alaluku": "7.7 Diskreetti jakauma ja odotusarvo",
+   "perustelu": "Todennäköisyysjakaumassa luetellaan kaikki mahdolliset arvot, joten jonkin niistä on varmasti toteuduttava. Siksi todennäköisyyksien summan on oltava tasan $1$. Tämä on nopein tarkistus jakaumatehtävissä: jos summa ei ole yksi, joko jokin arvo puuttuu tai laskussa on virhe. Ehtoa käytetään myös toisin päin – tuntematon todennäköisyys ratkaistaan siitä, että summan on oltava yksi.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "p_1 + p_2 + \\ldots + p_n = 1"
+    },
+    {
+     "miksi": "Summa on tasan yksi, ei korkeintaan. Jos se jäisi alle, osa todennäköisyysmassasta olisi kadonnut eikä jakauma kattaisi kaikkia tapauksia.",
+     "kaava": "p_1 + p_2 + \\ldots + p_n \\leq 1"
+    },
+    {
+     "miksi": "Todennäköisyyksien ei tarvitse olla yhtä suuria. Epätasainen jakauma on täysin kelvollinen – esimerkiksi painotettu noppa.",
+     "kaava": "p_1 = p_2 = \\ldots = p_n"
+    },
+    {
+     "miksi": "Tulo ei kerro mitään jakauman kelvollisuudesta. Jos yksikin todennäköisyys on nolla, tulo on nolla, vaikka jakauma olisi kunnossa.",
+     "kaava": "p_1 \\cdot p_2 \\cdot \\ldots \\cdot p_n = 1"
+    }
+   ],
+   "kysymys": "Mikä ehto diskreetin todennäköisyysjakauman on täytettävä?",
+   "saanto": "tn-jakauma"
+  },
+  {
+   "id": "maa7-valivaihe-puuttuva-tn",
+   "tyyppi": "valivaihe",
+   "alaluku": "7.7 Diskreetti jakauma ja odotusarvo",
+   "perustelu": "Koska todennäköisyyksien summan on oltava tasan $1$, puuttuva arvo saadaan vähentämällä: $p = 1 - (0{,}3 + 0{,}25 + 0{,}15) = 1 - 0{,}7 = 0{,}3$. Tätä käytetään jatkuvasti jakaumatehtävissä, ja tulos kannattaa tarkistaa laskemalla kaikki yhteen – summan on oltava yksi.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "p = 1 - (0{,}3 + 0{,}25 + 0{,}15) = 0{,}3"
+    },
+    {
+     "miksi": "Tämä on tunnettujen todennäköisyyksien summa, ei puuttuva arvo. Se on vähennettävä ykkösestä.",
+     "kaava": "p = 0{,}3 + 0{,}25 + 0{,}15 = 0{,}7"
+    },
+    {
+     "miksi": "Arvoja ei jaeta tasan. Puuttuva todennäköisyys määräytyy siitä, paljonko ykkösestä jää jäljelle, ei arvojen lukumäärästä.",
+     "kaava": "p = \\frac{1}{4} = 0{,}25"
+    },
+    {
+     "miksi": "Vähennys on tehty väärinpäin, jolloin tulos on negatiivinen. Todennäköisyys ei voi olla nollaa pienempi.",
+     "kaava": "p = 0{,}7 - 1 = -0{,}3"
+    }
+   ],
+   "kysymys": "Jakauman kolme todennäköisyyttä ovat $0{,}3$, $0{,}25$ ja $0{,}15$. Mikä on neljäs?",
+   "saanto": "tn-jakauma"
+  },
+  {
+   "id": "maa7-perustelu-odotusarvo-tulkinta",
+   "tyyppi": "perustelu",
+   "alaluku": "7.7 Diskreetti jakauma ja odotusarvo",
+   "perustelu": "Odotusarvo on painotettu keskiarvo, ja keskiarvon ei tarvitse olla mikään havaituista arvoista – samoin kuin suomalaisen perheen keskimääräinen lapsiluku voi olla $1{,}8$, vaikka kenelläkään ei ole $0{,}8$ lasta. Odotusarvo kuvaa sitä, mihin tulosten keskiarvo asettuu pitkällä aikavälillä, ei sitä mitä yksittäisellä kerralla tapahtuu. Nopanheiton odotusarvo on $3{,}5$, vaikka nopassa ei ole sellaista silmälukua.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Odotusarvo on painotettu keskiarvo, eikä keskiarvon tarvitse kuulua mahdollisiin arvoihin."
+    },
+    {
+     "miksi": "Laskussa ei ole virhettä. Odotusarvo on määritelmänsä mukaan painotettu summa, ja se voi hyvin osua mahdollisten arvojen väliin.",
+     "teksti": "Laskussa on virhe, koska odotusarvon on oltava mahdollinen arvo."
+    },
+    {
+     "miksi": "Pyöristäminen hävittäisi tietoa eikä ole oikein. Odotusarvo ilmoitetaan sellaisenaan, koska juuri desimaalit kertovat painotuksesta.",
+     "teksti": "Tulos on pyöristettävä lähimpään mahdolliseen arvoon."
+    },
+    {
+     "miksi": "Jakauma voi olla täysin kelvollinen. Odotusarvon osuminen arvojen väliin on tavallista, ei merkki viallisesta jakaumasta.",
+     "teksti": "Jakauma on määritelty väärin."
+    }
+   ],
+   "kysymys": "Odotusarvoksi saadaan $1{,}1$, vaikka satunnaismuuttuja saa vain arvoja $0$, $1$ ja $2$. Mitä tästä pitäisi päätellä?",
+   "saanto": "odotusarvo"
+  },
+  {
+   "id": "maa7-miten-peli",
+   "tyyppi": "lahestymistapa",
+   "alaluku": "7.7 Diskreetti jakauma ja odotusarvo",
+   "tehtavananto": "Pelissä maksetaan 2 euroa osallistumisesta. Voitto on 10 euroa todennäköisyydellä 0,15 ja muuten ei mitään. Kannattaako peliä pelata?",
+   "kysymys": "Miten etenet?",
+   "perustelu": "Kysymys ratkaistaan odotusarvolla. Voiton odotusarvo on $10 \\cdot 0{,}15 + 0 \\cdot 0{,}85 = 1{,}50$ euroa, ja osallistuminen maksaa $2$ euroa. Nettotulos on siis $1{,}50 - 2 = -0{,}50$ euroa pelikertaa kohti, joten pitkällä aikavälillä peli on tappiollinen. Odotusarvo ei kerro mitään yksittäisestä kerrasta – yhdellä pelillä voi hyvin voittaa – vaan siitä, mihin keskiarvo asettuu monen kerran jälkeen.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Laske voiton odotusarvo ja vertaa sitä osallistumismaksuun."
+    },
+    {
+     "miksi": "Pelkkä voittosumma ei kerro kannattavuudesta, koska se toteutuu vain joskus. Painotus todennäköisyydellä on välttämätön.",
+     "teksti": "Vertaa voittosummaa 10 euroa osallistumismaksuun 2 euroa."
+    },
+    {
+     "miksi": "Voittotodennäköisyys yksin ei riitä: pieni todennäköisyys voi silti kannattaa, jos voitto on tarpeeksi suuri. Molemmat on yhdistettävä.",
+     "teksti": "Vertaa voittotodennäköisyyttä 0,15 lukuun 0,5."
+    },
+    {
+     "miksi": "Vastatapahtuma kertoo häviön todennäköisyyden $0{,}85$, mutta ei sitä paljonko rahaa liikkuu. Kannattavuus ratkeaa euroissa, ei todennäköisyyksissä.",
+     "teksti": "Laske vastatapahtuman todennäköisyys ja päättele siitä."
+    }
+   ],
+   "saanto": "odotusarvo"
+  },
+  {
+   "id": "maa7-saanto-binomi",
+   "tyyppi": "laskusaanto",
+   "alaluku": "7.8 Binomijakauma",
+   "perustelu": "Binomitodennäköisyys koostuu kolmesta osasta. Potenssi $p^k$ on todennäköisyys, että $k$ tiettyä toistoa onnistuu, ja $(1-p)^{n-k}$ se, että loput epäonnistuvat. Kerroin $\\binom{n}{k}$ kertoo, monessako eri kohdassa onnistumiset voivat sijaita – ilman sitä laskettaisiin vain yksi mahdollinen järjestys. Siksi kaava on $P(X=k) = \\binom{n}{k} p^k (1-p)^{n-k}$.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "P(X=k) = \\binom{n}{k} p^k (1-p)^{n-k}"
+    },
+    {
+     "miksi": "Kombinaatiokerroin puuttuu, joten tämä laskee vain yhden järjestyksen – esimerkiksi että juuri kaksi ensimmäistä onnistuvat. Onnistumiset voivat osua mihin tahansa kohtaan.",
+     "kaava": "p^k (1-p)^{n-k}"
+    },
+    {
+     "miksi": "Epäonnistumisen todennäköisyys on $1-p$, ei $p$. Tällä kaavalla sekä onnistumiset että epäonnistumiset saisivat saman todennäköisyyden.",
+     "kaava": "\\binom{n}{k} p^k p^{n-k}"
+    },
+    {
+     "miksi": "Eksponentit ovat vaihtaneet paikkaa: onnistumisia on $k$ ja epäonnistumisia $n-k$, joten potenssit kuuluvat näin päin.",
+     "kaava": "\\binom{n}{k} p^{n-k} (1-p)^k"
+    }
+   ],
+   "kysymys": "Mikä on binomijakauman pistetodennäköisyys $P(X=k)$?",
+   "saanto": "binomijakauma"
+  },
+  {
+   "id": "maa7-valivaihe-binomi",
+   "tyyppi": "valivaihe",
+   "alaluku": "7.8 Binomijakauma",
+   "perustelu": "Tunnistetaan luvut: toistoja $n = 5$, onnistumisia $k = 2$ ja onnistumisen todennäköisyys $p = \\frac{1}{6}$. Sijoitus antaa $\\binom{5}{2} \\left(\\frac{1}{6}\\right)^2 \\left(\\frac{5}{6}\\right)^3$. Kerroin $\\binom{5}{2} = 10$ tulee siitä, että kaksi kuutosta voi osua kymmeneen eri heittoparin kohtaan. Epäonnistumisen todennäköisyys on $\\frac{5}{6}$ ja niitä on $5-2 = 3$ kappaletta.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "\\binom{5}{2} \\left( \\frac{1}{6} \\right)^2 \\left( \\frac{5}{6} \\right)^3"
+    },
+    {
+     "miksi": "Kombinaatiokerroin puuttuu. Tämä laskisi vain todennäköisyyden, että kuutoset osuvat juuri tiettyihin kahteen heittoon – tulos on kymmenesosa oikeasta.",
+     "kaava": "\\left( \\frac{1}{6} \\right)^2 \\left( \\frac{5}{6} \\right)^3"
+    },
+    {
+     "miksi": "Eksponentit ovat vaihtaneet paikkaa. Kuutosia halutaan kaksi ja muita kolme, joten potenssit kuuluvat toisin päin.",
+     "kaava": "\\binom{5}{2} \\left( \\frac{1}{6} \\right)^3 \\left( \\frac{5}{6} \\right)^2"
+    },
+    {
+     "miksi": "Epäonnistumisen osuus puuttuu kokonaan. Kolmen muun heiton on osuttava johonkin muuhun kuin kuutoseen, mikä ei ole varmaa vaan todennäköisyydeltään $\\frac{5}{6}$ kukin.",
+     "kaava": "\\binom{5}{2} \\left( \\frac{1}{6} \\right)^5"
+    }
+   ],
+   "kysymys": "Noppaa heitetään 5 kertaa. Mikä on todennäköisyys saada täsmälleen 2 kuutosta?",
+   "saanto": "binomijakauma"
+  },
+  {
+   "id": "maa7-valivaihe-binomi-odotusarvo",
+   "tyyppi": "valivaihe",
+   "alaluku": "7.8 Binomijakauma",
+   "perustelu": "Binomijakauman odotusarvo on $\\mu = np = 40 \\cdot 0{,}25 = 10$. Kaava on intuitiivinen: jos neljäsosa onnistuu ja yrityksiä on neljäkymmentä, onnistumisia tulee keskimäärin kymmenen. Kaavaa ei tarvitse johtaa summaamalla koko jakaumaa – binomille se on aina tämä yksinkertainen tulo.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "\\mu = np = 40 \\cdot 0{,}25 = 10"
+    },
+    {
+     "miksi": "Tämä on keskihajonnan kaavan osa, ei odotusarvo. Keskihajonta on $\\sqrt{np(1-p)} = \\sqrt{7{,}5} \\approx 2{,}7$.",
+     "kaava": "\\mu = \\sqrt{40 \\cdot 0{,}25 \\cdot 0{,}75}"
+    },
+    {
+     "miksi": "Jakaminen antaisi $160$, mikä on suurempi kuin toistojen määrä. Onnistumisia ei voi olla enempää kuin yrityksiä.",
+     "kaava": "\\mu = \\frac{40}{0{,}25} = 160"
+    },
+    {
+     "miksi": "Luvut on laskettu yhteen kertomisen sijaan. Odotusarvo on osuus toistoista, joten kyse on kertolaskusta.",
+     "kaava": "\\mu = 40 + 0{,}25"
+    }
+   ],
+   "kysymys": "Binomijakaumassa $n = 40$ ja $p = 0{,}25$. Mikä on odotusarvo?",
+   "saanto": "binomi-odotusarvo"
+  },
+  {
+   "id": "maa7-ehto-binomi",
+   "tyyppi": "maarittelyehto",
+   "alaluku": "7.8 Binomijakauma",
+   "perustelu": "Binomijakauma vaatii neljä asiaa: toistojen määrä on etukäteen kiinteä, toistot ovat riippumattomia, jokaisella on kaksi tulosvaihtoehtoa ja onnistumisen todennäköisyys on joka kerta sama. Riippumattomuus on se, joka kokeessa useimmin pettää: nostot ilman takaisinpanoa eivät täytä sitä, koska pussin sisältö muuttuu joka nostolla ja $p$ vaihtuu matkan varrella.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Toistot ovat riippumattomia ja onnistumisen todennäköisyys on joka kerta sama."
+    },
+    {
+     "miksi": "Toistojen määrän ei tarvitse olla suuri. Binomijakauma toimii yhtä hyvin kolmella kuin kolmellasadalla toistolla.",
+     "teksti": "Toistoja on riittävän monta."
+    },
+    {
+     "miksi": "Onnistumisen todennäköisyys saa olla mikä tahansa välillä $0$ ja $1$. Se ei tarvitse olla puolet – esimerkiksi nopan kuutonen on $\\frac{1}{6}$.",
+     "teksti": "Onnistumisen todennäköisyys on $0{,}5$."
+    },
+    {
+     "miksi": "Onnistumisten määrä $k$ on se, mitä lasketaan – sitä ei tiedetä etukäteen. Kiinteä on toistojen määrä $n$.",
+     "teksti": "Onnistumisten määrä tiedetään etukäteen."
+    }
+   ],
+   "kysymys": "Mitä binomijakauman käyttö edellyttää toistoilta?",
+   "saanto": "binomijakauma"
+  },
+  {
+   "id": "maa7-miten-binomi-valinta",
+   "tyyppi": "lahestymistapa",
+   "alaluku": "7.8 Binomijakauma",
+   "tehtavananto": "Laatikossa on 100 osaa, joista 8 on viallisia. Poimitaan 5 osaa ilman takaisinpanoa. Voiko todennäköisyyden laskea binomijakaumalla?",
+   "kysymys": "Miten etenet?",
+   "perustelu": "Binomijakauma edellyttää, että onnistumisen todennäköisyys on joka toistolla sama. Ilman takaisinpanoa se ei päde tarkasti: ensimmäisellä poiminnalla viallisen todennäköisyys on $\\frac{8}{100}$, toisella jo $\\frac{8}{99}$ tai $\\frac{7}{99}$ riippuen edellisestä. Tarkka laskenta vaatisi hypergeometrisen jakauman. Käytännössä binomi kelpaa hyväksi likiarvoksi, koska otos $5$ on pieni suhteessa joukkoon $100$ – todennäköisyys muuttuu matkan varrella vain vähän. Olennaista on tietää, että kyse on approksimaatiosta eikä tarkasta tuloksesta.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Vain likimäärin: todennäköisyys muuttuu poiminnoittain, mutta pieni otos suuresta joukosta tekee virheestä vähäisen."
+    },
+    {
+     "miksi": "Ilman takaisinpanoa toistot eivät ole riippumattomia eikä $p$ pysy samana, joten binomijakauman ehdot eivät täyty tarkasti.",
+     "teksti": "Kyllä, koska poimintoja on kiinteä määrä ja tuloksia kaksi."
+    },
+    {
+     "miksi": "Ehtojen rikkoutuminen ei tee laskennasta mahdotonta. Binomi on tässä käyttökelpoinen likiarvo, ja tarkan tuloksen antaa hypergeometrinen jakauma.",
+     "teksti": "Ei lainkaan, koska nostot eivät ole riippumattomia."
+    },
+    {
+     "miksi": "Otoskoko vaikuttaa approksimaation tarkkuuteen, mutta pieni otos tekee siitä paremman eikä huonomman. Suurella otoksella virhe kasvaisi.",
+     "teksti": "Ei, koska otos on liian pieni luotettavaan tulokseen."
+    }
+   ],
+   "saanto": "binomijakauma"
+  },
+  {
+   "id": "maa8-saanto-aritmeettinen",
+   "tyyppi": "laskusaanto",
+   "alaluku": "8.1 Aritmeettinen lukujono ja summa",
+   "perustelu": "Aritmeettisessa jonossa peräkkäisten termien erotus on vakio $d$. Päästäkseen ensimmäisestä termistä $n$:nteen on otettava $n-1$ askelta, joten $a_n = a_1 + (n-1)d$. Kerroin on $n-1$ eikä $n$, koska ensimmäiseen termiin ei ole lisätty erotuslukua kertaakaan. Tarkistus käy sijoittamalla $n = 1$: kaavan on annettava $a_1$.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "a_n = a_1 + (n-1)d"
+    },
+    {
+     "miksi": "Kerroin on $n-1$, ei $n$. Sijoitus $n = 1$ antaisi tällä $a_1 + d$, vaikka ensimmäisen termin pitäisi olla $a_1$.",
+     "kaava": "a_n = a_1 + nd"
+    },
+    {
+     "miksi": "Tämä on geometrinen jono, jossa kerrotaan suhdeluvulla. Aritmeettisessa lisätään erotusluku.",
+     "kaava": "a_n = a_1 q^{n-1}"
+    },
+    {
+     "miksi": "Erotuslukua ei kerrota ensimmäisellä termillä vaan lisätään siihen. Tämä sekoittaa yhteen- ja kertolaskun.",
+     "kaava": "a_n = a_1 \\cdot (n-1)d"
+    }
+   ],
+   "kysymys": "Mikä kaava antaa aritmeettisen lukujonon yleisen termin?",
+   "saanto": "aritmeettinen-termi"
+  },
+  {
+   "id": "maa8-valivaihe-aritmeettinen-termi",
+   "tyyppi": "valivaihe",
+   "alaluku": "8.1 Aritmeettinen lukujono ja summa",
+   "perustelu": "Erotusluku on peräkkäisten termien erotus: $d = 11 - 7 = 4$. Sijoitetaan yleisen termin kaavaan: $a_{20} = 7 + (20-1) \\cdot 4 = 7 + 76 = 83$. Huomaa kerroin $19$, ei $20$ – ensimmäisestä kahdenteenkymmenenteen termiin otetaan $19$ askelta.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "a_{20} = 7 + 19 \\cdot 4 = 83"
+    },
+    {
+     "miksi": "Kerroin on $n-1 = 19$, ei $20$. Tämä antaa yhden askeleen liikaa eli $87$.",
+     "kaava": "a_{20} = 7 + 20 \\cdot 4 = 87"
+    },
+    {
+     "miksi": "Ensimmäinen termi on unohtunut. Kaavassa erotusluvut lisätään alkuarvoon, eivät korvaa sitä.",
+     "kaava": "a_{20} = 19 \\cdot 4 = 76"
+    },
+    {
+     "miksi": "Termit kerrottiin erotusluvun sijaan. Aritmeettisessa jonossa edetään yhteenlaskulla.",
+     "kaava": "a_{20} = 7 \\cdot 4^{19}"
+    }
+   ],
+   "kysymys": "Aritmeettisen jonon alku on $7, 11, 15, \\ldots$. Mikä on 20. termi?",
+   "saanto": "aritmeettinen-termi"
+  },
+  {
+   "id": "maa8-valivaihe-aritmeettinen-summa",
+   "tyyppi": "valivaihe",
+   "alaluku": "8.1 Aritmeettinen lukujono ja summa",
+   "perustelu": "Aritmeettinen summa on termien lukumäärä kertaa ensimmäisen ja viimeisen keskiarvo: $S_n = n \\cdot \\frac{a_1 + a_n}{2}$. Tässä $S_{10} = 10 \\cdot \\frac{3 + 30}{2} = 10 \\cdot 16{,}5 = 165$. Kaavan idea on se, että jono on tasaisesti jakautunut, joten sen keskiarvo on päätepisteiden keskiarvo – tämä pätee vain aritmeettiselle jonolle.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "S_{10} = 10 \\cdot \\frac{3+30}{2} = 165"
+    },
+    {
+     "miksi": "Jako kahdella puuttuu. Tämä laskisi kymmenen kertaa päätearvojen summan, mikä on kaksinkertainen oikeaan nähden.",
+     "kaava": "S_{10} = 10 \\cdot (3+30) = 330"
+    },
+    {
+     "miksi": "Termien lukumäärällä kertominen puuttuu. Tämä on vain jonon keskiarvo, ei summa.",
+     "kaava": "S_{10} = \\frac{3+30}{2} = 16{,}5"
+    },
+    {
+     "miksi": "Tässä on käytetty pelkkää ensimmäistä termiä. Summaan vaikuttavat kaikki termit, joten myös viimeinen tarvitaan.",
+     "kaava": "S_{10} = 10 \\cdot 3 = 30"
+    }
+   ],
+   "kysymys": "Aritmeettisen jonon ensimmäinen termi on $3$, kymmenes $30$. Mikä on kymmenen termin summa?",
+   "saanto": "aritmeettinen-summa"
+  },
+  {
+   "id": "maa8-valivaihe-erotusluku",
+   "tyyppi": "valivaihe",
+   "alaluku": "8.1 Aritmeettinen lukujono ja summa",
+   "perustelu": "Kaavaa käytetään takaperin. Yleisestä termistä $a_8 = a_1 + 7d$ saadaan $38 = 10 + 7d$, josta $7d = 28$ ja $d = 4$. Kerroin on $8-1 = 7$, mikä on tässä ratkaisevaa: kahdeksalla jaettaessa vastaus olisi $3{,}5$ ja väärä. Tarkistus: $10 + 7 \\cdot 4 = 38$.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "38 = 10 + 7d \\ \\Rightarrow\\ d = 4"
+    },
+    {
+     "miksi": "Kerroin on $n-1 = 7$, ei $8$. Ensimmäisestä kahdeksanteen termiin otetaan seitsemän askelta, ei kahdeksaa.",
+     "kaava": "38 = 10 + 8d \\ \\Rightarrow\\ d = 3{,}5"
+    },
+    {
+     "miksi": "Ensimmäinen termi on jäänyt vähentämättä. Erotusluvut kattavat vain matkan $10$:stä $38$:aan eli $28$, ei koko lukua $38$.",
+     "kaava": "d = \\frac{38}{7}"
+    },
+    {
+     "miksi": "Termien erotus jaetaan askelten määrällä, ei termien numeroiden erotuksella kerrottuna. Tämä sekoittaa suuruudet ja järjestysluvut.",
+     "kaava": "d = 38 - 10 = 28"
+    }
+   ],
+   "kysymys": "Aritmeettisen jonon ensimmäinen termi on $10$ ja kahdeksas $38$. Mikä on erotusluku?",
+   "saanto": "aritmeettinen-termi"
+  },
+  {
+   "id": "maa8-perustelu-n-miinus-yksi",
+   "tyyppi": "perustelu",
+   "alaluku": "8.1 Aritmeettinen lukujono ja summa",
+   "perustelu": "Erotusluku kuvaa yhtä askelta termistä seuraavaan. Ensimmäinen termi on lähtöpiste, johon ei ole vielä otettu yhtään askelta, joten siihen ei lisätä $d$:tä kertaakaan. Toiseen termiin on otettu yksi askel, kolmanteen kaksi ja $n$:nteen siis $n-1$. Tarkistuskeino on aina sama: sijoita $n = 1$ ja katso, palauttaako kaava $a_1$:n.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Ensimmäiseen termiin ei ole otettu yhtään askelta, joten askelia on yksi vähemmän kuin termejä."
+    },
+    {
+     "miksi": "Kyse ei ole indeksoinnin aloituskohdasta vaan siitä, montako askelta otetaan. Vaikka numerointi alkaisi nollasta, askelia olisi yhä yksi vähemmän kuin termejä.",
+     "teksti": "Koska indeksointi alkaa ykkösestä eikä nollasta."
+    },
+    {
+     "miksi": "Kaava ei ole likiarvo vaan täsmällinen. Se antaa jokaisen termin tarkalleen oikein.",
+     "teksti": "Koska kaava on likiarvo, joka toimii paremmin näin."
+    },
+    {
+     "miksi": "Erotusluku on vakio koko jonossa – juuri se tekee jonosta aritmeettisen. Muuttuva erotus tarkoittaisi jotain muuta jonoa.",
+     "teksti": "Koska erotusluku muuttuu jonon edetessä."
+    }
+   ],
+   "kysymys": "Miksi yleisen termin kaavassa on kerroin $n-1$ eikä $n$?",
+   "saanto": "aritmeettinen-termi"
+  },
+  {
+   "id": "maa8-miten-saastot",
+   "tyyppi": "lahestymistapa",
+   "alaluku": "8.1 Aritmeettinen lukujono ja summa",
+   "tehtavananto": "Henkilö säästää ensimmäisenä kuukautena 50 euroa ja kasvattaa summaa 10 eurolla joka kuukausi. Paljonko hän on säästänyt kahden vuoden jälkeen?",
+   "kysymys": "Miten etenet?",
+   "perustelu": "Kuukausisummat muodostavat aritmeettisen jonon, jossa $a_1 = 50$ ja $d = 10$. Kysytty on näiden summa 24 kuukaudelta, ei viimeinen termi. Viimeinen termi tarvitaan kuitenkin ensin: $a_{24} = 50 + 23 \\cdot 10 = 280$. Sen jälkeen summakaava antaa $S_{24} = 24 \\cdot \\frac{50+280}{2} = 24 \\cdot 165 = 3960$ euroa. Kaksivaiheisuus on tässä olennaista – summakaava tarvitsee viimeisen termin, joka ei ole annettu.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Laske ensin 24. termi yleisen termin kaavalla ja sijoita sitten aritmeettisen summan kaavaan."
+    },
+    {
+     "miksi": "Tämä antaa vain viimeisen kuukauden säästön, ei kertynyttä kokonaissummaa. Kysymys koskee koko kahden vuoden säästöä.",
+     "teksti": "Laske 24. termi yleisen termin kaavalla."
+    },
+    {
+     "miksi": "Säästö kasvaa kuukausittain, joten kaikki kuukaudet eivät ole samansuuruisia. Tämä aliarvioisi summan reilusti.",
+     "teksti": "Kerro ensimmäinen kuukausisumma 24:llä."
+    },
+    {
+     "miksi": "Summa kasvaa tasaisesti lisäämällä, ei kertomalla, joten kyseessä on aritmeettinen eikä geometrinen jono.",
+     "teksti": "Käytä geometrisen summan kaavaa suhdeluvulla $\\frac{60}{50}$."
+    }
+   ],
+   "saanto": "aritmeettinen-summa"
+  },
+  {
    "id": "maa8-saanto-geometrinen",
    "tyyppi": "laskusaanto",
    "alaluku": "8.2 Geometrinen lukujono, summa ja sarja",
-   "perustelu": "Pääoma kerrotaan joka kaudella samalla korkotekijällä, mikä on geometrinen lukujono.",
+   "perustelu": "Geometrisessa jonossa peräkkäisten termien suhde on vakio $q$, eli edellinen kerrotaan aina samalla luvulla. Ensimmäisestä $n$:nteen termiin kerrotaan $n-1$ kertaa, joten $a_n = a_1 q^{n-1}$. Eksponentti on siis sama kuin askelten määrä – täysin samasta syystä kuin aritmeettisen jonon kerroin $n-1$, vain yhteenlasku on vaihtunut kertolaskuksi.",
    "vaihtoehdot": [
     {
      "oikein": true,
      "kaava": "a_n = a_1 q^{n-1}"
     },
     {
-     "miksi": "Aritmeettisessa jonossa lisätään vakio, ei kerrota.",
+     "miksi": "Aritmeettisessa jonossa lisätään vakio. Geometrisessa kerrotaan, mikä tuottaa aivan eri kasvuvauhdin.",
      "kaava": "a_n = a_1 + (n-1)d"
     },
     {
-     "miksi": "Eksponentti on $n-1$, ei $n$: ensimmäistä termiä ei ole vielä kerrottu kertaakaan.",
+     "miksi": "Eksponentti on $n-1$, ei $n$. Sijoitus $n=1$ antaisi tällä $a_1 q$, vaikka ensimmäisen termin pitäisi olla $a_1$.",
      "kaava": "a_n = a_1 q^n"
     },
     {
-     "miksi": "Kertolasku ei korvaa potenssia.",
+     "miksi": "Toistuva kertominen on potenssi, ei kertolasku. Tämä kasvaisi lineaarisesti, ei geometrisesti.",
      "kaava": "a_n = a_1 \\cdot n q"
     }
    ],
@@ -11021,51 +12041,77 @@
    "saanto": "geometrinen-termi"
   },
   {
-   "id": "maa8-saanto-korko",
-   "tyyppi": "laskusaanto",
-   "alaluku": "8.3 Korkolaskut",
-   "perustelu": "Koron korossa pääoma kerrotaan korkotekijällä kerran jokaista korkokautta kohti.",
+   "id": "maa8-valivaihe-geometrinen-termi",
+   "tyyppi": "valivaihe",
+   "alaluku": "8.2 Geometrinen lukujono, summa ja sarja",
+   "perustelu": "Suhdeluku on peräkkäisten termien osamäärä: $q = \\frac{12}{4} = 3$. Sijoitus yleiseen termiin antaa $a_6 = 4 \\cdot 3^{6-1} = 4 \\cdot 243 = 972$. Eksponentti on $5$, koska ensimmäisestä kuudenteen termiin kerrotaan viisi kertaa.",
    "vaihtoehdot": [
     {
      "oikein": true,
-     "kaava": "K_n = K q^n"
+     "kaava": "a_6 = 4 \\cdot 3^5 = 972"
     },
     {
-     "miksi": "Tämä on yksinkertainen korko, jossa korolle ei kerry korkoa.",
-     "kaava": "K_n = K(1 + ni)"
+     "miksi": "Eksponentti on $n-1 = 5$, ei $6$. Tämä kertoo yhden kerran liikaa ja antaa kolminkertaisen tuloksen.",
+     "kaava": "a_6 = 4 \\cdot 3^6 = 2916"
     },
     {
-     "miksi": "Korkotekijä korotetaan potenssiin, ei kerrota kausien määrällä.",
-     "kaava": "K_n = K q n"
+     "miksi": "Suhdeluku on osamäärä, ei erotus. Geometrisessa jonossa termit kerrotaan, eikä $12 - 4 = 8$ ole suhdeluku.",
+     "kaava": "a_6 = 4 \\cdot 8^5"
     },
     {
-     "miksi": "Jatkuva korko on eri malli kuin korkokausittain laskettava.",
-     "kaava": "K_n = K e^{qn}"
+     "miksi": "Tämä on aritmeettinen kaava, joka lisäisi vakion. Jonossa $4, 12, 36$ erotus ei ole vakio vaan suhde on.",
+     "kaava": "a_6 = 4 + 5 \\cdot 3 = 19"
     }
    ],
-   "kysymys": "Mikä kaava antaa kasvaneen pääoman koron korolla?",
-   "saanto": "koron-korko"
+   "kysymys": "Geometrisen jonon alku on $4, 12, 36, \\ldots$. Mikä on kuudes termi?",
+   "saanto": "geometrinen-termi"
+  },
+  {
+   "id": "maa8-valivaihe-geometrinen-summa",
+   "tyyppi": "valivaihe",
+   "alaluku": "8.2 Geometrinen lukujono, summa ja sarja",
+   "perustelu": "Geometrinen summa lasketaan kaavalla $S_n = \\frac{a_1(1-q^n)}{1-q}$. Sijoitus antaa $S_5 = \\frac{2(1-3^5)}{1-3} = \\frac{2(1-243)}{-2} = \\frac{-484}{-2} = 242$. Negatiiviset merkit kumoavat toisensa, mikä on tavallista kun $q > 1$ – tuloksen on silti oltava positiivinen, mikä toimii tarkistuksena.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "S_5 = \\frac{2(1-3^5)}{1-3} = 242"
+    },
+    {
+     "miksi": "Merkki on väärin: nimittäjä on $1-q$, ei $q-1$, ellei samalla käännetä osoittajaa. Sekaisin mennessä tulos on negatiivinen, mikä on mahdotonta positiivisille termeille.",
+     "kaava": "S_5 = \\frac{2(1-3^5)}{3-1} = -242"
+    },
+    {
+     "miksi": "Tämä on viides termi, ei viiden termin summa. Summa on selvästi suurempi kuin yksikään yksittäinen termi.",
+     "kaava": "a_5 = 2 \\cdot 3^4 = 162"
+    },
+    {
+     "miksi": "Tämä on aritmeettisen summan kaava, joka olettaa tasaisen kasvun. Geometrisessa jonossa termit kasvavat kiihtyvästi.",
+     "kaava": "S_5 = 5 \\cdot \\frac{2+162}{2} = 410"
+    }
+   ],
+   "kysymys": "Geometrisen jonon ensimmäinen termi on $2$ ja suhdeluku $3$. Mikä on viiden termin summa?",
+   "saanto": "geometrinen-summa"
   },
   {
    "id": "maa8-ehto-sarja",
    "tyyppi": "maarittelyehto",
    "alaluku": "8.2 Geometrinen lukujono, summa ja sarja",
-   "perustelu": "Geometrinen sarja suppenee vain, kun suhdeluvun itseisarvo on alle yksi.",
+   "perustelu": "Ääretön geometrinen sarja suppenee vain kun $|q| < 1$. Silloin termit pienenevät kohti nollaa ja summa lähestyy äärellistä arvoa $\\frac{a_1}{1-q}$. Jos $|q| \\geq 1$, termit eivät pienene – ne pysyvät samankokoisina tai kasvavat – joten summa kasvaa rajatta. Itseisarvo on olennainen: myös negatiivinen suhdeluku kelpaa, kunhan se on itseisarvoltaan alle yksi, jolloin termit vuorottelevat merkiltään mutta kutistuvat silti.",
    "vaihtoehdot": [
     {
      "oikein": true,
      "kaava": "|q| < 1"
     },
     {
-     "miksi": "Negatiivinen suhdeluku kelpaa, kunhan itseisarvo on alle yksi.",
+     "miksi": "Negatiivinen suhdeluku kelpaa. Esimerkiksi $q = -\\frac{1}{2}$ tuottaa suppenevan sarjan, jonka termit vuorottelevat positiivisten ja negatiivisten välillä mutta pienenevät.",
      "kaava": "q > 0"
     },
     {
-     "miksi": "Tällä ehdolla sarja juuri hajaantuu.",
+     "miksi": "Tämä on juuri hajaantumisen ehto. Termit kasvavat, joten summalla ei ole äärellistä arvoa.",
      "kaava": "|q| > 1"
     },
     {
-     "miksi": "$q = 1$ tekee kaikista termeistä samoja, jolloin summa kasvaa rajatta.",
+     "miksi": "Ehto $q \\neq 1$ riittää äärelliselle summalle, muttei äärettömälle sarjalle. Esimerkiksi $q = 2$ täyttää tämän mutta sarja hajaantuu.",
      "kaava": "q \\neq 1"
     }
    ],
@@ -11073,95 +12119,37 @@
    "saanto": "geometrinen-sarja"
   },
   {
-   "id": "maa8-valivaihe-nykyarvo",
+   "id": "maa8-valivaihe-sarja-summa",
    "tyyppi": "valivaihe",
-   "alaluku": "8.4 Nykyarvo ja diskonttaus",
-   "perustelu": "Nykyarvossa jaetaan korkotekijän potenssilla.",
+   "alaluku": "8.2 Geometrinen lukujono, summa ja sarja",
+   "perustelu": "Ensin tarkistetaan suppeneminen: $|q| = 0{,}5 < 1$, joten sarjalla on äärellinen summa. Kaava antaa $S = \\frac{a_1}{1-q} = \\frac{8}{1-0{,}5} = \\frac{8}{0{,}5} = 16$. Tulos on järkevä: summa on kaksinkertainen ensimmäiseen termiin nähden, koska jokainen termi on edellisen puolikas.",
    "vaihtoehdot": [
     {
      "oikein": true,
-     "kaava": "K = \\frac{10000}{1{,}03^5}"
+     "kaava": "S = \\frac{8}{1-0{,}5} = 16"
     },
     {
-     "miksi": "Tämä kasvattaisi pääomaa eteenpäin eikä laskisi nykyarvoa.",
-     "kaava": "K = 10000 \\cdot 1{,}03^5"
+     "miksi": "Nimittäjä on $1-q$, ei $q$. Pelkällä suhdeluvulla jakaminen antaisi täysin eri tuloksen eikä vastaisi mitään.",
+     "kaava": "S = \\frac{8}{0{,}5} \\cdot 0{,}5"
     },
     {
-     "miksi": "Korkotekijä on $1{,}03$, ei $0{,}03$.",
-     "kaava": "K = \\frac{10000}{0{,}03^5}"
+     "miksi": "Merkki on väärinpäin: $1-0{,}5 = 0{,}5$, mutta $0{,}5-1 = -0{,}5$ antaisi negatiivisen summan, mikä on mahdotonta positiivisille termeille.",
+     "kaava": "S = \\frac{8}{0{,}5-1} = -16"
     },
     {
-     "miksi": "Kausien määrä on eksponentti, ei kerroin.",
-     "kaava": "K = \\frac{10000}{1{,}03 \\cdot 5}"
+     "miksi": "Tämä on äärellisen summan kaava, joka vaatisi termien lukumäärän $n$. Äärettömässä sarjassa termejä ei ole rajallista määrää.",
+     "kaava": "S = \\frac{8(1-0{,}5^n)}{1-0{,}5}"
     }
    ],
-   "kysymys": "Paljonko on tänään talletettava, jotta 3 %:n vuosikorolla saadaan 5 vuodessa 10 000 €?",
-   "saanto": "nykyarvo"
-  },
-  {
-   "id": "maa8-perustelu-korko",
-   "tyyppi": "perustelu",
-   "alaluku": "8.3 Korkolaskut",
-   "perustelu": "Koron korossa myös kertynyt korko kasvaa korkoa, joten kasvu on geometrista.",
-   "vaihtoehdot": [
-    {
-     "oikein": true,
-     "teksti": "Koron korossa pääoma kerrotaan joka kaudella samalla korkotekijällä."
-    },
-    {
-     "miksi": "Aritmeettisessa kasvussa lisättäisiin sama summa, jolloin kasvu olisi lineaarista.",
-     "teksti": "Pääomaan lisätään joka kaudella sama summa."
-    },
-    {
-     "miksi": "Korkoprosentti pysyy samana – kasvava on pääoma.",
-     "teksti": "Korkoprosentti kasvaa joka kaudella."
-    },
-    {
-     "miksi": "Jatkuva korko on oma mallinsa eikä selitä korkokausittaista geometrisuutta.",
-     "teksti": "Korkoa kertyy jatkuvasti."
-    }
-   ],
-   "kysymys": "Millä perustellaan, että koron korolla kasvava pääoma muodostaa geometrisen lukujonon?",
-   "saanto": "koron-korko"
-  },
-  {
-   "id": "maa8-kuvaaja-korko",
-   "tyyppi": "kuvaaja",
-   "alaluku": "8.3 Korkolaskut",
-   "perustelu": "Koron korolla kasvava pääoma on eksponentiaalinen, ei lineaarinen.",
-   "vaihtoehdot": [
-    {
-     "oikein": true,
-     "lauseke": "1000*1.05^x"
-    },
-    {
-     "miksi": "Tämä on yksinkertainen korko, jossa kasvu on lineaarista.",
-     "lauseke": "1000+50*x"
-    },
-    {
-     "miksi": "Kasvu ei hidastu vaan kiihtyy.",
-     "lauseke": "1000*sqrt(x)"
-    },
-    {
-     "miksi": "Eksponentin paikalla on kantaluku ja toisin päin.",
-     "lauseke": "1000*x^1.05"
-    }
-   ],
-   "kysymys": "Mikä kuvaaja esittää 1000 euron pääomaa 5 %:n koron korolla?",
-   "saanto": "koron-korko",
-   "ikkuna": {
-    "x0": 0,
-    "x1": 20,
-    "y0": 900,
-    "y1": 2800
-   }
+   "kysymys": "Geometrisen sarjan ensimmäinen termi on $8$ ja suhdeluku $0{,}5$. Mikä on sarjan summa?",
+   "saanto": "geometrinen-sarja"
   },
   {
    "id": "maa8-kuvaaja-geometrinen",
    "tyyppi": "kuvaaja",
    "alaluku": "8.2 Geometrinen lukujono, summa ja sarja",
    "kysymys": "Mikä kuvaaja vastaa yhtälöä?",
-   "kaava": "y = 2 \\\\cdot 1{,}5^x",
+   "kaava": "y = 2 \\cdot 1{,}5^x",
    "lauseke": "2*1.5^x",
    "harhautukset": [
     {
@@ -11176,7 +12164,7 @@
      "muunnos": "peilaaY"
     }
    ],
-   "perustelu": "Geometrinen kasvu lähtee arvosta 2 ja kiihtyy suhdeluvun 1,5 mukaan.",
+   "perustelu": "Eksponenttifunktion kaksi lukua näkyvät kuvaajassa eri tavoin. Kerroin $2$ on alkuarvo: kun $x = 0$, niin $1{,}5^0 = 1$ ja $y = 2$, joten käyrä lähtee kohdasta $2$. Kantaluku $1{,}5$ kertoo kasvuvauhdin: jokainen yksikön askel kertoo arvon puolitoistakertaiseksi, joten käyrä nousee kiihtyvästi eikä tasaisesti. Koska kantaluku on ykköstä suurempi, käyrä kasvaa – alle ykkösen kantaluvulla se laskisi.",
    "ikkuna": {
     "x0": 0,
     "x1": 8,
@@ -11186,27 +12174,397 @@
    "saanto": "geometrinen-termi"
   },
   {
+   "id": "maa8-saanto-korko",
+   "tyyppi": "laskusaanto",
+   "alaluku": "8.3 Korkolaskut",
+   "perustelu": "Koron korossa pääoma kerrotaan joka korkokaudella samalla korkotekijällä $q = 1 + \\frac{p}{100}$. Kahden kauden jälkeen kerrotaan kahdesti, $n$ kauden jälkeen $n$ kertaa, joten $K_n = Kq^n$. Kaava on siis geometrinen lukujono: toistuva kertominen tuottaa potenssin. Huomaa ero aritmeettiseen jonoon – yksinkertaisessa korossa lisättäisiin sama summa joka kerta, jolloin kasvu olisi lineaarista.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "K_n = K q^n"
+    },
+    {
+     "miksi": "Tämä on yksinkertainen korko, jossa korkoa kertyy vain alkuperäiselle pääomalle. Koron korossa myös kertynyt korko kasvaa korkoa.",
+     "kaava": "K_n = K(1 + ni)"
+    },
+    {
+     "miksi": "Toistuva kertominen on potenssi, ei kertolasku kausien määrällä. Kahden kauden jälkeen pääoma on $Kq \\cdot q$, ei $K \\cdot 2q$.",
+     "kaava": "K_n = K q n"
+    },
+    {
+     "miksi": "Jatkuva korko on oma mallinsa, jossa korkoa kertyy koko ajan eikä kausittain. Se antaa hieman suuremman tuloksen samalla korkoprosentilla.",
+     "kaava": "K_n = K e^{qn}"
+    }
+   ],
+   "kysymys": "Mikä kaava antaa kasvaneen pääoman koron korolla?",
+   "saanto": "koron-korko"
+  },
+  {
+   "id": "maa8-valivaihe-korkotekija",
+   "tyyppi": "valivaihe",
+   "alaluku": "8.3 Korkolaskut",
+   "perustelu": "Korkotekijä on $q = 1 + \\frac{p}{100} = 1 + \\frac{4}{100} = 1{,}04$. Ykkönen säilyttää alkuperäisen pääoman ja $\\frac{p}{100}$ lisää koron, joten kertominen $1{,}04$:llä kasvattaa summaa neljä prosenttia. Pelkkä $0{,}04$ antaisi vain koron määrän ilman pääomaa – virhe, joka kutistaa tuloksen murto-osaan.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "q = 1 + \\frac{4}{100} = 1{,}04"
+    },
+    {
+     "miksi": "Ykkönen puuttuu, joten pääoma katoaisi ja jäljelle jäisi pelkkä korko. Tällä kertoimella 1000 euroa kutistuisi 40 euroon.",
+     "kaava": "q = \\frac{4}{100} = 0{,}04"
+    },
+    {
+     "miksi": "Korkoprosenttia ei jaeta sadalla, jolloin kerroin on moninkertainen. Tämä viisinkertaistaisi pääoman joka kaudella.",
+     "kaava": "q = 1 + 4 = 5"
+    },
+    {
+     "miksi": "Tämä vähentäisi neljä prosenttia. Miinus kuuluisi arvonalennukseen, ei koron kertymiseen.",
+     "kaava": "q = 1 - \\frac{4}{100} = 0{,}96"
+    }
+   ],
+   "kysymys": "Korkoprosentti on $4\\,\\%$. Mikä on korkotekijä?",
+   "saanto": "korkotekija"
+  },
+  {
+   "id": "maa8-valivaihe-korko-luku",
+   "tyyppi": "valivaihe",
+   "alaluku": "8.3 Korkolaskut",
+   "perustelu": "Korkotekijä on $q = 1{,}05$ ja korkokausia kolme, joten $K_3 = 2000 \\cdot 1{,}05^3 = 2000 \\cdot 1{,}157625 = 2315{,}25$ euroa. Tulos on hieman suurempi kuin yksinkertaisella korolla laskettu $2000 + 3 \\cdot 100 = 2300$, ja ero $15{,}25$ euroa on juuri se korko, joka on kertynyt korolle.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "K_3 = 2000 \\cdot 1{,}05^3 = 2315{,}25"
+    },
+    {
+     "miksi": "Tämä on yksinkertainen korko, josta puuttuu korolle kertyvä korko. Ero on pieni kolmessa vuodessa mutta kasvaa nopeasti pidemmällä ajalla.",
+     "kaava": "K_3 = 2000 + 3 \\cdot 100 = 2300"
+    },
+    {
+     "miksi": "Eksponentin paikalla on kerroin. Kolmella kertominen antaisi $6300$ euroa, mikä olisi yli kolminkertainen alkupääomaan nähden.",
+     "kaava": "K_3 = 2000 \\cdot 1{,}05 \\cdot 3 = 6300"
+    },
+    {
+     "miksi": "Korkotekijästä puuttuu ykkönen, jolloin pääoma katoaa laskusta ja jäljelle jää häviävän pieni luku.",
+     "kaava": "K_3 = 2000 \\cdot 0{,}05^3 = 0{,}25"
+    }
+   ],
+   "kysymys": "Paljonko 2000 euroa on kasvanut kolmessa vuodessa $5\\,\\%$ vuosikorolla?",
+   "saanto": "koron-korko"
+  },
+  {
+   "id": "maa8-ehto-korkokausi",
+   "tyyppi": "maarittelyehto",
+   "alaluku": "8.3 Korkolaskut",
+   "perustelu": "Kaavassa $K_n = Kq^n$ eksponentti $n$ on korkokausien lukumäärä, ei välttämättä vuosien. Jos korko lasketaan kuukausittain, korkoprosentti jaetaan kahdellatoista ja kausia on $12$ vuodessa. Kaavan käyttö edellyttää siis, että korkoprosentti ja kausien määrä on ilmoitettu samassa yksikössä – vuosikorko vuosikausille, kuukausikorko kuukausikausille. Tämän sekoittaminen on tyypillinen virhe lainatehtävissä.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Korkoprosentti ja kausien lukumäärä on ilmoitettava samaa korkokautta kohti."
+    },
+    {
+     "miksi": "Korkokauden ei tarvitse olla vuosi. Pankit laskevat koron usein kuukausittain tai neljännesvuosittain, ja kaava toimii silloinkin.",
+     "teksti": "Korkokauden on oltava yksi vuosi."
+    },
+    {
+     "miksi": "Korkoprosentti saa olla mikä tahansa positiivinen luku. Kaava ei aseta sille ylärajaa.",
+     "teksti": "Korkoprosentin on oltava alle $10\\,\\%$."
+    },
+    {
+     "miksi": "Kausien lukumäärän ei tarvitse olla kokonaisluku – murto-osaisella eksponentilla kaava antaa välivaiheen arvon. Kokonaisluku on vain tavallisin tapaus.",
+     "teksti": "Kausien lukumäärän on oltava kokonaisluku."
+    }
+   ],
+   "kysymys": "Mitä kaavan $K_n = Kq^n$ käyttö edellyttää?",
+   "saanto": "korkokausi"
+  },
+  {
+   "id": "maa8-perustelu-korko",
+   "tyyppi": "perustelu",
+   "alaluku": "8.3 Korkolaskut",
+   "perustelu": "Geometrisen lukujonon tunnusmerkki on, että peräkkäisten termien suhde on vakio – eli edellinen kerrotaan aina samalla luvulla. Koron korossa pääoma kerrotaan joka kaudella korkotekijällä $q$, joten peräkkäisten pääomien suhde on aina $q$. Tämä on täsmälleen geometrisen jonon määritelmä, ja siksi kaava $K_n = Kq^n$ on sama kuin yleisen termin kaava $a_n = a_1 q^{n-1}$ – ero on vain siinä, että $K$ on nollas termi eikä ensimmäinen.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Koron korossa pääoma kerrotaan joka kaudella samalla korkotekijällä."
+    },
+    {
+     "miksi": "Saman summan lisääminen tuottaisi aritmeettisen jonon ja lineaarisen kasvun. Niin käy yksinkertaisessa korossa, jossa korko lasketaan vain alkupääomalle.",
+     "teksti": "Pääomaan lisätään joka kaudella sama summa."
+    },
+    {
+     "miksi": "Korkoprosentti pysyy samana koko ajan. Kasvava on euromääräinen korko, koska se lasketaan yhä suuremmasta pääomasta.",
+     "teksti": "Korkoprosentti kasvaa joka kaudella."
+    },
+    {
+     "miksi": "Jatkuva korko on eri malli, jossa korkoa kertyy koko ajan eikä kausittain. Se johtaa eksponenttifunktioon $e$-kantaisena, ei geometriseen lukujonoon.",
+     "teksti": "Korkoa kertyy jatkuvasti."
+    }
+   ],
+   "kysymys": "Millä perustellaan, että koron korolla kasvava pääoma muodostaa geometrisen lukujonon?",
+   "saanto": "koron-korko"
+  },
+  {
+   "id": "maa8-kuvaaja-korko",
+   "tyyppi": "kuvaaja",
+   "alaluku": "8.3 Korkolaskut",
+   "perustelu": "Koron korolla pääoma kerrotaan joka vuosi samalla luvulla, mikä tuottaa eksponentiaalisen kasvun: muuttuja on eksponentissa, ei kantalukuna. Kuvaaja lähtee alkupääomasta $1000$ ja nousee kiihtyvästi – alussa ero lineaariseen kasvuun on pieni, mutta vuosien myötä se kasvaa. Juuri tämä kiihtyminen erottaa koron koron yksinkertaisesta korosta.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "lauseke": "1000*1.05^x"
+    },
+    {
+     "miksi": "Tämä on yksinkertainen korko: sama 50 euroa lisätään joka vuosi, jolloin kuvaaja on suora. Koron korossa lisäys kasvaa vuosi vuodelta.",
+     "lauseke": "1000+50*x"
+    },
+    {
+     "miksi": "Neliöjuuri kasvaa yhä hitaammin, mutta korkoa kertyy yhä nopeammin. Käyrän kaarevuus on väärinpäin.",
+     "lauseke": "1000*sqrt(x)"
+    },
+    {
+     "miksi": "Muuttuja ja kantaluku ovat vaihtaneet paikkaa. Potenssifunktiossa $x^{1{,}05}$ kasvu on lähes lineaarista, kun eksponenttifunktiossa $1{,}05^x$ se kiihtyy.",
+     "lauseke": "1000*x^1.05"
+    }
+   ],
+   "kysymys": "Mikä kuvaaja esittää 1000 euron pääomaa 5 %:n koron korolla?",
+   "saanto": "koron-korko",
+   "ikkuna": {
+    "x0": 0,
+    "x1": 20,
+    "y0": 900,
+    "y1": 2800
+   }
+  },
+  {
+   "id": "maa8-saanto-nykyarvo",
+   "tyyppi": "laskusaanto",
+   "alaluku": "8.4 Nykyarvo ja diskonttaus",
+   "perustelu": "Nykyarvo on koron koron käänteisoperaatio. Koska pääoma kasvaa kertomalla, $K_n = Kq^n$, niin taaksepäin mentäessä jaetaan: $K = \\frac{K_n}{q^n}$. Sama asia voidaan kirjoittaa negatiivisella eksponentilla muodossa $K = K_n q^{-n}$ – ne ovat sama kaava. Nykyarvo on aina pienempi kuin tuleva summa, mikä toimii tarkistuksena.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "K = \\frac{K_n}{q^n}"
+    },
+    {
+     "miksi": "Tämä kasvattaa summaa eteenpäin ajassa. Nykyarvossa liikutaan toiseen suuntaan, joten jaetaan.",
+     "kaava": "K = K_n q^n"
+    },
+    {
+     "miksi": "Kausien määrä kuuluu eksponenttiin, ei kertoimeksi. Tämä aliarvioisi koron vaikutuksen rajusti pitkillä ajoilla.",
+     "kaava": "K = \\frac{K_n}{qn}"
+    },
+    {
+     "miksi": "Koron vähentäminen summasta ei vastaa diskonttausta, koska korko lasketaan nykyarvosta eikä tulevasta summasta.",
+     "kaava": "K = K_n - K_n \\cdot \\frac{p}{100}"
+    }
+   ],
+   "kysymys": "Millä lasketaan tulevan summan $K_n$ nykyarvo?",
+   "saanto": "nykyarvo"
+  },
+  {
+   "id": "maa8-valivaihe-nykyarvo",
+   "tyyppi": "valivaihe",
+   "alaluku": "8.4 Nykyarvo ja diskonttaus",
+   "perustelu": "Haetaan summaa, joka viidessä vuodessa kolmen prosentin korolla kasvaa kymmeneentuhanteen. Koron korosta $10000 = K \\cdot 1{,}03^5$, josta $K = \\frac{10000}{1{,}03^5} \\approx 8626$ euroa. Jakolasku on oikea suunta, koska liikutaan ajassa taaksepäin. Tulos on pienempi kuin $10000$, kuten pitääkin.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "K = \\frac{10000}{1{,}03^5}"
+    },
+    {
+     "miksi": "Tämä kasvattaisi kymmentätuhatta vielä viisi vuotta eteenpäin. Vastaus olisi suurempi kuin tavoite, mikä on väärin päin.",
+     "kaava": "K = 10000 \\cdot 1{,}03^5"
+    },
+    {
+     "miksi": "Korkotekijä on $1{,}03$, ei $0{,}03$. Ykkönen edustaa alkuperäistä pääomaa, ja ilman sitä tulos kasvaa valtavaksi.",
+     "kaava": "K = \\frac{10000}{0{,}03^5}"
+    },
+    {
+     "miksi": "Kausien määrä on eksponentti, ei kerroin. Tämä olettaisi koron kertyvän lineaarisesti.",
+     "kaava": "K = \\frac{10000}{1{,}03 \\cdot 5}"
+    }
+   ],
+   "kysymys": "Paljonko on tänään talletettava, jotta 3 %:n vuosikorolla saadaan 5 vuodessa 10 000 €?",
+   "saanto": "nykyarvo"
+  },
+  {
+   "id": "maa8-perustelu-diskonttaus",
+   "tyyppi": "perustelu",
+   "alaluku": "8.4 Nykyarvo ja diskonttaus",
+   "perustelu": "Potenssisääntö $a^{-n} = \\frac{1}{a^n}$ tekee näistä saman kaavan: $K_n q^{-n} = \\frac{K_n}{q^n}$. Kirjoitustapa on siis makuasia, ei matemaattinen ero. Negatiivinen eksponentti on käytännöllinen, koska se näyttää suunnan: positiivinen $n$ vie ajassa eteenpäin ja negatiivinen taaksepäin. Samalla se tekee laskimen käytöstä sujuvampaa, kun koko lauseke on yhtä tuloa.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Ne ovat sama kaava: potenssisäännön $a^{-n} = \\frac{1}{a^n}$ nojalla jakaminen ja negatiivinen eksponentti tarkoittavat samaa."
+    },
+    {
+     "miksi": "Kaavat antavat täsmälleen saman tuloksen, eivät eri tarkkuuksia. Kyse on vain kirjoitustavasta.",
+     "teksti": "Diskonttaus on likimääräinen, nykyarvo tarkka."
+    },
+    {
+     "miksi": "Kumpikin käy mihin tahansa aikaväliin. Kausien määrä ei vaikuta siihen, kumpaa merkintää käytetään.",
+     "teksti": "Diskonttaus toimii vain lyhyille ajoille."
+    },
+    {
+     "miksi": "Korkotekijä on molemmissa sama $q$. Negatiivinen eksponentti ei muuta korkotekijää vaan kertoo laskusuunnan.",
+     "teksti": "Diskonttauksessa käytetään eri korkotekijää."
+    }
+   ],
+   "kysymys": "Mitä eroa on kaavoilla $K = \\frac{K_n}{q^n}$ ja $K = K_n q^{-n}$?",
+   "saanto": "diskonttaus"
+  },
+  {
+   "id": "maa8-valivaihe-nykyarvo-vertailu",
+   "tyyppi": "valivaihe",
+   "alaluku": "8.4 Nykyarvo ja diskonttaus",
+   "perustelu": "Eri aikoina maksettavia summia ei voi verrata suoraan, koska raha kasvaa korkoa. Vertailu tehdään siirtämällä molemmat samaan hetkeen, yleensä nykyhetkeen. Tuhannen euron nykyarvo kahden vuoden päästä viiden prosentin korolla on $\\frac{1000}{1{,}05^2} \\approx 907$ euroa, mikä on vähemmän kuin tänään saatava $950$. Tänään maksettava summa on siis arvokkaampi.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "\\frac{1000}{1{,}05^2} \\approx 907 < 950"
+    },
+    {
+     "miksi": "Suora vertailu jättää huomiotta ajan arvon. Tuhat euroa kahden vuoden päästä ei ole sama asia kuin tuhat euroa tänään.",
+     "kaava": "1000 > 950"
+    },
+    {
+     "miksi": "Tässä tuleva summa on kasvatettu entisestään eteenpäin. Vertailuun molemmat on siirrettävä samaan hetkeen, ei eri suuntiin.",
+     "kaava": "1000 \\cdot 1{,}05^2 \\approx 1103"
+    },
+    {
+     "miksi": "Korkoa ei vähennetä prosentteina summasta, koska korko lasketaan nykyarvolle. Oikea tapa on jakaa korkotekijän potenssilla.",
+     "kaava": "1000 - 2 \\cdot 50 = 900"
+    }
+   ],
+   "kysymys": "Kumpi on arvokkaampi: $950$ euroa tänään vai $1000$ euroa kahden vuoden päästä, kun korko on $5\\,\\%$?",
+   "saanto": "nykyarvo"
+  },
+  {
+   "id": "maa8-saanto-tasaerat",
+   "tyyppi": "laskusaanto",
+   "alaluku": "8.5 Talletukset ja lainat",
+   "perustelu": "Kun sama summa $a$ talletetaan joka kauden lopussa, jokainen talletus ehtii kasvaa eri ajan: ensimmäinen pisimpään, viimeinen ei lainkaan. Loppuarvot muodostavat siis geometrisen jonon, jonka summa on $S_n = a \\cdot \\frac{q^n-1}{q-1}$. Kaava on geometrisen summan kaava toisin päin kirjoitettuna – kumpikin muoto antaa saman tuloksen, mutta tämä on kätevämpi kun $q > 1$, koska merkit pysyvät positiivisina.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "S_n = a \\cdot \\frac{q^n - 1}{q - 1}"
+    },
+    {
+     "miksi": "Pelkkä kertolasku olettaisi, ettei talletuksille kerry korkoa. Silloin kyseessä olisi sukanvarsi, ei tili.",
+     "kaava": "S_n = a \\cdot n"
+    },
+    {
+     "miksi": "Tämä kasvattaa vain yhtä talletusta $n$ kautta. Talletuksia on $n$ kappaletta, ja ne ovat kertyneet eri aikoina.",
+     "kaava": "S_n = a q^n"
+    },
+    {
+     "miksi": "Tämä on annuiteetti eli lainan tasaerä, joka vastaa päinvastaiseen kysymykseen: paljonko on maksettava, jotta velka tulee maksetuksi.",
+     "kaava": "A = K q^n \\cdot \\frac{1-q}{1-q^n}"
+    }
+   ],
+   "kysymys": "Millä lasketaan toistuvien yhtä suurten talletusten loppuarvo?",
+   "saanto": "tasaerien-summa"
+  },
+  {
+   "id": "maa8-ehto-annuiteetti",
+   "tyyppi": "maarittelyehto",
+   "alaluku": "8.5 Talletukset ja lainat",
+   "perustelu": "Annuiteettikaavassa $q$ on korkotekijä yhtä maksukautta kohti, ja $n$ on maksuerien lukumäärä. Jos erät maksetaan kuukausittain mutta korko on annettu vuodessa, kumpikin on muunnettava kuukausitasolle: korkoprosentti jaetaan kahdellatoista ja vuodet kerrotaan kahdellatoista. Pelkän toisen muuntaminen on tavallisin virhe lainatehtävissä, ja se vääristää tuloksen moninkertaisesti.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Korkotekijä ja erien lukumäärä on muunnettava samaa maksukautta kohti."
+    },
+    {
+     "miksi": "Laina-ajan pituudella ei ole ylärajaa. Kaava toimii yhtä hyvin viiden kuin kolmenkymmenen vuoden lainalle.",
+     "teksti": "Laina-ajan on oltava korkeintaan 20 vuotta."
+    },
+    {
+     "miksi": "Korkoprosentti saa vaihdella eri lainoissa, ja kaava käyttää sitä mikä kulloinkin on. Vakioisuus koskee laina-aikaa, ei kaavan käyttökelpoisuutta.",
+     "teksti": "Korkoprosentin on oltava sama kaikissa lainoissa."
+    },
+    {
+     "miksi": "Erien ei tarvitse olla vuosittaisia. Tavallisin tapaus on juuri kuukausierä, jolloin kausi on kuukausi.",
+     "teksti": "Maksuerien on oltava vuosittaisia."
+    }
+   ],
+   "kysymys": "Mitä annuiteettikaavan käyttö edellyttää, kun erät maksetaan kuukausittain?",
+   "saanto": "annuiteetti-korkotekija"
+  },
+  {
+   "id": "maa8-valivaihe-kuukausikorko",
+   "tyyppi": "valivaihe",
+   "alaluku": "8.5 Talletukset ja lainat",
+   "perustelu": "Vuotuinen korkoprosentti jaetaan korkokausien määrällä: kuukausikorko on $\\frac{6}{12} = 0{,}5\\,\\%$, joten korkotekijä on $q = 1 + \\frac{0{,}5}{100} = 1{,}005$. Erien määrä muunnetaan samalla: viisi vuotta on $5 \\cdot 12 = 60$ kuukausierää. Molemmat muunnokset on tehtävä, muuten korko ja aika puhuvat eri yksiköissä.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "q = 1 + \\frac{6/12}{100} = 1{,}005"
+    },
+    {
+     "miksi": "Tässä on käytetty vuosikorkoa sellaisenaan kuukausierille. Korko kertyisi kaksitoistakertaisena, ja laina maksettaisiin moninkertaisesti takaisin.",
+     "kaava": "q = 1 + \\frac{6}{100} = 1{,}06"
+    },
+    {
+     "miksi": "Jako on tehty kahdellatoista korkotekijän jälkeen, ei korkoprosentille. Tämä kutistaisi koko pääoman murto-osaan.",
+     "kaava": "q = \\frac{1{,}06}{12}"
+    },
+    {
+     "miksi": "Ykkönen puuttuu, jolloin pääoma häviää laskusta ja jäljelle jää pelkkä koron osuus.",
+     "kaava": "q = \\frac{0{,}5}{100} = 0{,}005"
+    }
+   ],
+   "kysymys": "Vuosikorko on $6\\,\\%$ ja erät maksetaan kuukausittain. Mikä on korkotekijä?",
+   "saanto": "annuiteetti-korkotekija"
+  },
+  {
+   "id": "maa8-perustelu-annuiteetti",
+   "tyyppi": "perustelu",
+   "alaluku": "8.5 Talletukset ja lainat",
+   "perustelu": "Tasaerälainassa jokainen maksuerä on yhtä suuri, mutta sen jakautuminen muuttuu: alussa suurin osa erästä on korkoa, koska velkaa on paljon jäljellä. Kun pääomaa lyhennetään, korkoa kertyy vähemmän ja yhä suurempi osa erästä menee lyhennykseen. Tasalyhennyslainassa on päinvastoin: lyhennys on vakio ja erän kokonaissumma pienenee ajan myötä, koska korko vähenee.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Erä pysyy samana, mutta koron osuus pienenee ja lyhennyksen osuus kasvaa ajan myötä."
+    },
+    {
+     "miksi": "Tasaerälainassa nimenomaan erä on vakio ja lyhennys muuttuu. Vakio lyhennys kuuluu tasalyhennyslainaan, jossa erän suuruus taas vaihtelee.",
+     "teksti": "Lyhennys pysyy samana ja korko muuttuu."
+    },
+    {
+     "miksi": "Korkoprosentti ei muutu, ellei lainassa ole erikseen vaihtuvaa korkoa. Muuttuva on euromääräinen korko, koska velkapääoma pienenee.",
+     "teksti": "Korkoprosentti laskee laina-ajan kuluessa."
+    },
+    {
+     "miksi": "Korkoa kertyy koko laina-ajan, mutta yhä vähemmän pääoman pienentyessä. Viimeisessäkin erässä on korko-osuus.",
+     "teksti": "Korkoa kertyy vain laina-ajan alussa."
+    }
+   ],
+   "kysymys": "Miten tasaerälainan maksuerä jakautuu korkoon ja lyhennykseen laina-ajan kuluessa?",
+   "saanto": "annuiteetti"
+  },
+  {
    "id": "maa8-miten-laina",
    "tyyppi": "lahestymistapa",
    "alaluku": "8.5 Talletukset ja lainat",
    "tehtavananto": "Laina on 200 000 €, korko 3 % vuodessa ja laina-aika 20 vuotta tasaerin. Määritä kuukausierä.",
    "kysymys": "Miten etenet?",
-   "perustelu": "Tasaerälaina on annuiteetti, ja korkokausi on kuukausi, joten korkoprosentti jaetaan kahdellatoista.",
+   "perustelu": "Tasaerä tarkoittaa annuiteettia, joten kaava on $A = Kq^n \\cdot \\frac{1-q}{1-q^n}$. Ratkaisevaa on yksiköiden yhteensovitus: koska erät maksetaan kuukausittain, korkokausi on kuukausi. Korkoprosentti on siis $\\frac{3}{12} = 0{,}25\\,\\%$ eli $q = 1{,}0025$, ja erien määrä $20 \\cdot 12 = 240$. Jos vuosikorkoa käyttäisi kuukausierille, tulos olisi moninkertainen – tämä on lainatehtävien yleisin virhe.",
    "vaihtoehdot": [
     {
      "oikein": true,
      "teksti": "Käytä annuiteettikaavaa ja muunna sekä korkoprosentti että erien määrä kuukausitasolle."
     },
     {
-     "miksi": "Vuosikorko ei kelpaa sellaisenaan, kun erät maksetaan kuukausittain.",
+     "miksi": "Yksiköt eivät täsmää: vuosikorko kuukausierien kanssa laskisi koron kaksitoistakertaisena, ja 20 erää vastaisi 20 kuukautta eikä 20 vuotta.",
      "teksti": "Sijoita annuiteettikaavaan vuosikorko ja 20 erää."
     },
     {
-     "miksi": "Tasajakoon ei sisälly korkoa lainkaan.",
+     "miksi": "Tasajako jättäisi koron kokonaan huomiotta. Erä olisi 833 euroa, kun todellisuudessa korko nostaa sen reiluun 1100 euroon.",
      "teksti": "Jaa lainapääoma kuukausien lukumäärällä."
     },
     {
-     "miksi": "Koron korko kertoo pääoman kasvun, ei maksuerää.",
+     "miksi": "Koron korko kertoo, paljonko pääoma kasvaisi ilman maksuja. Lainassa pääomaa lyhennetään koko ajan, joten se ei kasva vapaasti.",
      "teksti": "Laske koron korolla pääoman loppuarvo ja jaa se erien määrällä."
     }
    ],
