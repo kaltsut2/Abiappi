@@ -271,8 +271,13 @@ body {
    ========================================================================== */
 .ylapalkki {
   position: fixed; inset: 0 0 auto 0; z-index: 30;
-  height: calc(var(--ylapalkki) + env(safe-area-inset-top));
-  padding: env(safe-area-inset-top) 0.5rem 0 0.75rem;
+  /* min-height eikä height: kotinäytölle asennetussa versiossa turva-alue
+     on korkea, ja kiinteä korkeus päästi sisällön vuotamaan palkin
+     alareunan yli – häivytys osui silloin keskelle kuvakkeita. Palkki
+     kasvaa vain jos sisältö ei muuten mahtuisi, joten sisällön siirtymä
+     pysyy samana tavallisessa tapauksessa. */
+  min-height: calc(var(--ylapalkki) + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) 0.5rem 0.35rem 0.75rem;
   display: flex; align-items: center; gap: 0.5rem;
   background: var(--lasi);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
@@ -365,7 +370,9 @@ body {
 main:focus { outline: none; }
 main {
   max-width: var(--leveys); margin: 0 auto;
-  padding: calc(var(--ylapalkki) + env(safe-area-inset-top) + 0.75rem) 1rem
+  /* 0.35rem on palkin alapehmuste, jotta sisältö alkaa yhtä kaukana
+     palkista kuin ennenkin. */
+  padding: calc(var(--ylapalkki) + env(safe-area-inset-top) + 1.1rem) 1rem
            calc(var(--alapalkki) + env(safe-area-inset-bottom) + 2.4rem);
 }
 
