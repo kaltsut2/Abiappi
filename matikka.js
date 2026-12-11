@@ -888,6 +888,7 @@ function matikanAsetukset(sisus, sulje) {
 rekisteroiAine({
   id: "matikka",
   nimi: "Matikka",
+  nimiEn: "Maths",
   kuvaus: "Pitkän matematiikan teoriapankki, MAY1–MAA12",
   vari: "var(--luokka-ilmaus)",
   /* Etusivulla aineen tunnus on täytetty laatta, koska naapureina on liput. */
@@ -902,7 +903,8 @@ rekisteroiAine({
         + '<path d="M14.7 7.4v6.3c0 1.6.8 2.5 2.2 2.6"/>',
   tallennusavain: MATIKAN_AVAIN,
   /* Yläpalkin laskuri. Kevään 2027 kirjoitukset, pitkä matematiikka. */
-  laskuri: { nimi: "Pitkä matematiikka", paiva: new Date(2027, 2, 24) },
+  laskuri: { nimi: "Pitkä matematiikka", nimiEn: "Advanced maths",
+             paiva: new Date(2027, 2, 24) },
   aineisto: "matikka.json",
   latausvirhe: "Matematiikan aineistoa ei saatu ladattua",
   latausteksti: "Ladataan matematiikan aineistoa…",

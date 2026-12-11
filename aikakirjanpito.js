@@ -171,6 +171,13 @@ function kalenterinKielella(fi, en) {
   return aineTeksti("kalenteriEnglanniksi", "") ? en : fi;
 }
 
+/* Kalenteri on kaikille aineille sama sivu, mutta sen kieli seuraa avointa
+   ainetta. Siksi ainenimiä ei voi ottaa suoraan rekisteristä: englannin
+   puolella myös muiden aineiden nimet kuuluu lukea englanniksi. */
+function aineenNimi(moduuli) {
+  return kalenterinKielella(moduuli.nimi, moduuli.nimiEn || moduuli.nimi);
+}
+
 /* Jokaisen aineen päiväloki. Luetaan levyltä, paitsi avoin aine muistista,
    jonka loki on tuoreempi kuin viimeksi tallennettu. */
 function kaikkienAineidenLoki() {
@@ -228,7 +235,10 @@ function kalenterinMerkkipaivat() {
   };
   for (const moduuli of AINEET) {
     if (moduuli.laskuri && moduuli.laskuri.paiva) {
-      lisaa_(moduuli.laskuri.paiva, moduuli.laskuri.nimi, "koe", moduuli.id);
+      lisaa_(moduuli.laskuri.paiva,
+             kalenterinKielella(moduuli.laskuri.nimi,
+                                moduuli.laskuri.nimiEn || moduuli.laskuri.nimi),
+             "koe", moduuli.id);
     }
   }
   const omat = (typeof omaTieto === "function" && omaTieto("etapit")) || null;
@@ -460,7 +470,7 @@ function kalenterinPaivanSivu(loki, merkit) {
     lisaa(rivi, moduuli.lippu ? lippulaatta(moduuli.lippu) : tunnuslaatta(moduuli));
 
     const teksti = el("div", "kasvaa");
-    lisaa(teksti, el("div", null, moduuli.nimi));
+    lisaa(teksti, el("div", null, aineenNimi(moduuli)));
     const erittely = el("div", "t-nano haalein");
     if (osuus.appi) {
       erittely.textContent = `${kalenterinKielella("Abiapissa", "In Abiappi")} `
@@ -484,7 +494,8 @@ function kalenterinPaivanSivu(loki, merkit) {
         const nappi = el("button", null, askel > 0 ? "+" : "−");
         nappi.type = "button";
         nappi.setAttribute("aria-label",
-          `${moduuli.nimi} ${kalenterinKielella("muualla", "elsewhere")} ${askel} min`);
+          `${aineenNimi(moduuli)} ${kalenterinKielella("muualla", "elsewhere")} `
+          + `${askel} min`);
         nappi.disabled = askel < 0 && !osuus.muu;
         nappi.addEventListener("click", () => {
           const muutos = Math.max(askel * 60, -(osuus.muu || 0));
@@ -525,7 +536,7 @@ function kalenterinTulevat(merkit, nyt) {
       `${Math.max(0, paivia)} ${kalenterinKielella("pv", "d")}`));
     lisaa(rivi, el("span", "yo-lokirivi-nimi", merkki.teksti));
     lisaa(rivi, el("span", "yo-pieni yo-haalea",
-      merkki.pvm.toLocaleDateString("fi-FI")));
+      merkki.pvm.toLocaleDateString(kalenterinKielella("fi-FI", "en-GB"))));
     rivi.addEventListener("click", () => {
       kalenterinKuukausi = new Date(merkki.pvm.getFullYear(), merkki.pvm.getMonth(), 1);
       kalenterinPaiva = paivaAvain(merkki.pvm);
@@ -636,7 +647,7 @@ function pysaytaMuuKello(kello) {
       const nappi = el("button", "muukello-aine");
       nappi.type = "button";
       lisaa(nappi, moduuli.lippu ? lippulaatta(moduuli.lippu) : tunnuslaatta(moduuli));
-      lisaa(nappi, el("span", "kasvaa", moduuli.nimi));
+      lisaa(nappi, el("span", "kasvaa", aineenNimi(moduuli)));
       nappi.addEventListener("click", () => {
         kirjaaMuuAikaAineelle(moduuli.id, sekunnit, kello.alkoi);
         peruMuuKello();

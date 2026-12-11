@@ -1767,6 +1767,7 @@ function ruotsinPaluu() {
 rekisteroiAine({
   id: "ruotsi",
   nimi: "Ruotsi",
+  nimiEn: "Swedish",
   kuvaus: "Sanasto, kielioppi ja kuusi harjoitustyyppiä",
   vari: "var(--luokka-verbi)",
   /* Etusivulla aine tunnistetaan lipusta; kuvake jää varalle, jos lippu
@@ -1774,7 +1775,8 @@ rekisteroiAine({
   lippu: "ruotsi",
   /* Ruotsin koe on jo kirjoitettu, joten laskuria ei ole: merkki kertoo
      sen sijaan, että koe on tehty. */
-  laskuri: { nimi: "Ruotsi, keskipitkä", tehty: true },
+  laskuri: { nimi: "Ruotsi, keskipitkä", nimiEn: "Swedish, intermediate",
+             tehty: true },
   kuvake: '<path d="M20.5 13.4a2.5 2.5 0 0 1-2.5 2.5H9.2L4.5 19.5V6.5A2.5 2.5 0 0 1 7 4h11a2.5 2.5 0 0 1 2.5 2.5z"/>'
         + '<path d="M8.8 8.5h7.4"/><path d="M8.8 11.6h4.4"/>',
   tallennusavain: AVAIN,

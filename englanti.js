@@ -1813,6 +1813,7 @@ function englanninPaluu() {
 rekisteroiAine({
   id: "englanti",
   nimi: "Englanti",
+  nimiEn: "English",
   kuvaus: "Yo-sanasto, rektiot ja fraasiverbit",
   /* Englantia opiskellaan englanniksi, kuten laudissa. Nämä ovat moottorin
      jaetut tekstit; englannin omat sivut kirjoittavat englantia suoraan. */
@@ -1893,7 +1894,8 @@ rekisteroiAine({
      joskus osoittautuu vääräksi tavaksi merkitä kieltä. */
   lippu: "uk",
   /* Kevään 2027 kirjoitukset: englanti, pitkä oppimäärä ma 22.3.2027. */
-  laskuri: { nimi: "Englanti, pitkä", paiva: new Date(2027, 2, 22) },
+  laskuri: { nimi: "Englanti, pitkä", nimiEn: "English, advanced",
+             paiva: new Date(2027, 2, 22) },
   kuvake: '<path d="M20.5 13.4a2.5 2.5 0 0 1-2.5 2.5H9.2L4.5 19.5V6.5A2.5 2.5 0 0 1 7 4h11a2.5 2.5 0 0 1 2.5 2.5z"/>'
         + '<path d="M8.8 8.5h7.4"/><path d="M8.8 11.6h4.4"/>',
   tallennusavain: AVAIN,
