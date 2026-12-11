@@ -730,6 +730,11 @@ const paivaAvain = (aika) => {
 function kirjaaOpiskeluaika(sekunnit, aika) {
   if (!edistyminen || !sekunnit) return;
   edistyminen.aikaloki = edistyminen.aikaloki || {};
+  /* Milloin päiväkohtainen kirjanpito alkoi. Sitä ennen kirjatut yritykset
+     eivät ole lokissa, mutta niillä on oma aikaleimansa, joten kalenteri
+     osaa sijoittaa ne päivilleen jälkikäteen. Ilman rajaa ne laskettaisiin
+     kahdesti: kertaalleen lokista ja kertaalleen yrityksestä. */
+  if (!edistyminen.aikalokiAlkoi) edistyminen.aikalokiAlkoi = Date.now();
   const paiva = paivaAvain(aika || Date.now());
   edistyminen.aikaloki[paiva] = Math.max(0,
     (edistyminen.aikaloki[paiva] || 0) + sekunnit);

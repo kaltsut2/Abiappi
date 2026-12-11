@@ -149,8 +149,18 @@ function yoKirjoitusNakyma(istunto) {
   clearInterval(yoKello);
   /* Kello päivittyy suoraan solmuun: koko näkymän piirtäminen sekunnin
      välein tyhjentäisi vastauskentän ja veisi kirjoituskohdan. */
+/* Koekello mittaa aikaa seinäkellosta eikä tikityksestä, joten päivälokiin
+   kirjataan erotus viime kirjauksesta. Pelkkä sekunti per tikitys hukkaisi
+   ajan, joka kului näkymän ollessa kiinni. */
+  const kirjaaKoeaika = () => {
+    const nyt = yoKulunut(istunto);
+    kirjaaOpiskeluaika(nyt - (istunto.kirjattuSek || 0));
+    istunto.kirjattuSek = nyt;
+  };
+  kirjaaKoeaika();
   yoKello = setInterval(() => {
     if (!document.contains(luku)) { clearInterval(yoKello); return; }
+    kirjaaKoeaika();
     paivitaKello();
   }, 1000);
 

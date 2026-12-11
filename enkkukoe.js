@@ -317,13 +317,22 @@ function enkkuKoeKellolohko(istunto) {
   });
   lisaa(lohko, tauko);
 
+/* Koekello mittaa aikaa seinäkellosta eikä tikityksestä, joten päivälokiin
+   kirjataan erotus viime kirjauksesta. Pelkkä sekunti per tikitys hukkaisi
+   ajan, joka kului näkymän ollessa kiinni. */
+  const kirjaaKoeaika = () => {
+    const kulunut = enkkuKulunut(istunto);
+    kirjaaOpiskeluaika(kulunut - (istunto.kirjattuSek || 0));
+    istunto.kirjattuSek = kulunut;
+  };
+  kirjaaKoeaika();
   if (enkkuKoeKello) clearInterval(enkkuKoeKello);
   enkkuKoeKello = setInterval(() => {
     const solmu = document.getElementById("enkku-koekello");
     if (!solmu) { clearInterval(enkkuKoeKello); enkkuKoeKello = null; return; }
     if (!istunto.kayntiin) return;
+    kirjaaKoeaika();
     const jaljella2 = Math.max(0, ENKKU_KOE_KESTO_SEK - enkkuKulunut(istunto));
-    kirjaaOpiskeluaika(1);
     solmu.textContent = yoAika(jaljella2);
     if (jaljella2 === 0) solmu.dataset.tila = "loppu";
   }, 1000);

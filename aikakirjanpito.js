@@ -171,23 +171,39 @@ function kalenterinKielella(fi, en) {
   return aineTeksti("kalenteriEnglanniksi", "") ? en : fi;
 }
 
-/* Jokaisen aineen päiväloki. Luetaan levyltä, paitsi avoin aine muistista. */
+/* Jokaisen aineen päiväloki. Luetaan levyltä, paitsi avoin aine muistista,
+   jonka loki on tuoreempi kuin viimeksi tallennettu. */
 function kaikkienAineidenLoki() {
   const loki = {};
+  const lisaa_ = (paiva, aineId, sekunnit) => {
+    if (!sekunnit) return;
+    loki[paiva] = loki[paiva] || {};
+    loki[paiva][aineId] = (loki[paiva][aineId] || 0) + sekunnit;
+  };
+
   for (const moduuli of AINEET) {
-    let omaLoki = null;
+    let tiedot = null;
     if (aine && moduuli.id === aine.id) {
-      omaLoki = edistyminen.aikaloki || {};
+      tiedot = edistyminen;
     } else {
       try {
         const raaka = localStorage.getItem(moduuli.tallennusavain);
-        omaLoki = raaka ? (JSON.parse(raaka).aikaloki || {}) : {};
-      } catch { omaLoki = {}; }
+        tiedot = raaka ? JSON.parse(raaka) : {};
+      } catch { tiedot = {}; }
     }
-    for (const [paiva, sekunnit] of Object.entries(omaLoki)) {
-      if (!sekunnit) continue;
-      loki[paiva] = loki[paiva] || {};
-      loki[paiva][moduuli.id] = (loki[paiva][moduuli.id] || 0) + sekunnit;
+
+    for (const [paiva, sekunnit] of Object.entries(tiedot.aikaloki || {})) {
+      lisaa_(paiva, moduuli.id, sekunnit);
+    }
+
+    /* Ennen päiväkirjanpitoa tehdyt yritykset eivät ole lokissa, mutta
+       niillä on aikaleima ja kesto, joten ne osataan sijoittaa päivilleen
+       jälkikäteen. Vain lokia vanhemmat: sitä uudemmat ovat jo mukana, ja
+       molemmista laskeminen tuplaisi ne. */
+    const alkoi = tiedot.aikalokiAlkoi || Date.now();
+    for (const yritys of tiedot.yoYritykset || []) {
+      if (!yritys.kesto || yritys.aika >= alkoi) continue;
+      lisaa_(paivaAvain(yritys.aika), moduuli.id, yritys.kesto);
     }
   }
   return loki;

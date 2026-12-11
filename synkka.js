@@ -198,6 +198,11 @@ function yhdistaEdistyminen(paikallinen, etainen) {
   /* Päiväloki päivä kerrallaan samalla perusteella: kahden laitteen samaa
      päivää ei voi laskea yhteen, koska molemmat sisältävät saman jo
      synkronoidun ajan. Suurempi on lähempänä totuutta. */
+  /* Aikaisin alkamishetki voittaa: se kertoo, mistä asti loki on
+     luotettava, eikä kahdella laitteella saa syntyä eri rajaa. */
+  const alut = [paikallinen.aikalokiAlkoi, etainen.aikalokiAlkoi].filter(Boolean);
+  tulos.aikalokiAlkoi = alut.length ? Math.min(...alut) : 0;
+
   tulos.aikaloki = { ...(etainen.aikaloki || {}) };
   for (const [paiva, oma] of Object.entries(paikallinen.aikaloki || {})) {
     tulos.aikaloki[paiva] = Math.max(oma || 0, tulos.aikaloki[paiva] || 0);
@@ -272,6 +277,7 @@ function synkkaRunko(e) {
     esseeLuonnokset: e.esseeLuonnokset || {},
     aikaloki: e.aikaloki || {},
     poistetut: e.poistetut || {},
+    aikalokiAlkoi: e.aikalokiAlkoi || 0,
   };
 }
 

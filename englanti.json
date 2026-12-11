@@ -7690,7 +7690,7 @@
       {
        "tyyppi": "sana",
        "id": "species",
-       "sanaluokka": "verbi",
+       "sanaluokka": "substantiivi",
        "englanti": "species",
        "suomi": [
         "laji"
@@ -9435,7 +9435,7 @@
       {
        "tyyppi": "sana",
        "id": "forceps",
-       "sanaluokka": "verbi",
+       "sanaluokka": "substantiivi",
        "englanti": "forceps",
        "suomi": [
         "pihdit",
@@ -11731,7 +11731,7 @@
       {
        "tyyppi": "sana",
        "id": "phenomenon",
-       "sanaluokka": "verbi",
+       "sanaluokka": "substantiivi",
        "englanti": "phenomenon",
        "suomi": [
         "ilmiö"
@@ -13407,7 +13407,7 @@
       {
        "tyyppi": "sana",
        "id": "millennium",
-       "sanaluokka": "verbi",
+       "sanaluokka": "substantiivi",
        "englanti": "millennium",
        "suomi": [
         "vuosituhat"
@@ -19924,7 +19924,7 @@
       {
        "tyyppi": "sana",
        "id": "far",
-       "sanaluokka": "verbi",
+       "sanaluokka": "adjektiivi",
        "englanti": "far",
        "suomi": [
         "paljon",

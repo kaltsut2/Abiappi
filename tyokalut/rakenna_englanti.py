@@ -37,7 +37,10 @@ LUVUN_SANALUOKKA = {1: "verbi", 2: "substantiivi", 3: "adjektiivi",
                     4: "ilmaus", 5: "ilmaus", 6: "prepositio",
                     7: "sidosteisuus", 9: "ilmaus"}
 
-VERBILUOKAT = {"epäsäänn.", "epäsäänn. verbi", "säänn.", "verbi"}
+# Pelkka "epäsäänn." ei kerro sanaluokkaa: se merkitaan myos epasaannollisille
+# substantiiveille (phenomenon, species) ja vertailumuodoille (far). Luku
+# ratkaisee ne, joten tassa ovat vain yksikasitteiset merkinnat.
+VERBILUOKAT = {"epäsäänn. verbi", "säänn.", "verbi"}
 ADJLUOKAT = {"adj.", "adj. (epäsäänn.)", "part.", "taipumaton"}
 ADVLUOKAT = {"adv."}
 SUBSTLUOKAT = {"subst.", "mon.", "epäsäänn. mon."}
