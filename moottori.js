@@ -412,7 +412,7 @@ function vastauslomake({ paikanpitaja, kentat, onTarkista, onJatka }) {
   }
   lisaa(alue, syotelohko);
 
-  const toiminto = nappi("Tarkista", "ensisijainen leve");
+  const toiminto = nappi(aineTeksti("tarkista", "Tarkista"), "ensisijainen leve");
   toiminto.type = "submit";
   lisaa(muoto, alue, toiminto);
 
@@ -428,9 +428,9 @@ function vastauslomake({ paikanpitaja, kentat, onTarkista, onJatka }) {
          "jotain" ovat kumpikin oikein. Käyttäjä saa kumota tuomion, jolloin
          kortin tila palautetaan ja arvostellaan uudestaan oikeana. */
       if (tulos.tulos !== "oikein" && tulos.onHyvaksy) {
-        const hyvaksy = nappi("Hyväksy oikeaksi", "hiljainen leve", () => {
+        const hyvaksy = nappi(aineTeksti("hyvaksyOikeaksi", "Hyväksy oikeaksi"), "hiljainen leve", () => {
           tulos.onHyvaksy();
-          const uusi = palautelohko("oikein", tulos.oikea, "Merkitty oikeaksi.",
+          const uusi = palautelohko("oikein", tulos.oikea, aineTeksti("merkittyOikeaksi", "Merkitty oikeaksi."),
                                     null, tulos.taivutus);
           uusi.classList.add("saapuu");
           palaute.replaceWith(uusi);
@@ -648,6 +648,43 @@ function laatta(vari, sisalto, numero) {
 
 let harjoitusIstunto = null;
 
+/* ==========================================================================
+   Harjoitteluun käytetty aika
+
+   Yo-tehtävillä on oma kellonsa, mutta treenisivulla käytetty aika jäi
+   kokonaan laskematta, vaikka se on yhtä lailla opiskelua. Tämä kerryttää
+   sen samaan summaan.
+
+   Toisin kuin yo-tehtävissä, tässä on tyhjäkäyntiraja. Yo-tehtävää voi
+   ratkoa paperilla välilehden ollessa taustalla, joten siellä kello ei saa
+   pysähtyä. Harjoittelu tapahtuu kokonaan sovelluksessa: kahden minuutin
+   hiljaisuus tarkoittaa, ettei sitä juuri nyt tehdä, ja ilman rajaa auki
+   unohtunut välilehti kirjaisi yön opiskeluksi.
+   ========================================================================== */
+const HARJOITTELUN_TYHJAKAYNTI_MS = 2 * 60 * 1000;
+let viimeisinToiminta = Date.now();
+
+for (const tapahtuma of ["pointerdown", "keydown"]) {
+  document.addEventListener(tapahtuma, () => { viimeisinToiminta = Date.now(); },
+                            { passive: true, capture: true });
+}
+
+function harjoittelussa() {
+  if (harjoitusIstunto) return true;
+  /* Aine voi kertoa omista istunnoistaan. Valintaruutu ei ole istunto:
+     siinä selataan, ei harjoitella. */
+  return Boolean(aine && aine.ajanotossa && aine.ajanotossa());
+}
+
+setInterval(() => {
+  if (!edistyminen || !harjoittelussa()) return;
+  if (Date.now() - viimeisinToiminta > HARJOITTELUN_TYHJAKAYNTI_MS) return;
+  /* Yo-kello mittaa jo omaa tehtäväänsä: samaa sekuntia ei lasketa kahdesti. */
+  if (typeof yoAjanotonTunnus === "function" && yoAjanotonTunnus()) return;
+  edistyminen.yoAikaSek = (edistyminen.yoAikaSek || 0) + 1;
+  if (edistyminen.yoAikaSek % 10 === 0) tallenna();
+}, 1000);
+
 function aloitaHarjoitus(maaritys, valmiitTehtavat) {
   edistysArvot.delete("harjoitus");
   const tehtavat = valmiitTehtavat
@@ -714,7 +751,7 @@ function harjoitusNakyma(tehtava, indeksi, kokonais, otsikko, onJatka, onTulos) 
       kirjaa(osui, oikeaTeksti, valittu);
       lisaa(kortti, palautelohko(osui ? "oikein" : "vaarin", oikeaTeksti, null, null,
                                  aineenLisatieto(tehtava)));
-      const jatka = nappi("Jatka", "ensisijainen leve", onJatka);
+      const jatka = nappi(aineTeksti("jatka", "Jatka"), "ensisijainen leve", onJatka);
       lisaa(kortti, jatka);
       jatka.focus();
     }));
@@ -739,7 +776,7 @@ function harjoitusNakyma(tehtava, indeksi, kokonais, otsikko, onJatka, onTulos) 
     queueMicrotask(() => muoto._kentat[0]?.focus());
   } else {
     const muoto = vastauslomake({
-      paikanpitaja: tehtava.paikanpitaja || "vastaus",
+      paikanpitaja: tehtava.paikanpitaja || aineTeksti("vastaus", "vastaus"),
       onTarkista: ([arvo]) => {
         const osui = tehtava.vastaukset.some((v) => normalisoi(v) === normalisoi(arvo));
         const tarkkeet = !osui && tehtava.vastaukset.some(

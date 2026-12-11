@@ -453,8 +453,13 @@ function yoTehtavanSivu(t) {
    ========================================================================== */
 let yoTauolla = false;
 
+/* Mitä tehtävää kello mittaa, tai null jos mitään. Aine saa vastata itse:
+   ajanotto oli sidottu matematiikkaan, jolloin englannin tehtäväsivun kello
+   näkyi mutta ei liikkunut. */
 function yoAjanotonTunnus() {
-  if (!aine || aine.id !== "matikka" || valilehti !== "yotehtavat") return null;
+  if (!aine) return null;
+  if (aine.ajanotonTunnus) return aine.ajanotonTunnus();
+  if (aine.id !== "matikka" || valilehti !== "yotehtavat") return null;
   if (yoAvoin) return yoAvoin;
   if (yoAvoinOma) return `oma:${yoAvoinOma}`;
   return null;
@@ -509,6 +514,9 @@ function yoAikaYhteensa() {
   for (const y of edistyminen.yoYritykset || []) sekunnit += y.kesto || 0;
   for (const arvo of Object.values(edistyminen.yoAjat || {})) sekunnit += arvo;
   for (const koe of Object.values(edistyminen.yoKokeet || {})) sekunnit += koe.kulunutSek || 0;
+  /* Harjoittelu on opiskelua siinä missä yo-tehtävätkin: treenisivulla
+     käytetty aika kertyy tähän erikseen, ks. moottori.js. */
+  sekunnit += edistyminen.yoAikaSek || 0;
   return sekunnit;
 }
 

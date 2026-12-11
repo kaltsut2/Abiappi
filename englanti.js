@@ -428,7 +428,7 @@ function naytaOpi() {
       null, sana));
     let osuiViimeksi = false;
     const muoto = vastauslomake({
-      paikanpitaja: suunta === SUUNNAT.FIEN ? "englantiksi" : "suomeksi",
+      paikanpitaja: suunta === SUUNNAT.FIEN ? "in English" : "in Finnish",
       onTarkista: ([arvo]) => {
         const tulos = tarkistaVastaus(arvo, sana, suunta);
         osuiViimeksi = tulos.tulos === "oikein";
@@ -777,7 +777,7 @@ function naytaKertaa() {
       suunta === SUUNNAT.ENFI ? sana.englanti : null, sana));
 
     const muoto = vastauslomake({
-      paikanpitaja: suunta === SUUNNAT.FIEN ? "englantiksi" : "suomeksi",
+      paikanpitaja: suunta === SUUNNAT.FIEN ? "in English" : "in Finnish",
       onTarkista: ([arvo]) => {
         const tulos = tarkistaVastaus(arvo, sana, suunta);
         const osui = tulos.tulos === "oikein";
@@ -892,7 +892,7 @@ function rektioTehtavat() {
       kehote: "Which preposition?",
       kysymys,
       vihje: (lause && lause.fi) ? lause.fi : sana.suomi.join(", "),
-      paikanpitaja: "prepositio",
+      paikanpitaja: "preposition",
       vastaukset: vaihtoehdot,
     });
   }
@@ -919,7 +919,7 @@ function fraasiverbiTehtavat() {
       kehote: "Which particle?",
       kysymys: osat.slice(0, -1).join(" ") + " ___",
       vihje: sana.suomi.join(", "),
-      paikanpitaja: "partikkeli",
+      paikanpitaja: "particle",
       vastaukset: [osat[osat.length - 1]],
     });
   }
@@ -943,7 +943,7 @@ function prepositioilmausTehtavat() {
       kehote: "Which preposition?",
       kysymys: "___ " + osat.slice(1).join(" "),
       vihje: sana.suomi.join(", "),
-      paikanpitaja: "prepositio",
+      paikanpitaja: "preposition",
       vastaukset: [osat[0]],
     });
   }
@@ -962,7 +962,7 @@ function vastakohtaTehtavat() {
       kehote: "What is the opposite?",
       kysymys: sana.englanti,
       vihje: sana.suomi.join(", ") + " ↔ " + pari.suomi.join(", "),
-      paikanpitaja: "englanniksi",
+      paikanpitaja: "in English",
       vastaukset: hyvaksytytVastaukset(pari, SUUNNAT.FIEN),
     });
   }
@@ -982,7 +982,7 @@ function lauseTehtavat() {
         kehote: "Translate into English",
         kysymys: esim.fi,
         vihje: "Avainsana: " + sana.englanti,
-        paikanpitaja: "englanniksi",
+        paikanpitaja: "in English",
         vastaukset: [esim.en],
       });
     }
@@ -1826,6 +1826,10 @@ rekisteroiAine({
     synkkaEiKaytossa: "Off",
     tauko: "Pause",
     jatka: "Continue",
+    tarkista: "Check",
+    vastaus: "answer",
+    hyvaksyOikeaksi: "Accept as correct",
+    merkittyOikeaksi: "Marked correct.",
   },
   vari: "var(--luokka-substantiivi)",
   /* Etusivulla aine tunnistetaan lipusta; kuvake jää varalle, jos lippu
@@ -1864,6 +1868,16 @@ rekisteroiAine({
   },
 
   istunnossa: () => Boolean(oppiIstunto || kertausIstunto || harjoitusValinta),
+
+  /* Mitä kello mittaa englannissa. Harjoitusvalinta ei ole mukana: siinä
+     selataan kategorioita, ei harjoitella. */
+  ajanotossa: () => Boolean(oppiIstunto || kertausIstunto),
+
+  ajanotonTunnus() {
+    if (valilehti === "enkkutehtavat" && enkkuAvoin) return enkkuAvoin;
+    if (valilehti === "enkkuesseet" && enkkuAvoinEssee) return enkkuAvoinEssee;
+    return null;
+  },
 
   nollaaIstunnot() { oppiIstunto = kertausIstunto = null; harjoitusValinta = null; },
 
