@@ -2162,6 +2162,18 @@ body[data-aine]:not(.etusivulla) .sivuotsikko {
   border-left: 3px solid var(--aksentti); padding-left: 0.6rem;
 }
 
+/* Poissaolon jakaminen opiskeluun ja taukoon. */
+.poissaolo-saadin { margin: 0.6rem 0 0.2rem; }
+.poissaolo-luvut {
+  display: flex; justify-content: space-between;
+  font-size: 0.85rem; margin-bottom: 0.4rem;
+}
+.poissaolo-opiskelu { color: var(--oikein); font-weight: 650; }
+.poissaolo-tauko { color: var(--muste-2); font-weight: 650; }
+.poissaolo-saadin input[type="range"] {
+  width: 100%; accent-color: var(--aksentti);
+}
+
 .asetussivu { padding-top: 0.2rem; }
 .etusivu .versiorivi {
   margin-top: 1.5rem; text-align: center; color: var(--etusivu-haalea);
@@ -2206,6 +2218,7 @@ body[data-aine]:not(.etusivulla) .sivuotsikko {
 <script src="vastauskentta.js"></script>
 <script src="synkka.js"></script>
 <script src="omatiedot.js"></script>
+<script src="aikakirjanpito.js"></script>
 <script src="yotehtavat.js"></script>
 <script src="yokoe.js"></script>
 <script src="yoomat.js"></script>

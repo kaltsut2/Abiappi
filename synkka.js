@@ -195,6 +195,14 @@ function yhdistaEdistyminen(paikallinen, etainen) {
      lähempänä totuutta kuin kumpikaan muu valinta. */
   tulos.yoAikaSek = Math.max(paikallinen.yoAikaSek || 0, etainen.yoAikaSek || 0);
 
+  /* Päiväloki päivä kerrallaan samalla perusteella: kahden laitteen samaa
+     päivää ei voi laskea yhteen, koska molemmat sisältävät saman jo
+     synkronoidun ajan. Suurempi on lähempänä totuutta. */
+  tulos.aikaloki = { ...(etainen.aikaloki || {}) };
+  for (const [paiva, oma] of Object.entries(paikallinen.aikaloki || {})) {
+    tulos.aikaloki[paiva] = Math.max(oma || 0, tulos.aikaloki[paiva] || 0);
+  }
+
   /* Sanakori on tapahtumalista kuten yrityksetkin: lukiessa poimitut sanat
      eivät saa kadota siksi, että toinen laite synkronoi ensin. */
   const sanat = new Map();
@@ -244,6 +252,7 @@ function synkkaRunko(e) {
     omatSanat: e.omatSanat || [],
     esseet: e.esseet || [],
     esseeLuonnokset: e.esseeLuonnokset || {},
+    aikaloki: e.aikaloki || {},
   };
 }
 

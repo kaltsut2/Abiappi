@@ -646,6 +646,28 @@ function laatta(vari, sisalto, numero) {
   return solmu;
 }
 
+/* Päivän tunnus paikallisessa ajassa. Ei ISO-muotoa, koska se olisi UTC ja
+   illalla kymmenen jälkeen tehty työ kirjautuisi seuraavalle päivälle. */
+const paivaAvain = (aika) => {
+  const p = new Date(aika);
+  return `${p.getFullYear()}-${p.getMonth() + 1}-${p.getDate()}`;
+};
+
+/* ==========================================================================
+   Opiskeluajan päiväkirjanpito
+
+   Kokonaissumma kertoo paljonko on tehty, muttei milloin. Päiväkohtainen
+   loki on se, mistä kalenteri rakennetaan, ja se on aineen omassa
+   edistymistiedostossa – kalenteri lukee aineet yhteen.
+   ========================================================================== */
+function kirjaaOpiskeluaika(sekunnit, aika) {
+  if (!edistyminen || !sekunnit) return;
+  edistyminen.aikaloki = edistyminen.aikaloki || {};
+  const paiva = paivaAvain(aika || Date.now());
+  edistyminen.aikaloki[paiva] = Math.max(0,
+    (edistyminen.aikaloki[paiva] || 0) + sekunnit);
+}
+
 let harjoitusIstunto = null;
 
 /* ==========================================================================
@@ -682,6 +704,7 @@ setInterval(() => {
   /* Yo-kello mittaa jo omaa tehtäväänsä: samaa sekuntia ei lasketa kahdesti. */
   if (typeof yoAjanotonTunnus === "function" && yoAjanotonTunnus()) return;
   edistyminen.yoAikaSek = (edistyminen.yoAikaSek || 0) + 1;
+  kirjaaOpiskeluaika(1);
   if (edistyminen.yoAikaSek % 10 === 0) tallenna();
 }, 1000);
 
@@ -899,7 +922,10 @@ function lukuTunniste(otsikko) {
 /* ==========================================================================
    13. Levy – materiaali saapuu, ja sen voi vetää pois
    ========================================================================== */
-function avaaLevy(otsikko, taytaSisalto) {
+/* Kolmas parametri kertoo sulkeutumisesta: levyn voi sulkea myös rastista,
+   taustaa painamalla, vetämällä tai Escapella, eikä kutsuja muuten tietäisi
+   siitä mitään. */
+function avaaLevy(otsikko, taytaSisalto, onSuljettu) {
   const juuri = $("#levyt");
   const himmennys = el("div", "himmennys");
   const levy = el("div", "levy");
@@ -936,6 +962,7 @@ function avaaLevy(otsikko, taytaSisalto) {
   function sulkeminen(nopeus = 0) {
     if (suljettu) return;
     suljettu = true;
+    if (onSuljettu) onSuljettu();
     document.removeEventListener("keydown", nappain);
     jousi.onValmis = () => { himmennys.remove(); levy.remove(); };
     jousi.kohti(1, nopeus);
@@ -1746,4 +1773,9 @@ function lataaAineisto() {
 }
 
 /* Ainemoduulit ovat ehtineet rekisteröityä, kun tämä laukeaa. */
-document.addEventListener("DOMContentLoaded", kaynnista);
+document.addEventListener("DOMContentLoaded", () => {
+  kaynnista();
+  /* Poissaolon seuranta vasta käynnistyksen jälkeen: ennen sitä ei ole
+     ainetta eikä kelloa, josta poissaolo voisi kertyä. */
+  if (typeof aikakirjanpitoKaynnista === "function") aikakirjanpitoKaynnista();
+});

@@ -323,6 +323,7 @@ function enkkuKoeKellolohko(istunto) {
     if (!solmu) { clearInterval(enkkuKoeKello); enkkuKoeKello = null; return; }
     if (!istunto.kayntiin) return;
     const jaljella2 = Math.max(0, ENKKU_KOE_KESTO_SEK - enkkuKulunut(istunto));
+    kirjaaOpiskeluaika(1);
     solmu.textContent = yoAika(jaljella2);
     if (jaljella2 === 0) solmu.dataset.tila = "loppu";
   }, 1000);

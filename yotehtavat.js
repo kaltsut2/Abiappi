@@ -473,6 +473,7 @@ setInterval(() => {
   edistyminen.yoAjat = edistyminen.yoAjat || {};
   const sekunnit = (edistyminen.yoAjat[tunnus] || 0) + 1;
   edistyminen.yoAjat[tunnus] = sekunnit;
+  kirjaaOpiskeluaika(1);
   const naytto = document.getElementById("yo-ajanotto");
   if (naytto) naytto.textContent = yoAika(sekunnit);
   /* Levylle kymmenen sekunnin välein: tallennus herättää synkronoinnin,

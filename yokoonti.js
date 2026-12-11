@@ -13,11 +13,6 @@
 const KOEPAIVA = new Date(2027, 2, 24);       // pitkä matematiikka 24.3.2027
 const KIRJOITUSTEN_ALKU = new Date(2027, 2, 16);
 
-const paivaAvain = (aika) => {
-  const p = new Date(aika);
-  return `${p.getFullYear()}-${p.getMonth() + 1}-${p.getDate()}`;
-};
-
 const paiviaJaljella = (paiva) =>
   Math.ceil((paiva.getTime() - Date.now()) / 86400000);
 

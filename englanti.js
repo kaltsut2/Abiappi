@@ -1830,6 +1830,15 @@ rekisteroiAine({
     vastaus: "answer",
     hyvaksyOikeaksi: "Accept as correct",
     merkittyOikeaksi: "Marked correct.",
+    poissaoloOtsikko: "Were you on a break?",
+    poissaoloSelite: "The tab was in the background for {aika}. The clock kept "
+      + "running the whole time – tell it how much of that was studying.",
+    poissaoloSaadin: "How much of the time was a break",
+    poissaoloOpiskelu: "Studying",
+    poissaoloTauko: "Break",
+    poissaoloVahvista: "Save it like this",
+    poissaoloKaikkiOpiskelua: "I was studying",
+    poissaoloKaikkiTaukoa: "I was on a break",
   },
   vari: "var(--luokka-substantiivi)",
   /* Etusivulla aine tunnistetaan lipusta; kuvake jää varalle, jos lippu
