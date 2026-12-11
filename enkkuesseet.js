@@ -501,6 +501,7 @@ function enkkuOmatEsseetLista() {
     poista.dataset.laji = "vaalea";
     poista.addEventListener("click", () => {
       if (!confirm("Delete this essay and its feedback? This cannot be undone.")) return;
+      merkitsePoistetuksi(`essee|${e.id}`);
       edistyminen.esseet = enkkuEsseet().filter((x) => x.id !== e.id);
       tallenna();
       piirra();

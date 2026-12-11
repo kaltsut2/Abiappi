@@ -203,12 +203,28 @@ function yhdistaEdistyminen(paikallinen, etainen) {
     tulos.aikaloki[paiva] = Math.max(oma || 0, tulos.aikaloki[paiva] || 0);
   }
 
+  /* Poistomerkinnät yhdistetään ensin: molempien laitteiden poistot
+     pätevät, ja ne suodattavat alla olevat listat. Ilman tätä unioni
+     palauttaisi poistetun rivin repon kopiosta. */
+  tulos.poistetut = { ...(etainen.poistetut || {}) };
+  for (const [avain, aika] of Object.entries(paikallinen.poistetut || {})) {
+    tulos.poistetut[avain] = Math.max(aika || 0, tulos.poistetut[avain] || 0);
+  }
+  const poistettu = (avain, lisatty) => {
+    const aika = tulos.poistetut[avain];
+    /* Saman tunnuksen uudelleen lisääminen on mahdollista vain jos se on
+       tehty poiston jälkeen – muuten poisto voittaa. */
+    return aika !== undefined && aika >= (lisatty || 0);
+  };
+
   /* Sanakori on tapahtumalista kuten yrityksetkin: lukiessa poimitut sanat
      eivät saa kadota siksi, että toinen laite synkronoi ensin. */
   const sanat = new Map();
   for (const x of (etainen.omatSanat || [])) sanat.set(`${x.sana}|${x.aika}`, x);
   for (const x of (paikallinen.omatSanat || [])) sanat.set(`${x.sana}|${x.aika}`, x);
-  tulos.omatSanat = [...sanat.values()].sort((a, b) => a.aika - b.aika);
+  tulos.omatSanat = [...sanat.values()]
+    .filter((x) => !poistettu(`sana|${x.sana}|${x.aika}`, x.aika))
+    .sort((a, b) => a.aika - b.aika);
 
   /* Esseet ovat tapahtumia kuten yrityksetkin: toisella laitteella
      kirjoitettu essee ei saa kadota siksi, että tämä laite synkronoi
@@ -216,7 +232,9 @@ function yhdistaEdistyminen(paikallinen, etainen) {
   const esseet = new Map();
   for (const x of (etainen.esseet || [])) esseet.set(x.id, x);
   for (const x of (paikallinen.esseet || [])) esseet.set(x.id, x);
-  tulos.esseet = [...esseet.values()].sort((a, b) => a.aika - b.aika);
+  tulos.esseet = [...esseet.values()]
+    .filter((x) => !poistettu(`essee|${x.id}`, x.aika))
+    .sort((a, b) => a.aika - b.aika);
 
   /* Esseeluonnos on kesken oleva teksti: tuorein versio voittaa. */
   tulos.esseeLuonnokset = { ...(etainen.esseeLuonnokset || {}) };
@@ -253,6 +271,7 @@ function synkkaRunko(e) {
     esseet: e.esseet || [],
     esseeLuonnokset: e.esseeLuonnokset || {},
     aikaloki: e.aikaloki || {},
+    poistetut: e.poistetut || {},
   };
 }
 

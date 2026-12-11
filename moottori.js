@@ -646,6 +646,38 @@ function laatta(vari, sisalto, numero) {
   return solmu;
 }
 
+/* ==========================================================================
+   Poistomerkinnät
+
+   Synkronoinnin yhdistäminen on unioni: kahden laitteen listat lasketaan
+   yhteen, jottei toisella laitteella lisätty asia katoaisi. Unioni ei
+   kuitenkaan osaa poistaa – poistettu sana löytyy yhä repon kopiosta ja
+   palaa seuraavassa synkronoinnissa.
+
+   Siksi poisto on oma tietonsa: merkintä siitä, että tämä on poistettu ja
+   milloin. Yhdistäminen suodattaa merkityt pois molemmilta puolilta.
+   ========================================================================== */
+function merkitsePoistetuksi(avain) {
+  edistyminen.poistetut = edistyminen.poistetut || {};
+  edistyminen.poistetut[avain] = Date.now();
+  /* Merkinnät eivät kasva rajatta: vanhimmat putoavat pois, kun niitä on
+     paljon. Poistettu asia ei palaa, koska se on siihen mennessä jo
+     poistunut kaikkien laitteiden kopioista. */
+  const avaimet = Object.keys(edistyminen.poistetut);
+  if (avaimet.length > 500) {
+    const jarjestetty = avaimet
+      .sort((a, b) => edistyminen.poistetut[b] - edistyminen.poistetut[a])
+      .slice(0, 500);
+    const uusi = {};
+    for (const k of jarjestetty) uusi[k] = edistyminen.poistetut[k];
+    edistyminen.poistetut = uusi;
+  }
+}
+
+/* Sanakorin sanan tunnus. Sama kaava kuin yhdistämisessä, jotta merkintä
+   osuu samaan riviin. */
+const sanakorinAvain = (sana) => `sana|${sana.sana}|${sana.aika}`;
+
 /* Päivän tunnus paikallisessa ajassa. Ei ISO-muotoa, koska se olisi UTC ja
    illalla kymmenen jälkeen tehty työ kirjautuisi seuraavalle päivälle. */
 const paivaAvain = (aika) => {

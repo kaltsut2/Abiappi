@@ -236,8 +236,15 @@ function sanakorinOsio() {
     aineTeksti("koriOdottaa", "{n} sanaa odottaa lajittelua sanastoon.")
       .replace("{n}", String(sanat.length))));
 
+  /* Rivit yhteen listaan: pyyhkäisy vaatii riville oman taustan, ja ilman
+     kuorta ne piirtyivät valkoisena, teräväkulmaisena laatikkona keskelle
+     sivua. Lista on sama kortti kuin muuallakin. */
+  const lista = el("div", "sanakorin-lista");
   for (const sana of sanat) {
     const poistaSana = () => {
+      /* Merkintä poistosta, muuten synkronoinnin unioni palauttaisi sanan
+         repon kopiosta seuraavalla kerralla. */
+      merkitsePoistetuksi(sanakorinAvain(sana));
       edistyminen.omatSanat = omatSanat().filter((s) => s !== sana);
       tallenna();
       piirraSisalto();
@@ -270,8 +277,9 @@ function sanakorinOsio() {
 
     sanakorinPyyhkaisy(rivi, poistaSana);
     lisaa(kuori, rivi);
-    lisaa(palasia, kuori);
+    lisaa(lista, kuori);
   }
+  lisaa(palasia, lista);
 
   /* Kopiointi on se kohta, jossa kori tyhjenee oikeasti: lista viedään
      keskusteluun, lajitellaan sanastoon ja vasta sitten tyhjennetään. */
@@ -291,6 +299,7 @@ function sanakorinOsio() {
     if (!confirm(aineTeksti("koriVarmistus",
       `Tyhjennetäänkö kori? ${omatSanat().length} sanaa poistuu. `
       + "Kopioi ne ensin, jos niitä ei ole vielä lisätty sanastoon."))) return;
+    for (const sana of omatSanat()) merkitsePoistetuksi(sanakorinAvain(sana));
     edistyminen.omatSanat = [];
     tallenna();
     piirraSisalto();
