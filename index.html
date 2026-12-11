@@ -145,6 +145,10 @@
   --varjo-nostettu: 0 2px 8px rgba(60, 50, 35, 0.06), 0 24px 56px -20px rgba(60, 50, 35, 0.26);
 
   --ylapalkki:    3.25rem;
+  /* Ylimääräinen tila palkin yläreunassa. iOS piirtää kotinäyttöversiossa
+     yläreunaan oman kerroksensa, joka vuotaa alaspäin eikä sitä voi estää
+     – sisältö siirretään sen alapuolelle. Työpöydällä tilaa ei tarvita. */
+  --palkin-ylatila: 0rem;
   --alapalkki:    3.5rem;
   --leveys:       40rem;
 }
@@ -276,8 +280,8 @@ body {
      alareunan yli – häivytys osui silloin keskelle kuvakkeita. Palkki
      kasvaa vain jos sisältö ei muuten mahtuisi, joten sisällön siirtymä
      pysyy samana tavallisessa tapauksessa. */
-  min-height: calc(var(--ylapalkki) + env(safe-area-inset-top));
-  padding: env(safe-area-inset-top) 0.5rem 0.35rem 0.75rem;
+  min-height: calc(var(--ylapalkki) + env(safe-area-inset-top) + var(--palkin-ylatila));
+  padding: calc(env(safe-area-inset-top) + var(--palkin-ylatila)) 0.5rem 0.35rem 0.75rem;
   display: flex; align-items: center; gap: 0.5rem;
   background: var(--lasi);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
@@ -301,20 +305,16 @@ body {
    Kun palkin alla ei ole omaa kerrosta, mikään ei voi asettua väärään
    kohtaan: raja piirretään hiusviivalla palkin omaan reunaan. */
 @media (max-width: 60rem) {
-  .ylapalkki::after { display: none; }
-  /* Palkin taustasuodin pois puhelimesta. Kotinäytölle asennetussa
-     versiossa iOS otti suotimen näytteeseen myös palkin omat lapset ja
-     maalasi sumennetun tuloksen niiden päälle: pillerin ylle levisi
-     harmaa utu, joka päättyi vinoon reunaan kuvakkeiden poikki. Kun
-     mitään ei sumenneta, mitään ei voi myöskään smeerata – tausta on
-     läpinäkymätön, mikä on kiinteälle palkille muutenkin oikein.
+  /* Lisätila yläreunaan. iOS:n oma yläkerros vuotaa kotinäyttöversiossa
+     palkin päälle, eikä sitä saa pois tyyleillä – taustasuotimen
+     poistaminen ei auttanut. Sen sijaan kuvakkeet siirretään vuodon
+     alapuolelle, jolloin se osuu tyhjään palkkiin.
 
-     Työpöydällä lasi jää: siellä vikaa ei ole. */
-  .ylapalkki {
-    border-bottom: 1px solid var(--viiva);
-    background: var(--tausta);
-    -webkit-backdrop-filter: none; backdrop-filter: none;
-  }
+     Häivytys jää pois ja raja on hiusviiva: vuodon kanssa päällekkäinen
+     häivytys näyttäisi kahdelta eri reunalta. */
+  :root { --palkin-ylatila: 1.25rem; }
+  .ylapalkki::after { display: none; }
+  .ylapalkki { border-bottom: 1px solid var(--viiva); }
 }
 .ylapalkki h1 { margin: 0; flex: 1; min-width: 0; }
 /* Kun sivun nimi on sisällössä, palkin h1 on piilossa eikä venytä riviä.
@@ -396,7 +396,7 @@ main {
   max-width: var(--leveys); margin: 0 auto;
   /* 0.35rem on palkin alapehmuste, jotta sisältö alkaa yhtä kaukana
      palkista kuin ennenkin. */
-  padding: calc(var(--ylapalkki) + env(safe-area-inset-top) + 1.1rem) 1rem
+  padding: calc(var(--ylapalkki) + env(safe-area-inset-top) + var(--palkin-ylatila) + 1.1rem) 1rem
            calc(var(--alapalkki) + env(safe-area-inset-bottom) + 2.4rem);
 }
 
