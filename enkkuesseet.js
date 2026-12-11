@@ -30,7 +30,9 @@ function enkkuEsseeAiheet() {
   if (!koeLuettelo) return [];
   const aiheet = [];
   for (const koe of koeLuettelo.kokeet) {
-    if (enkkuVarattu(koe.koe)) continue;
+    /* Kirjoitustehtävä on production-osaa, joten varaus kysytään sillä
+       tarkkuudella: kokeesta voi olla varattuna vain kuunteluosa. */
+    if (enkkuVarattu(koe.koe, "production")) continue;
     for (const t of koe.tehtavat) {
       for (const e of t.esseet || []) {
         aiheet.push({
@@ -114,7 +116,7 @@ function enkkuEsseetSivu() {
     (arvo) => { enkkuEsseeSuodatin.tila = arvo; piirra(); }));
   lisaa(suodattimet, yoValikko("Exam", enkkuEsseeSuodatin.koe,
     vaihtoehdot("koe", "All exams",
-      enkkuKokeet().filter((k) => !enkkuVarattu(k.koe)).map((k) => ({
+      enkkuKokeet().filter((k) => !enkkuVarattu(k.koe, "production")).map((k) => ({
         nimi: enkkuKokeenNimi(k.koe), arvo: k.koe, osuu: (a) => a.koe === k.koe }))),
     (arvo) => { enkkuEsseeSuodatin.koe = arvo; piirra(); }));
   lisaa(juuri, suodattimet);

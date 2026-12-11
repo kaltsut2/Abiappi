@@ -51,7 +51,7 @@ const enkkuKuuntelut = new Map();
 /* Pankki jättää varatut kokeet pois, kunnes ne on tehty. Varaus on
    koesimulaation puolella, koska se tietää mitkä kokeet on suoritettu. */
 function enkkuKaikkiTehtavat() {
-  return englanninKoetehtavat().filter((t) => !enkkuVarattu(t.koe));
+  return englanninKoetehtavat().filter((t) => !enkkuVarattu(t.koe, t.osa));
 }
 
 
@@ -195,17 +195,24 @@ function enkkuTehtavatSivu() {
 
   /* Varatuista kerrotaan ääneen. Jos ne vain puuttuisivat, pankki
      näyttäisi vajaalta eikä syytä näkisi mistään. */
-  const varattuja = englanninKoetehtavat().filter((t) => enkkuVarattu(t.koe)).length;
-  if (varattuja) {
+  const varatut = englanninKoetehtavat()
+    .map((t) => ({ t, v: enkkuVaraus(t.koe, t.osa) }))
+    .filter((x) => x.v);
+  if (varatut.length) {
+    const mock = varatut.filter((x) => x.v.syy === "mock").length;
+    const kurssi = varatut.filter((x) => x.v.syy === "kurssi");
     const rivi = el("div", "yo-varatutrivi");
+    const osat = [];
+    if (mock) osat.push(`${mock} saved for mock exams`);
+    if (kurssi.length) {
+      /* Lähin palautuspäivä kertoo, milloin ensimmäinen erä vapautuu. */
+      const seuraava = kurssi.map((x) => x.v.pvm).filter(Boolean)
+        .sort((a, b) => a - b)[0];
+      osat.push(`${kurssi.length} done on the course`
+        + (seuraava ? ` (first batch opens ${seuraava.toLocaleDateString("fi-FI")})` : ""));
+    }
     lisaa(rivi, el("span", "yo-pieni yo-haalea",
-      `${varattuja} tasks are reserved for exam simulation. They appear here `
-      + "once you have sat those exams."));
-    const siirry = el("button", "yo-nappi", "Go to Exams");
-    siirry.type = "button";
-    siirry.dataset.laji = "vaalea";
-    siirry.addEventListener("click", () => vaihdaValilehti("enkkukokeet"));
-    lisaa(rivi, siirry);
+      `${varatut.length} tasks are hidden: ${osat.join(", ")}.`));
     lisaa(juuri, rivi);
   }
 
@@ -1034,8 +1041,33 @@ function enkkuSulje() {
    ja kirjoittaminen. Ne ovat se jako, jolla heikkous kannattaa löytää,
    koska koe pisteyttää ne erikseen.
    ========================================================================== */
+/* Tavoitearvosanan pisteraja. YTL asettaa rajat kokeen jälkeen normaali-
+   jakaumasta, joten tarkkaa lukua ei ole etukäteen olemassa – tämä on arvio
+   viime vuosien rajoista, ja se sanotaan ääneen. Oman luvun voi asettaa
+   yksityisen datarepon oma.json-tiedostossa:
+   { "englanti": { "tavoite": "E", "tavoiteraja": 250 } } */
+const ENKKU_TAVOITE_OLETUS = { tavoite: "L", raja: 276 };
+
+function enkkuTavoite() {
+  const omat = (typeof omaTieto === "function" && omaTieto("englanti")) || {};
+  const raja = Number(omat.tavoiteraja);
+  return {
+    tavoite: typeof omat.tavoite === "string" && omat.tavoite
+      ? omat.tavoite : ENKKU_TAVOITE_OLETUS.tavoite,
+    raja: Number.isFinite(raja) && raja > 0 ? raja : ENKKU_TAVOITE_OLETUS.raja,
+    omaRaja: Number.isFinite(raja) && raja > 0,
+  };
+}
+
 const ENKKU_KOEPAIVA = new Date(2027, 2, 22);
 const ENKKU_KIRJOITUSTEN_ALKU = new Date(2027, 2, 16);
+
+/* Kokeen maksimi luetaan aineistosta eikä kirjoiteta tähän: se on 299,
+   mutta luku kuuluu aineistoon eikä koodiin. */
+function enkkuKokeenMaksimi() {
+  const kokeet = enkkuKokeet();
+  return kokeet.length ? kokeet[kokeet.length - 1].pisteet : 0;
+}
 
 function enkkuYrityksetUusinEnsin() {
   return (edistyminen.yoYritykset || []).slice().sort((a, b) => b.aika - a.aika);
@@ -1191,37 +1223,63 @@ function enkkuLaskurilohko() {
   lisaa(otsikko, el("span", null, String(paiviaJaljella(ENKKU_KOEPAIVA))));
   lisaa(otsikko, el("span", "yo-haalea", " days to the English exam"));
   lisaa(laskuri, otsikko);
+  const maksimi = enkkuKokeenMaksimi();
+  const { tavoite, raja, omaRaja } = enkkuTavoite();
+  lisaa(laskuri, el("p", "enkku-budjetti",
+    `${omaRaja ? "Your target" : `An ${tavoite} usually needs`} about ${raja}/${maksimi}.`
+    + ` That leaves roughly ${Math.max(0, maksimi - raja)} points to lose.`));
   lisaa(laskuri, el("p", "yo-pieni yo-haalea",
     `The exam period starts ${ENKKU_KIRJOITUSTEN_ALKU.toLocaleDateString("en-GB")}`
     + `, in ${paiviaJaljella(ENKKU_KIRJOITUSTEN_ALKU)} days.`));
   return laskuri;
 }
 
+/* ==========================================================================
+   Tavoitebudjetti
+
+   Osataulukko kertoo, montako pistettä kussakin osassa on jo menetetty, kun
+   nykyinen taso skaalataan koko kokeeseen. Keskiarvo yksinään ei kerro
+   mitään siitä, riittääkö se: 80 % kuulostaa hyvältä, mutta 80 % koko
+   kokeesta on 60 pistettä hukassa, kun varaa on 23.
+
+   Osa, jota ei ole kokeiltu, jätetään ennusteen ulkopuolelle. Nollan
+   olettaminen tekisi luvusta pelottavan ja täyden pistemäärän
+   olettaminen valheellisen.
+   ========================================================================== */
 function enkkuOsataulukko(tilanne) {
+  const maksimi = enkkuKokeenMaksimi();
+  const { tavoite, raja, omaRaja } = enkkuTavoite();
+  const varaa = Math.max(0, maksimi - raja);
+
   const kortti = el("div", "yo-kortti");
   const ylarivi = el("div", "yo-otsake");
-  lisaa(ylarivi, el("h2", "yo-kortin-otsikko", "Sections"));
-  const heikoimmat = enkkuHeikoimmat(tilanne);
-  if (heikoimmat.length) {
-    lisaa(ylarivi, el("span", "yo-pieni yo-haalea", "Weakest: "
-      + heikoimmat.map((o) => `${ENKKU_OSAT[o.osa].nimi} (${Math.round(o.keskiarvo * 100)} %)`)
-        .join(", ")));
+  lisaa(ylarivi, el("h2", "yo-kortin-otsikko",
+    omaRaja ? "Target budget" : `${tavoite} budget`));
+  const kokeiltu = tilanne.filter((o) => o.tehdyt.length);
+  if (kokeiltu.length < tilanne.length) {
+    lisaa(ylarivi, el("span", "yo-pieni yo-haalea",
+      "Try every section to see a projected total."));
   }
   lisaa(kortti, ylarivi);
+  lisaa(kortti, el("p", "yo-pieni yo-haalea",
+    "Your best attempt in each section, scaled to a full exam. "
+    + `You can afford to lose about ${varaa} points in total.`));
 
   const taulu = el("table", "yo-kurssitaulu");
   const otsikot = el("tr");
-  for (const teksti of ["Section", "Mastered", "Average", "Last"]) {
+  for (const teksti of ["Section", "Exam points", "Mastered", "Your rate", "Points lost"]) {
     lisaa(otsikot, el("th", null, teksti));
   }
   lisaa(taulu, lisaa(el("thead"), otsikot));
+
   const runko = el("tbody");
+  let menetetty = 0;
   for (const o of tilanne) {
+    const osanPisteet = enkkuOsanPisteet(o.osa);
     const rivi = el("tr");
     if (!o.tehdyt.length) rivi.dataset.tyhja = "1";
-    const nimisolu = el("td");
-    lisaa(nimisolu, el("strong", null, ENKKU_OSAT[o.osa].nimi));
-    lisaa(rivi, nimisolu);
+    lisaa(rivi, lisaa(el("td"), el("strong", null, ENKKU_OSAT[o.osa].nimi)));
+    lisaa(rivi, el("td", null, String(osanPisteet)));
 
     const hallussasolu = el("td", "yo-hallussa");
     const palkki = el("div", "yo-palkki");
@@ -1234,15 +1292,61 @@ function enkkuOsataulukko(tilanne) {
 
     lisaa(rivi, el("td", null,
       o.keskiarvo === null ? "–" : `${Math.round(o.keskiarvo * 100)} %`));
-    lisaa(rivi, el("td", null,
-      o.viimeksi ? new Date(o.viimeksi).toLocaleDateString("en-GB") : "–"));
+
+    if (o.keskiarvo === null) {
+      lisaa(rivi, el("td", null, "–"));
+    } else {
+      const hukassa = Math.round(osanPisteet * (1 - o.keskiarvo));
+      menetetty += hukassa;
+      const solu = el("td", "enkku-hukka", `${hukassa}`);
+      /* Yksittäinen osa merkitään vasta kun se yksin syö koko varan:
+         muuten jokainen rivi näyttäisi hälyttävältä. */
+      if (hukassa > varaa) solu.dataset.tila = "yli";
+      lisaa(rivi, solu);
+    }
+
     rivi.addEventListener("click", () => {
       enkkuSuodatin = { koe: "", osa: o.osa, tila: "" };
       vaihdaValilehti("enkkutehtavat");
     });
     lisaa(runko, rivi);
   }
+
+  const summa = el("tr", "enkku-summarivi");
+  lisaa(summa, lisaa(el("td"), el("strong", null, "Total")));
+  lisaa(summa, el("td", null, String(maksimi)));
+  lisaa(summa, el("td", null, ""));
+  lisaa(summa, el("td", null, ""));
+  if (kokeiltu.length === tilanne.length && tilanne.length) {
+    const solu = el("td", "enkku-hukka", String(menetetty));
+    solu.dataset.tila = menetetty > varaa ? "yli" : "alle";
+    lisaa(summa, solu);
+  } else {
+    lisaa(summa, el("td", null, "–"));
+  }
+  lisaa(runko, summa);
   lisaa(taulu, runko);
   lisaa(kortti, taulu);
+
+  if (kokeiltu.length === tilanne.length && tilanne.length) {
+    const ennuste = maksimi - menetetty;
+    lisaa(kortti, el("p", "enkku-ennuste",
+      menetetty > varaa
+        ? `At this level you would score about ${ennuste}/${maksimi}`
+          + ` – ${menetetty - varaa} points short of ${tavoite}.`
+        : `At this level you would score about ${ennuste}/${maksimi}`
+          + `, which reaches ${tavoite}.`));
+  }
   return kortti;
+}
+
+/* Osan pistemäärä luetaan aineistosta. Se vaihtelee kokeittain hieman,
+   joten käytetään uusinta koetta – se on lähimpänä sitä, mikä omassa
+   kokeessa on edessä. */
+function enkkuOsanPisteet(osa) {
+  const kokeet = enkkuKokeet();
+  if (!kokeet.length) return 0;
+  const osat = kokeet[kokeet.length - 1].osat || [];
+  const tiedot = osat.find((o) => o.part === osa);
+  return tiedot ? tiedot.maxScore : 0;
 }

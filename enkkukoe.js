@@ -13,7 +13,38 @@
    keksiminen olisi pahempi kuin sen puuttuminen.
    ========================================================================== */
 
-const ENKKU_VARATUT = ["2025S", "2026K", "2026S"];
+/* Varaukset. Kaksi syytä pitää aineisto näkemättömänä:
+
+   "mock" – kolme uusinta koetta on tallessa omaa koesimulaatiota varten.
+   Varaus purkautuu, kun koe on tehty sovelluksessa.
+
+   "kurssi" – nämä tehdään koulussa osana kurssia, eikä niitä kannata
+   pilata etukäteen. Varaus purkautuu palautuspäivänä: silloin kurssi on
+   käynyt tehtävän läpi, ja aineisto muuttuu kertausmateriaaliksi.
+
+   Osakohtainen varaus on tarpeen, koska kahdesta kokeesta tehdään vain
+   kuunteluosa. Ilman "osat"-kenttää varaus koskee koko koetta. */
+const ENKKU_VARAUKSET = [
+  { koe: "2025S", syy: "mock" },
+  { koe: "2026K", syy: "mock" },
+  { koe: "2026S", syy: "mock" },
+  /* Kurssin palautuspäivät Kallen omasta aikataulusta. Vuodet eivät ole
+     listassa, mutta kurssi on käynnissä, joten joulukuu on 2026 ja
+     tammikuu 2027. */
+  { koe: "2023S", osat: ["listening"], syy: "kurssi", pvm: new Date(2026, 11, 8) },
+  { koe: "2024S", osat: ["listening", "reading", "grammar"], syy: "kurssi",
+    pvm: new Date(2026, 11, 15) },
+  { koe: "2024S", osat: ["production"], syy: "kurssi", pvm: new Date(2027, 0, 7) },
+  { koe: "2024K", osat: ["listening"], syy: "kurssi", pvm: new Date(2027, 0, 19) },
+  { koe: "2025K", osat: ["production"], syy: "kurssi", pvm: new Date(2027, 0, 25) },
+  { koe: "2025K", osat: ["listening", "reading", "grammar"], syy: "kurssi",
+    pvm: new Date(2027, 0, 26) },
+];
+
+/* Kokeet, jotka on varattu koesimulaatioon. Nämä pidetään omana listanaan,
+   koska koesivu puhuu niistä eri tavalla kuin kurssin varauksista. */
+const ENKKU_VARATUT = ENKKU_VARAUKSET
+  .filter((v) => v.syy === "mock").map((v) => v.koe);
 const ENKKU_KOE_KESTO_SEK = 6 * 60 * 60;
 
 let enkkuAvoinKoeTunnus = null;  // koetunnus, kun koenäkymä on auki
@@ -40,9 +71,38 @@ function enkkuSuoritetutKokeet() {
     .filter((k) => enkkuKoeIstunnot()[k]?.vaihe === "valmis"));
 }
 
-/* Varattu koe on piilossa pankissa, kunnes se on tehty. */
-function enkkuVarattu(koe) {
-  return ENKKU_VARATUT.includes(koe) && !enkkuSuoritetutKokeet().has(koe);
+/* Voimassa oleva varaus tehtävälle, tai null. Osa on valinnainen: ilman
+   sitä kysytään, onko koko koe varattu. */
+function enkkuVaraus(koe, osa) {
+  const suoritetut = enkkuSuoritetutKokeet();
+  for (const v of ENKKU_VARAUKSET) {
+    if (v.koe !== koe) continue;
+    if (v.osat && osa && !v.osat.includes(osa)) continue;
+    if (v.syy === "mock" && suoritetut.has(koe)) continue;
+    if (v.pvm && Date.now() >= v.pvm.getTime()) continue;
+    /* Osakohtainen varaus ei piilota koko koetta, kun osaa ei kysytty. */
+    if (v.osat && !osa) continue;
+    return v;
+  }
+  return null;
+}
+
+function enkkuVarattu(koe, osa) {
+  return Boolean(enkkuVaraus(koe, osa));
+}
+
+/* Onko kokeesta jokin osa varattu – koeluettelo haluaa tietää tämän,
+   vaikka koko koe ei olisi varattu. */
+function enkkuKokeessaVarauksia(koe) {
+  return ENKKU_VARAUKSET.some((v) => v.koe === koe
+    && !(v.syy === "mock" && enkkuSuoritetutKokeet().has(koe))
+    && !(v.pvm && Date.now() >= v.pvm.getTime()));
+}
+
+function enkkuVarauksenSelite(v) {
+  if (v.syy === "mock") return "saved for a mock exam";
+  const pvm = v.pvm ? v.pvm.toLocaleDateString("fi-FI") : null;
+  return pvm ? `done on the course, due ${pvm}` : "done on the course";
 }
 
 function enkkuAloitaKoe(koe) {
@@ -117,6 +177,11 @@ function enkkuKokeetSivu() {
 
     const meta = el("div", "yo-rivi-meta");
     if (ENKKU_VARATUT.includes(k.koe)) lisaa(meta, yoSiru("reserved"));
+    /* Kurssilla tehtävä koe merkitään erikseen: sen voi yhä aloittaa, mutta
+       se tehdään koulussa, joten simulaationa se menisi hukkaan. */
+    const kurssivaraus = ENKKU_VARAUKSET.find((v) => v.koe === k.koe
+      && v.syy === "kurssi" && (!v.pvm || Date.now() < v.pvm.getTime()));
+    if (kurssivaraus) lisaa(meta, yoSiru("on the course", "lime"));
     if (istunto?.vaihe === "valmis") {
       const pisteet = enkkuKoePisteet(istunto);
       lisaa(meta, yoSiru(`${pisteet}/${k.pisteet} pts`, "lime"));
@@ -208,6 +273,18 @@ function enkkuKoeAloitusNakyma(koe) {
     lisaa(kortti, el("p", "yo-pieni yo-haalea",
       "This exam is reserved for simulation. Once you have sat it, its tasks "
       + "also appear in the Tasks bank."));
+  }
+  const kurssivaraukset = ENKKU_VARAUKSET.filter((v) => v.koe === koe
+    && v.syy === "kurssi" && (!v.pvm || Date.now() < v.pvm.getTime()));
+  if (kurssivaraukset.length) {
+    const paivat = kurssivaraukset.map((v) => v.pvm)
+      .filter(Boolean).sort((a, b) => a - b);
+    lisaa(kortti, el("p", "yo-pieni yo-viesti",
+      "This exam is done on your course"
+      + (paivat.length
+          ? `, due ${paivat.map((p) => p.toLocaleDateString("fi-FI")).join(" and ")}`
+          : "")
+      + ". Sitting it here first would spend it twice."));
   }
 
   const napit = el("div", "yo-linkit");
