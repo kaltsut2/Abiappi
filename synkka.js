@@ -202,6 +202,23 @@ function yhdistaEdistyminen(paikallinen, etainen) {
   for (const x of (paikallinen.omatSanat || [])) sanat.set(`${x.sana}|${x.aika}`, x);
   tulos.omatSanat = [...sanat.values()].sort((a, b) => a.aika - b.aika);
 
+  /* Esseet ovat tapahtumia kuten yrityksetkin: toisella laitteella
+     kirjoitettu essee ei saa kadota siksi, että tämä laite synkronoi
+     ensin. Tunnus sisältää kirjoitusajan, joten se on jo yksilöivä. */
+  const esseet = new Map();
+  for (const x of (etainen.esseet || [])) esseet.set(x.id, x);
+  for (const x of (paikallinen.esseet || [])) esseet.set(x.id, x);
+  tulos.esseet = [...esseet.values()].sort((a, b) => a.aika - b.aika);
+
+  /* Esseeluonnos on kesken oleva teksti: tuorein versio voittaa. */
+  tulos.esseeLuonnokset = { ...(etainen.esseeLuonnokset || {}) };
+  for (const [id, oma] of Object.entries(paikallinen.esseeLuonnokset || {})) {
+    const toinen = tulos.esseeLuonnokset[id];
+    if (!toinen || (oma?.muokattu || 0) >= (toinen?.muokattu || 0)) {
+      tulos.esseeLuonnokset[id] = oma;
+    }
+  }
+
   const loki = new Map();
   for (const v of (etainen.virheloki || [])) loki.set(`${v.kortti}|${v.aika}`, v);
   for (const v of (paikallinen.virheloki || [])) loki.set(`${v.kortti}|${v.aika}`, v);
@@ -225,6 +242,8 @@ function synkkaRunko(e) {
     yoOmat: e.yoOmat || [],
     yoAikaSek: e.yoAikaSek || 0,
     omatSanat: e.omatSanat || [],
+    esseet: e.esseet || [],
+    esseeLuonnokset: e.esseeLuonnokset || {},
   };
 }
 

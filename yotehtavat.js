@@ -483,12 +483,17 @@ function yoAjanottoLohko(tunnus) {
   const luku = el("span", "yo-ajanotto-luku", yoAika(yoKaytettyAika(tunnus)));
   luku.id = "yo-ajanotto";
   lisaa(lohko, luku);
-  const nappi = el("button", "yo-nappi", yoTauolla ? "Jatka" : "Tauko");
+  /* Napin teksti aineen kielellä: ajanotto on jaettu, mutta englannissa
+     suomenkielinen nappi englanninkielisen tehtävän vieressä rikkoo
+     kielen. */
+  const tauolle = () => aineTeksti("tauko", "Tauko");
+  const jatka = () => aineTeksti("jatka", "Jatka");
+  const nappi = el("button", "yo-nappi", yoTauolla ? jatka() : tauolle());
   nappi.type = "button";
   nappi.dataset.laji = "vaalea";
   nappi.addEventListener("click", () => {
     yoTauolla = !yoTauolla;
-    nappi.textContent = yoTauolla ? "Jatka" : "Tauko";
+    nappi.textContent = yoTauolla ? jatka() : tauolle();
     lohko.dataset.tauolla = yoTauolla ? "1" : "";
   });
   if (yoTauolla) lohko.dataset.tauolla = "1";

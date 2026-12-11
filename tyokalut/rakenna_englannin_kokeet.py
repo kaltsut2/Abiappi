@@ -17,6 +17,7 @@ kuunnella, ja se on osa aineistoa eikä sovelluksen keksimä sääntö.
     python3 tyokalut/rakenna_englannin_kokeet.py
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -26,6 +27,12 @@ KOHDE = JUURI / "englanti-kokeet"
 
 OSAT = {"listening", "reading", "grammar", "production"}
 LAJIT = {"text", "choice", "dropdown", "scored"}
+
+
+def puhdas(html):
+    """HTML-otsikosta pelkkä teksti. Otsikoissa on kieltä merkitseviä
+    span-elementtejä, jotka eivät kuulu listaan."""
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]*>", "", html)).strip()
 
 
 def virhe(viesti):
@@ -92,6 +99,13 @@ def main():
                 "pisteet": int(t["maxPoints"]),
                 "kysymyksia": len(t["questions"]),
                 "esseita": sum(1 for q in t["questions"].values() if q.get("essay")),
+                # Esseiden otsikot luetteloon, jotta esseepankin lista aukeaa
+                # ilman yhdentoista koetiedoston latausta. Vain otsikko ja
+                # numero: itse tehtävänanto haetaan vasta kun se avataan.
+                "esseet": [
+                    {"num": q["num"], "otsikko": puhdas(q.get("titleHtml") or "")}
+                    for q in t["questions"].values() if q.get("essay")
+                ],
                 "aanitteita": t["html"].count("lm-audio")
                               + sum(m.get("html", "").count("lm-audio")
                                     for m in t.get("materials") or []),

@@ -2148,6 +2148,20 @@ body[data-aine]:not(.etusivulla) .sivuotsikko {
 }
 .ruotsi-viesti { margin-bottom: 1rem; }
 
+/* Esseepankki */
+.enkku-essee > summary { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; }
+.enkku-poiminnat { margin-top: 0.8rem; }
+.enkku-poiminnat ul { margin: 0.2rem 0 0.8rem; padding-left: 1.1rem; }
+.enkku-poiminnat li { margin-bottom: 0.2rem; }
+/* Toistuva virhe erottuu reunasta: se on se, joka pitää oppia. */
+.enkku-virherivi {
+  display: flex; align-items: baseline; gap: 0.6rem;
+  padding: 0.5rem 0.2rem; border-top: 1px solid var(--reuna);
+}
+.enkku-virherivi[data-toistuva] {
+  border-left: 3px solid var(--aksentti); padding-left: 0.6rem;
+}
+
 .asetussivu { padding-top: 0.2rem; }
 .etusivu .versiorivi {
   margin-top: 1.5rem; text-align: center; color: var(--etusivu-haalea);
@@ -2187,6 +2201,7 @@ body[data-aine]:not(.etusivulla) .sivuotsikko {
 <script src="koesisalto.js"></script>
 <script src="enkkutehtavat.js"></script>
 <script src="enkkukoe.js"></script>
+<script src="enkkuesseet.js"></script>
 <script src="omatsanat.js"></script>
 <script src="vastauskentta.js"></script>
 <script src="synkka.js"></script>
