@@ -1617,19 +1617,100 @@ function avaaVarmuuskopiot() {
 /* ==========================================================================
    15. Navigaatio ja piirto
    ========================================================================== */
-/* Tilanne-sivu on vasta varattu paikka: kielten koonti rakennetaan
-   myöhemmin. Tyhjä sivu kertoo sen suoraan sen sijaan, että välilehti
-   näyttäisi rikkinäiseltä. */
+/* ==========================================================================
+   Tilanne
+
+   Ruotsin koe on kirjoitettu, joten tämä sivu ei ole edistymismittari vaan
+   muistutus. Se kertoo mitä ruotsiin meni ja kääntää katseen kahteen
+   jäljellä olevaan aineeseen – niiden laskurit luetaan rekisteristä, joten
+   ne pysyvät oikeina ilman että päivämääriä kirjoitetaan tänne.
+   ========================================================================== */
 function ruotsinKoonti() {
   const juuri = el("div", "yo-sivu");
-  lisaa(juuri, el("h1", null, "Tilanne"));
-  const kortti = el("div", "yo-kortti");
-  lisaa(kortti, el("p", "yo-haalea",
-    "Koonti rakennetaan myöhemmin. Siihen tulee sama näkymä kuin "
-    + "matematiikassa: mitä kannattaa tehdä seuraavaksi, miten kertaus "
-    + "etenee ja mitkä aiheet ovat heikoimmat."));
-  lisaa(juuri, kortti);
+
+  const valmiit = kortit.filter(onValmistunut).length;
+  const aloitetut = kortit.filter((k) => tila(k)).length;
+  const sanoja = new Set(kortit.map((k) => k.sana.id)).size;
+  const virheita = (edistyminen.virheloki || []).length;
+
+  const karki = el("div", "ruotsi-valmis");
+  lisaa(karki, el("span", "yo-silmakulma", "Ruotsi, keskipitkä"));
+  const otsikko = el("h1", "yo-laskuri");
+  lisaa(otsikko, el("span", null, "Kirjoitettu"));
+  lisaa(otsikko, el("span", "ruotsi-valmis-merkki", "✓"));
+  lisaa(karki, otsikko);
+  lisaa(karki, el("p", "yo-pieni yo-haalea",
+    "Tämä aine on pulkassa. Sanasto jää tänne kertausta varten, mutta "
+    + "työ siirtyy muualle."));
+  lisaa(juuri, karki);
+
+  /* Luvut ovat todiste eivätkä tavoite: ne kertovat, että sama tekeminen
+     on jo kerran viety maaliin. */
+  const luvut = el("div", "yo-luvut");
+  lisaa(luvut, yoLuku("Sanoja", String(sanoja), "sanastossa"));
+  lisaa(luvut, yoLuku("Aloitettu", String(aloitetut), "korttia"));
+  lisaa(luvut, yoLuku("Välitoistossa", String(valmiit), "osattu ja kypsynyt"));
+  lisaa(luvut, yoLuku("Virheitä korjattu", String(virheita), "lokissa"));
+  lisaa(juuri, luvut);
+
+  const tsemppi = el("div", "yo-kortti");
+  lisaa(tsemppi, el("h2", "yo-kortin-otsikko", "Sama uudestaan, kaksi kertaa"));
+  /* Lause taipuu lukujen mukaan: tällä laitteella kertaus on voitu tehdä
+     toisaalla, eikä tyhjä laskuri saa väittää ettei työtä tehty. */
+  lisaa(tsemppi, el("p", "yo-teksti", aloitetut
+    ? `Ruotsiin meni ${sanoja} sanaa ja ${aloitetut} aloitettua korttia. `
+      + "Se ei ollut lahjakkuutta vaan toistoa, ja toisto siirtyy aineesta "
+      + "toiseen. Englanti ja pitkä matematiikka ovat samassa asennossa, "
+      + "jossa ruotsi oli: paljon jäljellä, aikaa vielä riittävästi."
+    : `Ruotsin sanastossa on ${sanoja} sanaa, ja koe on takana. `
+      + "Se ei ollut lahjakkuutta vaan toistoa, ja toisto siirtyy aineesta "
+      + "toiseen. Englanti ja pitkä matematiikka ovat samassa asennossa, "
+      + "jossa ruotsi oli: paljon jäljellä, aikaa vielä riittävästi."));
+  lisaa(juuri, tsemppi);
+
+  lisaa(juuri, ruotsinSeuraavatAineet());
   return juuri;
+}
+
+/* Muut aineet laskureineen. Aine tietää itse kokeensa päivän, joten tämä
+   ei toista sitä – näin mikään ei jää jälkeen, jos päivä muuttuu. */
+function ruotsinSeuraavatAineet() {
+  const lohko = el("div", "yo-kortti");
+  lisaa(lohko, el("h2", "yo-kortin-otsikko", "Seuraavaksi"));
+
+  const muut = AINEET.filter((m) => m.id !== "ruotsi" && m.laskuri && m.laskuri.paiva)
+    .sort((a, b) => a.laskuri.paiva - b.laskuri.paiva);
+  if (!muut.length) {
+    lisaa(lohko, el("p", "yo-haalea", "Muita kokeita ei ole merkitty."));
+    return lohko;
+  }
+
+  for (const moduuli of muut) {
+    const paivia = Math.ceil((moduuli.laskuri.paiva.getTime() - Date.now()) / 86400000);
+    const rivi = el("button", "yo-rivi");
+    rivi.type = "button";
+    rivi.dataset.aine = moduuli.id;
+    lisaa(rivi, moduuli.lippu ? lippulaatta(moduuli.lippu) : tunnuslaatta(moduuli));
+
+    const paa = el("div", "yo-rivi-paa");
+    lisaa(paa, el("span", "yo-rivi-otsikko", moduuli.nimi));
+    lisaa(paa, el("span", "yo-haalea yo-pieni",
+      `${moduuli.laskuri.nimi} · ${moduuli.laskuri.paiva.toLocaleDateString("fi-FI")}`));
+    lisaa(rivi, paa);
+
+    const meta = el("div", "yo-rivi-meta");
+    const merkki = el("span", "palkin-laskuri", `${paivia} pv`);
+    lisaa(meta, merkki);
+    lisaa(rivi, meta);
+
+    rivi.addEventListener("click", () => vaihdaAine(moduuli.id));
+    lisaa(lohko, rivi);
+  }
+
+  lisaa(lohko, el("p", "t-nano haalein",
+    "Hyvä arvosana syntyy samalla tavalla kuin ruotsissa: vähän joka päivä, "
+    + "eikä paljon viimeisellä viikolla."));
+  return lohko;
 }
 
 const VALILEHDET = [
@@ -1647,7 +1728,7 @@ const VALILEHDET = [
     kuvake: '<path d="M12 20.6v-6.8"/><path d="M12 13.8c0-3.1 2.3-5.4 5.4-5.4 0 3.1-2.3 5.4-5.4 5.4z"/><path d="M12 16c0-2.6-2-4.6-4.6-4.6 0 2.6 2 4.6 4.6 4.6z"/>' },
   { id: "harjoitukset", nimi: "Treeni", piirra: naytaHarjoitukset,
     kuvake: '<circle cx="6.4" cy="7.9" r="3"/><path d="M12 7.9h8.4"/><circle cx="6.4" cy="16.1" r="3"/><path d="m5.2 16.1 .9 .9 1.3-1.6" stroke-width="1.5"/><path d="M12 16.1h8.4"/>' },
-  { id: "teoria", nimi: "Teoria", piirra: naytaTeoria,
+  { id: "teoria", nimi: "Sanasto", piirra: naytaTeoria,
     haku: true, hakuVihje: "Hae ruotsista tai suomesta",
     kuvake: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M8 8.5h7M8 12h7M8 15.5h4"/>' },
 ];

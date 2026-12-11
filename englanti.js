@@ -1736,7 +1736,7 @@ const VALILEHDET = [
           + '<path d="M3.2 9h17.6"/><path d="M8 13h8M8 16.2h5"/>' },
   { id: "harjoitukset", nimi: "Practice", piirra: naytaHarjoitukset,
     kuvake: '<circle cx="6.4" cy="7.9" r="3"/><path d="M12 7.9h8.4"/><circle cx="6.4" cy="16.1" r="3"/><path d="m5.2 16.1 .9 .9 1.3-1.6" stroke-width="1.5"/><path d="M12 16.1h8.4"/>' },
-  { id: "teoria", nimi: "Theory", piirra: naytaTeoria,
+  { id: "teoria", nimi: "Vocabulary", piirra: naytaTeoria,
     haku: true, hakuVihje: "Search in English or Finnish",
     kuvake: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M8 8.5h7M8 12h7M8 15.5h4"/>' },
 ];

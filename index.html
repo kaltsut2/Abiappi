@@ -2122,6 +2122,18 @@ body[data-aine]:not(.etusivulla) .sivuotsikko {
 .enkku-soitin-otsikko { font-weight: 600; }
 .enkku-soitin audio { display: none; }
 
+/* Ruotsin Tilanne: koe on kirjoitettu, joten kärki on kuittaus eikä
+   laskuri. Merkki on aineen omaa keltaista, jotta se lukee onnistumisena
+   eikä pelkkänä tilatietona. */
+.ruotsi-valmis { margin-bottom: 1.2rem; }
+.ruotsi-valmis .yo-laskuri { display: flex; align-items: center; gap: 0.6rem; }
+.ruotsi-valmis-merkki {
+  display: grid; place-items: center;
+  width: 2.1rem; height: 2.1rem; border-radius: 999px;
+  background: var(--aksentti); color: #10192b;
+  font-size: 1.2rem; line-height: 1;
+}
+
 .asetussivu { padding-top: 0.2rem; }
 .etusivu .versiorivi {
   margin-top: 1.5rem; text-align: center; color: var(--etusivu-haalea);
