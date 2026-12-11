@@ -1621,62 +1621,68 @@ function avaaVarmuuskopiot() {
    Tilanne
 
    Ruotsin koe on kirjoitettu, joten tämä sivu ei ole edistymismittari vaan
-   muistutus. Se kertoo mitä ruotsiin meni ja kääntää katseen kahteen
-   jäljellä olevaan aineeseen – niiden laskurit luetaan rekisteristä, joten
-   ne pysyvät oikeina ilman että päivämääriä kirjoitetaan tänne.
+   kuittaus ja kääntö seuraavaan. Teksti on karsittu: sivulla on yksi
+   lause, jäljellä olevat laskurit ja arvosana, jos se on kerrottu.
    ========================================================================== */
+const RUOTSIN_ARVOSANAT = ["L", "E", "M", "C", "B", "A", "I"];
+const ARVOSANAN_NIMET = {
+  L: "laudatur", E: "eximia cum laude approbatur", M: "magna cum laude approbatur",
+  C: "cum laude approbatur", B: "lubenter approbatur", A: "approbatur", I: "improbatur",
+};
+
+/* Arvosana ja viesti tulevat yksityisen datarepon oma.json-tiedostosta,
+   ks. omatiedot.js. Ilman tokenia tiedostoa ei ole, joten julkisessa
+   versiossa näkyy pelkkä kuittausmerkki eikä mitään tarvitse piilottaa. */
+function ruotsinOmatTiedot() {
+  const tiedot = omaTieto("ruotsi") || {};
+  const arvosana = RUOTSIN_ARVOSANAT.includes(tiedot.arvosana) ? tiedot.arvosana : null;
+  const viesti = typeof tiedot.viesti === "string" ? tiedot.viesti.trim() : "";
+  return { arvosana, viesti };
+}
+
 function ruotsinKoonti() {
   const juuri = el("div", "yo-sivu");
-
-  const valmiit = kortit.filter(onValmistunut).length;
-  const aloitetut = kortit.filter((k) => tila(k)).length;
-  const sanoja = new Set(kortit.map((k) => k.sana.id)).size;
-  const virheita = (edistyminen.virheloki || []).length;
 
   const karki = el("div", "ruotsi-valmis");
   lisaa(karki, el("span", "yo-silmakulma", "Ruotsi, keskipitkä"));
   const otsikko = el("h1", "yo-laskuri");
   lisaa(otsikko, el("span", null, "Kirjoitettu"));
-  lisaa(otsikko, el("span", "ruotsi-valmis-merkki", "✓"));
+
+  /* Arvosana tulee edistymistiedostosta, joka on yksityisessä repossa.
+     Ilman tokenia tiedostoa ei ole, joten julkisessa versiossa näkyy
+     pelkkä kuittausmerkki – arvosanaa ei tarvitse piilottaa erikseen. */
+  const { arvosana, viesti } = ruotsinOmatTiedot();
+  if (arvosana) {
+    const merkki = el("span", "ruotsi-arvosana", arvosana);
+    merkki.title = ARVOSANAN_NIMET[arvosana];
+    lisaa(otsikko, merkki);
+  } else {
+    lisaa(otsikko, el("span", "ruotsi-valmis-merkki", "✓"));
+  }
   lisaa(karki, otsikko);
-  lisaa(karki, el("p", "yo-pieni yo-haalea",
-    "Tämä aine on pulkassa. Sanasto jää tänne kertausta varten, mutta "
-    + "työ siirtyy muualle."));
+  if (arvosana) {
+    lisaa(karki, el("p", "yo-pieni yo-haalea", ARVOSANAN_NIMET[arvosana]));
+  }
   lisaa(juuri, karki);
 
-  /* Luvut ovat todiste eivätkä tavoite: ne kertovat, että sama tekeminen
-     on jo kerran viety maaliin. */
-  const luvut = el("div", "yo-luvut");
-  lisaa(luvut, yoLuku("Sanoja", String(sanoja), "sanastossa"));
-  lisaa(luvut, yoLuku("Aloitettu", String(aloitetut), "korttia"));
-  lisaa(luvut, yoLuku("Välitoistossa", String(valmiit), "osattu ja kypsynyt"));
-  lisaa(luvut, yoLuku("Virheitä korjattu", String(virheita), "lokissa"));
-  lisaa(juuri, luvut);
-
-  const tsemppi = el("div", "yo-kortti");
-  lisaa(tsemppi, el("h2", "yo-kortin-otsikko", "Sama uudestaan, kaksi kertaa"));
-  /* Lause taipuu lukujen mukaan: tällä laitteella kertaus on voitu tehdä
-     toisaalla, eikä tyhjä laskuri saa väittää ettei työtä tehty. */
-  lisaa(tsemppi, el("p", "yo-teksti", aloitetut
-    ? `Ruotsiin meni ${sanoja} sanaa ja ${aloitetut} aloitettua korttia. `
-      + "Se ei ollut lahjakkuutta vaan toistoa, ja toisto siirtyy aineesta "
-      + "toiseen. Englanti ja pitkä matematiikka ovat samassa asennossa, "
-      + "jossa ruotsi oli: paljon jäljellä, aikaa vielä riittävästi."
-    : `Ruotsin sanastossa on ${sanoja} sanaa, ja koe on takana. `
-      + "Se ei ollut lahjakkuutta vaan toistoa, ja toisto siirtyy aineesta "
-      + "toiseen. Englanti ja pitkä matematiikka ovat samassa asennossa, "
-      + "jossa ruotsi oli: paljon jäljellä, aikaa vielä riittävästi."));
-  lisaa(juuri, tsemppi);
+  /* Oma viesti on ainoa teksti tällä sivulla. Se on kirjoitettu itselle,
+     joten sovellus ei kehystä sitä mitenkään. */
+  if (viesti) {
+    const kortti = el("div", "yo-kortti ruotsi-viesti");
+    lisaa(kortti, el("p", "yo-teksti", viesti));
+    lisaa(juuri, kortti);
+  }
 
   lisaa(juuri, ruotsinSeuraavatAineet());
   return juuri;
 }
 
-/* Muut aineet laskureineen. Aine tietää itse kokeensa päivän, joten tämä
-   ei toista sitä – näin mikään ei jää jälkeen, jos päivä muuttuu. */
+/* Jäljellä olevat aineet laskureineen. Aine tietää itse kokeensa päivän,
+   joten tämä ei toista sitä – näin mikään ei jää jälkeen, jos päivä
+   muuttuu. */
 function ruotsinSeuraavatAineet() {
   const lohko = el("div", "yo-kortti");
-  lisaa(lohko, el("h2", "yo-kortin-otsikko", "Seuraavaksi"));
+  lisaa(lohko, el("h2", "yo-kortin-otsikko", "Jäljellä"));
 
   const muut = AINEET.filter((m) => m.id !== "ruotsi" && m.laskuri && m.laskuri.paiva)
     .sort((a, b) => a.laskuri.paiva - b.laskuri.paiva);
@@ -1695,21 +1701,16 @@ function ruotsinSeuraavatAineet() {
     const paa = el("div", "yo-rivi-paa");
     lisaa(paa, el("span", "yo-rivi-otsikko", moduuli.nimi));
     lisaa(paa, el("span", "yo-haalea yo-pieni",
-      `${moduuli.laskuri.nimi} · ${moduuli.laskuri.paiva.toLocaleDateString("fi-FI")}`));
+      moduuli.laskuri.paiva.toLocaleDateString("fi-FI")));
     lisaa(rivi, paa);
 
     const meta = el("div", "yo-rivi-meta");
-    const merkki = el("span", "palkin-laskuri", `${paivia} pv`);
-    lisaa(meta, merkki);
+    lisaa(meta, el("span", "palkin-laskuri", `${paivia} pv`));
     lisaa(rivi, meta);
 
     rivi.addEventListener("click", () => vaihdaAine(moduuli.id));
     lisaa(lohko, rivi);
   }
-
-  lisaa(lohko, el("p", "t-nano haalein",
-    "Hyvä arvosana syntyy samalla tavalla kuin ruotsissa: vähän joka päivä, "
-    + "eikä paljon viimeisellä viikolla."));
   return lohko;
 }
 

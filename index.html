@@ -2133,6 +2133,16 @@ body[data-aine]:not(.etusivulla) .sivuotsikko {
   background: var(--aksentti); color: #10192b;
   font-size: 1.2rem; line-height: 1;
 }
+/* Arvosana on kirjain, ei merkki: se saa oman tilansa eikä ympyrää, jotta
+   L ja I näyttävät yhtä hyvältä. */
+.ruotsi-arvosana {
+  display: inline-grid; place-items: center;
+  min-width: 2.4rem; height: 2.4rem; padding: 0 0.5rem;
+  border-radius: 10px;
+  background: var(--aksentti); color: #10192b;
+  font-family: var(--kirjasin-otsikko); font-size: 1.4rem; line-height: 1;
+}
+.ruotsi-viesti { margin-bottom: 1rem; }
 
 .asetussivu { padding-top: 0.2rem; }
 .etusivu .versiorivi {
@@ -2176,6 +2186,7 @@ body[data-aine]:not(.etusivulla) .sivuotsikko {
 <script src="omatsanat.js"></script>
 <script src="vastauskentta.js"></script>
 <script src="synkka.js"></script>
+<script src="omatiedot.js"></script>
 <script src="yotehtavat.js"></script>
 <script src="yokoe.js"></script>
 <script src="yoomat.js"></script>

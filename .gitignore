@@ -10,3 +10,6 @@ muistiinpanot/
 # tekstiä ilman lainattuja artikkeleita, ja ne pysyvät sovelluksen mukana.
 englanti-kokeet/
 lahde/laud/
+
+# Omat arvosanat ja viesti: nämä kuuluvat yksityiseen datarepoon
+oma.json
