@@ -1707,9 +1707,20 @@ function piirra() {
 
 /* Onko lehti käytettävissä tässä ruutukoossa. Kalenteri on piilossa
    palkista mutta tarkoituksella avattavissa, joten se ei kuulu tähän. */
+/* Piilossa tarkoittaa kahta eri asiaa, eikä niitä saa sekoittaa.
+
+   Kiinteästi piilotettu lehti (piilossa: true) on tarkoituksella poissa
+   palkista mutta saavutettavissa koodista: Opi aukeaa vain Harjoittele-
+   napista ja kalenteri opiskeluajan kortista. Ehdollisesti piilotettu
+   (piilossa: funktio) taas ei ole olemassa tällä ruudulla lainkaan.
+
+   Vain jälkimmäiseen saa estää siirtymisen. Kun tämä esti molemmat,
+   Harjoittele-nappi lakkasi toimimasta kaikissa aineissa ja kaikilla
+   ruutukoilla, koska Opi-lehti on aina kiinteästi piilossa. */
 function lehtiKaytettavissa(id) {
   const lehti = kaikkiValilehdet().find((v) => v.id === id);
-  return Boolean(lehti) && (id === "kalenteri" || !lehtiPiilossa(lehti));
+  if (!lehti) return false;
+  return typeof lehti.piilossa !== "function" || !lehti.piilossa();
 }
 
 function vaihdaValilehti(uusi) {

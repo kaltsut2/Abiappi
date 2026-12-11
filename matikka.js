@@ -663,7 +663,11 @@ function matikanValintaNakyma() {
   lisaa(maarat, el("p", "t-nano haalein", "Määrä"));
   lisaa(maarat, segmenttivalinta(maaraVaihtoehdot(tehtavat.length),
     valittuMaaraTunnus(tehtavat.length), "Tehtävien määrä", (arvo) => {
-      edistyminen.asetukset.maara = arvo;
+      /* Sama kenttä kuin ruotsissa ja englannissa: valittuMaaraTunnus
+         lukee treeniMaaran, joten muu nimi tallentuisi paikkaan jota
+         kukaan ei lue – valinta näytti menevän läpi muttei muuttanut
+         mitään. */
+      edistyminen.asetukset.treeniMaara = arvo;
       tallenna();
       piirraSisalto();
     }));
@@ -984,6 +988,15 @@ rekisteroiAine({
 
   istunnossa: () => Boolean(matikanIstunto || matikanValinta || yoAvoin || yoAvoinKoe
                             || yoAvoinOma),
+
+  /* Mitä kello mittaa matematiikassa. Ilman tätä treeni ei kerryttänyt
+     aikaa lainkaan: kello tikittää vain harjoitusIstunnolle tai sille,
+     minkä aine itse ilmoittaa, eikä matikan treeni ole kumpaakaan.
+
+     Valintaruutu ei ole mukana, koska siinä selataan eikä harjoitella.
+     Yo-tehtävät ja kokeet eivät ole mukana, koska niillä on oma kellonsa
+     – tikitys ohittaa tämän silloin, ettei sama sekunti mene kahdesti. */
+  ajanotossa: () => Boolean(matikanIstunto),
 
   nollaaIstunnot() {
     matikanIstunto = null; matikanValinta = null; avoinKurssi = null;
