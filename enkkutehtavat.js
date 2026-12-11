@@ -1231,11 +1231,17 @@ function enkkuLaskurilohko() {
   lisaa(otsikko, el("span", null, String(paiviaJaljella(ENKKU_KOEPAIVA))));
   lisaa(otsikko, el("span", "yo-haalea", " days to the English exam"));
   lisaa(laskuri, otsikko);
+  /* Budjetti vaatii kokeen maksimipisteet, ja ne tulevat koeaineistosta.
+     Ilman sitä rivillä luki "about 276/0 ... roughly 0 points to lose",
+     mikä on pahempaa kuin ei riviä lainkaan – niin käy Safarissa, jossa
+     tokenia ei ole. */
   const maksimi = enkkuKokeenMaksimi();
-  const { tavoite, raja, omaRaja } = enkkuTavoite();
-  lisaa(laskuri, el("p", "enkku-budjetti",
-    `${omaRaja ? "Your target" : `An ${tavoite} usually needs`} about ${raja}/${maksimi}.`
-    + ` That leaves roughly ${Math.max(0, maksimi - raja)} points to lose.`));
+  if (maksimi > 0) {
+    const { tavoite, raja, omaRaja } = enkkuTavoite();
+    lisaa(laskuri, el("p", "enkku-budjetti",
+      `${omaRaja ? "Your target" : `An ${tavoite} usually needs`} about ${raja}/${maksimi}.`
+      + ` That leaves roughly ${Math.max(0, maksimi - raja)} points to lose.`));
+  }
   lisaa(laskuri, el("p", "yo-pieni yo-haalea",
     `The exam period starts ${ENKKU_KIRJOITUSTEN_ALKU.toLocaleDateString("en-GB")}`
     + `, in ${paiviaJaljella(ENKKU_KIRJOITUSTEN_ALKU)} days.`));

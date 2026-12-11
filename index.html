@@ -302,7 +302,19 @@ body {
    kohtaan: raja piirretään hiusviivalla palkin omaan reunaan. */
 @media (max-width: 60rem) {
   .ylapalkki::after { display: none; }
-  .ylapalkki { border-bottom: 1px solid var(--viiva); }
+  /* Palkin taustasuodin pois puhelimesta. Kotinäytölle asennetussa
+     versiossa iOS otti suotimen näytteeseen myös palkin omat lapset ja
+     maalasi sumennetun tuloksen niiden päälle: pillerin ylle levisi
+     harmaa utu, joka päättyi vinoon reunaan kuvakkeiden poikki. Kun
+     mitään ei sumenneta, mitään ei voi myöskään smeerata – tausta on
+     läpinäkymätön, mikä on kiinteälle palkille muutenkin oikein.
+
+     Työpöydällä lasi jää: siellä vikaa ei ole. */
+  .ylapalkki {
+    border-bottom: 1px solid var(--viiva);
+    background: var(--tausta);
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
 }
 .ylapalkki h1 { margin: 0; flex: 1; min-width: 0; }
 /* Kun sivun nimi on sisällössä, palkin h1 on piilossa eikä venytä riviä.
