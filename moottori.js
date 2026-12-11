@@ -653,14 +653,14 @@ function laatta(vari, sisalto, numero) {
    päälle laittaminen ei vaadi poistumista sovelluksesta – juuri se poistumi-
    nen on se hetki, jolloin tulee avattua jotain muuta.
 
-   Osoite on vaihdettavissa, koska Brickille ei ole julkaistua URL-skeemaa.
-   Oletus on iOS:n Komennot-sovelluksen kautta: tee yhden askeleen komento,
-   joka avaa Brickin, ja nimeä se Brickiksi. Jos löydät sovelluksen oman
-   skeeman, kirjoita se yksityiseen oma.json-tiedostoon:
-   { "brick": { "url": "brick://", "nimi": "Brick" } }
-   ja arvolla "" pilleri jää kokonaan pois.
+   Osoite on brick://. Sitä ei ole Brickin dokumentaatiossa eikä sen
+   tukisivuilla – se todettiin kokeilemalla Kallen puhelimella. Siksi se on
+   myös vaihdettavissa: jos sovellus joskus vaihtaa skeemansa, uuden voi
+   kirjoittaa yksityiseen oma.json-tiedostoon ilman että koodiin kosketaan:
+   { "brick": { "url": "brick://", "nimi": "Brick my phone" } }
+   Arvolla "" pilleri jää kokonaan pois.
    ========================================================================== */
-const BRICK_OLETUS = "shortcuts://run-shortcut?name=Brick";
+const BRICK_OLETUS = "brick://";
 
 function brickPilleri() {
   /* Vain puhelimessa: rajoitussovellus on puhelimessa, ei työpöydällä. */
