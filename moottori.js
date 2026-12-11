@@ -647,6 +647,41 @@ function laatta(vari, sisalto, numero) {
 }
 
 /* ==========================================================================
+   Brick-pikalinkki
+
+   Puhelimen rajoitussovellus avataan tilannesivulta, jotta rajoituksen
+   päälle laittaminen ei vaadi poistumista sovelluksesta – juuri se poistumi-
+   nen on se hetki, jolloin tulee avattua jotain muuta.
+
+   Osoite on vaihdettavissa, koska Brickille ei ole julkaistua URL-skeemaa.
+   Oletus on iOS:n Komennot-sovelluksen kautta: tee yhden askeleen komento,
+   joka avaa Brickin, ja nimeä se Brickiksi. Jos löydät sovelluksen oman
+   skeeman, kirjoita se yksityiseen oma.json-tiedostoon:
+   { "brick": { "url": "brick://", "nimi": "Brick" } }
+   ja arvolla "" pilleri jää kokonaan pois.
+   ========================================================================== */
+const BRICK_OLETUS = "shortcuts://run-shortcut?name=Brick";
+
+function brickPilleri() {
+  /* Vain puhelimessa: rajoitussovellus on puhelimessa, ei työpöydällä. */
+  if (leveaRuutu.matches) return null;
+  const asetus = (typeof omaTieto === "function" && omaTieto("brick")) || {};
+  const osoite = asetus.url === undefined ? BRICK_OLETUS : asetus.url;
+  if (!osoite) return null;
+
+  const linkki = el("a", "brick-pilleri");
+  linkki.href = osoite;
+  /* Brickin oma tunnus: neljä kulmaraamia, jotka jättävät sivujen keskelle
+     aukon. Piirretty viivoina, jotta se seuraa tekstin väriä. */
+  lisaa(linkki, ikoni('<path d="M10 6H8a2 2 0 0 0-2 2v2"/>'
+                    + '<path d="M14 6h2a2 2 0 0 1 2 2v2"/>'
+                    + '<path d="M18 14v2a2 2 0 0 1-2 2h-2"/>'
+                    + '<path d="M10 18H8a2 2 0 0 1-2-2v-2"/>', 15));
+  lisaa(linkki, el("span", null, asetus.nimi || "Brick my phone"));
+  return linkki;
+}
+
+/* ==========================================================================
    Poistomerkinnät
 
    Synkronoinnin yhdistäminen on unioni: kahden laitteen listat lasketaan

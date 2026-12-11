@@ -1150,6 +1150,8 @@ function enkkuKoontiSivu() {
 
   const karki = el("div", "yo-karki");
   lisaa(karki, enkkuLaskurilohko());
+  const brick = brickPilleri();
+  if (brick) lisaa(karki, brick);
 
   /* Seuraavaksi-kortti vie tehtäväsivulle, jota puhelimessa ei ole, joten
      sitä ei myöskään tarjota siellä. */
