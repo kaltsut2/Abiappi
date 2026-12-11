@@ -10,6 +10,10 @@ muistiinpanot/
 # tekstiä ilman lainattuja artikkeleita, ja ne pysyvät sovelluksen mukana.
 englanti-kokeet/
 lahde/laud/
+# Alexin Limeksestä purettu raakadata. Sovellus ei käytä sitä ajossa, vaan se
+# on rakenna_yotehtavat.py:n syöte, josta yotehtavat.json on jo rakennettu.
+# Sisältö on YTL:n, mutta purkutyö on Alexin, eikä sitä julkaista tästä.
+lahde/limes/
 
 # Omat arvosanat ja viesti: nämä kuuluvat yksityiseen datarepoon
 oma.json
