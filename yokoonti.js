@@ -151,8 +151,6 @@ function yoKoontiSivu() {
     `Ensimmäinen koe ${KIRJOITUSTEN_ALKU.toLocaleDateString("fi-FI")}`
     + ` eli ${paiviaJaljella(KIRJOITUSTEN_ALKU)} päivän päästä.`));
   lisaa(karki, laskuri);
-  const brick = brickPilleri();
-  if (brick) lisaa(karki, brick);
 
   /* Seuraavaksi vie tehtäväsivulle, jota puhelimessa ei ole. */
   const ehdotus = leveaRuutu.matches ? yoSeuraavaEhdotus(tilanne) : null;

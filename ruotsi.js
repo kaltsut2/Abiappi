@@ -1660,8 +1660,6 @@ function ruotsinKoonti() {
     lisaa(otsikko, el("span", "ruotsi-valmis-merkki", "✓"));
   }
   lisaa(karki, otsikko);
-  const brick = brickPilleri();
-  if (brick) lisaa(karki, brick);
   if (arvosana) {
     lisaa(karki, el("p", "yo-pieni yo-haalea", ARVOSANAN_NIMET[arvosana]));
   }

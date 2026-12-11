@@ -1495,6 +1495,23 @@ function piirraYlapalkki() {
 
   const lehti = kaikkiValilehdet().find((v) => v.id === valilehti);
 
+  /* Brick palkin vasempaan laitaan tilannesivulla: valitsin on oikeassa
+     laidassa, ja samalla rivillä ne ovat samalla korkeudella eivätkä vie
+     tilaa sivun sisällöstä. Palkki on tilannesivulla muuten tyhjä, koska
+     sivu piirtää oman otsikkonsa. */
+  if (!limesIho() && valilehti === "koonti") {
+    const brick = brickPilleri();
+    if (brick) {
+      /* Slotti on muuten työnnetty palkin oikeaan reunaan (margin-left:
+         auto), koska siinä on yleensä sivun otsikko. Pilleriä varten se
+         vapautetaan vasempaan laitaan. */
+      lisa.style.marginLeft = "0";
+      lisa.style.flex = "1";
+      lisa.style.display = "flex";
+      lisaa(lisa, brick);
+    }
+  }
+
   /* Ainevalitsin ja laskuri ovat palkin oikea reuna ja niillä on oma
      paikkansa: haku venyy koko vapaan tilan, joten samassa laatikossa ne
      menisivät päällekkäin.
