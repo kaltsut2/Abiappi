@@ -17,3 +17,9 @@ lahde/limes/
 
 # Omat arvosanat ja viesti: nämä kuuluvat yksityiseen datarepoon
 oma.json
+
+# Kurssikalvot MAA3, MAA4, MAA7 ja MAA8. Nämä ovat oppikirjakustantajan
+# omaa opetusmateriaalia, eivät YTL:n tehtävänantoja, joten ne eivät kuulu
+# julkiseen repoon. Sovellus ei käytä niitä ajossa: ne ovat lähde, josta
+# kurssien lasketut esimerkit kirjoitetaan.
+lahde/kertaus/
