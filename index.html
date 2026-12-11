@@ -2309,6 +2309,16 @@ body[data-aine]:not(.etusivulla) .sivuotsikko {
 /* Palkin oikea reuna kummassakin koossa. */
 .palkin-oikea { margin-left: auto; flex: none; display: flex; align-items: center; gap: 0.6rem; }
 
+/* Palautteen perustelu: tekstiä on enemmän kuin yksi rivi, joten se tarvitsee
+   oman rivivälinsä ja erottuu väärän vastauksen kommentista ohuella viivalla. */
+.palaute .perustelu {
+  line-height: 1.55;
+  margin-top: 0.55rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--viiva);
+}
+.palaute .perustelu:first-of-type { border-top: none; padding-top: 0; }
+
 /* ==========================================================================
    Muualla tehdyn työn kello
    ========================================================================== */

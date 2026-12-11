@@ -821,8 +821,11 @@ function matikanPalaute(tehtava) {
     lisaa(p, tekstiKaavoilla(valittu.miksi));
     lisaa(lohko, p);
   }
+  /* Perustelu on se, mitä tehtävästä pitäisi jäädä käteen, joten se ei ole
+     haalea. Oikein vastatessa se on ainoa teksti, joka kertoo miksi vastaus
+     oli oikea – himmeänä se jäi lukematta. */
   if (tehtava.perustelu) {
-    const p = el("p", "t-pieni haalea");
+    const p = el("p", "t-pieni perustelu");
     lisaa(p, tekstiKaavoilla(tehtava.perustelu));
     lisaa(lohko, p);
   }
