@@ -1495,29 +1495,25 @@ function piirraYlapalkki() {
 
   const lehti = kaikkiValilehdet().find((v) => v.id === valilehti);
 
-  /* Etusivulle pääsee asetuksista yhdellä painalluksella yläkulmasta. Rivin
-     levyinen nappi sivun keskellä olisi iso ele harvoin tarvittavalle asialle. */
-  if (valilehti === "asetukset" && AINEET.length > 1 && !limesIho()) {
-    const koti = el("button", "kuvakenappi");
-    koti.type = "button";
-    koti.setAttribute("aria-label", "Etusivulle");
-    koti.title = "Etusivulle";
-    lisaa(koti, ikoni('<path d="M4.2 10.6 12 4.2l7.8 6.4"/>'
-                    + '<path d="M6.3 12.3v6.3a1.2 1.2 0 0 0 1.2 1.2h9a1.2 1.2 0 0 0 1.2-1.2v-6.3"/>'
-                    + '<path d="M10.2 19.8v-4.5h3.6v4.5"/>', 21));
-    koti.addEventListener("click", avaaEtusivu);
-    lisaa(lisa, koti);
-  }
   /* Ainevalitsin ja laskuri ovat palkin oikea reuna ja niillä on oma
      paikkansa: haku venyy koko vapaan tilan, joten samassa laatikossa ne
-     menisivät päällekkäin. */
+     menisivät päällekkäin.
+
+     Puhelimessa valitsin korvaa entisen kotipainikkeen, joka näkyi vain
+     asetuksissa. Etusivulle pääsee asetusten omasta napista, joten mökille
+     ei ollut enää käyttöä – ja aineen vaihtaminen on asia, jota haluaa
+     tehdä miltä tahansa sivulta, ei vain asetuksista. */
   const palkki = document.querySelector(".ylapalkki");
   $(".palkin-oikea", palkki)?.remove();
-  if (limesIho()) {
+  if (AINEET.length > 1 || limesIho()) {
     const oikea = el("div", "palkin-oikea");
     if (AINEET.length > 1) lisaa(oikea, ainevalitsin());
-    const merkki = laskurimerkki(aine);
-    if (merkki) lisaa(oikea, merkki);
+    /* Laskuri on palkissa vain työpöydällä: puhelimessa se on tilannesivun
+       otsikkona eikä sitä tarvitse toistaa kaikkialla. */
+    if (limesIho()) {
+      const merkki = laskurimerkki(aine);
+      if (merkki) lisaa(oikea, merkki);
+    }
     palkki.appendChild(oikea);
   }
 
