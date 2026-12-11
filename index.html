@@ -283,14 +283,26 @@ body {
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   backdrop-filter: blur(20px) saturate(180%);
 }
-/* Pehmeä reuna kovan viivan sijaan – vain siinä missä kromi peittää sisältöä. */
+/* Pehmeä reuna kovan viivan sijaan – vain siinä missä kromi peittää sisältöä.
+
+   Häivytyksellä oli ennen oma backdrop-filterinsä. Kahdesta sisäkkäisestä
+   taustasuotimesta syntyi iOS:n kotinäyttöversiossa näkyvä sauma, joka osui
+   palkin kuvakkeiden kohdalle: suodin on oma koostekerroksensa, eikä se
+   asetu samaan kohtaan kuin palkin oma. Pelkkä värihäivytys riittää – se
+   on sitä paitsi se, mitä reunalta halutaan. */
 .ylapalkki::after {
   content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 12px;
   background: linear-gradient(to bottom, var(--lasi), transparent);
-  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
-  -webkit-mask-image: linear-gradient(to bottom, #000, transparent);
-  mask-image: linear-gradient(to bottom, #000, transparent);
   pointer-events: none;
+}
+/* Puhelimessa häivytystä ei ole lainkaan. Kotinäytölle asennetussa
+   versiossa se näkyi sauman kaltaisena viivana kuvakkeiden kohdalla, eikä
+   syytä voinut todentaa selaimessa, koska siellä ei ole turva-aluetta.
+   Kun palkin alla ei ole omaa kerrosta, mikään ei voi asettua väärään
+   kohtaan: raja piirretään hiusviivalla palkin omaan reunaan. */
+@media (max-width: 60rem) {
+  .ylapalkki::after { display: none; }
+  .ylapalkki { border-bottom: 1px solid var(--viiva); }
 }
 .ylapalkki h1 { margin: 0; flex: 1; min-width: 0; }
 /* Kun sivun nimi on sisällössä, palkin h1 on piilossa eikä venytä riviä.
