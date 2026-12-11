@@ -547,7 +547,8 @@ const ISTUNNON_PITUUS = 20;
 function maaraVaihtoehdot(kokonaismaara) {
   const kynnykset = [10, 20].filter((n) => n < kokonaismaara);
   return [...kynnykset.map((n) => ({ arvo: String(n), nimi: String(n) })),
-          { arvo: "kaikki", nimi: `Kaikki (${kokonaismaara})` }];
+          { arvo: "kaikki",
+            nimi: `${aineTeksti("kaikki", "Kaikki")} (${kokonaismaara})` }];
 }
 function valittuMaaraTunnus(kokonaismaara) {
   const vaihtoehdot = maaraVaihtoehdot(kokonaismaara);

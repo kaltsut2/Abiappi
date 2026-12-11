@@ -545,9 +545,9 @@ const TREENITILAT = [
 ];
 
 const SUUNTAVALINNAT = [
-  { arvo: "molemmat", lyhyt: "Molemmat", pitka: "Molemmat suunnat" },
-  { arvo: "fi→en",    lyhyt: "FI → EN",  pitka: "Suomesta englantiin" },
-  { arvo: "en→fi",    lyhyt: "EN → FI",  pitka: "English to Finnish" },
+  { arvo: "molemmat", lyhyt: "Both",    pitka: "Both directions" },
+  { arvo: "fi→en",    lyhyt: "FI → EN", pitka: "Finnish to English" },
+  { arvo: "en→fi",    lyhyt: "EN → FI", pitka: "English to Finnish" },
 ];
 const suunnanNimi = (arvo) =>
   (SUUNTAVALINNAT.find((v) => v.arvo === arvo) || SUUNTAVALINNAT[0]).pitka;
@@ -604,11 +604,13 @@ function naytaHarjoitusvalinta() {
   const maaraLuku = valittuMaaraLuku(sanat.length);
 
   const ylin = el("div", "kysymys");
-  lisaa(ylin, el("p", "kehote t-nano haalein", "Harjoittele"));
+  lisaa(ylin, el("p", "kehote t-nano haalein", "Practice"));
   lisaa(ylin, el("p", "sana t-otsikko", otsikko));
   lisaa(ylin, el("p", "vihje t-pieni haalea",
-    (maaraLuku === sanat.length ? sanat.length + " sanaa" : maaraLuku + " / " + sanat.length + " sanaa")
-    + " · valitse tapa"));
+    (maaraLuku === sanat.length
+      ? `${sanat.length} words`
+      : `${maaraLuku} / ${sanat.length} words`)
+    + " · choose how"));
   lisaa(lohko, ylin);
 
   if (maaraVaihtoehdotLista.length > 1) {
@@ -626,9 +628,9 @@ function naytaHarjoitusvalinta() {
   const suunta = edistyminen.asetukset.treeniSuunta || "molemmat";
 
   const suuntalohko = el("div", "pino-tiivis");
-  lisaa(suuntalohko, el("p", "t-nano haalein", "Suunta"));
+  lisaa(suuntalohko, el("p", "t-nano haalein", "Direction"));
   lisaa(suuntalohko, segmenttivalinta(SUUNTAVALINNAT, suunta,
-    "Harjoittelun suunta", (arvo) => {
+    "Practice direction", (arvo) => {
       edistyminen.asetukset.treeniSuunta = arvo;
       tallenna();
       piirra();
@@ -1305,9 +1307,9 @@ function luvunSanat(luku) {
 /* Harjoittele-nappi lukujen ja alalukujen otsikoissa. */
 function harjoitusNappi(otsikko, sanat) {
   if (sanat.length < 3) return null;
-  const b = el("button", "harjoita", "Harjoittele");
+  const b = el("button", "harjoita", "Practice");
   b.type = "button";
-  b.setAttribute("aria-label", "Harjoittele: " + otsikko);
+  b.setAttribute("aria-label", "Practice: " + otsikko);
   b.addEventListener("click", (tapahtuma) => {
     tapahtuma.stopPropagation();
     avaaHarjoitusvalinta(otsikko, sanat);
@@ -1865,6 +1867,7 @@ rekisteroiAine({
     myosKay: "Also",
     tarkkeetVirhe: "The accent matters: in the exam this is an error.",
     yritaUudelleen: "Try again",
+    kaikki: "All",
     muuKelloOtsikko: "Studying elsewhere",
     muuKelloSelite: "Book exercises and work on paper do not show in the "
       + "app\u2019s clock. Start this and the time comes along.",
