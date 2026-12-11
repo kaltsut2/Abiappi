@@ -1805,6 +1805,8 @@ rekisteroiAine({
     koriTyhjenna: "Empty the basket",
     koriKopioitu: "words copied to the clipboard",
     koriEiLeikepoytaa: "Clipboard is not available",
+    koriPoista: "Delete",
+    koriOdottaa: "{n} words waiting to be sorted into the vocabulary.",
     koriOhje: "Select a word in any text and it is saved here with the "
       + "surrounding sentence. Words in the basket are not in the vocabulary "
       + "yet: they are waiting to be sorted into word classes and topics.",

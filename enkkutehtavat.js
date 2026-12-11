@@ -20,11 +20,14 @@
    raja on tiukempi. */
 const ENKKU_HALLUSSA = 0.9;
 
+/* Kolme nimeä: kaksikirjaiminen tunnus riville, täysi nimi otsikoihin ja
+   lyhennetty taulukkoon, jossa "Grammar and vocabulary" katkesi kapealla
+   ruudulla kolmelle riville. */
 const ENKKU_OSAT = {
-  listening:  { nimi: "Listening", lyhyt: "LI" },
-  reading:    { nimi: "Reading", lyhyt: "RE" },
-  grammar:    { nimi: "Grammar and vocabulary", lyhyt: "GR" },
-  production: { nimi: "Writing", lyhyt: "WR" },
+  listening:  { nimi: "Listening", taulukko: "Listening", lyhyt: "LI" },
+  reading:    { nimi: "Reading", taulukko: "Reading", lyhyt: "RE" },
+  grammar:    { nimi: "Grammar and vocabulary", taulukko: "Grammar", lyhyt: "GR" },
+  production: { nimi: "Writing", taulukko: "Writing", lyhyt: "WR" },
 };
 
 let enkkuAvoin = null;          // avoinna olevan tehtävän tunnus
@@ -1148,7 +1151,9 @@ function enkkuKoontiSivu() {
   const karki = el("div", "yo-karki");
   lisaa(karki, enkkuLaskurilohko());
 
-  const ehdotus = enkkuSeuraavaEhdotus(tilanne);
+  /* Seuraavaksi-kortti vie tehtäväsivulle, jota puhelimessa ei ole, joten
+     sitä ei myöskään tarjota siellä. */
+  const ehdotus = leveaRuutu.matches ? enkkuSeuraavaEhdotus(tilanne) : null;
   if (ehdotus) {
     const kortti = el("button", "yo-seuraava");
     kortti.type = "button";
@@ -1165,7 +1170,7 @@ function enkkuKoontiSivu() {
       vaihdaValilehti("enkkutehtavat");
     });
     lisaa(karki, kortti);
-  } else {
+  } else if (leveaRuutu.matches) {
     const tyhja = el("div", "yo-seuraava yo-seuraava-tyhja");
     lisaa(tyhja, el("span", null, "Every task has been done."));
     lisaa(karki, tyhja);
@@ -1185,7 +1190,7 @@ function enkkuKoontiSivu() {
   lisaa(luvut, yoLuku("Mastered", `${hallussa}/${tehtavat.length}`,
     `at least ${Math.round(ENKKU_HALLUSSA * 100)} % of the points`));
   lisaa(luvut, yoLuku("Time spent studying", yoKesto(yoAikaYhteensa()),
-    "open history", null, avaaKalenteri));
+    null, null, avaaKalenteri));
   lisaa(juuri, luvut);
 
   lisaa(juuri, enkkuOsataulukko(tilanne));
@@ -1203,11 +1208,13 @@ function enkkuKoontiSivu() {
         `${new Date(y.aika).toLocaleDateString("en-GB")} · `
         + (y.arvioija === "claude" ? "Claude" : "self-assessed")
         + (y.lahde === "koe" ? " · exam" : "")));
-      if (tehtava) {
+      if (tehtava && leveaRuutu.matches) {
         rivi.addEventListener("click", () => {
           enkkuAvaa(tehtava);
           vaihdaValilehti("enkkutehtavat");
         });
+      } else {
+        rivi.disabled = true;
       }
       lisaa(loki, rivi);
     }
@@ -1266,7 +1273,7 @@ function enkkuOsataulukko(tilanne) {
     "Your best attempt in each section, scaled to a full exam. "
     + `You can afford to lose about ${varaa} points in total.`));
 
-  const taulu = el("table", "yo-kurssitaulu");
+  const taulu = el("table", "yo-kurssitaulu enkku-budjettitaulu");
   const otsikot = el("tr");
   for (const teksti of ["Section", "Exam points", "Mastered", "Your rate", "Points lost"]) {
     lisaa(otsikot, el("th", null, teksti));
@@ -1279,7 +1286,8 @@ function enkkuOsataulukko(tilanne) {
     const osanPisteet = enkkuOsanPisteet(o.osa);
     const rivi = el("tr");
     if (!o.tehdyt.length) rivi.dataset.tyhja = "1";
-    lisaa(rivi, lisaa(el("td"), el("strong", null, ENKKU_OSAT[o.osa].nimi)));
+    lisaa(rivi, lisaa(el("td"),
+      el("strong", null, ENKKU_OSAT[o.osa].taulukko || ENKKU_OSAT[o.osa].nimi)));
     lisaa(rivi, el("td", null, String(osanPisteet)));
 
     const hallussasolu = el("td", "yo-hallussa");
@@ -1306,10 +1314,14 @@ function enkkuOsataulukko(tilanne) {
       lisaa(rivi, solu);
     }
 
-    rivi.addEventListener("click", () => {
-      enkkuSuodatin = { koe: "", osa: o.osa, tila: "" };
-      vaihdaValilehti("enkkutehtavat");
-    });
+    /* Rivi vie tehtävälistaan rajattuna – vain siellä, missä se on. */
+    if (leveaRuutu.matches) {
+      rivi.dataset.avattava = "1";
+      rivi.addEventListener("click", () => {
+        enkkuSuodatin = { koe: "", osa: o.osa, tila: "" };
+        vaihdaValilehti("enkkutehtavat");
+      });
+    }
     lisaa(runko, rivi);
   }
 
@@ -1327,7 +1339,10 @@ function enkkuOsataulukko(tilanne) {
   }
   lisaa(runko, summa);
   lisaa(taulu, runko);
-  lisaa(kortti, taulu);
+  /* Kehys vierittää taulukon tarvittaessa itse. Ilman sitä leveä taulukko
+     vierittää koko sivua sivusuunnassa, ja kapealla ruudulla sisältö jää
+     vasemmalle reunan taakse. */
+  lisaa(kortti, lisaa(el("div", "yo-taulukehys"), taulu));
 
   if (kokeiltu.length === tilanne.length && tilanne.length) {
     const ennuste = maksimi - menetetty;

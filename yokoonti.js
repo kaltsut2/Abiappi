@@ -152,7 +152,8 @@ function yoKoontiSivu() {
     + ` eli ${paiviaJaljella(KIRJOITUSTEN_ALKU)} päivän päästä.`));
   lisaa(karki, laskuri);
 
-  const ehdotus = yoSeuraavaEhdotus(tilanne);
+  /* Seuraavaksi vie tehtäväsivulle, jota puhelimessa ei ole. */
+  const ehdotus = leveaRuutu.matches ? yoSeuraavaEhdotus(tilanne) : null;
   if (ehdotus) {
     const kortti = el("button", "yo-seuraava");
     kortti.type = "button";
@@ -170,7 +171,7 @@ function yoKoontiSivu() {
       vaihdaValilehti("yotehtavat");
     });
     lisaa(karki, kortti);
-  } else {
+  } else if (leveaRuutu.matches) {
     const tyhja = el("div", "yo-seuraava yo-seuraava-tyhja");
     lisaa(tyhja, el("span", null, "Kaikki pankin tehtävät on tehty."));
     lisaa(karki, tyhja);
@@ -191,7 +192,7 @@ function yoKoontiSivu() {
   lisaa(luvut, yoLuku("Hallussa", `${hallussa}/${tehtavat.length}`,
     "vähintään 75 % pisteistä"));
   lisaa(luvut, yoLuku("Opiskeluun käytetty aika", yoKesto(yoAikaYhteensa()),
-    "avaa historia", null, avaaKalenteri));
+    null, null, avaaKalenteri));
   lisaa(juuri, luvut);
 
   /* Kurssitaulukko */
@@ -206,7 +207,7 @@ function yoKoontiSivu() {
   }
   lisaa(kurssikortti, ylarivi);
 
-  const taulu = el("table", "yo-kurssitaulu");
+  const taulu = el("table", "yo-kurssitaulu yo-kurssitaulu-matikka");
   const otsikot = el("tr");
   for (const teksti of ["Kurssi", "Hallussa", "Keskiarvo", "Viimeksi"]) {
     lisaa(otsikot, el("th", null, teksti));
@@ -239,15 +240,18 @@ function yoKoontiSivu() {
       k.keskiarvo === null ? "–" : `${Math.round(k.keskiarvo * 100)} %`));
     lisaa(rivi, el("td", null,
       k.viimeksi ? new Date(k.viimeksi).toLocaleDateString("fi-FI") : "–"));
-    rivi.addEventListener("click", () => {
-      yoOsio = "yo";
-      yoSuodatin = { kurssi: k.kurssi, osa: "", vaikeus: "", tila: "", koe: "" };
-      vaihdaValilehti("yotehtavat");
-    });
+    if (leveaRuutu.matches) {
+      rivi.dataset.avattava = "1";
+      rivi.addEventListener("click", () => {
+        yoOsio = "yo";
+        yoSuodatin = { kurssi: k.kurssi, osa: "", vaikeus: "", tila: "", koe: "" };
+        vaihdaValilehti("yotehtavat");
+      });
+    }
     lisaa(runko, rivi);
   }
   lisaa(taulu, runko);
-  lisaa(kurssikortti, taulu);
+  lisaa(kurssikortti, lisaa(el("div", "yo-taulukehys"), taulu));
   lisaa(juuri, kurssikortti);
 
   /* Viimeisimmät yritykset */
@@ -266,16 +270,20 @@ function yoKoontiSivu() {
         `${new Date(y.aika).toLocaleDateString("fi-FI")} · `
         + (y.arvioija === "claude" ? "Claude" : "itsearvio")
         + (y.lahde === "koe" ? " · koe" : "")));
-      rivi.addEventListener("click", () => {
-        if (y.tehtava.startsWith("oma:")) {
-          yoOsio = "omat";
-          yoAvoinOma = y.tehtava.slice(4);
-        } else {
-          yoOsio = "yo";
-          yoAvoin = y.tehtava;
-        }
-        vaihdaValilehti("yotehtavat");
-      });
+      if (leveaRuutu.matches) {
+        rivi.addEventListener("click", () => {
+          if (y.tehtava.startsWith("oma:")) {
+            yoOsio = "omat";
+            yoAvoinOma = y.tehtava.slice(4);
+          } else {
+            yoOsio = "yo";
+            yoAvoin = y.tehtava;
+          }
+          vaihdaValilehti("yotehtavat");
+        });
+      } else {
+        rivi.disabled = true;
+      }
       lisaa(loki, rivi);
     }
     lisaa(juuri, loki);

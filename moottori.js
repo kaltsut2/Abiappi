@@ -830,6 +830,9 @@ function harjoitusNakyma(tehtava, indeksi, kokonais, otsikko, onJatka, onTulos) 
    12. Teoria – koko sanasto luettavana, haettavana ja harjoiteltavana
    ========================================================================== */
 let teoriaHaku = "";
+/* Onko työpöydän haku avattuna. Puhelimessa kenttä on aina auki, koska
+   siellä palkissa ei ole välilehtiä sen tiellä. */
+let hakuAuki = false;
 const teoriaAuki = new Set();   // sisällysluettelossa avatut luvut
 let teoriaKohdistus = null;
 /* Luvun tunnusväri on sen aiheen väri, ei sisällön enemmistön – luvun 6 sanat
@@ -1457,6 +1460,28 @@ function piirraYlapalkki() {
        tässäkin haarassa, muuten siihen jää edellisen sivun nimi. */
     nimi.hidden = !limesIho();
     if (limesIho()) $(".nimi", nimi).textContent = sovelluksenNimi();
+
+    /* Työpöydällä haku on suljettuna pelkkä luuppi. Englannissa on
+       seitsemän välilehteä, eivätkä ne ja hakukenttä mahdu samalle riville
+       kapeassa ikkunassa: kenttä valui välilehtien päälle. Avattuna haku
+       ottaa rivin ja välilehdet väistyvät, mikä on oikea järjestys –
+       hakiessa ei vaihdeta välilehteä. */
+    if (limesIho() && !hakuAuki && !teoriaHaku) {
+      const avaa = el("button", "kuvakenappi palkin-hakunappi");
+      avaa.type = "button";
+      avaa.setAttribute("aria-label", lehti.hakuVihje || "Hae");
+      avaa.title = lehti.hakuVihje || "Hae";
+      lisaa(avaa, ikoni('<circle cx="11" cy="11" r="6.5"/><path d="m20 20-3.6-3.6"/>', 18));
+      avaa.addEventListener("click", () => {
+        hakuAuki = true;
+        piirraYlapalkki();
+        $(".hakupalkki input")?.focus();
+      });
+      lisa.style.flex = "";
+      lisaa(lisa, avaa);
+      return;
+    }
+
     const haku = el("div", "hakupalkki");
     const luuppi = ikoni('<circle cx="11" cy="11" r="6.5"/><path d="m20 20-3.6-3.6"/>', 17);
     luuppi.classList.add("luuppi");
@@ -1479,6 +1504,22 @@ function piirraYlapalkki() {
       lisaa(tyhjenna, ikoni('<path d="M18 6 6 18M6 6l12 12"/>', 16));
       tyhjenna.addEventListener("click", () => { teoriaHaku = ""; piirraYlapalkki(); piirraSisalto(); });
       lisaa(haku, tyhjenna);
+    }
+    /* Avattu haku saa koko jäljelle jäävän tilan, ja välilehdet kutistuvat
+       sivuun. Sulkeminen palauttaa ne. */
+    if (limesIho()) {
+      const sulje = el("button", "kuvakenappi");
+      sulje.type = "button";
+      sulje.setAttribute("aria-label", aineTeksti("suljeHaku", "Sulje haku"));
+      lisaa(sulje, ikoni('<path d="M18 6 6 18M6 6l12 12"/>', 18));
+      sulje.addEventListener("click", () => {
+        hakuAuki = false;
+        teoriaHaku = "";
+        piirraYlapalkki();
+        piirraSisalto();
+      });
+      lisaa(haku, sulje);
+      haku.dataset.auki = "1";
     }
     lisa.style.flex = "1";
     lisaa(lisa, haku);
@@ -1558,7 +1599,19 @@ function piirra() {
   piirraSisalto();
 }
 
+/* Onko lehti käytettävissä tässä ruutukoossa. Kalenteri on piilossa
+   palkista mutta tarkoituksella avattavissa, joten se ei kuulu tähän. */
+function lehtiKaytettavissa(id) {
+  const lehti = kaikkiValilehdet().find((v) => v.id === id);
+  return Boolean(lehti) && (id === "kalenteri" || !lehtiPiilossa(lehti));
+}
+
 function vaihdaValilehti(uusi) {
+  /* Puhelimessa osa sivuista ei ole olemassa, mutta niille vievät linkit
+     ovat: tilannesivun Seuraavaksi-kortti ja osataulukon rivit veivät
+     työpöytäsivulle, jota alapalkissa ei ole – käyttäjä päätyi näkymään,
+     josta ei ollut ulospääsyä. Tällainen siirtymä jätetään tekemättä. */
+  if (!lehtiKaytettavissa(uusi)) return;
   if (uusi === valilehti) {
     // Jo valitun välilehden painallus kelaa alkuun – pitkässä teoriassa se on
     // nopein tapa palata sisällysluetteloon.

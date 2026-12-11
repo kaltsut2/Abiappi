@@ -712,10 +712,28 @@ body[data-yolevea="2"] main { max-width: 87.5rem; }
    välilehdet siirtyvät otsikon viereen – ja sisältö saa alareunan takaisin.
    ========================================================================== */
 @media (min-width: 60rem) {
+  /* Valikko ei kutistu sisältöään pienemmäksi vaan vierittyy. Aiemmin se
+     sai flex: 1 ja min-width: 0, jolloin laatikko kutistui mutta sen
+     painikkeet eivät: englannissa on seitsemän välilehteä, ja kapeassa
+     ikkunassa ne valuivat hakukentän päälle. */
   body[data-palkki="ylha"] .alapalkki {
     position: static; inset: auto; padding: 0;
-    flex: 1; min-width: 0; pointer-events: auto;
+    flex: 0 1 auto; min-width: 0; pointer-events: auto;
+    overflow-x: auto; scrollbar-width: none;
   }
+  body[data-palkki="ylha"] .alapalkki::-webkit-scrollbar { display: none; }
+  /* Kapealla työpöydällä tunnuksen teksti jää pois ja merkki riittää:
+     englannin seitsemän välilehteä tarvitsevat tilan enemmän kuin sana
+     "Abiappi Desktop", joka toistaa sen minkä merkki jo sanoo. */
+  @media (max-width: 70rem) {
+    body[data-palkki="ylha"] .palkin-brandi .nimi { display: none; }
+  }
+  /* Suljettuna haku on pelkkä nappi eikä vie riviä. */
+  body[data-palkki="ylha"] #palkin-lisa { min-width: 0; }
+  body[data-palkki="ylha"] .palkin-hakunappi { margin-left: auto; }
+  /* Avattuna haku ottaa rivin: välilehdet kutistuvat ja vierittyvät. */
+  body[data-palkki="ylha"] .hakupalkki[data-auki] { display: flex; gap: 0.3rem; align-items: center; }
+  body[data-palkki="ylha"] .hakupalkki[data-auki] input { flex: 1; }
   body[data-palkki="ylha"] .alapalkki::before,
   /* Alapalkin lasikiilto kuuluu kelluvaan pilleriin, ei ylärivin valikkoon:
      työpöydällä se piirtyi vaaleana nauhana välilehtien taakse. */
@@ -1049,7 +1067,34 @@ body[data-yolevea="2"] main { max-width: 87.5rem; }
 /* .kasvaa on riviluetteloiden oma sääntö eikä yllä tänne, joten venyminen
    sanotaan tässä: muuten poistonappi jää kiinni tekstiin. */
 .sanakorin-rivi > .kasvaa { flex: 1; min-width: 0; }
-.sanakorin-rivi:last-of-type { border-bottom: 0; }
+
+/* Pyyhkäisy poistoksi: kuori pysyy paikallaan ja paljastaa taustan, kun
+   rivi liukuu sen päältä pois. */
+.sanakorin-kuori { position: relative; overflow: hidden; }
+.sanakorin-tausta {
+  position: absolute; inset: 0; z-index: 0;
+  display: flex; align-items: center; justify-content: flex-end; gap: 0.5rem;
+  padding: 0 1.1rem; background: var(--vaarin); color: #ffffff;
+  font-weight: 650; font-size: 0.9rem;
+}
+.sanakorin-kuori .sanakorin-rivi {
+  position: relative; z-index: 1; background: var(--pinta);
+  transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Selain saa hoitaa pystyvierityksen, me vain vaakapyyhkäisyn. */
+  touch-action: pan-y;
+}
+/* Rivi tummenee, kun veto on ohittanut rajan: sormen alla näkee, että
+   irrottaminen poistaa. */
+.sanakorin-rivi[data-vedetaan="yli"] { box-shadow: -8px 0 12px -8px rgba(0, 0, 0, 0.25); }
+.sanakorin-kuori:last-of-type .sanakorin-rivi { border-bottom: 0; }
+/* Kosketusnäytöllä poisto on pyyhkäisy, joten rasti jää pois: kaksi tapaa
+   tehdä sama asia vierekkäin on vain kohinaa. Työpöydällä rasti on ainoa
+   tapa, koska hiirellä raahaaminen on tekstin maalausta. */
+@media (max-width: 34rem) {
+  .sanakorin-poisto { display: none; }
+  .sanakorin-rivi { padding-right: 1.1rem; }
+}
+
 
 /* Koontinäkymä */
 .yo-karki { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1rem; align-items: stretch; }
@@ -1096,8 +1141,10 @@ body[data-yolevea="2"] main { max-width: 87.5rem; }
   border-bottom: 1px solid var(--yo-viiva); padding: 0.5rem;
   font-variant-numeric: tabular-nums;
 }
-.yo-kurssitaulu tbody tr { cursor: pointer; }
-.yo-kurssitaulu tbody tr:hover { background: var(--yo-paperi); }
+/* Osoitin vain riveille, jotka oikeasti avaavat jotain: puhelimessa rivi
+   on pelkkää tietoa, koska tehtäväsivua ei ole. */
+.yo-kurssitaulu tbody tr[data-avattava] { cursor: pointer; }
+.yo-kurssitaulu tbody tr[data-avattava]:hover { background: var(--yo-paperi); }
 .yo-kurssitaulu tbody tr[data-tyhja="1"] { opacity: 0.55; }
 .yo-hallussa { display: flex; align-items: center; gap: 0.5rem; }
 .yo-palkki {
@@ -1106,6 +1153,7 @@ body[data-yolevea="2"] main { max-width: 87.5rem; }
 }
 .yo-palkki-tayte { height: 100%; background: var(--yo-lime-muste); }
 
+.yo-lokirivi:disabled { cursor: default; }
 .yo-lokirivi {
   display: flex; align-items: baseline; gap: 0.75rem; width: 100%;
   font: inherit; text-align: left; cursor: pointer;
@@ -2162,6 +2210,32 @@ body[data-aine]:not(.etusivulla) .sivuotsikko {
   border-left: 3px solid var(--aksentti); padding-left: 0.6rem;
 }
 
+/* Taulukon oma vieritys. Taulukkoa ei voi kaventaa mielivaltaisesti, joten
+   kapealla ruudulla se saa vierittyä – mutta vain itsekseen, ei koko sivua
+   mukanaan. */
+.yo-taulukehys { overflow-x: auto; margin: 0 -0.2rem; padding: 0 0.2rem; }
+.yo-taulukehys .yo-kurssitaulu { min-width: 100%; }
+
+@media (max-width: 34rem) {
+  /* Tavoitebudjetista jätetään kapealla ruudulla pois pistemäärä ja
+     hallussa-palkki: ne ovat taustatietoa, kun taas taso ja menetetyt
+     pisteet ovat se, mitä tältä sivulta tullaan katsomaan. */
+  .enkku-budjettitaulu th:nth-child(2),
+  .enkku-budjettitaulu td:nth-child(2) { display: none; }
+  .enkku-budjettitaulu .yo-hallussa .yo-palkki { display: none; }
+  .enkku-budjettitaulu th, .enkku-budjettitaulu td { padding-left: 0.3rem; padding-right: 0.3rem; }
+
+  /* Kurssitaulusta jää kapealla ruudulla pois kurssin kuvaus ja viimeksi-
+     päivä. Kurssitunnus riittää tunnistamiseen, ja pitkä nimi vei koko
+     leveyden niin ettei lukuja näkynyt lainkaan. */
+  .yo-kurssitaulu-matikka td .yo-haalea { display: none; }
+  .yo-kurssitaulu-matikka th:last-child,
+  .yo-kurssitaulu-matikka td:last-child { display: none; }
+  .yo-kurssitaulu-matikka th, .yo-kurssitaulu-matikka td {
+    padding-left: 0.3rem; padding-right: 0.3rem;
+  }
+}
+
 /* ==========================================================================
    Opiskeluhistorian kalenteri
    ========================================================================== */
@@ -2199,7 +2273,7 @@ body[data-aine]:not(.etusivulla) .sivuotsikko {
 .kalenteri-numero { font-size: 0.75rem; color: var(--muste-2); }
 .kalenteri-maara {
   margin-top: auto; font-size: 0.68rem; color: var(--muste-2);
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
 }
 /* Vaakapalkki solun alareunassa, jaettuna aineittain. */
 .kalenteri-palkki {
@@ -2211,6 +2285,21 @@ body[data-aine]:not(.etusivulla) .sivuotsikko {
 .kalenteri-palkki i[data-aine="ruotsi"]   { background: #f5c344; }
 .kalenteri-palkki i[data-aine="matikka"]  { background: #b8e34d; }
 
+/* Kapealla ruudulla soluun ei mahdu minuuttilukua: "45 min" katkesi
+   kahdelle riville ja työnsi palkin ulos solusta. Palkki kertoo määrän
+   riittävän hyvin, ja tarkka luku on päivänäkymässä. */
+@media (max-width: 34rem) {
+  .kalenteri { gap: 0.2rem; }
+  .kalenteri-paiva { height: 2.9rem; padding: 0.25rem 0.15rem; }
+  .kalenteri-maara { display: none; }
+  .kalenteri-pylvas, .kalenteri-palkki { margin-top: auto; }
+  .kalenteri-otsikko { font-size: 0.6rem; }
+  /* Kapealla ruudulla palkki väistyy ensin: nimi ja aika ovat tietoa,
+     palkki vain havainnollistaa. */
+  .kalenteri-ainerivi .yo-palkki { display: none; }
+  .kalenteri-ainerivi { gap: 0.5rem; }
+}
+
 .kalenteri-ainerivi {
   display: flex; align-items: center; gap: 0.7rem;
   padding: 0.5rem 0; border-top: 1px solid var(--reuna);
@@ -2218,7 +2307,15 @@ body[data-aine]:not(.etusivulla) .sivuotsikko {
 .kalenteri-ainerivi .laatta { width: 1.6rem; height: 1.6rem; border-radius: 5px; overflow: hidden; }
 .kalenteri-ainerivi .laatta svg { width: 100%; height: 100%; }
 .kalenteri-ainerivi .yo-palkki { width: 7rem; flex: none; }
-.kalenteri-aika { font-variant-numeric: tabular-nums; min-width: 4.5rem; text-align: right; }
+.kalenteri-aika {
+  font-variant-numeric: tabular-nums; min-width: 4.5rem; text-align: right;
+  white-space: nowrap; flex: none;
+}
+/* .kasvaa on riviluetteloiden oma sääntö eikä yllä tänne, joten venyminen
+   kerrotaan erikseen – muuten aika jää kiinni nimeen eikä oikeaan reunaan. */
+.kalenteri-ainerivi > .kasvaa {
+  flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis;
+}
 .kalenteri-merkkirivi {
   padding: 0.4rem 0.6rem; margin: 0.4rem 0; border-radius: 8px;
   background: var(--huomio-pehmea, var(--pinta-2)); font-weight: 600;

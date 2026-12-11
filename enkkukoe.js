@@ -751,7 +751,7 @@ function enkkuKoeTulosNakyma(istunto) {
     lisaa(runko, r);
   }
   lisaa(taulu, runko);
-  lisaa(erittely, taulu);
+  lisaa(erittely, lisaa(el("div", "yo-taulukehys"), taulu));
   lisaa(juuri, erittely);
 
   /* Tehtäväkohtainen lista, josta pääsee katsomaan tehtävän uudelleen:

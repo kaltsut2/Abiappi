@@ -53,6 +53,74 @@ function tallennaOmaSana(sana, konteksti) {
   return siisti;
 }
 
+/* ==========================================================================
+   Pyyhkäisy poistoksi
+
+   Kosketuksella rivin vetäminen vasemmalle poistaa sanan, kuten
+   sähköpostissa. Hiirellä ei: hiirellä raahaaminen on tekstin maalausta,
+   ja juuri maalaamalla sanat koriin tulevat – vahinkopoisto olisi liian
+   helppo. Työpöydällä poisto on rivin oma painike.
+   ========================================================================== */
+const PYYHKAISYN_RAJA = 96;
+
+function sanakorinPyyhkaisy(rivi, poista) {
+  let alkuX = 0;
+  let alkuY = 0;
+  let vetaa = false;
+  let suunta = null;
+  let siirto = 0;
+
+  rivi.addEventListener("pointerdown", (tapahtuma) => {
+    if (tapahtuma.pointerType !== "touch") return;
+    alkuX = tapahtuma.clientX;
+    alkuY = tapahtuma.clientY;
+    vetaa = true;
+    suunta = null;
+    siirto = 0;
+    rivi.style.transition = "none";
+  });
+
+  rivi.addEventListener("pointermove", (tapahtuma) => {
+    if (!vetaa) return;
+    const dx = tapahtuma.clientX - alkuX;
+    const dy = tapahtuma.clientY - alkuY;
+    /* Suunta päätetään kerran: pystysuora liike on sivun vieritystä, eikä
+       sitä saa kaapata kesken kaiken. */
+    if (!suunta) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      if (Math.abs(dy) >= Math.abs(dx)) { vetaa = false; return; }
+      suunta = "vaaka";
+      rivi.setPointerCapture(tapahtuma.pointerId);
+    }
+    /* Vain vasemmalle: oikealle vetämiselle ei ole toimintoa, eikä rivi saa
+       jäädä roikkumaan väärään suuntaan. */
+    siirto = Math.min(0, dx);
+    rivi.style.transform = `translateX(${siirto}px)`;
+    rivi.dataset.vedetaan = siirto < -PYYHKAISYN_RAJA ? "yli" : "1";
+  });
+
+  const paata = () => {
+    if (!vetaa) return;
+    vetaa = false;
+    delete rivi.dataset.vedetaan;
+    rivi.style.transition = "";
+    if (siirto < -PYYHKAISYN_RAJA) {
+      /* Rivi liukuu ulos ennen poistoa, jottei lista hyppää käden alla. */
+      rivi.style.transform = "translateX(-100%)";
+      /* Varmistin siltä varalta, ettei siirtymä pääty: kumpikin reitti
+         poistaa, mutta vain ensimmäinen saa tehdä sen. */
+      let tehty = false;
+      const kerran = () => { if (!tehty) { tehty = true; poista(); } };
+      rivi.addEventListener("transitionend", kerran, { once: true });
+      setTimeout(kerran, 400);
+      return;
+    }
+    rivi.style.transform = "";
+  };
+  rivi.addEventListener("pointerup", paata);
+  rivi.addEventListener("pointercancel", paata);
+}
+
 /* Kelluva painike maalauksen viereen. Painike eikä automaattinen tallennus:
    tekstiä maalataan myös lukemisen apuna, eikä jokainen maalaus ole sana
    jonka haluaa muistaa. */
@@ -165,9 +233,25 @@ function sanakorinOsio() {
   }
 
   lisaa(palasia, el("p", "t-pieni haalea",
-    `${sanat.length} sanaa odottaa lajittelua sanastoon.`));
+    aineTeksti("koriOdottaa", "{n} sanaa odottaa lajittelua sanastoon.")
+      .replace("{n}", String(sanat.length))));
 
   for (const sana of sanat) {
+    const poistaSana = () => {
+      edistyminen.omatSanat = omatSanat().filter((s) => s !== sana);
+      tallenna();
+      piirraSisalto();
+    };
+
+    /* Kuori pitää sisällään rivin ja sen alta paljastuvan taustan. Rivi
+       liikkuu, kuori ei, jolloin tausta näkyy vasta pyyhkäistäessä. */
+    const kuori = el("div", "sanakorin-kuori");
+    const tausta = el("div", "sanakorin-tausta");
+    lisaa(tausta, ikoni('<path d="M4 7h16M10 11v6M14 11v6"/>'
+                      + '<path d="M6 7l1 13h10l1-13M9 7V4h6v3"/>', 18));
+    lisaa(tausta, el("span", null, aineTeksti("koriPoista", "Poista")));
+    lisaa(kuori, tausta);
+
     const rivi = el("div", "sanakorin-rivi");
     const teksti = el("div", "kasvaa");
     lisaa(teksti, el("div", "t-vali", sana.sana));
@@ -175,17 +259,18 @@ function sanakorinOsio() {
       lisaa(teksti, el("div", "t-pieni haalea", sana.konteksti));
     }
     lisaa(rivi, teksti);
-    const poista = el("button", "kuvakenappi");
+
+    const poista = el("button", "kuvakenappi sanakorin-poisto");
     poista.type = "button";
-    poista.setAttribute("aria-label", `Poista ${sana.sana}`);
+    poista.setAttribute("aria-label",
+      `${aineTeksti("koriPoista", "Poista")} ${sana.sana}`);
     lisaa(poista, ikoni('<path d="M18 6 6 18M6 6l12 12"/>', 16));
-    poista.addEventListener("click", () => {
-      edistyminen.omatSanat = omatSanat().filter((s) => s !== sana);
-      tallenna();
-      piirraSisalto();
-    });
+    poista.addEventListener("click", poistaSana);
     lisaa(rivi, poista);
-    lisaa(palasia, rivi);
+
+    sanakorinPyyhkaisy(rivi, poistaSana);
+    lisaa(kuori, rivi);
+    lisaa(palasia, kuori);
   }
 
   /* Kopiointi on se kohta, jossa kori tyhjenee oikeasti: lista viedään
