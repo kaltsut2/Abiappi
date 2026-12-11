@@ -245,6 +245,11 @@ function kalenteriSivu() {
   const loki = kaikkienAineidenLoki();
   const merkit = kalenterinMerkkipaivat();
 
+  const rajat = kalenterinRajat(loki, merkit, nyt);
+  if (rajat.kuukausi(kalenterinKuukausi) < rajat.kuukausi(rajat.alku)) {
+    kalenterinKuukausi = new Date(rajat.alku);
+  }
+
   const juuri = el("div", "yo-sivu");
 
   const otsake = el("div", "yo-otsake");
@@ -262,13 +267,40 @@ function kalenteriSivu() {
   return juuri;
 }
 
+/* Kalenterin rajat. Taaksepäin ei pääse pidemmälle kuin mistä tietoa on:
+   kirjanpito alkoi vasta kun se rakennettiin, eikä tyhjiä kuukausia ole
+   syytä selata. Eteenpäin pääsee viimeiseen merkkipäivään asti, koska
+   kokeet ovat se, mitä tulevaisuudesta halutaan katsoa. */
+function kalenterinRajat(loki, merkit, nyt) {
+  const kuukausi = (d) => d.getFullYear() * 12 + d.getMonth();
+  const kuukaudeksi = (avain) => {
+    const osat = avain.split("-").map(Number);
+    return new Date(osat[0], osat[1] - 1, 1);
+  };
+
+  let alku = new Date(nyt.getFullYear(), nyt.getMonth(), 1);
+  for (const avain of Object.keys(loki)) {
+    const p = kuukaudeksi(avain);
+    if (kuukausi(p) < kuukausi(alku)) alku = p;
+  }
+  let loppu = new Date(nyt.getFullYear(), nyt.getMonth(), 1);
+  for (const avain of Object.keys(merkit)) {
+    const p = kuukaudeksi(avain);
+    if (kuukausi(p) > kuukausi(loppu)) loppu = p;
+  }
+  return { alku, loppu, kuukausi };
+}
+
 function kalenteriRuudukko(loki, merkit, nyt) {
   const kortti = el("div", "yo-kortti");
+  const rajat = kalenterinRajat(loki, merkit, nyt);
+  const nykyinen = rajat.kuukausi(kalenterinKuukausi);
 
   const ohjain = el("div", "kalenteri-ohjain");
   const taakse = el("button", "yo-nappi", "‹");
   taakse.type = "button";
   taakse.dataset.laji = "vaalea";
+  taakse.disabled = nykyinen <= rajat.kuukausi(rajat.alku);
   taakse.setAttribute("aria-label", kalenterinKielella("Edellinen kuukausi", "Previous month"));
   taakse.addEventListener("click", () => {
     kalenterinKuukausi = new Date(kalenterinKuukausi.getFullYear(),
@@ -282,6 +314,7 @@ function kalenteriRuudukko(loki, merkit, nyt) {
   const eteen = el("button", "yo-nappi", "›");
   eteen.type = "button";
   eteen.dataset.laji = "vaalea";
+  eteen.disabled = nykyinen >= rajat.kuukausi(rajat.loppu);
   eteen.setAttribute("aria-label", kalenterinKielella("Seuraava kuukausi", "Next month"));
   eteen.addEventListener("click", () => {
     kalenterinKuukausi = new Date(kalenterinKuukausi.getFullYear(),
