@@ -2176,11 +2176,13 @@ body[data-aine]:not(.etusivulla) .sivuotsikko {
    puhelimessa, joten työpöydän asettelua tämä ei koske.
    ========================================================================== */
 /* Pilleri saa oman rivinsä ylhäältä: ensin se asetettiin suoraan nurkkaan,
-   jolloin se peitti päivämäärärivin lopun. */
+   jolloin se peitti päivämäärärivin lopun. Vasempaan laitaan, koska palkin
+   oikeassa laidassa on ainevalitsin – kaksi painiketta päällekkäin samassa
+   nurkassa lukisi yhtenä ryhmänä, vaikka ne tekevät eri asioita. */
 .yo-karki:has(.brick-pilleri),
 .ruotsi-valmis:has(.brick-pilleri) { position: relative; padding-top: 2.4rem; }
 .brick-pilleri {
-  position: absolute; top: 0; right: 0; z-index: 2;
+  position: absolute; top: 0; left: 0; z-index: 2;
   display: inline-flex; align-items: center; gap: 0.35rem;
   padding: 0.3rem 0.7rem; border-radius: 999px;
   background: var(--muste); color: var(--pinta);
