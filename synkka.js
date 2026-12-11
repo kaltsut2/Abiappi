@@ -208,6 +208,26 @@ function yhdistaEdistyminen(paikallinen, etainen) {
     tulos.aikaloki[paiva] = Math.max(oma || 0, tulos.aikaloki[paiva] || 0);
   }
 
+  /* Muualla tehty aika on käsin kirjattua, joten suurempi ei ole
+     automaattisesti oikeampi: korjaus voi myös vähentää. Tuorein kirjaus
+     voittaa, ja sen aika kulkee lokin rinnalla. */
+  tulos.aikalokiMuu = { ...(etainen.aikalokiMuu || {}) };
+  const omaMuokattu = paikallinen.aikalokiMuuMuokattu || {};
+  const etainenMuokattu = etainen.aikalokiMuuMuokattu || {};
+  tulos.aikalokiMuuMuokattu = { ...etainenMuokattu };
+  for (const [paiva, oma] of Object.entries(paikallinen.aikalokiMuu || {})) {
+    if ((omaMuokattu[paiva] || 0) >= (etainenMuokattu[paiva] || 0)) {
+      tulos.aikalokiMuu[paiva] = oma;
+      tulos.aikalokiMuuMuokattu[paiva] = omaMuokattu[paiva] || 0;
+    }
+  }
+
+  /* Käynnissä oleva kello: tuorein käynnistys voittaa, eikä pysäytetty
+     kello herää toisen laitteen vanhasta tiedosta. */
+  const omaKello = paikallinen.muuKello, etainenKello = etainen.muuKello;
+  tulos.muuKello = (omaKello?.muokattu || 0) >= (etainenKello?.muokattu || 0)
+    ? omaKello : etainenKello;
+
   /* Poistomerkinnät yhdistetään ensin: molempien laitteiden poistot
      pätevät, ja ne suodattavat alla olevat listat. Ilman tätä unioni
      palauttaisi poistetun rivin repon kopiosta. */
@@ -276,6 +296,8 @@ function synkkaRunko(e) {
     esseet: e.esseet || [],
     esseeLuonnokset: e.esseeLuonnokset || {},
     aikaloki: e.aikaloki || {},
+    aikalokiMuu: e.aikalokiMuu || {},
+    muuKello: e.muuKello || null,
     poistetut: e.poistetut || {},
     aikalokiAlkoi: e.aikalokiAlkoi || 0,
   };

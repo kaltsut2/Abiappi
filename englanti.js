@@ -1864,6 +1864,17 @@ rekisteroiAine({
     myosKay: "Also",
     tarkkeetVirhe: "The accent matters: in the exam this is an error.",
     yritaUudelleen: "Try again",
+    muuKelloOtsikko: "Studying elsewhere",
+    muuKelloSelite: "Book exercises and work on paper do not show in the "
+      + "app\u2019s clock. Start this and the time comes along.",
+    muuKelloAloita: "Start the clock",
+    muuKelloLopeta: "Stop and record",
+    muuKelloPeru: "Discard",
+    muuKelloPeruVarmistus: "Discard this measurement without recording it?",
+    muuKelloMihin: "Where does the time go?",
+    muuKelloLyhyt: "Less than a minute. Record it anyway?",
+    muuKelloPitka: "That is a long unbroken stretch. Check that the clock "
+      + "was not left running.",
     poissaoloOtsikko: "Were you on a break?",
     poissaoloSelite: "The tab was in the background for {aika}. The clock kept "
       + "running the whole time – tell it how much of that was studying.",

@@ -2310,6 +2310,34 @@ body[data-aine]:not(.etusivulla) .sivuotsikko {
 .palkin-oikea { margin-left: auto; flex: none; display: flex; align-items: center; gap: 0.6rem; }
 
 /* ==========================================================================
+   Muualla tehdyn työn kello
+   ========================================================================== */
+.muukello-rivi { display: flex; align-items: center; gap: 0.8rem; margin: 0.4rem 0 0.8rem; }
+.muukello-rivi .yo-ajanotto-luku { font-size: 1.6rem; }
+/* Aineen valinta pysäytettäessä: rivit kuin valikossa, laatta ja nimi. */
+.muukello-aine {
+  display: flex; align-items: center; gap: 0.7rem; width: 100%;
+  font: inherit; text-align: left; cursor: pointer;
+  padding: 0.6rem 0.7rem; margin-top: 0.3rem;
+  background: none; color: inherit;
+  border: 1px solid var(--reuna); border-radius: 10px;
+}
+.muukello-aine:hover { background: var(--pinta-2); }
+.muukello-aine .laatta { width: 1.8rem; height: 1.8rem; border-radius: 6px; overflow: hidden; }
+.muukello-aine .laatta svg { width: 100%; height: 100%; }
+
+/* Päivänäkymän korjauspainikkeet: vain muualla tehtyä voi säätää. */
+.kalenteri-saato { display: flex; gap: 0.25rem; flex: none; }
+.kalenteri-saato button {
+  width: 1.9rem; height: 1.9rem; border-radius: 7px; cursor: pointer;
+  font: inherit; font-size: 1rem; line-height: 1;
+  background: var(--pinta); color: var(--muste);
+  border: 1px solid var(--reuna);
+}
+.kalenteri-saato button:hover:not(:disabled) { background: var(--pinta-2); border-color: var(--aksentti); }
+.kalenteri-saato button:disabled { opacity: 0.4; cursor: default; }
+
+/* ==========================================================================
    Opiskeluhistorian kalenteri
    ========================================================================== */
 .kalenteri-ohjain {

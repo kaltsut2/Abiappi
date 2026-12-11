@@ -709,6 +709,18 @@ function merkitsePoistetuksi(avain) {
   }
 }
 
+/* Muualla kuin sovelluksessa tehty työ. Oma ämpärinsä, jottei mitattu ja
+   arvioitu aika sekoitu: sovelluksen kello tietää tarkalleen, tämä on
+   ihmisen kirjaama. Kalenteri näyttää ne erikseen. */
+function kirjaaMuuAika(sekunnit, aika) {
+  if (!edistyminen || !sekunnit) return;
+  edistyminen.aikalokiMuu = edistyminen.aikalokiMuu || {};
+  const paiva = paivaAvain(aika || Date.now());
+  const uusi = Math.max(0, (edistyminen.aikalokiMuu[paiva] || 0) + sekunnit);
+  if (uusi) edistyminen.aikalokiMuu[paiva] = uusi;
+  else delete edistyminen.aikalokiMuu[paiva];
+}
+
 /* Sanakorin sanan tunnus. Sama kaava kuin yhdistämisessä, jotta merkintä
    osuu samaan riviin. */
 const sanakorinAvain = (sana) => `sana|${sana.sana}|${sana.aika}`;

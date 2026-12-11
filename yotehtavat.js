@@ -518,6 +518,9 @@ function yoAikaYhteensa() {
   /* Harjoittelu on opiskelua siinä missä yo-tehtävätkin: treenisivulla
      käytetty aika kertyy tähän erikseen, ks. moottori.js. */
   sekunnit += edistyminen.yoAikaSek || 0;
+  /* Muualla tehty työ on opiskelua siinä missä sovelluksessa tehtykin:
+     se on osa kokonaisaikaa, vaikka kalenteri erottelee ne. */
+  for (const arvo of Object.values(edistyminen.aikalokiMuu || {})) sekunnit += arvo;
   return sekunnit;
 }
 

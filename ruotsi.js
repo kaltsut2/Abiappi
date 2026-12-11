@@ -1673,6 +1673,9 @@ function ruotsinKoonti() {
     lisaa(juuri, kortti);
   }
 
+  const muukello = muunKellonKortti();
+  if (muukello) lisaa(juuri, muukello);
+
   lisaa(juuri, ruotsinSeuraavatAineet());
   return juuri;
 }

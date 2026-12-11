@@ -175,10 +175,14 @@ function kalenterinKielella(fi, en) {
    jonka loki on tuoreempi kuin viimeksi tallennettu. */
 function kaikkienAineidenLoki() {
   const loki = {};
-  const lisaa_ = (paiva, aineId, sekunnit) => {
+  /* Kaksi ämpäriä päivää ja ainetta kohti: sovelluksessa mitattu ja muualla
+     käsin kirjattu. Ne pidetään erillään loppuun asti, koska toinen on
+     mittaus ja toinen arvio. */
+  const lisaa_ = (paiva, aineId, sekunnit, laji = "appi") => {
     if (!sekunnit) return;
     loki[paiva] = loki[paiva] || {};
-    loki[paiva][aineId] = (loki[paiva][aineId] || 0) + sekunnit;
+    loki[paiva][aineId] = loki[paiva][aineId] || { appi: 0, muu: 0 };
+    loki[paiva][aineId][laji] += sekunnit;
   };
 
   for (const moduuli of AINEET) {
@@ -194,6 +198,9 @@ function kaikkienAineidenLoki() {
 
     for (const [paiva, sekunnit] of Object.entries(tiedot.aikaloki || {})) {
       lisaa_(paiva, moduuli.id, sekunnit);
+    }
+    for (const [paiva, sekunnit] of Object.entries(tiedot.aikalokiMuu || {})) {
+      lisaa_(paiva, moduuli.id, sekunnit, "muu");
     }
 
     /* Ennen päiväkirjanpitoa tehdyt yritykset eivät ole lokissa, mutta
@@ -271,8 +278,7 @@ function kalenteriSivu() {
   const otsake = el("div", "yo-otsake");
   lisaa(otsake, el("h1", null,
     kalenterinKielella("Opiskeluhistoria", "Study history")));
-  const kaikkiSek = Object.values(loki)
-    .reduce((s, p) => s + Object.values(p).reduce((a, b) => a + b, 0), 0);
+  const kaikkiSek = Object.values(loki).reduce((s, p) => s + paivanSumma(p), 0);
   lisaa(otsake, el("span", "yo-haalea yo-pieni",
     `${kalenterinKesto(kaikkiSek)} ${kalenterinKielella("yhteensä", "in total")}`));
   lisaa(juuri, otsake);
@@ -305,6 +311,12 @@ function kalenterinRajat(loki, merkit, nyt) {
     if (kuukausi(p) > kuukausi(loppu)) loppu = p;
   }
   return { alku, loppu, kuukausi };
+}
+
+/* Päivän kaikkien aineiden ja kummankin ämpärin summa. */
+function paivanSumma(paiva) {
+  return Object.values(paiva || {})
+    .reduce((s, o) => s + (o.appi || 0) + (o.muu || 0), 0);
 }
 
 function kalenteriRuudukko(loki, merkit, nyt) {
@@ -359,8 +371,7 @@ function kalenteriRuudukko(loki, merkit, nyt) {
   for (let p = 1; p <= paiviaKuussa; p++) {
     const avain = paivaAvain(new Date(kalenterinKuukausi.getFullYear(),
                                       kalenterinKuukausi.getMonth(), p));
-    const summa = Object.values(loki[avain] || {}).reduce((a, b) => a + b, 0);
-    paras = Math.max(paras, summa);
+    paras = Math.max(paras, paivanSumma(loki[avain]));
   }
 
   for (let p = 1; p <= paiviaKuussa; p++) {
@@ -368,7 +379,7 @@ function kalenteriRuudukko(loki, merkit, nyt) {
                          kalenterinKuukausi.getMonth(), p);
     const avain = paivaAvain(pvm);
     const paivanLoki = loki[avain] || {};
-    const summa = Object.values(paivanLoki).reduce((a, b) => a + b, 0);
+    const summa = paivanSumma(paivanLoki);
 
     const solu = el("button", "kalenteri-paiva");
     solu.type = "button";
@@ -388,10 +399,11 @@ function kalenteriRuudukko(loki, merkit, nyt) {
       palkki.style.width = `${paras ? Math.max(8, (summa / paras) * 100) : 0}%`;
       for (const moduuli of AINEET) {
         const osuus = paivanLoki[moduuli.id];
-        if (!osuus) continue;
+        const yhteensa = osuus ? (osuus.appi || 0) + (osuus.muu || 0) : 0;
+        if (!yhteensa) continue;
         const osa = el("i");
         osa.dataset.aine = moduuli.id;
-        osa.style.flex = String(osuus);
+        osa.style.flex = String(yhteensa);
         lisaa(palkki, osa);
       }
       lisaa(solu, palkki);
@@ -417,7 +429,7 @@ function kalenterinPaivanSivu(loki, merkit) {
     pvm.toLocaleDateString(kalenterinKielella("fi-FI", "en-GB"),
       { weekday: "long", day: "numeric", month: "long" })));
   const paivanLoki = loki[kalenterinPaiva] || {};
-  const summa = Object.values(paivanLoki).reduce((a, b) => a + b, 0);
+  const summa = paivanSumma(paivanLoki);
   lisaa(ylarivi, el("span", "yo-haalea yo-pieni", kalenterinKesto(summa)));
   lisaa(kortti, ylarivi);
 
@@ -432,22 +444,57 @@ function kalenterinPaivanSivu(loki, merkit) {
     lisaa(kortti, el("p", "yo-haalea yo-pieni",
       kalenterinKielella("Ei opiskeltua aikaa tältä päivältä.",
                          "No study time recorded for this day.")));
-    return kortti;
   }
 
+  /* Aineittain, ja sen sisällä erikseen mitattu ja käsin kirjattu. Muualla
+     tehtyä voi korjata, mitattua ei: mittaus on tapahtunut, arvio on
+     arvio. */
   for (const moduuli of AINEET) {
-    const osuus = paivanLoki[moduuli.id];
-    if (!osuus) continue;
+    const osuus = paivanLoki[moduuli.id] || { appi: 0, muu: 0 };
+    const yhteensa = (osuus.appi || 0) + (osuus.muu || 0);
+    const muokattava = kalenterinPaiva <= paivaAvain(Date.now());
+    if (!yhteensa && !muokattava) continue;
+
     const rivi = el("div", "kalenteri-ainerivi");
     rivi.dataset.aine = moduuli.id;
     lisaa(rivi, moduuli.lippu ? lippulaatta(moduuli.lippu) : tunnuslaatta(moduuli));
-    lisaa(rivi, el("span", "kasvaa", moduuli.nimi));
-    const palkki = el("div", "yo-palkki");
-    const tayte = el("div", "yo-palkki-tayte");
-    tayte.style.width = `${(osuus / summa) * 100}%`;
-    lisaa(palkki, tayte);
-    lisaa(rivi, palkki);
-    lisaa(rivi, el("span", "kalenteri-aika", kalenterinKesto(osuus)));
+
+    const teksti = el("div", "kasvaa");
+    lisaa(teksti, el("div", null, moduuli.nimi));
+    const erittely = el("div", "t-nano haalein");
+    if (osuus.appi) {
+      erittely.textContent = `${kalenterinKielella("Abiapissa", "In Abiappi")} `
+        + kalenterinKesto(osuus.appi);
+    }
+    if (osuus.muu) {
+      erittely.textContent += `${osuus.appi ? " · " : ""}`
+        + `${kalenterinKielella("muualla", "elsewhere")} ${kalenterinKesto(osuus.muu)}`;
+    }
+    if (erittely.textContent) lisaa(teksti, erittely);
+    lisaa(rivi, teksti);
+
+    lisaa(rivi, el("span", "kalenteri-aika",
+      yhteensa ? kalenterinKesto(yhteensa) : "–"));
+
+    /* Korjaus koskee vain muualla tehtyä. Napit muuttavat sitä
+       varttitunnin askelin, mikä riittää arviolle eikä vaadi näppäimistöä. */
+    if (muokattava) {
+      const saato = el("div", "kalenteri-saato");
+      for (const askel of [-15, 15]) {
+        const nappi = el("button", null, askel > 0 ? "+" : "−");
+        nappi.type = "button";
+        nappi.setAttribute("aria-label",
+          `${moduuli.nimi} ${kalenterinKielella("muualla", "elsewhere")} ${askel} min`);
+        nappi.disabled = askel < 0 && !osuus.muu;
+        nappi.addEventListener("click", () => {
+          const muutos = Math.max(askel * 60, -(osuus.muu || 0));
+          kirjaaMuuAikaAineelle(moduuli.id, muutos, pvm.getTime());
+          piirra();
+        });
+        lisaa(saato, nappi);
+      }
+      lisaa(rivi, saato);
+    }
     lisaa(kortti, rivi);
   }
   return kortti;
@@ -487,5 +534,173 @@ function kalenterinTulevat(merkit, nyt) {
     });
     lisaa(kortti, rivi);
   }
+  return kortti;
+}
+
+/* ==========================================================================
+   Muualla tehty työ
+
+   Kirjan tehtävät ja paperilla laskeminen eivät näy sovelluksen kellossa,
+   joten niitä varten on oma kello. Se käy seinäkellosta eikä tikityksestä:
+   aloitushetki tallennetaan, ja kulunut aika lasketaan siitä. Niin kello
+   kestää sivun sulkemisen, puhelimen lukituksen ja laitteen vaihdon.
+
+   Kirjattu aika menee omaan ämpäriinsä, eikä sekoitu mitattuun. Kalenteri
+   näyttää ne erikseen: "Abiapissa" ja "muualla".
+   ========================================================================== */
+
+/* Yli kuuden tunnin yhtäjaksoinen kirjaus on käytännössä aina unohtunut
+   kello. Sitä ei kirjata kysymättä. */
+const MUUN_KELLON_EPAILYRAJA = 6 * 3600;
+
+let muunKellonAjastin = null;
+
+function muunKellonTila() {
+  const kello = edistyminen && edistyminen.muuKello;
+  return kello && kello.alkoi ? kello : null;
+}
+
+function kaynnistaMuuKello() {
+  edistyminen.muuKello = { alkoi: Date.now(), muokattu: Date.now() };
+  tallenna();
+  piirra();
+}
+
+function peruMuuKello() {
+  edistyminen.muuKello = { alkoi: null, muokattu: Date.now() };
+  tallenna();
+  piirra();
+}
+
+/* Kirjaus voi mennä toiselle aineelle kuin se, joka on auki: kello
+   käynnistetään siitä näkymästä, joka sattuu olemaan esillä, eikä se kerro
+   mitä pöydällä tehdään. Toisen aineen edistyminen luetaan ja kirjoitetaan
+   suoraan, koska vain avoin aine on muistissa. */
+function kirjaaMuuAikaAineelle(aineId, sekunnit, aika) {
+  if (!sekunnit) return;
+  if (aine && aineId === aine.id) {
+    kirjaaMuuAika(sekunnit, aika);
+    edistyminen.aikalokiMuuMuokattu = edistyminen.aikalokiMuuMuokattu || {};
+    edistyminen.aikalokiMuuMuokattu[paivaAvain(aika || Date.now())] = Date.now();
+    tallenna();
+    return;
+  }
+  const moduuli = AINEET.find((m) => m.id === aineId);
+  if (!moduuli) return;
+  try {
+    const raaka = localStorage.getItem(moduuli.tallennusavain);
+    const tiedot = raaka ? JSON.parse(raaka) : {};
+    /* Versionumero on pakko asettaa. Lataaja hylkää ilman sitä koko
+       varaston äänettömästi, jolloin kirjattu aika katoaa lukiessa ja
+       ylikirjoittuu seuraavalla tallennuksella. Aine, jota ei ole vielä
+       avattu, saa tässä ensimmäisen varastonsa; loput kentät täyttyvät
+       oletuksista, kun aine aukeaa. */
+    tiedot.versio = 1;
+    tiedot.aikalokiMuu = tiedot.aikalokiMuu || {};
+    tiedot.aikalokiMuuMuokattu = tiedot.aikalokiMuuMuokattu || {};
+    const paiva = paivaAvain(aika || Date.now());
+    const uusi = Math.max(0, (tiedot.aikalokiMuu[paiva] || 0) + sekunnit);
+    if (uusi) tiedot.aikalokiMuu[paiva] = uusi;
+    else delete tiedot.aikalokiMuu[paiva];
+    tiedot.aikalokiMuuMuokattu[paiva] = Date.now();
+    localStorage.setItem(moduuli.tallennusavain, JSON.stringify(tiedot));
+  } catch { /* tallennus voi olla täynnä; kirjaus menetetään, ei kaadu */ }
+}
+
+/* Pysäytys kysyy aineen: kello käynnistetään siitä näkymästä, joka sattuu
+   olemaan esillä, eikä se tiedä mitä pöydällä tehdään. Oletuksena avoin
+   aine, koska useimmiten se on oikea. */
+function pysaytaMuuKello(kello) {
+  const sekunnit = Math.floor((Date.now() - kello.alkoi) / 1000);
+  if (sekunnit < 60) {
+    if (!confirm(aineTeksti("muuKelloLyhyt",
+      "Alle minuutti. Kirjataanko silti?"))) { peruMuuKello(); return; }
+  }
+
+  avaaLevy(aineTeksti("muuKelloMihin", "Mihin aika kirjataan?"), (sisus, sulje) => {
+    lisaa(sisus, el("p", "t-pieni haalea",
+      `${kalenterinKesto(sekunnit)} · ${new Date(kello.alkoi)
+        .toLocaleDateString(kalenterinKielella("fi-FI", "en-GB"))}`));
+
+    /* Epäilyttävän pitkä mittaus sanotaan ääneen, muttei estetä: kuuden
+       tunnin lukupäivä on mahdollinen, unohtunut kello todennäköisempi. */
+    if (sekunnit > MUUN_KELLON_EPAILYRAJA) {
+      const varo = el("p", "t-pieni yo-viesti");
+      varo.dataset.savy = "varo";
+      varo.textContent = aineTeksti("muuKelloPitka",
+        "Tämä on pitkä yhtäjaksoinen aika. Tarkista, ettei kello jäänyt päälle.");
+      lisaa(sisus, varo);
+    }
+
+    for (const moduuli of AINEET) {
+      const nappi = el("button", "muukello-aine");
+      nappi.type = "button";
+      lisaa(nappi, moduuli.lippu ? lippulaatta(moduuli.lippu) : tunnuslaatta(moduuli));
+      lisaa(nappi, el("span", "kasvaa", moduuli.nimi));
+      nappi.addEventListener("click", () => {
+        kirjaaMuuAikaAineelle(moduuli.id, sekunnit, kello.alkoi);
+        peruMuuKello();
+        sulje();
+      });
+      lisaa(sisus, nappi);
+    }
+  });
+}
+
+/* Kellon kortti tilannesivulle. Käynnissä oleva kello päivittää vain oman
+   lukunsa, ei koko sivua: sekunnin välein piirretty sivu veisi fokuksen
+   ja vierityskohdan. */
+function muunKellonKortti() {
+  const kortti = el("div", "yo-kortti muukello");
+  const kaynnissa = muunKellonTila();
+
+  const ylarivi = el("div", "yo-otsake");
+  lisaa(ylarivi, el("h2", "yo-kortin-otsikko",
+    aineTeksti("muuKelloOtsikko", "Opiskelu muualla")));
+  lisaa(kortti, ylarivi);
+
+  if (!kaynnissa) {
+    lisaa(kortti, el("p", "yo-pieni yo-haalea", aineTeksti("muuKelloSelite",
+      "Kirjan tehtävät ja paperilla laskeminen eivät näy sovelluksen "
+      + "kellossa. Käynnistä tämä, niin aika tulee mukaan.")));
+    const nappi = el("button", "yo-nappi", aineTeksti("muuKelloAloita", "Käynnistä kello"));
+    nappi.type = "button";
+    nappi.dataset.laji = "tumma";
+    nappi.addEventListener("click", kaynnistaMuuKello);
+    lisaa(kortti, lisaa(el("div", "yo-linkit"), nappi));
+    return kortti;
+  }
+
+  const rivi = el("div", "muukello-rivi");
+  const naytto = el("span", "yo-ajanotto-luku",
+    yoAika(Math.floor((Date.now() - kaynnissa.alkoi) / 1000)));
+  naytto.id = "muukello-luku";
+  lisaa(rivi, naytto);
+  lisaa(kortti, rivi);
+
+  if (muunKellonAjastin) clearInterval(muunKellonAjastin);
+  muunKellonAjastin = setInterval(() => {
+    const solmu = document.getElementById("muukello-luku");
+    if (!solmu) { clearInterval(muunKellonAjastin); muunKellonAjastin = null; return; }
+    const nyt = muunKellonTila();
+    if (!nyt) return;
+    solmu.textContent = yoAika(Math.floor((Date.now() - nyt.alkoi) / 1000));
+  }, 1000);
+
+  const napit = el("div", "yo-linkit");
+  const lopeta = el("button", "yo-nappi", aineTeksti("muuKelloLopeta", "Pysäytä ja kirjaa"));
+  lopeta.type = "button";
+  lopeta.dataset.laji = "tumma";
+  lopeta.addEventListener("click", () => pysaytaMuuKello(kaynnissa));
+  lisaa(napit, lopeta);
+  const peru = el("button", "yo-nappi", aineTeksti("muuKelloPeru", "Hylkää"));
+  peru.type = "button";
+  peru.dataset.laji = "vaalea";
+  peru.addEventListener("click", () => {
+    if (confirm(aineTeksti("muuKelloPeruVarmistus",
+      "Hylätäänkö mittaus kirjaamatta?"))) peruMuuKello();
+  });
+  lisaa(napit, peru);
+  lisaa(kortti, napit);
   return kortti;
 }

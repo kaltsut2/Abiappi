@@ -1193,6 +1193,9 @@ function enkkuKoontiSivu() {
     null, null, avaaKalenteri));
   lisaa(juuri, luvut);
 
+  const kello = muunKellonKortti();
+  if (kello) lisaa(juuri, kello);
+
   lisaa(juuri, enkkuOsataulukko(tilanne));
 
   if (yritykset.length) {

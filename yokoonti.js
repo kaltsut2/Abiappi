@@ -195,6 +195,9 @@ function yoKoontiSivu() {
     null, null, avaaKalenteri));
   lisaa(juuri, luvut);
 
+  const muukello = muunKellonKortti();
+  if (muukello) lisaa(juuri, muukello);
+
   /* Kurssitaulukko */
   const kurssikortti = el("div", "yo-kortti");
   const ylarivi = el("div", "yo-otsake");
