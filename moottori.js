@@ -21,6 +21,40 @@ function tallennettuAine() {
   try { return localStorage.getItem(AINE_AVAIN); } catch (virhe) { return null; }
 }
 
+/* Avoin välilehti muistetaan ainekohtaisesti. Sivun lataaminen ei ole
+   sovelluksen lopettamista vaan tauko kesken työn, ja takaisin pudottaminen
+   Tilanne-sivulle tarkoitti, että paikka piti hakea uudestaan joka kerta.
+   Ainekohtaisesti siksi, että aineen vaihto palaa siihen, mitä siinä
+   aineessa viimeksi tehtiin. */
+const LEHTI_AVAIN = "abisanakirja.valilehti";
+
+function tallennetutLehdet() {
+  try { return JSON.parse(localStorage.getItem(LEHTI_AVAIN)) || {}; }
+  catch (virhe) { return {}; }
+}
+
+function muistaLehti(aineId, lehtiId) {
+  if (!aineId) return;
+  try {
+    const lehdet = tallennetutLehdet();
+    lehdet[aineId] = lehtiId;
+    localStorage.setItem(LEHTI_AVAIN, JSON.stringify(lehdet));
+  } catch (virhe) { /* ei kriittinen */ }
+}
+
+/* Palautetaan vain jos lehti on yhä olemassa eikä ole piilossa tässä
+   ruutukoossa: työpöydällä avattu Tehtävät ei saa jäädä puhelimeen
+   tyhjäksi näkymäksi. */
+function muistettuLehti(moduuli) {
+  const oletus = moduuli.oletusValilehti || moduuli.valilehdet[0].id;
+  const muistettu = tallennetutLehdet()[moduuli.id];
+  if (!muistettu) return oletus;
+  const lehti = moduuli.valilehdet.concat([ASETUSLEHTI])
+    .find((v) => v.id === muistettu);
+  if (!lehti || lehtiPiilossa(lehti)) return oletus;
+  return muistettu;
+}
+
 /* Aineen vaihto lataa sivun uudestaan. Moduulit pitävät omaa tilaansa
    moduulitason muuttujissa – istunnot, haku, avatut luvut – ja niiden
    siivoaminen käsin jättäisi varmasti jotain väliin. Lataus on sekä
@@ -1098,6 +1132,7 @@ leveaRuutu.addEventListener("change", () => {
   const lehti = nykyinenLehti();
   if (lehti && lehtiPiilossa(lehti) && lehti.id !== "opi") {
     valilehti = aine.oletusValilehti || aine.valilehdet[0].id;
+    muistaLehti(aine.id, valilehti);
   }
   /* Palkki piirretään kokonaan uudelleen: välilehtijoukko eroaa kokojen
      välillä, joten pelkkä siirto jättäisi väärät painikkeet paikalleen. */
@@ -1452,6 +1487,7 @@ function vaihdaValilehti(uusi) {
   }
   sijainnit[valilehti] = window.scrollY;
   valilehti = uusi;
+  muistaLehti(aine && aine.id, uusi);
   // Kun tullaan tietyn sanan kohdalle, näkymä vierittää sinne itse. Tallennetun
   // sijainnin palauttaminen kumoaisi sen, joten se ohitetaan.
   const kohdistetaan = uusi === "teoria" && teoriaKohdistus;
@@ -1630,7 +1666,7 @@ function kaynnista() {
   /* Vain yksi aine: etusivulla ei olisi mitään valittavaa. */
   if (!aine && AINEET.length === 1) aine = AINEET[0];
   if (!aine) { piirraEtusivu(); return; }
-  valilehti = aine.oletusValilehti || aine.valilehdet[0].id;
+  valilehti = muistettuLehti(aine);
 
   /* Latausteksti kertoo mitä ladataan. Sama teksti kaikille aineille olisi
      merkki siitä, ettei kenenkään ole tarvinnut odottaa matematiikan

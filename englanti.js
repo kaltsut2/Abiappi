@@ -996,32 +996,36 @@ const HARJOITUKSET = [
     tyhjaSyy: "No irregular forms in this material" },
   { id: "rektio",      osasto: "Prepositiot", vari: "var(--luokka-prepositio)", kuvake: KUVAKKEET.rektio,
     nimi: "Preposition gaps", kuvaus: "Verb, adjective or noun + preposition", tee: rektioTehtavat,
-    tyhjaSyy: "Aineistossa ei ole rektioita" },
+    tyhjaSyy: "No preposition gaps in this material" },
   { id: "fraasiverbi", osasto: "Prepositiot", vari: "var(--huomio)",            kuvake: KUVAKKEET.muodot,
     nimi: "Phrasal verbs",   kuvaus: "The verb is shown, the particle is missing",               tee: fraasiverbiTehtavat,
     tyhjaSyy: "No phrasal verbs in this material" },
   { id: "prepilmaus",  osasto: "Prepositiot", vari: "var(--luokka-ilmaus)",     kuvake: KUVAKKEET.paikka,
     nimi: "Prepositional phrases", kuvaus: "Set phrase with the opening preposition missing", tee: prepositioilmausTehtavat,
-    tyhjaSyy: "Aineistossa ei ole prepositioilmauksia" },
+    tyhjaSyy: "No prepositional phrases in this material" },
   { id: "vastakohta",  osasto: "Merkitys",    vari: "var(--luokka-adjektiivi)", kuvake: KUVAKKEET.vastakohta,
     nimi: "Opposites",       kuvaus: "See a word, write its opposite",           tee: vastakohtaTehtavat,
-    tyhjaSyy: "Aineistossa ei ole vastakohtapareja" },
+    tyhjaSyy: "No opposite pairs in this material" },
   { id: "lause",       osasto: "Merkitys",    vari: "var(--luokka-verbi)",      kuvake: KUVAKKEET.lause,
     nimi: "Word from a sentence", kuvaus: "A Finnish sentence into English",              tee: lauseTehtavat,
-    tyhjaSyy: "Aineistossa ei ole esimerkkilauseita" },
+    tyhjaSyy: "No example sentences in this material" },
 ];
 
 const OSASTOT = [
-  { nimi: "Forms",       vari: "var(--korostus-kirkas)",   kuvake: KUVAKKEET.taivutus },
-  { nimi: "Prepositions", vari: "var(--luokka-prepositio)", kuvake: KUVAKKEET.paikka },
-  { nimi: "Meaning",     vari: "var(--huomio)",            kuvake: KUVAKKEET.lause },
+  /* Tunnus on erillään nimestä: harjoitukset viittaavat osastoon
+     tunnuksella, joten näytettävän nimen kääntäminen ei saa katkaista
+     yhteyttä. Ensimmäisessä käännöksessä se katkesi ja treenisivu
+     näytti nollaa jokaisessa osastossa. */
+  { id: "Muodot",      nimi: "Forms",        vari: "var(--korostus-kirkas)",   kuvake: KUVAKKEET.taivutus },
+  { id: "Prepositiot", nimi: "Prepositions", vari: "var(--luokka-prepositio)", kuvake: KUVAKKEET.paikka },
+  { id: "Merkitys",    nimi: "Meaning",      vari: "var(--huomio)",            kuvake: KUVAKKEET.lause },
 ];
 
 function naytaHarjoitukset() {
   if (!harjoitusIstunto) {
     const lohko = el("div", "pino");
     for (const osasto of OSASTOT) {
-      const kuuluvat = HARJOITUKSET.filter((h) => h.osasto === osasto.nimi);
+      const kuuluvat = HARJOITUKSET.filter((h) => h.osasto === osasto.id);
       const maarat = kuuluvat.map((h) => h.tee().length);
       lisaa(lohko, osastonOtsikko(osasto, maarat.reduce((a, b) => a + b, 0)));
       const lista = el("div", "rivilista");
