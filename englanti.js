@@ -868,23 +868,48 @@ function taivutusTehtavat() {
 /* Rektio = verbin, adjektiivin tai substantiivin vaatima prepositio
    (depend on, good at, reason for). Aukko viedään esimerkkilauseeseen aina
    kun sellainen on, koska kokeessa prepositio valitaan lauseen sisällä. */
+/* Säännönmukainen lauseke yhdelle vaihtoehdolle. Rektiot ovat lyhyitä
+   sanoja, mutta esimerkiksi "to" esiintyy myös infinitiivissä, joten
+   osuman on oltava kokonainen sana. */
+const rektiokuvio = (vaihtoehto) =>
+  new RegExp("(^|\\s)" + vaihtoehto.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(\\s|$)");
+
 function rektioTehtavat() {
   const tulos = [];
   for (const sana of suodatetutSanat()) {
     if (!sana.rektio || onFraasiverbi(sana) || !kelpaaKortiksi(sana)) continue;
-    const vaihtoehdot = sana.rektio.split("/").map((p) => p.trim());
-    const ensimmainen = vaihtoehdot[0];
-    const kuvio = new RegExp("(^|\\s)" + ensimmainen + "(\\s|$)");
+    const vaihtoehdot = sana.rektio.split("/").map((p) => p.trim()).filter(Boolean);
+
+    /* Esimerkkilause kelpaa, jos siinä esiintyy jokin vaihtoehdoista – ei
+       vain ensimmäinen. Lause on parempi kysymys kuin pelkkä hakusana,
+       koska rektio valitaan asiayhteydestä. */
     let lause = null;
+    let lauseenVaihtoehto = null;
     for (const esim of sana.esimerkit) {
-      if (esim.en && kuvio.test(esim.en)) { lause = esim; break; }
+      if (!esim.en) continue;
+      const osuva = vaihtoehdot.find((v) => rektiokuvio(v).test(esim.en));
+      if (osuva) { lause = esim; lauseenVaihtoehto = osuva; break; }
     }
-    const pohja = lause ? lause.en : ensimmainenVaihtoehto(sana.englanti);
+
     let kysymys;
-    if (kuvio.test(pohja)) {
-      kysymys = pohja.replace(kuvio, (osuma, a, b) => a + "___" + b);
+    if (lause) {
+      kysymys = lause.en.replace(rektiokuvio(lauseenVaihtoehto),
+                                 (osuma, a, b) => a + "___" + b);
     } else {
-      kysymys = pohja + " ___";
+      /* Hakusana on muotoa "disappointed in/with": koko rektio-osa
+         korvataan aukolla. Aiemmin aukko lisättiin perään ja vastaus jäi
+         näkyviin kysymykseen – pilkkoja oli " / " mutta aineistossa
+         lukee "in/with" ilman välilyöntejä, joten mikään ei osunut. */
+      const perus = ensimmainenVaihtoehto(sana.englanti);
+      const koko = rektiokuvio(sana.rektio.trim());
+      if (koko.test(perus)) {
+        kysymys = perus.replace(koko, (osuma, a, b) => a + "___" + b);
+      } else {
+        const osuva = vaihtoehdot.find((v) => rektiokuvio(v).test(perus));
+        kysymys = osuva
+          ? perus.replace(rektiokuvio(osuva), (osuma, a, b) => a + "___" + b)
+          : perus + " ___";
+      }
     }
     tulos.push({
       tyyppi: "kirjoita",
@@ -1832,6 +1857,13 @@ rekisteroiAine({
     vastaus: "answer",
     hyvaksyOikeaksi: "Accept as correct",
     merkittyOikeaksi: "Marked correct.",
+    palauteOikein: "Correct",
+    palauteMelkein: "Almost – check the accents",
+    palauteVaarin: "Wrong",
+    taivutus: "Forms",
+    myosKay: "Also",
+    tarkkeetVirhe: "The accent matters: in the exam this is an error.",
+    yritaUudelleen: "Try again",
     poissaoloOtsikko: "Were you on a break?",
     poissaoloSelite: "The tab was in the background for {aika}. The clock kept "
       + "running the whole time – tell it how much of that was studying.",

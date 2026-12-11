@@ -443,7 +443,7 @@ function vastauslomake({ paikanpitaja, kentat, onTarkista, onJatka }) {
       lisaa(alue, palaute);
       syotelohko.classList.add("poistuu");
       for (const kentta of syotteet) kentta.disabled = true;
-      toiminto.textContent = "Jatka";
+      toiminto.textContent = aineTeksti("jatka", "Jatka");
       toiminto.disabled = true;
       vaihe = "lukossa";
       setTimeout(() => {
@@ -508,9 +508,9 @@ function vaihtoehtolohko(vaihtoehdot, onValinta) {
 function palautelohko(tulos, oikea, lisatieto, kirjoitettu, taivutus) {
   const lohko = el("div", "palaute " + tulos);
   const otsakkeet = {
-    oikein: "Oikein",
-    melkein: "Melkein – tarkista ä/ö/å",
-    vaarin: "Väärin",
+    oikein: aineTeksti("palauteOikein", "Oikein"),
+    melkein: aineTeksti("palauteMelkein", "Melkein – tarkista ä/ö/å"),
+    vaarin: aineTeksti("palauteVaarin", "Väärin"),
   };
   lisaa(lohko, el("div", "otsake", otsakkeet[tulos]));
   if (tulos !== "oikein") {
@@ -524,7 +524,7 @@ function palautelohko(tulos, oikea, lisatieto, kirjoitettu, taivutus) {
   }
   if (taivutus) {
     const rivi = el("div", "taivutus");
-    lisaa(rivi, el("span", "t-nano haalein", "Taivutus "));
+    lisaa(rivi, el("span", "t-nano haalein", aineTeksti("taivutus", "Taivutus") + " "));
     lisaa(rivi, el("span", null, taivutus));
     lisaa(lohko, rivi);
   }
@@ -878,10 +878,19 @@ function harjoitusNakyma(tehtava, indeksi, kokonais, otsikko, onJatka, onTulos) 
           (v) => riisuTarkkeet(normalisoi(v)) === riisuTarkkeet(normalisoi(arvo)));
         const oikeaTeksti = tehtava.vastaukset.join(" / ");
         kirjaa(osui, oikeaTeksti, arvo);
+        /* Kun hyväksyttyjä on useampi, ne näytetään myös oikean vastauksen
+           jälkeen: muuten toinen vaihtoehto jää näkemättä juuri siltä, joka
+           osasi ensimmäisen. */
+        const muut = tehtava.vastaukset.filter((v) => normalisoi(v) !== normalisoi(arvo));
+        const myosKay = osui && muut.length
+          ? `${aineTeksti("myosKay", "Myös")} ${muut.join(" / ")}`
+          : null;
         return {
           tulos: osui ? "oikein" : (tarkkeet ? "melkein" : "vaarin"),
           oikea: oikeaTeksti, kirjoitettu: arvo,
-          lisatieto: tarkkeet ? "Kirjainmerkki ratkaisee: kokeessa tämä on virhe." : null,
+          lisatieto: tarkkeet
+            ? aineTeksti("tarkkeetVirhe", "Kirjainmerkki ratkaisee: kokeessa tämä on virhe.")
+            : myosKay,
           taivutus: aineenLisatieto(tehtava),
           onHyvaksy: osui ? null : hyvaksy,
         };
@@ -1915,7 +1924,7 @@ function lataaAineisto() {
       naytto.textContent = "";
       /* Virheellä on aina ulospääsy: uusi yritys riittää verkkokatkoon, ja
          aiempi edistyminen on tallessa riippumatta siitä onnistuuko lataus. */
-      const uudelleen = nappi("Yritä uudelleen", "ensisijainen", () => {
+      const uudelleen = nappi(aineTeksti("yritaUudelleen", "Yritä uudelleen"), "ensisijainen", () => {
         naytto.textContent = "";
         const odota = el("div", "tyhja");
         lisaa(odota, el("p", "haalea", aine.latausteksti || "Ladataan…"));
