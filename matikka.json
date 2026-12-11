@@ -9531,212 +9531,416 @@
    "saanto": "vektori-kohtisuoruus"
   },
   {
-   "id": "maa5-ehto-logaritmi",
-   "tyyppi": "maarittelyehto",
-   "alaluku": "5.7 Logaritmi ja logaritmin laskusäännöt",
-   "perustelu": "Logaritmin sisus on oltava aidosti positiivinen.",
+   "id": "maa5-saanto-radiaani",
+   "tyyppi": "laskusaanto",
+   "alaluku": "5.1 Suunnattu kulma ja radiaani",
+   "perustelu": "Radiaani on kaaren pituuden ja säteen suhde, $x = \\frac{b}{r}$. Koska kumpikin on pituus, osamäärä on puhdas luku ilman yksikköä – siksi radiaaneja ei tarvitse merkitä mitenkään. Yhden radiaanin kulmassa kaari on tasan säteen mittainen. Koko kehän pituus on $2\\pi r$, joten täysi kierros on $\\frac{2\\pi r}{r} = 2\\pi$ radiaania.",
    "vaihtoehdot": [
     {
      "oikein": true,
-     "kaava": "x > 3"
+     "kaava": "x = \\frac{b}{r}"
     },
     {
-     "miksi": "Nolla ei kelpaa logaritmille, toisin kuin neliöjuurelle.",
-     "kaava": "x \\geq 3"
+     "miksi": "Osamäärä on ylösalaisin. Tällöin suuri säde antaisi suuren kulman, vaikka kulma ei riipu ympyrän koosta lainkaan.",
+     "kaava": "x = \\frac{r}{b}"
     },
     {
-     "miksi": "Logaritmi ei ole nimittäjä – negatiivinen sisus on ongelma, ei nolla.",
-     "kaava": "x \\neq 3"
+     "miksi": "Tämä on kaaren pituuden kaava asteista. Radiaanin määritelmässä ei esiinny astelukuja.",
+     "kaava": "x = \\frac{\\alpha}{360^{\\circ}} \\cdot 2\\pi r"
     },
     {
-     "miksi": "Epäyhtälö on väärinpäin: $x - 3 > 0$ antaa $x > 3$.",
-     "kaava": "x < 3"
+     "miksi": "Tulo kasvaisi ympyrän koon mukana. Kulma on sama riippumatta siitä, kuinka suurta ympyrää katsotaan.",
+     "kaava": "x = br"
     }
    ],
-   "kysymys": "Millä ehdolla lauseke on määritelty?",
-   "kaava": "\\ln(x - 3)",
-   "saanto": "logaritmi"
+   "kysymys": "Miten kulma radiaaneina määritellään?",
+   "saanto": "radiaani"
+  },
+  {
+   "id": "maa5-valivaihe-asteet-radiaaneiksi",
+   "tyyppi": "valivaihe",
+   "alaluku": "5.1 Suunnattu kulma ja radiaani",
+   "perustelu": "Muunnos perustuu yhtälöön $180^{\\circ} = \\pi$. Asteista radiaaneihin kerrotaan siis $\\frac{\\pi}{180^{\\circ}}$: $135^{\\circ} \\cdot \\frac{\\pi}{180^{\\circ}} = \\frac{135\\pi}{180} = \\frac{3\\pi}{4}$. Suunnan muistaa tarkistamalla suuruusluokan – radiaaniluvun pitää olla selvästi astelukua pienempi, koska täysi kierros on $2\\pi \\approx 6{,}28$ eikä $360$.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "135^{\\circ} \\cdot \\frac{\\pi}{180^{\\circ}} = \\frac{3\\pi}{4}"
+    },
+    {
+     "miksi": "Kerroin on ylösalaisin. Tämä muuntaa radiaaneista asteiksi, jolloin tulos olisi valtava eikä vastaisi mitään kulmaa.",
+     "kaava": "135 \\cdot \\frac{180}{\\pi}"
+    },
+    {
+     "miksi": "Jakaja on $180$, ei $360$. Yhtälö on $180^{\\circ} = \\pi$, ei $360^{\\circ} = \\pi$.",
+     "kaava": "135 \\cdot \\frac{\\pi}{360} = \\frac{3\\pi}{8}"
+    },
+    {
+     "miksi": "Astelukua ei voi käyttää sellaisenaan radiaanina. Luku $135$ radiaania olisi yli 21 täyttä kierrosta.",
+     "kaava": "135"
+    }
+   ],
+   "kysymys": "Montako radiaania on $135^{\\circ}$?",
+   "saanto": "radiaani-muunnos"
+  },
+  {
+   "id": "maa5-valivaihe-radiaanit-asteiksi",
+   "tyyppi": "valivaihe",
+   "alaluku": "5.1 Suunnattu kulma ja radiaani",
+   "perustelu": "Radiaaneista asteisiin kerrotaan $\\frac{180^{\\circ}}{\\pi}$, jolloin $\\frac{5\\pi}{6} \\cdot \\frac{180^{\\circ}}{\\pi} = \\frac{5 \\cdot 180^{\\circ}}{6} = 150^{\\circ}$. Pii supistuu pois, mikä on hyvä tarkistus: jos vastaukseen jää $\\pi$, kerroin oli väärinpäin. Tuloksen järkevyyden näkee myös siitä, että $\\frac{5\\pi}{6}$ on hieman alle $\\pi$ eli hieman alle $180^{\\circ}$.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "\\frac{5\\pi}{6} \\cdot \\frac{180^{\\circ}}{\\pi} = 150^{\\circ}"
+    },
+    {
+     "miksi": "Kerroin on ylösalaisin, jolloin pii ei supistu vaan jää vastaukseen neliöityneenä. Astelukuun ei kuulu piitä.",
+     "kaava": "\\frac{5\\pi}{6} \\cdot \\frac{\\pi}{180^{\\circ}}"
+    },
+    {
+     "miksi": "Kertoja on $180^{\\circ}$, ei $360^{\\circ}$. Tämä antaisi $300^{\\circ}$, mikä on enemmän kuin puoli kierrosta – ristiriidassa sen kanssa että kulma on alle $\\pi$.",
+     "kaava": "\\frac{5\\pi}{6} \\cdot \\frac{360^{\\circ}}{\\pi} = 300^{\\circ}"
+    },
+    {
+     "miksi": "Piin tilalle ei sijoiteta lukuarvoa vaan se supistuu pois. Likiarvon käyttö tuottaisi tarpeetonta pyöristysvirhettä.",
+     "kaava": "\\frac{5 \\cdot 3{,}14}{6} \\approx 2{,}6^{\\circ}"
+    }
+   ],
+   "kysymys": "Montako astetta on $\\frac{5\\pi}{6}$ radiaania?",
+   "saanto": "radiaani-muunnos"
+  },
+  {
+   "id": "maa5-perustelu-radiaani-yksikoton",
+   "tyyppi": "perustelu",
+   "alaluku": "5.1 Suunnattu kulma ja radiaani",
+   "perustelu": "Radiaani määritellään kahden pituuden suhteena: kaaren pituus jaettuna säteellä. Kun metrit jaetaan metreillä, ne supistuvat pois ja jäljelle jää puhdas luku. Tästä seuraa kaksi asiaa: radiaanille ei tarvita omaa merkkiä, ja kulma on sama riippumatta ympyrän koosta – kaksinkertainen säde tuottaa kaksinkertaisen kaaren, ja suhde pysyy samana.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Radiaani on kahden pituuden suhde, jolloin yksiköt supistuvat pois."
+    },
+    {
+     "miksi": "Radiaani on hyvin määritelty suure, ei sopimuksenvarainen. Asteet sen sijaan ovat sopimus: ympyrä jaettiin aikoinaan 360 osaan.",
+     "teksti": "Radiaani on sopimuksenvarainen eikä siksi tarvitse yksikköä."
+    },
+    {
+     "miksi": "Pienuus ei tee yksiköstä tarpeetonta. Millimetri on pieni mutta tarvitsee silti yksikön.",
+     "teksti": "Radiaani on niin pieni yksikkö, ettei sitä merkitä."
+    },
+    {
+     "miksi": "Radiaani ei ole likiarvo asteelle vaan oma täsmällinen tapansa ilmaista kulma. Muunnos niiden välillä on tarkka.",
+     "teksti": "Radiaani on asteen likiarvo."
+    }
+   ],
+   "kysymys": "Miksi radiaanille ei merkitä yksikköä?",
+   "saanto": "radiaani"
+  },
+  {
+   "id": "maa5-ehto-suunnattu-kulma",
+   "tyyppi": "maarittelyehto",
+   "alaluku": "5.1 Suunnattu kulma ja radiaani",
+   "perustelu": "Suunnattu kulma voi olla mikä tahansa reaaliluku. Positiivinen tarkoittaa kiertoa vastapäivään ja negatiivinen myötäpäivään, eikä kierrosten määrälle ole ylärajaa: $5\\pi$ on kaksi ja puoli kierrosta vastapäivään. Tämä on olennaista trigonometrisissa yhtälöissä, joissa ratkaisuja on äärettömän monta – juuri siksi vastaukseen kuuluu $n \\in \\mathbb{Z}$.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "x \\in \\mathbb{R}"
+    },
+    {
+     "miksi": "Tämä rajaisi yhteen kierrokseen eikä sallisi negatiivisia kulmia. Suunnatun kulman koko idea on, että kiertää voi kumpaan suuntaan tahansa ja monta kierrosta.",
+     "kaava": "0 \\leq x < 2\\pi"
+    },
+    {
+     "miksi": "Negatiivinen kulma on sallittu: se tarkoittaa kiertoa myötäpäivään. Esimerkiksi $-\\frac{\\pi}{2}$ on sama suunta kuin $\\frac{3\\pi}{2}$.",
+     "kaava": "x \\geq 0"
+    },
+    {
+     "miksi": "Kulman ei tarvitse olla kokonaisluku radiaaneina. Useimmat kulmat ovat murtolukuja piistä, kuten $\\frac{\\pi}{4}$.",
+     "kaava": "x \\in \\mathbb{Z}"
+    }
+   ],
+   "kysymys": "Mitä arvoja suunnattu kulma voi saada?",
+   "saanto": "radiaani"
+  },
+  {
+   "id": "maa5-saanto-yksikkoympyra",
+   "tyyppi": "laskusaanto",
+   "alaluku": "5.2 Yksikköympyrä",
+   "perustelu": "Yksikköympyrässä säde on yksi, ja kehäpisteen koordinaatit ovat suoraan $(\\cos\\alpha, \\sin\\alpha)$. Tämä on itse asiassa sinin ja kosinin yleinen määritelmä: suorakulmaisessa kolmiossa ne määriteltäisiin vain teräville kulmille, mutta yksikköympyrä laajentaa ne kaikille kulmille. Muistisääntö: kosini on vaakasuunta eli $x$, sini pystysuunta eli $y$ – aakkosjärjestys auttaa.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "x = \\cos \\alpha, \\quad y = \\sin \\alpha"
+    },
+    {
+     "miksi": "Koordinaatit ovat toisin päin. Kulmalla $0$ piste on kohdassa $(1,0)$, ja koska $\\cos 0 = 1$, kosinin on oltava $x$-koordinaatti.",
+     "kaava": "x = \\sin \\alpha, \\quad y = \\cos \\alpha"
+    },
+    {
+     "miksi": "Tangentti ei ole kehäpisteen koordinaatti vaan niiden osamäärä. Se voi kasvaa rajatta, kun koordinaatit pysyvät välillä $[-1,1]$.",
+     "kaava": "x = \\tan \\alpha, \\quad y = \\cot \\alpha"
+    },
+    {
+     "miksi": "Säde on yksikköympyrässä tasan yksi, joten sitä ei kirjoiteta näkyviin. Tämä kaava pätisi yleiselle ympyrälle.",
+     "kaava": "x = r\\cos \\alpha, \\quad y = r\\sin \\alpha"
+    }
+   ],
+   "kysymys": "Mitkä ovat yksikköympyrän kehäpisteen koordinaatit kulmalla $\\alpha$?",
+   "saanto": "yksikkoympyra"
+  },
+  {
+   "id": "maa5-perustelu-peruskaava",
+   "tyyppi": "perustelu",
+   "alaluku": "5.2 Yksikköympyrä",
+   "perustelu": "Yksikköympyrän kehäpiste on $(\\cos x, \\sin x)$, ja sen etäisyys origosta on säde eli $1$. Etäisyyskaava antaa $\\sqrt{\\cos^2 x + \\sin^2 x} = 1$, ja neliöimällä saadaan $\\sin^2 x + \\cos^2 x = 1$. Peruskaava on siis Pythagoraan lause yksikköympyrässä, ei erillinen muistettava sääntö. Tämän ymmärtäminen auttaa myös palauttamaan kaavan mieleen kokeessa, jos se unohtuu.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Pythagoraan lause: kehäpisteen etäisyys origosta on säde eli 1."
+    },
+    {
+     "miksi": "Kolmion kulmasumma koskee kulmia, eikä siitä seuraa mitään sinin ja kosinin neliöiden summasta.",
+     "teksti": "Kolmion kulmien summa on $180^{\\circ}$."
+    },
+    {
+     "miksi": "Kaksinkertaisen kulman kaavat johdetaan peruskaavasta, eivät toisin päin. Peruskaava on perustavampi tulos.",
+     "teksti": "Kaksinkertaisen kulman kaava $\\cos 2x = \\cos^2 x - \\sin^2 x$."
+    },
+    {
+     "miksi": "Tangentin määritelmä on sinin ja kosinin osamäärä. Siitä ei seuraa niiden neliöiden summaa.",
+     "teksti": "Tangentin määritelmä $\\tan x = \\frac{\\sin x}{\\cos x}$."
+    }
+   ],
+   "kysymys": "Millä perustellaan kaava $\\sin^2 x + \\cos^2 x = 1$?",
+   "saanto": "trig-perusyhtalo"
+  },
+  {
+   "id": "maa5-valivaihe-peruskaava",
+   "tyyppi": "valivaihe",
+   "alaluku": "5.2 Yksikköympyrä",
+   "perustelu": "Peruskaavasta $\\sin^2 x + \\cos^2 x = 1$ saadaan $\\cos^2 x = 1 - \\left(\\frac{3}{5}\\right)^2 = 1 - \\frac{9}{25} = \\frac{16}{25}$, joten $\\cos x = \\pm\\frac{4}{5}$. Neliöjuuri tuottaa kaksi merkkiä, ja oikean valinta vaatii tiedon neljänneksestä: ensimmäisessä kosini on positiivinen, toisessa negatiivinen. Ilman lisätietoa molemmat ovat mahdollisia, ja merkin unohtaminen on tavallinen virhe.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "\\cos x = \\pm\\sqrt{1 - \\tfrac{9}{25}} = \\pm\\tfrac{4}{5}"
+    },
+    {
+     "miksi": "Vain positiivinen juuri on huomioitu. Kosini on negatiivinen vasemmanpuoleisissa neljänneksissä, joten toinenkin vaihtoehto on mahdollinen.",
+     "kaava": "\\cos x = \\tfrac{4}{5}"
+    },
+    {
+     "miksi": "Peruskaavassa esiintyvät neliöt, ei luvut sellaisenaan. Suora vähennys antaisi $\\frac{2}{5}$, mikä ei toteuta peruskaavaa.",
+     "kaava": "\\cos x = 1 - \\tfrac{3}{5} = \\tfrac{2}{5}"
+    },
+    {
+     "miksi": "Neliöjuuri on jäänyt ottamatta: $\\frac{16}{25}$ on kosinin neliö, ei kosini.",
+     "kaava": "\\cos x = \\tfrac{16}{25}"
+    }
+   ],
+   "kysymys": "Tiedetään, että $\\sin x = \\frac{3}{5}$. Mikä on $\\cos x$?",
+   "saanto": "trig-perusyhtalo"
+  },
+  {
+   "id": "maa5-valivaihe-merkkikaavio",
+   "tyyppi": "valivaihe",
+   "alaluku": "5.2 Yksikköympyrä",
+   "perustelu": "Kulma $\\frac{3\\pi}{4}$ on $135^{\\circ}$ eli toisessa neljänneksessä, jossa kehäpiste on vasemmalla ylhäällä. Koordinaateista $x$ on negatiivinen ja $y$ positiivinen, joten kosini on negatiivinen ja sini positiivinen. Merkkikaavion muistaa suoraan koordinaateista: sini on positiivinen ylemmissä neljänneksissä ja kosini oikeanpuoleisissa.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "$\\sin$ on positiivinen ja $\\cos$ negatiivinen."
+    },
+    {
+     "miksi": "Tämä pätee ensimmäisessä neljänneksessä eli kulmilla alle $\\frac{\\pi}{2}$. Kulma $\\frac{3\\pi}{4}$ on jo ohittanut pystyakselin.",
+     "teksti": "Molemmat ovat positiivisia."
+    },
+    {
+     "miksi": "Merkit ovat toisin päin. Toisessa neljänneksessä piste on ylhäällä, joten $y$-koordinaatti eli sini on positiivinen.",
+     "teksti": "$\\sin$ on negatiivinen ja $\\cos$ positiivinen."
+    },
+    {
+     "miksi": "Molemmat ovat negatiivisia kolmannessa neljänneksessä, eli välillä $\\pi$ ja $\\frac{3\\pi}{2}$. Kulma $\\frac{3\\pi}{4}$ on sitä ennen.",
+     "teksti": "Molemmat ovat negatiivisia."
+    }
+   ],
+   "kysymys": "Mitkä ovat sinin ja kosinin merkit kulmalla $\\frac{3\\pi}{4}$?",
+   "saanto": "yksikkoympyra"
+  },
+  {
+   "id": "maa5-ehto-tan-yksikkoympyra",
+   "tyyppi": "maarittelyehto",
+   "alaluku": "5.2 Yksikköympyrä",
+   "perustelu": "Tangentti määritellään osamääränä $\\tan\\alpha = \\frac{\\sin\\alpha}{\\cos\\alpha}$, joten nimittäjä ei saa olla nolla. Kosini on nolla silloin kun kehäpiste on pystyakselilla eli kulmilla $\\frac{\\pi}{2} + n\\pi$. Näissä kohdissa tangenttia ei ole määritelty, ja juuri siksi tangenttifunktion kuvaajassa on pystysuorat asymptootit näillä kohdilla.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "\\cos \\alpha \\neq 0"
+    },
+    {
+     "miksi": "Sini saa olla nolla. Silloin tangentti on nolla, mikä on täysin kelvollinen arvo – esimerkiksi $\\tan 0 = 0$.",
+     "kaava": "\\sin \\alpha \\neq 0"
+    },
+    {
+     "miksi": "Kumpikaan ei tarvitse olla nollasta eroava yhtä aikaa. Vain nimittäjä rajoittaa, ja osoittaja saa olla nolla.",
+     "kaava": "\\sin \\alpha \\neq 0 \\text{ ja } \\cos \\alpha \\neq 0"
+    },
+    {
+     "miksi": "Kulmalle ei ole väliehtoa. Tangentti on määritelty kaikilla kulmilla paitsi niillä, joissa kosini nollautuu.",
+     "kaava": "0 < \\alpha < \\frac{\\pi}{2}"
+    }
+   ],
+   "kysymys": "Milloin $\\tan\\alpha$ on määritelty?",
+   "saanto": "tan-yksikkoympyra"
+  },
+  {
+   "id": "maa5-miten-peruskaava",
+   "tyyppi": "lahestymistapa",
+   "alaluku": "5.2 Yksikköympyrä",
+   "tehtavananto": "Tiedetään, että $\\cos x = -\\frac{12}{13}$ ja $x$ on toisessa neljänneksessä. Määritä $\\sin x$ ja $\\tan x$.",
+   "kysymys": "Miten etenet?",
+   "perustelu": "Peruskaava antaa sinin neliön: $\\sin^2 x = 1 - \\frac{144}{169} = \\frac{25}{169}$, joten $\\sin x = \\pm\\frac{5}{13}$. Merkin valinta tulee neljänneksestä: toisessa neljänneksessä kehäpiste on ylhäällä, joten sini on positiivinen ja $\\sin x = \\frac{5}{13}$. Tangentti saadaan osamääränä $\\frac{5/13}{-12/13} = -\\frac{5}{12}$. Juuri neljänneksen antama merkkitieto on tässä ratkaiseva – ilman sitä vastauksia olisi kaksi.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Ratkaise sini peruskaavasta, valitse merkki neljänneksen perusteella ja laske tangentti osamääränä."
+    },
+    {
+     "miksi": "Pelkkä peruskaava jättää merkin auki. Molemmat vaihtoehdot toteuttavat kaavan, joten neljännes tarvitaan valintaan.",
+     "teksti": "Ratkaise sini peruskaavasta ja valitse positiivinen juuri aina."
+    },
+    {
+     "miksi": "Käänteisfunktio antaa kulman, mikä on kiertotie ja tuottaa pyöristysvirhettä. Peruskaava antaa tarkat murtoluvut suoraan.",
+     "teksti": "Laske ensin kulma käänteisfunktiolla ja sijoita se siniin ja tangenttiin."
+    },
+    {
+     "miksi": "Sini ja kosini eivät ole toistensa vastalukuja. Peruskaava sitoo niiden neliöt, ei niitä itseään.",
+     "teksti": "Päättele, että $\\sin x = \\frac{12}{13}$, koska kosini on negatiivinen."
+    }
+   ],
+   "saanto": "trig-perusyhtalo"
   },
   {
    "id": "maa5-ehto-tan",
    "tyyppi": "maarittelyehto",
    "alaluku": "5.3 Sini- ja kosinifunktio",
-   "perustelu": "Tangentti on sinin ja kosinin osamäärä, joten kosini ei saa olla nolla.",
+   "perustelu": "Tangentti on osamäärä $\\frac{\\sin x}{\\cos x}$, joten se on määrittelemätön siellä missä kosini on nolla. Kosini nollautuu pystyakselilla eli kohdissa $\\frac{\\pi}{2}$, $\\frac{3\\pi}{2}$ ja niin edelleen – kaikki nämä saadaan muodosta $\\frac{\\pi}{2} + n\\pi$. Väli on $\\pi$ eikä $2\\pi$, koska kosini nollautuu kahdesti kierroksen aikana. Näissä kohdissa tangenttifunktion kuvaajassa on asymptootti.",
    "vaihtoehdot": [
     {
      "oikein": true,
      "kaava": "x \\neq \\frac{\\pi}{2} + n\\pi,\\ n \\in \\mathbb{Z}"
     },
     {
-     "miksi": "Yksi kohta ei riitä: tangentti on jaksollinen ja katkoksia on äärettömän monta.",
-     "kaava": "x \\neq \\frac{\\pi}{2}"
+     "miksi": "Väli on $\\pi$, ei $2\\pi$. Kosini nollautuu kaksi kertaa kierroksella, kohdissa $\\frac{\\pi}{2}$ ja $\\frac{3\\pi}{2}$, joten tämä jättäisi puolet pois.",
+     "kaava": "x \\neq \\frac{\\pi}{2} + n \\cdot 2\\pi"
     },
     {
-     "miksi": "Sinin nollakohdat eivät rajoita tangenttia – siellä tangentti on nolla.",
+     "miksi": "Nämä ovat sinin nollakohdat. Siellä tangentti on nolla eikä määrittelemätön – osoittajan nollautuminen on eri asia kuin nimittäjän.",
      "kaava": "x \\neq n\\pi"
     },
     {
-     "miksi": "Tangentti on määritelty negatiivisillakin arvoilla.",
+     "miksi": "Tangentti on määritelty myös negatiivisilla kulmilla. Rajoitus koskee vain kosinin nollakohtia, ei kulman etumerkkiä.",
      "kaava": "x > 0"
     }
    ],
-   "kysymys": "Millä ehdolla funktio on määritelty?",
-   "kaava": "f(x) = \\tan x",
+   "kysymys": "Mikä on tangenttifunktion määrittelyjoukko?",
    "saanto": "tan-ominaisuudet"
   },
   {
-   "id": "maa5-saanto-logtulo",
+   "id": "maa5-saanto-arvojoukko",
    "tyyppi": "laskusaanto",
-   "alaluku": "5.7 Logaritmi ja logaritmin laskusäännöt",
-   "perustelu": "Tulon logaritmi hajoaa summaksi.",
+   "alaluku": "5.3 Sini- ja kosinifunktio",
+   "perustelu": "Sini ja kosini ovat yksikköympyrän kehäpisteen koordinaatteja, ja koska säde on yksi, kumpikaan koordinaatti ei voi ylittää yhtä eikä alittaa miinus yhtä. Arvojoukko on siis $[-1, 1]$. Tästä seuraa käytännön tarkistus: jos yhtälöksi tulee vaikka $\\sin x = 2$, ratkaisuja ei ole lainkaan. Tangentilla vastaavaa rajaa ei ole, koska osamäärä voi kasvaa rajatta kosinin lähestyessä nollaa.",
    "vaihtoehdot": [
     {
      "oikein": true,
-     "kaava": "\\log_a x + \\log_a y"
+     "kaava": "[-1, 1]"
     },
     {
-     "miksi": "Kertolasku kuuluisi potenssin säännölle, ei tulolle.",
-     "kaava": "\\log_a x \\cdot \\log_a y"
+     "miksi": "Negatiiviset arvot kuuluvat mukaan: sini on negatiivinen alemmissa neljänneksissä ja kosini vasemmanpuoleisissa.",
+     "kaava": "[0, 1]"
     },
     {
-     "miksi": "Vähennyslasku kuuluu osamäärän logaritmille.",
-     "kaava": "\\log_a x - \\log_a y"
+     "miksi": "Tämä on tangenttifunktion arvojoukko. Sini ja kosini ovat rajoitettuja, koska ne ovat yksikköympyrän koordinaatteja.",
+     "kaava": "\\mathbb{R}"
     },
     {
-     "miksi": "Logaritmi ei jakaudu näin.",
-     "kaava": "\\frac{\\log_a x}{\\log_a y}"
+     "miksi": "Luvut $-1$ ja $1$ kuuluvat arvojoukkoon: $\\sin\\frac{\\pi}{2} = 1$ ja $\\cos\\pi = -1$. Väli on siis suljettu.",
+     "kaava": "(-1, 1)"
     }
    ],
-   "kysymys": "Mihin tämä hajoaa?",
-   "kaava": "\\log_a(xy)",
-   "saanto": "log-tulo"
+   "kysymys": "Mikä on sini- ja kosinifunktion arvojoukko?",
+   "saanto": "sin-ominaisuudet"
   },
   {
-   "id": "maa5-saanto-sinyhtalo",
-   "tyyppi": "laskusaanto",
-   "alaluku": "5.4 Trigonometriset yhtälöt",
-   "perustelu": "Siniyhtälöllä on kaksi ratkaisuperhettä.",
-   "vaihtoehdot": [
-    {
-     "oikein": true,
-     "kaava": "x = y + n \\cdot 2\\pi \\text{ tai } x = \\pi - y + n \\cdot 2\\pi"
-    },
-    {
-     "miksi": "Plus-miinus kuuluu kosiniyhtälölle, ei siniyhtälölle.",
-     "kaava": "x = \\pm y + n \\cdot 2\\pi"
-    },
-    {
-     "miksi": "Jakso $\\pi$ kuuluu tangentille.",
-     "kaava": "x = y + n\\pi"
-    },
-    {
-     "miksi": "Toinen ratkaisuperhe $\\pi - y$ jäi pois.",
-     "kaava": "x = y + n \\cdot 2\\pi"
-    }
-   ],
-   "kysymys": "Mikä on yhtälön $\\sin x = \\sin y$ ratkaisu?",
-   "saanto": "sin-yhtalo"
-  },
-  {
-   "id": "maa5-valivaihe-eksponentti",
+   "id": "maa5-valivaihe-palautuskaava",
    "tyyppi": "valivaihe",
-   "alaluku": "5.6 Eksponenttifunktio ja -yhtälö",
-   "perustelu": "Kun molemmat puolet kirjoitetaan samaan kantaan, eksponentit voi asettaa yhtä suuriksi.",
+   "alaluku": "5.3 Sini- ja kosinifunktio",
+   "perustelu": "Sini on pariton funktio, eli $\\sin(-x) = -\\sin x$. Tämän näkee yksikköympyrästä: kulman vaihtaminen vastakkaiseksi peilaa kehäpisteen $x$-akselin suhteen, jolloin $y$-koordinaatti vaihtaa merkkiä mutta $x$-koordinaatti ei. Siksi kosini on parillinen: $\\cos(-x) = \\cos x$. Parillisuuden ja parittomuuden sekoittaminen on tavallinen virhe, ja peilausajattelu auttaa muistamaan kumpi on kumpi.",
    "vaihtoehdot": [
     {
      "oikein": true,
-     "kaava": "2^{x} = 2^{5}"
+     "kaava": "\\sin(-x) = -\\sin x, \\quad \\cos(-x) = \\cos x"
     },
     {
-     "miksi": "Kantaluvut on saatava samoiksi ennen eksponenttien vertaamista.",
-     "kaava": "x = 32"
+     "miksi": "Merkit ovat toisin päin. Peilaus $x$-akselin suhteen muuttaa pystykoordinaattia eli siniä, ei vaakakoordinaattia eli kosinia.",
+     "kaava": "\\sin(-x) = \\sin x, \\quad \\cos(-x) = -\\cos x"
     },
     {
-     "miksi": "Logaritmi ei ole väärin, mutta samaan kantaan kirjoittaminen on suorempi tie.",
-     "kaava": "x = \\log_{32} 2"
+     "miksi": "Kumpikaan ei säily muuttumattomana. Sini vaihtaa merkkinsä, vaikka kosini ei.",
+     "kaava": "\\sin(-x) = \\sin x, \\quad \\cos(-x) = \\cos x"
     },
     {
-     "miksi": "Kantaluku ei siirry näin.",
-     "kaava": "x^2 = 32"
+     "miksi": "Molemmat eivät vaihda merkkiä. Kosini on parillinen funktio, joten se säilyy ennallaan.",
+     "kaava": "\\sin(-x) = -\\sin x, \\quad \\cos(-x) = -\\cos x"
     }
    ],
-   "kysymys": "Mikä on seuraava välivaihe?",
-   "kaava": "2^x = 32",
-   "saanto": "eksponenttiyhtalo"
+   "kysymys": "Miten $\\sin(-x)$ ja $\\cos(-x)$ palautetaan positiiviseen kulmaan?",
+   "saanto": "palautus-sin"
   },
   {
-   "id": "maa5-valivaihe-murtopotenssi",
+   "id": "maa5-valivaihe-jakso",
    "tyyppi": "valivaihe",
-   "alaluku": "5.5 Murtopotenssi",
-   "perustelu": "Murtopotenssissa nimittäjä on juuren aste ja osoittaja potenssi.",
+   "alaluku": "5.3 Sini- ja kosinifunktio",
+   "perustelu": "Sinin perusjakso on $2\\pi$, mutta kerroin muuttujan edessä puristaa kuvaajaa. Funktiolle $\\sin(kx)$ jakso on $\\frac{2\\pi}{k}$, joten $\\sin 3x$ käy koko kierroksensa läpi kolme kertaa nopeammin: jakso on $\\frac{2\\pi}{3}$. Kerroin siis lyhentää jaksoa eikä pidennä sitä – suunnan muistaa siitä, että suuri kerroin tarkoittaa nopeaa heilahtelua.",
    "vaihtoehdot": [
     {
      "oikein": true,
-     "kaava": "\\left( \\sqrt[3]{8} \\right)^2 = 2^2 = 4"
+     "kaava": "\\frac{2\\pi}{3}"
     },
     {
-     "miksi": "Osoittaja ja nimittäjä ovat vaihtuneet: $\\frac{2}{3}$ tarkoittaa kuutiojuurta ja toista potenssia.",
-     "kaava": "\\left( \\sqrt{8} \\right)^3"
+     "miksi": "Kerroin jakaa jakson, ei kerro sitä. Tämä antaisi kolme kertaa hitaamman heilahtelun, kun kerroin 3 nimenomaan nopeuttaa sitä.",
+     "kaava": "6\\pi"
     },
     {
-     "miksi": "Murtopotenssi ei tarkoita jakolaskua.",
-     "kaava": "\\frac{8^2}{3}"
+     "miksi": "Tämä on perusjakso ilman kerrointa. Kerroin 3 muuttaa sitä.",
+     "kaava": "2\\pi"
     },
     {
-     "miksi": "Kantaluku ja eksponentti ovat vaihtaneet paikkaa.",
-     "kaava": "\\frac{2}{3} \\cdot 8"
+     "miksi": "Jakso $\\pi$ kuuluu tangenttifunktiolle. Sinin perusjakso on $2\\pi$, josta kerroin jakaa.",
+     "kaava": "\\pi"
     }
    ],
-   "kysymys": "Mihin tämä sievenee?",
-   "kaava": "8^{\\frac{2}{3}}",
-   "saanto": "murtopotenssi"
-  },
-  {
-   "id": "maa5-perustelu-logaritmi",
-   "tyyppi": "perustelu",
-   "alaluku": "5.6 Eksponenttifunktio ja -yhtälö",
-   "perustelu": "Eksponenttifunktion arvojoukko on positiiviset luvut, joten se ei saa koskaan arvoa nolla.",
-   "vaihtoehdot": [
-    {
-     "oikein": true,
-     "teksti": "Eksponenttifunktio saa vain positiivisia arvoja: $a^x > 0$."
-    },
-    {
-     "miksi": "Kantaluvun suuruus ei ratkaise tätä – mikään positiivinen kantaluku ei tuota nollaa.",
-     "teksti": "Kantaluku on suurempi kuin yksi."
-    },
-    {
-     "miksi": "Eksponenttifunktio on määritelty kaikilla reaaliluvuilla.",
-     "teksti": "Funktio ei ole määritelty kaikkialla."
-    },
-    {
-     "miksi": "Logaritmin määrittelyehto koskee logaritmia, ei eksponenttifunktion arvojoukkoa.",
-     "teksti": "Logaritmi ei ole määritelty nollalle."
-    }
-   ],
-   "kysymys": "Millä perustellaan, ettei yhtälöllä $2^x = 0$ ole ratkaisua?",
-   "saanto": "eksponenttifunktio"
+   "kysymys": "Mikä on funktion $f(x) = \\sin 3x$ jakso?",
+   "saanto": "sin-ominaisuudet"
   },
   {
    "id": "maa5-kuvaaja-sin",
    "tyyppi": "kuvaaja",
    "alaluku": "5.3 Sini- ja kosinifunktio",
-   "perustelu": "Sinifunktio alkaa origosta ja on pariton, kosini saa arvon 1 kohdassa $x = 0$.",
+   "perustelu": "Sinin ja kosinin erottaa helpoiten kohdasta $x = 0$: sini kulkee origon kautta ja lähtee nousemaan, kun kosini on huipussaan arvossa $1$. Lisäksi kannattaa tarkistaa amplitudi: perusmuodossa arvot pysyvät välillä $[-1,1]$, joten kuvaaja ei saa nousta ykköstä korkeammalle. Nousevan ja laskevan erottaa suunnasta origon jälkeen.",
    "vaihtoehdot": [
     {
      "oikein": true,
      "lauseke": "sin(x)"
     },
     {
-     "miksi": "Kosini saa arvon 1 kohdassa $x=0$, sini arvon 0.",
+     "miksi": "Kosini saa arvon $1$ kohdassa $x = 0$, kun sinin on oltava siinä nolla. Tämä on nopein tapa erottaa funktiot toisistaan.",
      "lauseke": "cos(x)"
     },
     {
-     "miksi": "Tämä on peilattu sini – se laskee origossa eikä nouse.",
+     "miksi": "Tämä on peilattu sini: se kulkee origon kautta oikein, mutta lähtee laskemaan eikä nousemaan.",
      "lauseke": "-sin(x)"
     },
     {
-     "miksi": "Amplitudi on kaksinkertainen, joten arvojoukko ei ole $[-1,1]$.",
+     "miksi": "Muoto on oikea mutta amplitudi kaksinkertainen. Perusmuotoisen sinin arvojoukko on $[-1,1]$, ei $[-2,2]$.",
      "lauseke": "2*sin(x)"
     }
    ],
@@ -9755,7 +9959,7 @@
    "tyyppi": "kuvaaja",
    "alaluku": "5.3 Sini- ja kosinifunktio",
    "kysymys": "Mikä kuvaaja vastaa yhtälöä?",
-   "kaava": "y = \\\\cos x",
+   "kaava": "y = \\cos x",
    "lauseke": "cos(x)",
    "harhautukset": [
     {
@@ -9770,7 +9974,7 @@
      "kerroin": 1
     }
    ],
-   "perustelu": "Kosini saa arvon 1 kohdassa $x = 0$ ja jakso on $2\\pi$.",
+   "perustelu": "Kosinin tunnistaa kohdasta $x = 0$, jossa se saa suurimman arvonsa $1$ – sini olisi siinä nolla. Jakso on $2\\pi$, eli käyrä toistaa itsensä täyden kierroksen välein, ja arvot pysyvät välillä $[-1,1]$. Kosini on lisäksi parillinen funktio, joten kuvaaja on symmetrinen $y$-akselin suhteen.",
    "ikkuna": {
     "x0": -6.3,
     "x1": 6.3,
@@ -9784,7 +9988,7 @@
    "tyyppi": "kuvaaja",
    "alaluku": "5.3 Sini- ja kosinifunktio",
    "kysymys": "Mikä kuvaaja vastaa yhtälöä?",
-   "kaava": "y = 2 \\\\sin x",
+   "kaava": "y = 2 \\sin x",
    "lauseke": "2*sin(x)",
    "harhautukset": [
     {
@@ -9799,7 +10003,7 @@
      "kerroin": 2
     }
    ],
-   "perustelu": "Kerroin 2 kaksinkertaistaa amplitudin, joten arvojoukko on $[-2, 2]$.",
+   "perustelu": "Kerroin funktion edessä venyttää kuvaajaa pystysuunnassa: $2\\sin x$ saa arvot väliltä $[-2,2]$ eikä $[-1,1]$. Jakso ei muutu lainkaan, koska kerroin on funktion edessä eikä muuttujan vieressä – $\\sin 2x$ puolittaisi jakson mutta jättäisi amplitudin ennalleen. Nämä kaksi menevät helposti sekaisin, ja ero näkyy suoraan kuvaajasta: toinen muuttaa korkeutta, toinen leveyttä.",
    "ikkuna": {
     "x0": -6.3,
     "x1": 6.3,
@@ -9809,31 +10013,108 @@
    "saanto": "sin-ominaisuudet"
   },
   {
-   "id": "maa5-miten-eksponentti",
-   "tyyppi": "lahestymistapa",
-   "alaluku": "5.6 Eksponenttifunktio ja -yhtälö",
-   "tehtavananto": "Ratkaise yhtälö $3^{2x} = 27$.",
-   "kysymys": "Miten etenet?",
-   "perustelu": "Molemmat puolet saadaan samaan kantaan, jolloin eksponentit voi asettaa yhtä suuriksi.",
+   "id": "maa5-saanto-sinyhtalo",
+   "tyyppi": "laskusaanto",
+   "alaluku": "5.4 Trigonometriset yhtälöt",
+   "perustelu": "Siniyhtälöllä on kaksi ratkaisuperhettä, koska sini saa saman arvon kahdessa eri neljänneksessä – esimerkiksi $\\sin\\frac{\\pi}{6} = \\sin\\frac{5\\pi}{6}$. Yksikköympyrässä nämä pisteet ovat peilikuvia pystyakselin suhteen, mistä tulee toinen perhe $\\pi - y$. Jaksollisuus lisää kumpaankin monikerran $n \\cdot 2\\pi$. Toisen perheen unohtaminen on siniyhtälöiden yleisin virhe.",
    "vaihtoehdot": [
     {
      "oikein": true,
-     "teksti": "Kirjoita oikea puoli samaan kantaan ja aseta eksponentit yhtä suuriksi."
+     "kaava": "x = y + n \\cdot 2\\pi \\text{ tai } x = \\pi - y + n \\cdot 2\\pi"
     },
     {
-     "miksi": "Logaritmi toimii, mutta samaan kantaan kirjoittaminen on tässä suorempi ja virheettömämpi tie.",
-     "teksti": "Ota puolittain kymmenkantainen logaritmi ja ratkaise desimaalilukuna."
+     "miksi": "Toinen ratkaisuperhe puuttuu. Puolet ratkaisuista jäisi löytymättä – esimerkiksi $\\sin x = \\frac{1}{2}$ antaisi vain $\\frac{\\pi}{6}$ eikä $\\frac{5\\pi}{6}$.",
+     "kaava": "x = y + n \\cdot 2\\pi"
     },
     {
-     "miksi": "Eksponenttia ei voi siirtää kertoimeksi jakamalla.",
-     "teksti": "Jaa molemmat puolet kolmella."
+     "miksi": "Plus-miinus kuuluu kosiniyhtälölle. Kosini on parillinen, joten sen ratkaisut ovat symmetrisiä vaaka-akselin suhteen – sinillä symmetria on pystyakselin suhteen.",
+     "kaava": "x = \\pm y + n \\cdot 2\\pi"
     },
     {
-     "miksi": "Neliöjuuri ei poista eksponenttia, jossa on muuttuja.",
-     "teksti": "Ota puolittain neliöjuuri."
+     "miksi": "Jakso $\\pi$ kuuluu tangentille. Sinin jakso on $2\\pi$, joten monikerta on $n \\cdot 2\\pi$.",
+     "kaava": "x = y + n\\pi"
     }
    ],
-   "saanto": "eksponenttiyhtalo"
+   "kysymys": "Miten yhtälön $\\sin x = \\sin y$ kaikki ratkaisut esitetään?",
+   "saanto": "sin-yhtalo"
+  },
+  {
+   "id": "maa5-saanto-cosyhtalo",
+   "tyyppi": "laskusaanto",
+   "alaluku": "5.4 Trigonometriset yhtälöt",
+   "perustelu": "Kosiniyhtälön ratkaisut ovat $x = \\pm y + n \\cdot 2\\pi$. Plus-miinus kattaa molemmat perheet kerralla, koska kosini on parillinen: $\\cos(-y) = \\cos y$. Yksikköympyrässä samat kosinin arvot ovat peilikuvia vaaka-akselin suhteen, kun sinillä ne olivat pystyakselin suhteen. Tämä on tarkka ero siniyhtälöön, ja se kannattaa opetella parillisuuden kautta eikä ulkoa.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "x = \\pm y + n \\cdot 2\\pi"
+    },
+    {
+     "miksi": "Tämä on siniyhtälön muoto. Kosinin symmetria on vaaka-akselin suhteen, joten toinen perhe on $-y$ eikä $\\pi - y$.",
+     "kaava": "x = y + n \\cdot 2\\pi \\text{ tai } x = \\pi - y + n \\cdot 2\\pi"
+    },
+    {
+     "miksi": "Plus-miinus puuttuu, jolloin puolet ratkaisuista jää pois. Esimerkiksi $\\cos x = \\frac{1}{2}$ antaisi vain $\\frac{\\pi}{3}$ eikä $-\\frac{\\pi}{3}$.",
+     "kaava": "x = y + n \\cdot 2\\pi"
+    },
+    {
+     "miksi": "Jakso $\\pi$ kuuluu tangentille. Kosinin jakso on $2\\pi$.",
+     "kaava": "x = \\pm y + n\\pi"
+    }
+   ],
+   "kysymys": "Miten yhtälön $\\cos x = \\cos y$ kaikki ratkaisut esitetään?",
+   "saanto": "cos-yhtalo"
+  },
+  {
+   "id": "maa5-valivaihe-kaksinkertainen",
+   "tyyppi": "valivaihe",
+   "alaluku": "5.4 Trigonometriset yhtälöt",
+   "perustelu": "Yhtälössä esiintyy sekä $\\sin 2x$ että $\\sin x$, joten kaksinkertainen kulma on ensin purettava: $\\sin 2x = 2\\sin x\\cos x$. Sijoitus antaa $2\\sin x\\cos x = \\sin x$, josta siirtämällä $\\sin x(2\\cos x - 1) = 0$. Nyt tulon nollasääntö jakaa yhtälön kahteen osaan. Tärkeä varoitus: $\\sin x$:llä ei saa jakaa, koska se voi olla nolla – juuri siinä menetettäisiin osa ratkaisuista.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "2\\sin x \\cos x = \\sin x \\ \\Rightarrow\\ \\sin x(2\\cos x - 1) = 0"
+    },
+    {
+     "miksi": "Jakaminen $\\sin x$:llä hävittää ratkaisut, joissa $\\sin x = 0$. Tuntemattomalla lausekkeella ei saa jakaa, ellei ole varmistettu ettei se ole nolla.",
+     "kaava": "2\\cos x = 1"
+    },
+    {
+     "miksi": "Kaksinkertaisen kulman kaava ei ole kertolasku kahdella. $\\sin 2x \\neq 2\\sin x$ – esimerkiksi $\\sin\\pi = 0$ mutta $2\\sin\\frac{\\pi}{2} = 2$.",
+     "kaava": "2\\sin x = \\sin x"
+    },
+    {
+     "miksi": "Tämä on kosinin kaksinkertaisen kulman kaava. Yhtälössä on sini, joten tarvitaan sen oma kaava.",
+     "kaava": "\\cos^2 x - \\sin^2 x = \\sin x"
+    }
+   ],
+   "kysymys": "Mikä on seuraava välivaihe yhtälössä $\\sin 2x = \\sin x$?",
+   "saanto": "kaksinkertainen"
+  },
+  {
+   "id": "maa5-ehto-ratkaisuperheet",
+   "tyyppi": "maarittelyehto",
+   "alaluku": "5.4 Trigonometriset yhtälöt",
+   "perustelu": "Trigonometriset funktiot ovat jaksollisia, joten sama arvo toistuu äärettömän monta kertaa. Yhtälöllä on siksi äärettömän monta ratkaisua, ja ne esitetään perheinä, joissa $n$ käy läpi kaikki kokonaisluvut: $n \\in \\mathbb{Z}$. Jos tehtävässä rajataan väli, perheistä poimitaan vain sille osuvat – mutta ilman rajausta kaikki kuuluvat vastaukseen. Merkinnän $n \\in \\mathbb{Z}$ puuttuminen on tavallinen pistemenetys.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "n \\in \\mathbb{Z}"
+    },
+    {
+     "miksi": "Myös negatiiviset kokonaisluvut kelpaavat. Ne vastaavat kiertoa myötäpäivään, mikä on yhtä kelvollinen ratkaisu.",
+     "kaava": "n \\in \\mathbb{N}"
+    },
+    {
+     "miksi": "Kerroin $n$ on kierrosten lukumäärä, joten sen on oltava kokonaisluku. Murto-osainen kierros ei palauttaisi samaan kohtaan.",
+     "kaava": "n \\in \\mathbb{R}"
+    },
+    {
+     "miksi": "Tämä antaisi vain yhden ratkaisun kummastakin perheestä. Jaksollisuuden vuoksi niitä on äärettömän monta.",
+     "kaava": "n = 0"
+    }
+   ],
+   "kysymys": "Mitä arvoja kerroin $n$ saa trigonometrisen yhtälön ratkaisuperheissä?",
+   "saanto": "sin-yhtalo"
   },
   {
    "id": "maa5-miten-trigyhtalo",
@@ -9841,26 +10122,549 @@
    "alaluku": "5.4 Trigonometriset yhtälöt",
    "tehtavananto": "Ratkaise yhtälö $\\sin x = \\frac{1}{2}$ välillä $[0, 2\\pi]$.",
    "kysymys": "Miten etenet?",
-   "perustelu": "Siniyhtälöllä on kaksi ratkaisuperhettä, ja annettu väli rajaa niistä sopivat.",
+   "perustelu": "Perusratkaisu on $\\frac{\\pi}{6}$, koska $\\sin\\frac{\\pi}{6} = \\frac{1}{2}$. Siniyhtälöllä on kaksi perhettä, joten toinen on $\\pi - \\frac{\\pi}{6} = \\frac{5\\pi}{6}$, ja kumpaankin lisätään $n \\cdot 2\\pi$. Annettu väli $[0, 2\\pi]$ rajaa näistä kaksi: $\\frac{\\pi}{6}$ ja $\\frac{5\\pi}{6}$. Rajaus tehdään vasta lopuksi – perheet kirjoitetaan ensin kokonaan, muuten jokin ratkaisu jää huomaamatta.",
    "vaihtoehdot": [
     {
      "oikein": true,
      "teksti": "Etsi perusratkaisu, kirjoita molemmat ratkaisuperheet ja poimi niistä annetulle välille osuvat."
     },
     {
-     "miksi": "Yksi ratkaisu ei riitä: sini saa saman arvon kahdessa neljänneksessä.",
+     "miksi": "Käänteisfunktio antaa vain perusratkaisun $\\frac{\\pi}{6}$. Sini saa saman arvon myös toisessa neljänneksessä, joten $\\frac{5\\pi}{6}$ jäisi löytymättä.",
      "teksti": "Laske $\\arcsin \\frac{1}{2}$ ja ilmoita se vastauksena."
     },
     {
-     "miksi": "Plus-miinus kuuluu kosiniyhtälölle, ei siniyhtälölle.",
+     "miksi": "Plus-miinus kuuluu kosiniyhtälölle. Sinillä toinen perhe on $\\pi - y$, ei $-y$ – tämä antaisi ratkaisuksi $-\\frac{\\pi}{6}$, joka ei edes osu annetulle välille.",
      "teksti": "Kirjoita ratkaisuksi $x = \\pm \\arcsin \\frac{1}{2} + n \\cdot 2\\pi$."
     },
     {
-     "miksi": "Jakso $\\pi$ kuuluu tangentille.",
+     "miksi": "Jakso $\\pi$ kuuluu tangentille. Sinin jakso on $2\\pi$, ja $\\pi$:n välein lisääminen tuottaisi kohtia joissa sini on $-\\frac{1}{2}$.",
      "teksti": "Lisää perusratkaisuun monikerta $n\\pi$."
     }
    ],
    "saanto": "sin-yhtalo"
+  },
+  {
+   "id": "maa5-saanto-murtopotenssi",
+   "tyyppi": "laskusaanto",
+   "alaluku": "5.5 Murtopotenssi",
+   "perustelu": "Murtopotenssissa nimittäjä kertoo juuren asteen ja osoittaja potenssin: $a^{\\frac{m}{n}} = \\sqrt[n]{a^m}$. Muistisääntö on, että nimittäjä menee juuren alle – se on alhaalla molemmissa merkinnöissä. Järjestyksellä ei ole väliä, eli $\\sqrt[n]{a^m} = (\\sqrt[n]{a})^m$, mutta käytännössä juuri kannattaa ottaa ensin, jolloin luvut pysyvät pieninä.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "a^{\\frac{m}{n}} = \\sqrt[n]{a^m}"
+    },
+    {
+     "miksi": "Osoittaja ja nimittäjä ovat vaihtaneet paikkaa. Tällä $8^{2/3}$ olisi $\\sqrt{8^3} = \\sqrt{512}$, kun oikea vastaus on $4$.",
+     "kaava": "a^{\\frac{m}{n}} = \\sqrt[m]{a^n}"
+    },
+    {
+     "miksi": "Murtopotenssi ei ole osamäärä vaan juuri. Tämä antaisi $8^{2/3}$:lle arvon $\\frac{64}{3}$, mikä on aivan eri luku.",
+     "kaava": "a^{\\frac{m}{n}} = \\frac{a^m}{n}"
+    },
+    {
+     "miksi": "Neliöjuuri on vain erikoistapaus, jossa nimittäjä on 2. Yleisessä muodossa juuren aste on nimittäjä, oli se mikä tahansa.",
+     "kaava": "a^{\\frac{m}{n}} = \\sqrt{a^m}"
+    }
+   ],
+   "kysymys": "Miten murtopotenssi kirjoitetaan juurimuodossa?",
+   "saanto": "murtopotenssi"
+  },
+  {
+   "id": "maa5-valivaihe-murtopotenssi",
+   "tyyppi": "valivaihe",
+   "alaluku": "5.5 Murtopotenssi",
+   "perustelu": "Nimittäjä $3$ tarkoittaa kuutiojuurta ja osoittaja $2$ toista potenssia, joten $8^{\\frac{2}{3}} = \\left(\\sqrt[3]{8}\\right)^2 = 2^2 = 4$. Juuri kannattaa ottaa ensin: toisin päin laskettuna olisi ensin $8^2 = 64$ ja sitten $\\sqrt[3]{64} = 4$ – sama tulos, mutta suuremmilla luvuilla. Tarkistuksena $8 = 2^3$, joten $8^{2/3} = (2^3)^{2/3} = 2^2$.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "8^{\\frac{2}{3}} = \\left(\\sqrt[3]{8}\\right)^2 = 4"
+    },
+    {
+     "miksi": "Osoittaja ja nimittäjä menivät ristiin: tämä laskee neliöjuuren kuutiosta. Nimittäjä kertoo juuren asteen.",
+     "kaava": "8^{\\frac{2}{3}} = \\sqrt{8^3} = \\sqrt{512}"
+    },
+    {
+     "miksi": "Murtopotenssi ei ole jakolasku. Potenssimerkintä tarkoittaa juurta, ei osamäärää.",
+     "kaava": "8^{\\frac{2}{3}} = \\frac{8^2}{3} = \\frac{64}{3}"
+    },
+    {
+     "miksi": "Eksponentti on murtoluku, ei kokonaisluku. Luku $64$ olisi $8^2$ ilman kolmijuurta.",
+     "kaava": "8^{\\frac{2}{3}} = 64"
+    }
+   ],
+   "kysymys": "Mikä on $8^{\\frac{2}{3}}$?",
+   "saanto": "murtopotenssi"
+  },
+  {
+   "id": "maa5-ehto-murtopotenssi",
+   "tyyppi": "maarittelyehto",
+   "alaluku": "5.5 Murtopotenssi",
+   "perustelu": "Murtopotenssi määritellään positiiviselle kantaluvulle, $a > 0$. Syy on parillisissa juurissa: $(-8)^{\\frac{1}{2}}$ olisi negatiivisen luvun neliöjuuri, jota ei ole reaalilukuna. Vaikka kuutiojuuri negatiivisesta onkin olemassa, murtopotenssin yleinen määritelmä rajataan positiivisiin kantalukuihin, jotta potenssisäännöt pätevät poikkeuksetta. Nollalla negatiivinen eksponentti taas tarkoittaisi nollalla jakamista.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "a > 0"
+    },
+    {
+     "miksi": "Nolla ei kelpaa negatiivisilla eksponenteilla, koska $0^{-1}$ tarkoittaisi jakamista nollalla.",
+     "kaava": "a \\geq 0"
+    },
+    {
+     "miksi": "Kantaluku saa olla mikä tahansa positiivinen reaaliluku, ei vain kokonaisluku. Esimerkiksi $2{,}5^{1/2}$ on hyvin määritelty.",
+     "kaava": "a \\in \\mathbb{Z}"
+    },
+    {
+     "miksi": "Negatiiviset kantaluvut ovat juuri se tapaus, joka rajataan pois parillisten juurten takia.",
+     "kaava": "a \\in \\mathbb{R}"
+    }
+   ],
+   "kysymys": "Mitä murtopotenssin $a^{\\frac{m}{n}}$ määritelmä edellyttää kantaluvulta?",
+   "saanto": "murtopotenssi"
+  },
+  {
+   "id": "maa5-valivaihe-juuri-potenssiksi",
+   "tyyppi": "valivaihe",
+   "alaluku": "5.5 Murtopotenssi",
+   "perustelu": "Juurimuoto muutetaan potenssiksi samalla säännöllä toiseen suuntaan: juuren aste menee nimittäjään ja sisällä oleva potenssi osoittajaan. Siis $\\sqrt[4]{x^3} = x^{\\frac{3}{4}}$. Muunnos on tarpeen esimerkiksi derivoinnissa, jossa potenssisääntö toimii mutta juurimerkintä ei – juurilausekkeet kirjoitetaan siksi lähes aina ensin potensseiksi.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "\\sqrt[4]{x^3} = x^{\\frac{3}{4}}"
+    },
+    {
+     "miksi": "Luvut ovat ylösalaisin. Juuren aste 4 kuuluu nimittäjään, koska se pienentää lukua – neljäsjuuri on pienempi kuin luku itse.",
+     "kaava": "x^{\\frac{4}{3}}"
+    },
+    {
+     "miksi": "Juuren aste ei ole kerroin vaan nimittäjä. Tämä olisi $x$ korotettuna kahdenteentoista potenssiin.",
+     "kaava": "x^{3 \\cdot 4} = x^{12}"
+    },
+    {
+     "miksi": "Sisällä oleva potenssi ei säily sellaisenaan. Juuri pienentää eksponenttia, ei jätä sitä ennalleen.",
+     "kaava": "x^3"
+    }
+   ],
+   "kysymys": "Miten $\\sqrt[4]{x^3}$ kirjoitetaan potenssimuodossa?",
+   "saanto": "murtopotenssi"
+  },
+  {
+   "id": "maa5-miten-juuriyhtalo",
+   "tyyppi": "lahestymistapa",
+   "alaluku": "5.5 Murtopotenssi",
+   "tehtavananto": "Ratkaise yhtälö $x^{\\frac{3}{4}} = 8$.",
+   "kysymys": "Miten etenet?",
+   "perustelu": "Murtopotenssin kumoaa sen käänteisluku: korotetaan molemmat puolet potenssiin $\\frac{4}{3}$, jolloin vasemmalle jää $x^{\\frac{3}{4} \\cdot \\frac{4}{3}} = x^1 = x$. Oikealle tulee $8^{\\frac{4}{3}} = \\left(\\sqrt[3]{8}\\right)^4 = 2^4 = 16$. Käänteisluvun käyttö on sama idea kuin neliöjuuren poistaminen neliöimällä – vain yleisemmässä muodossa.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Korota molemmat puolet potenssiin $\\frac{4}{3}$, joka on eksponentin käänteisluku."
+    },
+    {
+     "miksi": "Kolmella jakaminen ei kumoa potenssia. Eksponentit eivät poistu jakolaskulla vaan toisella potenssiinkorotuksella.",
+     "teksti": "Jaa molemmat puolet kolmella ja korota neljänteen."
+    },
+    {
+     "miksi": "Logaritmi toimisi, mutta se on tässä turha mutka: tuntematon on kantaluvussa eikä eksponentissa, joten potenssiinkorotus riittää.",
+     "teksti": "Ota puolittain logaritmi ja ratkaise $x$."
+    },
+    {
+     "miksi": "Käänteisluku on $\\frac{4}{3}$, ei $\\frac{3}{4}$. Samaan potenssiin korottaminen antaisi eksponentiksi $\\frac{9}{16}$, mikä ei poista potenssia.",
+     "teksti": "Korota molemmat puolet potenssiin $\\frac{3}{4}$."
+    }
+   ],
+   "saanto": "murtopotenssi"
+  },
+  {
+   "id": "maa5-saanto-eksponenttiyhtalo",
+   "tyyppi": "laskusaanto",
+   "alaluku": "5.6 Eksponenttifunktio ja -yhtälö",
+   "perustelu": "Eksponenttifunktio on aidosti monotoninen, eli se ei saa samaa arvoa kahdesti. Siksi $a^x = a^y$ voi päteä vain kun $x = y$ – kunhan kantaluku on positiivinen eikä yksi. Tämä on eksponenttiyhtälöiden perustyökalu: kun molemmat puolet saadaan samaan kantaan, eksponentit voi asettaa yhtä suuriksi ja yhtälö muuttuu tavalliseksi.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "a^x = a^y \\Leftrightarrow x = y"
+    },
+    {
+     "miksi": "Kantaluvut eivät ole yhtä suuria vaan eksponentit. Kantaluku on tässä sama molemmilla puolilla jo valmiiksi.",
+     "kaava": "a^x = b^x \\Leftrightarrow a = b"
+    },
+    {
+     "miksi": "Eksponentit eivät laske yhteen vaan ovat yhtä suuret. Yhteenlasku liittyy potenssien kertomiseen, ei yhtälöön.",
+     "kaava": "a^x = a^y \\Leftrightarrow x + y = 0"
+    },
+    {
+     "miksi": "Tämä pätisi vain erikoistapauksessa. Yhtälö $a^x = a^y$ ei kerro mitään siitä, olisiko tulo yksi.",
+     "kaava": "a^x = a^y \\Leftrightarrow xy = 1"
+    }
+   ],
+   "kysymys": "Mikä on eksponenttiyhtälön perussääntö?",
+   "saanto": "eksponenttiyhtalo"
+  },
+  {
+   "id": "maa5-valivaihe-eksponentti",
+   "tyyppi": "valivaihe",
+   "alaluku": "5.6 Eksponenttifunktio ja -yhtälö",
+   "perustelu": "Molemmat puolet kirjoitetaan samaan kantaan: $27 = 3^3$, joten yhtälö on $3^{2x} = 3^3$. Nyt eksponentit voi asettaa yhtä suuriksi, $2x = 3$, josta $x = \\frac{3}{2}$. Tämä tie antaa tarkan murtoluvun, kun logaritmilla tulisi desimaaliluku ja pyöristysvirhettä. Samaan kantaan kirjoittaminen kannattaa aina tarkistaa ensin.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "3^{2x} = 3^3 \\ \\Rightarrow\\ 2x = 3 \\ \\Rightarrow\\ x = \\tfrac{3}{2}"
+    },
+    {
+     "miksi": "Eksponenttia ei voi siirtää kertoimeksi jakamalla. Kolmella jakaminen vaikuttaisi kantalukuun, ei eksponenttiin.",
+     "kaava": "\\frac{3^{2x}}{3} = 9 \\ \\Rightarrow\\ x = 9"
+    },
+    {
+     "miksi": "Kantaluvut on jo saatu samoiksi, joten eksponentit asetetaan yhtä suuriksi. Luku $27$ ei ole eksponentti vaan kokonainen potenssi.",
+     "kaava": "2x = 27 \\ \\Rightarrow\\ x = 13{,}5"
+    },
+    {
+     "miksi": "Neliöjuuri poistaisi kiinteän eksponentin kaksi, mutta tässä eksponentissa on muuttuja. Juuri ei pure muuttujaan eksponentissa.",
+     "kaava": "3^x = \\sqrt{27}"
+    }
+   ],
+   "kysymys": "Ratkaise $3^{2x} = 27$.",
+   "saanto": "eksponenttiyhtalo"
+  },
+  {
+   "id": "maa5-ehto-eksponenttifunktio",
+   "tyyppi": "maarittelyehto",
+   "alaluku": "5.6 Eksponenttifunktio ja -yhtälö",
+   "perustelu": "Eksponenttifunktion $f(x) = a^x$ kantaluvun on oltava positiivinen ja eri kuin yksi. Negatiivinen kantaluku tuottaisi määrittelemättömiä arvoja murtopotensseilla, esimerkiksi $(-2)^{0{,}5}$. Kantaluku yksi taas antaisi vakiofunktion $1^x = 1$, joka ei ole aidosti monotoninen – silloin yhtälön $a^x = a^y$ ratkaiseminen eksponenteista ei toimisi, koska kaikki eksponentit kelpaisivat.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "a > 0,\\ a \\neq 1"
+    },
+    {
+     "miksi": "Kantaluku yksi on suljettava pois. Funktio $1^x$ on vakio, eikä sillä ole eksponenttifunktion ominaisuuksia.",
+     "kaava": "a > 0"
+    },
+    {
+     "miksi": "Kantaluku saa olla myös ykköstä pienempi, kunhan se on positiivinen. Esimerkiksi $0{,}5^x$ on vähenevä eksponenttifunktio.",
+     "kaava": "a > 1"
+    },
+    {
+     "miksi": "Negatiiviset kantaluvut on rajattava pois, koska murtopotenssit eivät silloin ole määriteltyjä.",
+     "kaava": "a \\neq 0"
+    }
+   ],
+   "kysymys": "Mitä eksponenttifunktio $f(x) = a^x$ edellyttää kantaluvulta?",
+   "saanto": "eksponenttifunktio"
+  },
+  {
+   "id": "maa5-perustelu-logaritmi",
+   "tyyppi": "perustelu",
+   "alaluku": "5.6 Eksponenttifunktio ja -yhtälö",
+   "perustelu": "Eksponenttifunktio $a^x$ saa vain positiivisia arvoja: positiivisen luvun potenssi ei voi olla nolla eikä negatiivinen, olipa eksponentti mikä tahansa. Suurilla negatiivisilla eksponenteilla arvo lähestyy nollaa mutta ei koskaan saavuta sitä – $x$-akseli on vaakasuora asymptootti. Siksi yhtälöllä $a^x = 0$ ei ole ratkaisua, ja samasta syystä logaritmi on määritelty vain positiivisille luvuille.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Eksponenttifunktio saa vain positiivisia arvoja, joten se ei koskaan leikkaa $x$-akselia."
+    },
+    {
+     "miksi": "Nolla ei ole liian pieni luku vaan saavuttamaton: arvot lähestyvät sitä rajatta mutta pysyvät positiivisina.",
+     "teksti": "Nolla on liian pieni luku eksponenttifunktiolle."
+    },
+    {
+     "miksi": "Kantaluvulla ei ole tässä merkitystä. Yhtälöllä $a^x = 0$ ei ole ratkaisua millään sallitulla kantaluvulla.",
+     "teksti": "Ratkaisu riippuu kantaluvusta."
+    },
+    {
+     "miksi": "Ratkaisu ei ole nolla: $a^0 = 1$, ei $0$. Sekoittaa eksponentin ja funktion arvon.",
+     "teksti": "Ratkaisu on $x = 0$."
+    }
+   ],
+   "kysymys": "Miksi yhtälöllä $a^x = 0$ ei ole ratkaisua?",
+   "saanto": "eksponenttifunktio"
+  },
+  {
+   "id": "maa5-miten-eksponentti",
+   "tyyppi": "lahestymistapa",
+   "alaluku": "5.6 Eksponenttifunktio ja -yhtälö",
+   "tehtavananto": "Ratkaise yhtälö $3^{2x} = 27$.",
+   "kysymys": "Miten etenet?",
+   "perustelu": "Ensimmäinen kysymys eksponenttiyhtälössä on aina sama: saadaanko molemmat puolet samaan kantaan? Tässä saadaan, koska $27 = 3^3$. Silloin yhtälö on $3^{2x} = 3^3$, ja koska eksponenttifunktio ei saa samaa arvoa kahdesti, eksponenttien on oltava yhtä suuret: $2x = 3$ ja $x = \\frac{3}{2}$. Logaritmi toimisi myös, mutta antaisi desimaaliluvun – samaan kantaan kirjoittaminen on tarkempi ja nopeampi, kun se onnistuu.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Kirjoita oikea puoli samaan kantaan ja aseta eksponentit yhtä suuriksi."
+    },
+    {
+     "miksi": "Logaritmi antaa oikean vastauksen mutta desimaalilukuna. Kun luvut ovat saman kantaluvun potensseja, tarkka murtoluku saadaan suoraan ilman logaritmia.",
+     "teksti": "Ota puolittain kymmenkantainen logaritmi ja ratkaise desimaalilukuna."
+    },
+    {
+     "miksi": "Jakaminen vaikuttaa kantalukuun, ei eksponenttiin. Eksponentti puretaan vain logaritmilla tai saattamalla kannat samoiksi.",
+     "teksti": "Jaa molemmat puolet kolmella."
+    },
+    {
+     "miksi": "Neliöjuuri kumoaa kiinteän eksponentin kaksi, mutta tässä eksponentti on $2x$ eli muuttuja. Juuri ei pure siihen.",
+     "teksti": "Ota puolittain neliöjuuri."
+    }
+   ],
+   "saanto": "eksponenttiyhtalo"
+  },
+  {
+   "id": "maa5-saanto-logaritmi",
+   "tyyppi": "laskusaanto",
+   "alaluku": "5.7 Logaritmi ja logaritmin laskusäännöt",
+   "perustelu": "Logaritmi vastaa kysymykseen: mihin potenssiin kantaluku on korotettava, jotta saadaan luku $x$? Määritelmä on siis $\\log_a x = y \\Leftrightarrow a^y = x$. Logaritmi ja eksponenttifunktio ovat toistensa käänteisfunktioita, ja tämä määritelmä on koko luvun perusta – kaikki laskusäännöt johdetaan siitä.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "\\log_a x = y \\Leftrightarrow a^y = x"
+    },
+    {
+     "miksi": "Kantaluku ja eksponentti ovat vaihtaneet paikkaa. Logaritmi kertoo eksponentin, ei kantalukua.",
+     "kaava": "\\log_a x = y \\Leftrightarrow y^a = x"
+    },
+    {
+     "miksi": "Logaritmi ei ole osamäärä. Tämä sekoittaa logaritmin jakolaskuun.",
+     "kaava": "\\log_a x = \\frac{x}{a}"
+    },
+    {
+     "miksi": "Tulo ei vastaa logaritmia. Logaritmin arvo on eksponentti, joka on yleensä paljon pienempi kuin luvut itse.",
+     "kaava": "\\log_a x = ax"
+    }
+   ],
+   "kysymys": "Mikä on logaritmin määritelmä?",
+   "saanto": "logaritmi"
+  },
+  {
+   "id": "maa5-saanto-logtulo",
+   "tyyppi": "laskusaanto",
+   "alaluku": "5.7 Logaritmi ja logaritmin laskusäännöt",
+   "perustelu": "Tulon logaritmi on logaritmien summa: $\\log_a(xy) = \\log_a x + \\log_a y$. Sääntö seuraa suoraan potenssisäännöstä $a^m \\cdot a^n = a^{m+n}$ – logaritmi muuntaa kertolaskun yhteenlaskuksi, koska potensseja kerrottaessa eksponentit lasketaan yhteen. Tämä on logaritmin koko hyöty: se madaltaa laskutoimituksen astetta.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "\\log_a(xy) = \\log_a x + \\log_a y"
+    },
+    {
+     "miksi": "Logaritmit eivät kerro keskenään. Tämä antaisi aivan eri suuruusluokan – esimerkiksi $\\lg 100 = 2$, mutta $\\lg 10 \\cdot \\lg 10 = 1$.",
+     "kaava": "\\log_a(xy) = \\log_a x \\cdot \\log_a y"
+    },
+    {
+     "miksi": "Vähennys kuuluu osamäärälle. Tulon logaritmissa termit lasketaan yhteen.",
+     "kaava": "\\log_a(xy) = \\log_a x - \\log_a y"
+    },
+    {
+     "miksi": "Summan logaritmi ei sievene lainkaan. Sääntö koskee tuloa, ei summaa – juuri tämä sekoitetaan usein.",
+     "kaava": "\\log_a(x+y) = \\log_a x + \\log_a y"
+    }
+   ],
+   "kysymys": "Mikä on tulon logaritmi?",
+   "saanto": "log-tulo"
+  },
+  {
+   "id": "maa5-valivaihe-logpotenssi",
+   "tyyppi": "valivaihe",
+   "alaluku": "5.7 Logaritmi ja logaritmin laskusäännöt",
+   "perustelu": "Potenssin logaritmissa eksponentti siirtyy kertoimeksi: $\\log_a x^y = y\\log_a x$. Tämä on logaritmiyhtälöiden tärkein työkalu, koska se tuo tuntemattoman alas eksponentista. Esimerkiksi yhtälössä $2^x = 10$ puolittainen logaritmi antaa $x\\lg 2 = \\lg 10$, josta $x = \\frac{\\lg 10}{\\lg 2}$. Sääntö seuraa siitä, että potenssiin korottaminen on toistuvaa kertolaskua.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "\\log_a x^y = y \\log_a x"
+    },
+    {
+     "miksi": "Eksponentti siirtyy kertoimeksi, ei jää paikalleen logaritmin eksponentiksi. Lauseke $(\\log_a x)^y$ on eri asia kuin $\\log_a x^y$.",
+     "kaava": "\\log_a x^y = (\\log_a x)^y"
+    },
+    {
+     "miksi": "Eksponentti ei siirry kantaluvun paikalle. Kantaluku pysyy samana koko ajan.",
+     "kaava": "\\log_a x^y = \\log_{a^y} x"
+    },
+    {
+     "miksi": "Logaritmi ja eksponentti eivät kumoa toisiaan näin. Sääntö koskee kerrointa, ei jakamista.",
+     "kaava": "\\log_a x^y = \\frac{\\log_a x}{y}"
+    }
+   ],
+   "kysymys": "Miten potenssin logaritmi sievenee?",
+   "saanto": "log-potenssi"
+  },
+  {
+   "id": "maa5-valivaihe-log-yhdistaminen",
+   "tyyppi": "valivaihe",
+   "alaluku": "5.7 Logaritmi ja logaritmin laskusäännöt",
+   "perustelu": "Sovelletaan sääntöjä järjestyksessä. Potenssisääntö siirtää kertoimen eksponentiksi: $2\\lg 3 = \\lg 3^2 = \\lg 9$. Sitten tulon sääntö yhdistää: $\\lg 9 + \\lg 4 = \\lg 36$. Yhdistäminen yhdeksi logaritmiksi on logaritmiyhtälöiden vakiovaihe, koska vasta silloin voi käyttää sääntöä $\\log_a f(x) = \\log_a g(x) \\Leftrightarrow f(x) = g(x)$.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "2\\lg 3 + \\lg 4 = \\lg 9 + \\lg 4 = \\lg 36"
+    },
+    {
+     "miksi": "Kerroin $2$ kuuluu eksponentiksi, ei kertoimeksi logaritmin sisällä. Lauseke $\\lg 6$ vastaisi lauseketta $\\lg(2 \\cdot 3)$, mikä on eri asia kuin $2\\lg 3$.",
+     "kaava": "\\lg 6 + \\lg 4 = \\lg 24"
+    },
+    {
+     "miksi": "Logaritmien summa on tulon logaritmi, ei summan. Luku $13$ syntyisi laskemalla $9 + 4$, mutta säännön mukaan ne kerrotaan.",
+     "kaava": "\\lg 9 + \\lg 4 = \\lg 13"
+    },
+    {
+     "miksi": "Kerroin on kahdella kertominen, ei neliöön korotus koko lausekkeesta. Tässä on neliöity myös nelonen, joka ei kuulu kertoimen vaikutuspiiriin.",
+     "kaava": "\\lg(3 \\cdot 4)^2 = \\lg 144"
+    }
+   ],
+   "kysymys": "Miten lauseke $2\\lg 3 + \\lg 4$ kirjoitetaan yhtenä logaritmina?",
+   "saanto": "log-tulo"
+  },
+  {
+   "id": "maa5-ehto-logaritmi",
+   "tyyppi": "maarittelyehto",
+   "alaluku": "5.7 Logaritmi ja logaritmin laskusäännöt",
+   "perustelu": "Logaritmi $\\log_a x$ on määritelty vain positiiviselle luvulle $x$. Syy näkyy määritelmästä: $\\log_a x = y$ tarkoittaa $a^y = x$, ja koska positiivisen kantaluvun potenssi on aina positiivinen, $x$ ei voi olla nolla eikä negatiivinen. Tämä on logaritmiyhtälöiden määrittelyehto, ja sen laiminlyönti tuottaa valeratkaisuja – siksi ratkaisut on aina tarkistettava ehtoa vasten.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "x > 0"
+    },
+    {
+     "miksi": "Nolla ei kelpaa. Yhtälöllä $a^y = 0$ ei ole ratkaisua, koska eksponenttifunktio ei saa koskaan arvoa nolla.",
+     "kaava": "x \\geq 0"
+    },
+    {
+     "miksi": "Logaritmi on määritelty myös ykköstä pienemmille positiivisille luvuille. Esimerkiksi $\\lg 0{,}1 = -1$, mikä on täysin kelvollinen.",
+     "kaava": "x > 1"
+    },
+    {
+     "miksi": "Negatiiviset luvut on rajattava pois, eikä ehto koske kantalukua vaan logaritmoitavaa lukua.",
+     "kaava": "x \\in \\mathbb{R}"
+    }
+   ],
+   "kysymys": "Mitä logaritmi $\\log_a x$ edellyttää luvulta $x$?",
+   "saanto": "logaritmi"
+  },
+  {
+   "id": "maa5-miten-eksponentti-logaritmilla",
+   "tyyppi": "lahestymistapa",
+   "alaluku": "5.7 Logaritmi ja logaritmin laskusäännöt",
+   "tehtavananto": "Ratkaise yhtälö $5^x = 40$.",
+   "kysymys": "Miten etenet?",
+   "perustelu": "Nyt kantoja ei saa samoiksi, koska $40$ ei ole viiden potenssi. Silloin otetaan puolittain logaritmi – kanta saa olla mikä tahansa, yleensä $\\lg$ tai $\\ln$. Potenssisääntö tuo tuntemattoman alas: $x\\lg 5 = \\lg 40$, josta $x = \\frac{\\lg 40}{\\lg 5} \\approx 2{,}29$. Tuloksen järkevyyden voi tarkistaa päässä: $5^2 = 25$ ja $5^3 = 125$, joten vastauksen kuuluu olla näiden välissä.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Ota puolittain logaritmi, siirrä eksponentti kertoimeksi potenssisäännöllä ja ratkaise $x$."
+    },
+    {
+     "miksi": "Kantoja ei saa samoiksi, koska $40$ ei ole viiden potenssi. Tämä tapa toimii vain kun molemmat puolet ovat saman luvun potensseja.",
+     "teksti": "Kirjoita oikea puoli viiden potenssina ja aseta eksponentit yhtä suuriksi."
+    },
+    {
+     "miksi": "Jakaminen vaikuttaa kantalukuun, ei eksponenttiin. Eksponentissa olevaan tuntemattomaan pääsee käsiksi vain logaritmilla.",
+     "teksti": "Jaa molemmat puolet viidellä."
+    },
+    {
+     "miksi": "Logaritmi ei ole osamäärä. Lauseke $\\frac{40}{5} = 8$ ei liity ratkaisuun mitenkään – tarkistus $5^8$ on valtava luku.",
+     "teksti": "Laske $\\frac{40}{5}$ ja ota siitä logaritmi."
+    }
+   ],
+   "saanto": "log-potenssi"
+  },
+  {
+   "id": "maa5-saanto-logaritmifunktio",
+   "tyyppi": "laskusaanto",
+   "alaluku": "5.8 Logaritmifunktio ja -yhtälö",
+   "perustelu": "Logaritmifunktio on eksponenttifunktion käänteisfunktio, joten niiden määrittely- ja arvojoukot vaihtavat paikkaa. Eksponenttifunktio on määritelty kaikilla reaaliluvuilla ja saa vain positiivisia arvoja; logaritmifunktio on määritelty vain positiivisille luvuille ja saa kaikki reaaliarvot. Kuvaajat ovat toistensa peilikuvia suoran $y = x$ suhteen.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "x > 0, \\quad f(x) \\in \\mathbb{R}"
+    },
+    {
+     "miksi": "Määrittely- ja arvojoukko ovat toisin päin. Tämä kuvaa eksponenttifunktiota, ei logaritmifunktiota.",
+     "kaava": "x \\in \\mathbb{R}, \\quad f(x) > 0"
+    },
+    {
+     "miksi": "Logaritmi saa myös negatiivisia arvoja: $\\lg 0{,}1 = -1$. Rajoitus koskee määrittelyjoukkoa, ei arvojoukkoa.",
+     "kaava": "x > 0, \\quad f(x) > 0"
+    },
+    {
+     "miksi": "Logaritmia ei ole määritelty negatiivisille luvuille eikä nollalle, joten määrittelyjoukko ei ole koko reaalilukujen joukko.",
+     "kaava": "x \\in \\mathbb{R}, \\quad f(x) \\in \\mathbb{R}"
+    }
+   ],
+   "kysymys": "Mitkä ovat logaritmifunktion $f(x) = \\log_a x$ määrittely- ja arvojoukko?",
+   "saanto": "logaritmifunktio"
+  },
+  {
+   "id": "maa5-valivaihe-logyhtalo",
+   "tyyppi": "valivaihe",
+   "alaluku": "5.8 Logaritmifunktio ja -yhtälö",
+   "perustelu": "Kun molemmilla puolilla on samankantainen logaritmi, sisällöt voidaan asettaa yhtä suuriksi: $\\log_a f(x) = \\log_a g(x) \\Leftrightarrow f(x) = g(x)$. Tässä $2x - 1 = x + 4$, josta $x = 5$. Vaihe on sallittu, koska logaritmifunktio on aidosti kasvava eikä saa samaa arvoa kahdesti. Ratkaisu on silti tarkistettava: molempien sisältöjen on oltava positiivisia, ja $x = 5$ antaa $9$ ja $9$, joten se kelpaa.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "2x - 1 = x + 4 \\ \\Rightarrow\\ x = 5"
+    },
+    {
+     "miksi": "Logaritmeja ei vähennetä pois vaan sisällöt asetetaan yhtä suuriksi. Tämä lauseke on osamäärän logaritmi, mikä ei auta eteenpäin.",
+     "kaava": "\\log_a \\frac{2x-1}{x+4} = 0"
+    },
+    {
+     "miksi": "Lukuja ei lasketa yhteen vaan yhtälö ratkaistaan. Logaritmien poistaminen ei tarkoita sisältöjen summaamista.",
+     "kaava": "(2x-1) + (x+4) = 0"
+    },
+    {
+     "miksi": "Kantaluku ei siirry kertoimeksi. Logaritmin poisto perustuu funktion injektiivisyyteen, ei kantalukuun.",
+     "kaava": "a(2x-1) = a(x+4)"
+    }
+   ],
+   "kysymys": "Mikä on seuraava vaihe yhtälössä $\\log_a(2x-1) = \\log_a(x+4)$?",
+   "saanto": "logaritmiyhtalo"
+  },
+  {
+   "id": "maa5-ehto-logyhtalo",
+   "tyyppi": "maarittelyehto",
+   "alaluku": "5.8 Logaritmifunktio ja -yhtälö",
+   "perustelu": "Logaritmiyhtälössä on aina kirjoitettava määrittelyehdot: jokaisen logaritmin sisällön on oltava aidosti positiivinen. Ehdot kirjoitetaan ennen ratkaisemista ja ratkaisut tarkistetaan niitä vasten lopuksi. Syy on käytännöllinen: yhtälön muokkaaminen voi tuottaa ratkaisuja, jotka eivät kelpaa alkuperäiseen yhtälöön. Esimerkiksi $\\ln x + \\ln(x-3) = \\ln 4$ johtaa toisen asteen yhtälöön, jonka toinen juuri on negatiivinen eikä siis kelpaa.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "kaava": "f(x) > 0 \\text{ ja } g(x) > 0"
+    },
+    {
+     "miksi": "Nolla ei kelpaa logaritmin sisällöksi, joten ehdon on oltava aito epäyhtälö.",
+     "kaava": "f(x) \\geq 0 \\text{ ja } g(x) \\geq 0"
+    },
+    {
+     "miksi": "Kummankin sisällön on oltava positiivinen, ei vain toisen. Yksikin negatiivinen tekee yhtälöstä määrittelemättömän.",
+     "kaava": "f(x) > 0"
+    },
+    {
+     "miksi": "Ehto koskee logaritmien sisältöjä erikseen, ei niiden tuloa. Kahden negatiivisen tulo olisi positiivinen, vaikka kumpikaan logaritmi ei olisi määritelty.",
+     "kaava": "f(x) \\cdot g(x) > 0"
+    }
+   ],
+   "kysymys": "Mitkä määrittelyehdot yhtälölle $\\log_a f(x) = \\log_a g(x)$ on kirjoitettava?",
+   "saanto": "logaritmiyhtalo"
+  },
+  {
+   "id": "maa5-perustelu-valeratkaisu",
+   "tyyppi": "perustelu",
+   "alaluku": "5.8 Logaritmifunktio ja -yhtälö",
+   "perustelu": "Logaritmien yhdistäminen laajentaa yhtälön määrittelyjoukkoa. Lauseke $\\ln x + \\ln(x-3)$ vaatii, että sekä $x > 0$ että $x > 3$, kun taas yhdistetty $\\ln(x(x-3))$ on määritelty myös silloin kun molemmat tekijät ovat negatiivisia – esimerkiksi $x = -1$. Yhdistäminen siis tuottaa ratkaisuja, jotka eivät kelpaa alkuperäiseen yhtälöön. Siksi määrittelyehdot kirjoitetaan alkuperäisestä muodosta ja ratkaisut tarkistetaan niitä vasten.",
+   "vaihtoehdot": [
+    {
+     "oikein": true,
+     "teksti": "Logaritmien yhdistäminen laajentaa määrittelyjoukkoa, joten osa ratkaisuista ei kelpaa alkuperäiseen yhtälöön."
+    },
+    {
+     "miksi": "Kyse ei ole laskuvirheestä. Toisen asteen yhtälö ratkeaa oikein – ongelma on siinä, ettei molempia juuria voi hyväksyä.",
+     "teksti": "Toisen asteen yhtälön ratkaisemisessa on tapahtunut virhe."
+    },
+    {
+     "miksi": "Logaritmiyhtälöllä voi hyvin olla kaksi kelvollista ratkaisua. Määrittelyehdot ratkaisevat tapauskohtaisesti, montako kelpaa.",
+     "teksti": "Logaritmiyhtälöllä voi olla vain yksi ratkaisu."
+    },
+    {
+     "miksi": "Negatiivinen ratkaisu voi olla kelvollinen, jos logaritmien sisällöt ovat silti positiivisia – esimerkiksi $\\ln(x+5)$ sallii arvon $x = -1$.",
+     "teksti": "Logaritmiyhtälön ratkaisu ei voi olla negatiivinen."
+    }
+   ],
+   "kysymys": "Miksi logaritmiyhtälöstä saatu ratkaisu voi osoittautua valeratkaisuksi?",
+   "saanto": "logaritmiyhtalo"
   },
   {
    "id": "maa5-miten-logaritmi",
@@ -9868,22 +10672,22 @@
    "alaluku": "5.8 Logaritmifunktio ja -yhtälö",
    "tehtavananto": "Ratkaise yhtälö $\\ln x + \\ln(x-3) = \\ln 4$.",
    "kysymys": "Miten etenet?",
-   "perustelu": "Logaritmit yhdistetään tulon säännöllä, mutta määrittelyehdot rajaavat ratkaisut.",
+   "perustelu": "Ensin määrittelyehdot alkuperäisestä muodosta: $x > 0$ ja $x - 3 > 0$, joten $x > 3$. Sitten vasen puoli yhdistetään tulon säännöllä muotoon $\\ln(x(x-3)) = \\ln 4$, josta sisällöt yhtä suuriksi: $x^2 - 3x - 4 = 0$. Juuret ovat $x = 4$ ja $x = -1$. Ehto $x > 3$ karsii jälkimmäisen, joten ainoa ratkaisu on $x = 4$. Jos ehtoja ei olisi kirjoitettu, mukaan olisi jäänyt valeratkaisu.",
    "vaihtoehdot": [
     {
      "oikein": true,
      "teksti": "Kirjoita määrittelyehdot, yhdistä vasen puoli tulon logaritmiksi ja tarkista ratkaisut ehtoja vasten."
     },
     {
-     "miksi": "Ilman määrittelyehtoja mukaan jää ratkaisu, jolla logaritmi ei ole määritelty.",
+     "miksi": "Ilman määrittelyehtoja mukaan jää $x = -1$, jolla $\\ln x$ ei ole määritelty. Yhdistäminen piilottaa tämän, koska $\\ln(x(x-3))$ on määritelty myös negatiivisella $x$:llä.",
      "teksti": "Yhdistä logaritmit ja ratkaise syntyvä toisen asteen yhtälö."
     },
     {
-     "miksi": "Logaritmien summa ei ole summan logaritmi.",
+     "miksi": "Logaritmien summa on tulon logaritmi, ei summan. Tämä sekoittaa säännön $\\log(xy) = \\log x + \\log y$ toisin päin.",
      "teksti": "Kirjoita vasen puoli muotoon $\\ln(x + x - 3)$."
     },
     {
-     "miksi": "Eksponenttifunktio ei poista logaritmia termeittäin.",
+     "miksi": "Eksponenttifunktio ei jakaudu summan yli: $e^{a+b} = e^a \\cdot e^b$, ei $e^a + e^b$. Termeittäin korottaminen antaisi väärän yhtälön.",
      "teksti": "Korota $e$:n potenssiin kumpikin termi erikseen."
     }
    ],
@@ -13400,7 +14204,7 @@
    "tyyppi": "kuvaaja",
    "alaluku": "11.4 Raja-arvo äärettömyydessä",
    "kysymys": "Mikä kuvaaja vastaa yhtälöä?",
-   "kaava": "y = \\\\frac{1}{x-2}",
+   "kaava": "y = \\frac{1}{x-2}",
    "lauseke": "1/(x-2)",
    "harhautukset": [
     {

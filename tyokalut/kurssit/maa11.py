@@ -893,7 +893,7 @@ TEHTAVAT = [
 
 TEHTAVAT += [
  K2("maa11-kuvaaja-asymptootti", "11.4 Raja-arvo äärettömyydessä",
-    "Mikä kuvaaja vastaa yhtälöä?", r"y = \\frac{1}{x-2}", "1/(x-2)",
+    "Mikä kuvaaja vastaa yhtälöä?", r"y = \frac{1}{x-2}", "1/(x-2)",
     [h("vaaka", -4), h("peilaaX"), h("pysty", 2)],
     "Pystysuora asymptootti on nimittäjän nollakohdassa $x = 2$.",
     ikkuna={"x0": -3, "x1": 7, "y0": -5, "y1": 5}, saanto="asymptootti-pysty"),
