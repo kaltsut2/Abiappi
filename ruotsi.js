@@ -1696,7 +1696,9 @@ function ruotsinSeuraavatAineet() {
     const rivi = el("button", "yo-rivi");
     rivi.type = "button";
     rivi.dataset.aine = moduuli.id;
-    lisaa(rivi, moduuli.lippu ? lippulaatta(moduuli.lippu) : tunnuslaatta(moduuli));
+    /* Sama pikkuruutu kuin yläpalkin ainevalitsimessa ja sen valikossa,
+       jotta aine näyttää samalta kaikkialla. */
+    lisaa(rivi, ainetunnus(moduuli));
 
     const paa = el("div", "yo-rivi-paa");
     lisaa(paa, el("span", "yo-rivi-otsikko", moduuli.nimi));

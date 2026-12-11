@@ -33,12 +33,16 @@ let omatTiedotHaettu = false;
    tarvita. Julkaistussa versiossa sitä ei ole, ja silloin se haetaan
    reposta. */
 async function haeOmatTiedot() {
-  try {
-    const paikallinen = await fetch(OMAT_TIEDOT_TIEDOSTO, { cache: "no-store" });
-    if (paikallinen.ok) return await paikallinen.json();
-  } catch { /* ei paikallista kopiota – jatketaan reposta */ }
-
-  if (!synkkaValmis()) return null;
+  /* Paikallinen kopio on kehitystä varten eikä sitä ole julkaistussa
+     versiossa: oma.json on .gitignoressa, joten se ei päädy julkiseen
+     repoon. Julkaistussa versiossa ainoa reitti on token. */
+  if (!synkkaValmis()) {
+    try {
+      const paikallinen = await fetch(OMAT_TIEDOT_TIEDOSTO, { cache: "no-store" });
+      if (paikallinen.ok) return await paikallinen.json();
+    } catch { /* ei paikallista kopiota eikä tokenia – ei omia tietoja */ }
+    return null;
+  }
   const polku = encodeURIComponent(OMAT_TIEDOT_TIEDOSTO);
   const vastaus = await fetch(
     `https://api.github.com/repos/${synkkaAsetukset.repo}/contents/${polku}?t=${Date.now()}`, {
@@ -64,7 +68,14 @@ function lataaOmatTiedot() {
   if (omatTiedot) return Promise.resolve(omatTiedot);
   if (omatTiedotLataus) return omatTiedotLataus;
 
-  if (!omatTiedotHaettu) {
+  /* Välimuistia luetaan vain tokenin kanssa. Ilman sitä laite ei ole
+     kirjautunut, eikä aiemmin haettu arvosana saa jäädä näkyviin – muuten
+     synkronoinnin poistaminen ei poistaisi arvosanaa ruudulta. Samalla
+     vanha kopio siivotaan pois. */
+  if (!synkkaValmis()) {
+    omatTiedot = null;
+    try { localStorage.removeItem(OMAT_TIEDOT_AVAIN); } catch { /* ei kriittinen */ }
+  } else if (!omatTiedotHaettu) {
     try {
       const tallessa = localStorage.getItem(OMAT_TIEDOT_AVAIN);
       if (tallessa) omatTiedot = JSON.parse(tallessa);
