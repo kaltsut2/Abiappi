@@ -1184,7 +1184,8 @@ function enkkuKoontiSivu() {
     putki > 0 ? yoLiekki(putki) : null));
   lisaa(luvut, yoLuku("Mastered", `${hallussa}/${tehtavat.length}`,
     `at least ${Math.round(ENKKU_HALLUSSA * 100)} % of the points`));
-  lisaa(luvut, yoLuku("Time spent studying", yoKesto(yoAikaYhteensa()), null));
+  lisaa(luvut, yoLuku("Time spent studying", yoKesto(yoAikaYhteensa()),
+    "open history", null, avaaKalenteri));
   lisaa(juuri, luvut);
 
   lisaa(juuri, enkkuOsataulukko(tilanne));

@@ -148,3 +148,295 @@ function naytaPoissaolokysely(sekunnit, kohde) {
     lisaa(sisus, napit);
   }, () => { poissaoloAvoinna = false; });
 }
+
+/* ==========================================================================
+   Opiskeluhistoria
+
+   Sama sivu kaikissa aineissa: kalenteri lukee jokaisen aineen oman
+   edistymistiedoston ja laskee ne yhteen. Avoinna oleva aine luetaan
+   muistista eikä levyltä, koska sen loki on tuoreempi kuin viimeksi
+   tallennettu.
+   ========================================================================== */
+let kalenterinKuukausi = null;   // kuukauden ensimmäinen päivä
+let kalenterinPaiva = null;      // avattu päivä, paivaAvain-muodossa
+
+const KUUKAUDET = ["tammikuu", "helmikuu", "maaliskuu", "huhtikuu", "toukokuu",
+  "kesäkuu", "heinäkuu", "elokuu", "syyskuu", "lokakuu", "marraskuu", "joulukuu"];
+const KUUKAUDET_EN = ["January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December"];
+const VIIKONPAIVAT = ["ma", "ti", "ke", "to", "pe", "la", "su"];
+const VIIKONPAIVAT_EN = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
+function kalenterinKielella(fi, en) {
+  return aineTeksti("kalenteriEnglanniksi", "") ? en : fi;
+}
+
+/* Jokaisen aineen päiväloki. Luetaan levyltä, paitsi avoin aine muistista. */
+function kaikkienAineidenLoki() {
+  const loki = {};
+  for (const moduuli of AINEET) {
+    let omaLoki = null;
+    if (aine && moduuli.id === aine.id) {
+      omaLoki = edistyminen.aikaloki || {};
+    } else {
+      try {
+        const raaka = localStorage.getItem(moduuli.tallennusavain);
+        omaLoki = raaka ? (JSON.parse(raaka).aikaloki || {}) : {};
+      } catch { omaLoki = {}; }
+    }
+    for (const [paiva, sekunnit] of Object.entries(omaLoki)) {
+      if (!sekunnit) continue;
+      loki[paiva] = loki[paiva] || {};
+      loki[paiva][moduuli.id] = (loki[paiva][moduuli.id] || 0) + sekunnit;
+    }
+  }
+  return loki;
+}
+
+/* Merkkipäivät: kokeet ainerekisteristä ja omat etapit yksityisestä
+   oma.json-tiedostosta, jolloin niitä voi lisätä koskematta koodiin:
+   { "etapit": [{ "pvm": "2027-01-15", "nimi": "Preliminäärit" }] } */
+function kalenterinMerkkipaivat() {
+  const merkit = {};
+  const lisaa_ = (paiva, teksti, laji, aineId) => {
+    const avain = paivaAvain(paiva);
+    merkit[avain] = merkit[avain] || [];
+    merkit[avain].push({ teksti, laji, aine: aineId });
+  };
+  for (const moduuli of AINEET) {
+    if (moduuli.laskuri && moduuli.laskuri.paiva) {
+      lisaa_(moduuli.laskuri.paiva, moduuli.laskuri.nimi, "koe", moduuli.id);
+    }
+  }
+  const omat = (typeof omaTieto === "function" && omaTieto("etapit")) || null;
+  const lista = Array.isArray(omat) ? omat : (omat && omat.etapit) || [];
+  for (const etappi of lista) {
+    const aika = new Date(etappi.pvm);
+    if (!Number.isFinite(aika.getTime())) continue;
+    lisaa_(aika, etappi.nimi || "Etappi", "etappi", null);
+  }
+  return merkit;
+}
+
+function kalenterinKesto(sekunnit) {
+  const min = Math.round((sekunnit || 0) / 60);
+  if (min < 60) return `${min} min`;
+  const tunnit = Math.floor(min / 60);
+  const loput = min % 60;
+  return loput ? `${tunnit} h ${loput} min` : `${tunnit} h`;
+}
+
+/* Mistä kalenteriin tultiin, jotta paluunuoli vie takaisin sinne eikä
+   oletusvälilehdelle. */
+let kalenterinPaluulehti = null;
+
+function avaaKalenteri() {
+  kalenterinKuukausi = null;
+  kalenterinPaiva = null;
+  kalenterinPaluulehti = valilehti;
+  vaihdaValilehti("kalenteri");
+}
+
+function kalenteriSivu() {
+  const nyt = new Date();
+  if (!kalenterinKuukausi) {
+    kalenterinKuukausi = new Date(nyt.getFullYear(), nyt.getMonth(), 1);
+  }
+  const loki = kaikkienAineidenLoki();
+  const merkit = kalenterinMerkkipaivat();
+
+  const juuri = el("div", "yo-sivu");
+
+  const otsake = el("div", "yo-otsake");
+  lisaa(otsake, el("h1", null,
+    kalenterinKielella("Opiskeluhistoria", "Study history")));
+  const kaikkiSek = Object.values(loki)
+    .reduce((s, p) => s + Object.values(p).reduce((a, b) => a + b, 0), 0);
+  lisaa(otsake, el("span", "yo-haalea yo-pieni",
+    `${kalenterinKesto(kaikkiSek)} ${kalenterinKielella("yhteensä", "in total")}`));
+  lisaa(juuri, otsake);
+
+  lisaa(juuri, kalenteriRuudukko(loki, merkit, nyt));
+  if (kalenterinPaiva) lisaa(juuri, kalenterinPaivanSivu(loki, merkit));
+  lisaa(juuri, kalenterinTulevat(merkit, nyt));
+  return juuri;
+}
+
+function kalenteriRuudukko(loki, merkit, nyt) {
+  const kortti = el("div", "yo-kortti");
+
+  const ohjain = el("div", "kalenteri-ohjain");
+  const taakse = el("button", "yo-nappi", "‹");
+  taakse.type = "button";
+  taakse.dataset.laji = "vaalea";
+  taakse.setAttribute("aria-label", kalenterinKielella("Edellinen kuukausi", "Previous month"));
+  taakse.addEventListener("click", () => {
+    kalenterinKuukausi = new Date(kalenterinKuukausi.getFullYear(),
+                                  kalenterinKuukausi.getMonth() - 1, 1);
+    kalenterinPaiva = null;
+    piirra();
+  });
+  const kuukaudet = kalenterinKielella(KUUKAUDET, KUUKAUDET_EN);
+  const nimi = el("h2", "yo-kortin-otsikko",
+    `${kuukaudet[kalenterinKuukausi.getMonth()]} ${kalenterinKuukausi.getFullYear()}`);
+  const eteen = el("button", "yo-nappi", "›");
+  eteen.type = "button";
+  eteen.dataset.laji = "vaalea";
+  eteen.setAttribute("aria-label", kalenterinKielella("Seuraava kuukausi", "Next month"));
+  eteen.addEventListener("click", () => {
+    kalenterinKuukausi = new Date(kalenterinKuukausi.getFullYear(),
+                                  kalenterinKuukausi.getMonth() + 1, 1);
+    kalenterinPaiva = null;
+    piirra();
+  });
+  lisaa(ohjain, taakse, nimi, eteen);
+  lisaa(kortti, ohjain);
+
+  const ruudukko = el("div", "kalenteri");
+  for (const paiva of kalenterinKielella(VIIKONPAIVAT, VIIKONPAIVAT_EN)) {
+    lisaa(ruudukko, el("div", "kalenteri-otsikko", paiva));
+  }
+
+  /* Viikko alkaa maanantaista: getDay() antaa sunnuntain nollana. */
+  const ensimmainen = new Date(kalenterinKuukausi);
+  const alkuSiirto = (ensimmainen.getDay() + 6) % 7;
+  for (let i = 0; i < alkuSiirto; i++) lisaa(ruudukko, el("div", "kalenteri-tyhja"));
+
+  const paiviaKuussa = new Date(kalenterinKuukausi.getFullYear(),
+                                kalenterinKuukausi.getMonth() + 1, 0).getDate();
+  /* Palkin korkeus suhteutetaan kuukauden parhaaseen päivään: kiinteä
+     maksimi tekisi hiljaisesta kuukaudesta tyhjän näköisen. */
+  let paras = 0;
+  for (let p = 1; p <= paiviaKuussa; p++) {
+    const avain = paivaAvain(new Date(kalenterinKuukausi.getFullYear(),
+                                      kalenterinKuukausi.getMonth(), p));
+    const summa = Object.values(loki[avain] || {}).reduce((a, b) => a + b, 0);
+    paras = Math.max(paras, summa);
+  }
+
+  for (let p = 1; p <= paiviaKuussa; p++) {
+    const pvm = new Date(kalenterinKuukausi.getFullYear(),
+                         kalenterinKuukausi.getMonth(), p);
+    const avain = paivaAvain(pvm);
+    const paivanLoki = loki[avain] || {};
+    const summa = Object.values(paivanLoki).reduce((a, b) => a + b, 0);
+
+    const solu = el("button", "kalenteri-paiva");
+    solu.type = "button";
+    if (avain === paivaAvain(nyt)) solu.dataset.tanaan = "1";
+    if (avain === kalenterinPaiva) solu.dataset.auki = "1";
+    if (merkit[avain]) solu.dataset.merkki = "1";
+    lisaa(solu, el("span", "kalenteri-numero", String(p)));
+
+    /* Vaakapalkki solun alareunassa: pystypylväs jäi pienessä solussa
+       muutaman pikselin korkuiseksi eikä kertonut mitään. Palkin pituus
+       on päivän osuus kuukauden parhaasta, ja se jakautuu aineittain,
+       joten päivästä näkee myös mitä tehtiin eikä vain kuinka kauan. */
+    if (summa) {
+      lisaa(solu, el("span", "kalenteri-maara",
+        `${Math.round(summa / 60)} min`));
+      const palkki = el("span", "kalenteri-palkki");
+      palkki.style.width = `${paras ? Math.max(8, (summa / paras) * 100) : 0}%`;
+      for (const moduuli of AINEET) {
+        const osuus = paivanLoki[moduuli.id];
+        if (!osuus) continue;
+        const osa = el("i");
+        osa.dataset.aine = moduuli.id;
+        osa.style.flex = String(osuus);
+        lisaa(palkki, osa);
+      }
+      lisaa(solu, palkki);
+    }
+
+    solu.addEventListener("click", () => {
+      kalenterinPaiva = kalenterinPaiva === avain ? null : avain;
+      piirra();
+    });
+    lisaa(ruudukko, solu);
+  }
+  lisaa(kortti, ruudukko);
+  return kortti;
+}
+
+function kalenterinPaivanSivu(loki, merkit) {
+  const kortti = el("div", "yo-kortti");
+  const osat = kalenterinPaiva.split("-").map(Number);
+  const pvm = new Date(osat[0], osat[1] - 1, osat[2]);
+
+  const ylarivi = el("div", "yo-otsake");
+  lisaa(ylarivi, el("h2", "yo-kortin-otsikko",
+    pvm.toLocaleDateString(kalenterinKielella("fi-FI", "en-GB"),
+      { weekday: "long", day: "numeric", month: "long" })));
+  const paivanLoki = loki[kalenterinPaiva] || {};
+  const summa = Object.values(paivanLoki).reduce((a, b) => a + b, 0);
+  lisaa(ylarivi, el("span", "yo-haalea yo-pieni", kalenterinKesto(summa)));
+  lisaa(kortti, ylarivi);
+
+  for (const merkki of merkit[kalenterinPaiva] || []) {
+    const rivi = el("div", "kalenteri-merkkirivi");
+    rivi.dataset.laji = merkki.laji;
+    lisaa(rivi, el("span", null, merkki.teksti));
+    lisaa(kortti, rivi);
+  }
+
+  if (!summa) {
+    lisaa(kortti, el("p", "yo-haalea yo-pieni",
+      kalenterinKielella("Ei opiskeltua aikaa tältä päivältä.",
+                         "No study time recorded for this day.")));
+    return kortti;
+  }
+
+  for (const moduuli of AINEET) {
+    const osuus = paivanLoki[moduuli.id];
+    if (!osuus) continue;
+    const rivi = el("div", "kalenteri-ainerivi");
+    rivi.dataset.aine = moduuli.id;
+    lisaa(rivi, moduuli.lippu ? lippulaatta(moduuli.lippu) : tunnuslaatta(moduuli));
+    lisaa(rivi, el("span", "kasvaa", moduuli.nimi));
+    const palkki = el("div", "yo-palkki");
+    const tayte = el("div", "yo-palkki-tayte");
+    tayte.style.width = `${(osuus / summa) * 100}%`;
+    lisaa(palkki, tayte);
+    lisaa(rivi, palkki);
+    lisaa(rivi, el("span", "kalenteri-aika", kalenterinKesto(osuus)));
+    lisaa(kortti, rivi);
+  }
+  return kortti;
+}
+
+/* Tulevat merkkipäivät omana listanaan: kalenterissa ne näkyvät vasta kun
+   oikeaan kuukauteen selaa, ja koepäivä on se, jota vasten kaikki muu
+   mitataan. */
+function kalenterinTulevat(merkit, nyt) {
+  const tulevat = [];
+  for (const [avain, lista] of Object.entries(merkit)) {
+    const osat = avain.split("-").map(Number);
+    const pvm = new Date(osat[0], osat[1] - 1, osat[2]);
+    if (pvm.getTime() < nyt.getTime() - 86400000) continue;
+    for (const merkki of lista) tulevat.push({ pvm, ...merkki });
+  }
+  tulevat.sort((a, b) => a.pvm - b.pvm);
+  if (!tulevat.length) return el("div");
+
+  const kortti = el("div", "yo-kortti");
+  lisaa(kortti, el("h2", "yo-kortin-otsikko",
+    kalenterinKielella("Edessä", "Coming up")));
+  for (const merkki of tulevat) {
+    const rivi = el("button", "yo-lokirivi");
+    rivi.type = "button";
+    const paivia = Math.ceil((merkki.pvm.getTime() - Date.now()) / 86400000);
+    lisaa(rivi, el("span", "yo-pisteluku-teksti",
+      `${Math.max(0, paivia)} ${kalenterinKielella("pv", "d")}`));
+    lisaa(rivi, el("span", "yo-lokirivi-nimi", merkki.teksti));
+    lisaa(rivi, el("span", "yo-pieni yo-haalea",
+      merkki.pvm.toLocaleDateString("fi-FI")));
+    rivi.addEventListener("click", () => {
+      kalenterinKuukausi = new Date(merkki.pvm.getFullYear(), merkki.pvm.getMonth(), 1);
+      kalenterinPaiva = paivaAvain(merkki.pvm);
+      piirra();
+      window.scrollTo(0, 0);
+    });
+    lisaa(kortti, rivi);
+  }
+  return kortti;
+}

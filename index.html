@@ -2162,6 +2162,74 @@ body[data-aine]:not(.etusivulla) .sivuotsikko {
   border-left: 3px solid var(--aksentti); padding-left: 0.6rem;
 }
 
+/* ==========================================================================
+   Opiskeluhistorian kalenteri
+   ========================================================================== */
+.kalenteri-ohjain {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 0.6rem; margin-bottom: 0.8rem;
+}
+.kalenteri-ohjain .yo-kortin-otsikko { margin: 0; text-transform: capitalize; }
+.kalenteri {
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.3rem;
+}
+.kalenteri-otsikko {
+  text-align: center; font-size: 0.7rem; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--muste-2); padding-bottom: 0.2rem;
+}
+/* Kiinteä korkeus eikä neliö: leveällä ruudulla neliösolusta tulisi
+   valtava, ja tyhjät viikot veisivät puolet sivusta. */
+.kalenteri-tyhja { height: 3.6rem; }
+.kalenteri-paiva {
+  position: relative; height: 3.6rem;
+  display: flex; flex-direction: column; align-items: center; gap: 0.1rem;
+  padding: 0.3rem 0.35rem; cursor: pointer;
+  background: var(--pinta); color: var(--muste);
+  border: 1px solid var(--reuna); border-radius: 8px;
+  font: inherit;
+}
+.kalenteri-paiva:hover { background: var(--pinta-2); }
+.kalenteri-paiva[data-tanaan] { border-color: var(--aksentti); border-width: 2px; }
+.kalenteri-paiva[data-auki] { background: var(--aksentti-pehmea); border-color: var(--aksentti); }
+/* Merkkipäivä saa pisteen nurkkaan: se ei vie tilaa pylväältä. */
+.kalenteri-paiva[data-merkki]::after {
+  content: ""; position: absolute; top: 0.3rem; right: 0.3rem;
+  width: 5px; height: 5px; border-radius: 999px; background: var(--huomio);
+}
+.kalenteri-numero { font-size: 0.75rem; color: var(--muste-2); }
+.kalenteri-maara {
+  margin-top: auto; font-size: 0.68rem; color: var(--muste-2);
+  font-variant-numeric: tabular-nums;
+}
+/* Vaakapalkki solun alareunassa, jaettuna aineittain. */
+.kalenteri-palkki {
+  display: flex; height: 4px; border-radius: 999px; overflow: hidden;
+  align-self: stretch; margin-top: 0.2rem;
+}
+.kalenteri-palkki i { display: block; background: var(--aksentti); }
+.kalenteri-palkki i[data-aine="englanti"] { background: #e5484d; }
+.kalenteri-palkki i[data-aine="ruotsi"]   { background: #f5c344; }
+.kalenteri-palkki i[data-aine="matikka"]  { background: #b8e34d; }
+
+.kalenteri-ainerivi {
+  display: flex; align-items: center; gap: 0.7rem;
+  padding: 0.5rem 0; border-top: 1px solid var(--reuna);
+}
+.kalenteri-ainerivi .laatta { width: 1.6rem; height: 1.6rem; border-radius: 5px; overflow: hidden; }
+.kalenteri-ainerivi .laatta svg { width: 100%; height: 100%; }
+.kalenteri-ainerivi .yo-palkki { width: 7rem; flex: none; }
+.kalenteri-aika { font-variant-numeric: tabular-nums; min-width: 4.5rem; text-align: right; }
+.kalenteri-merkkirivi {
+  padding: 0.4rem 0.6rem; margin: 0.4rem 0; border-radius: 8px;
+  background: var(--huomio-pehmea, var(--pinta-2)); font-weight: 600;
+}
+.kalenteri-merkkirivi[data-laji="koe"] { background: var(--aksentti-pehmea); }
+
+/* Painettava lukulaatta erottuu vasta kosketuksessa: neljä nappia rivissä
+   näyttäisi muuten lomakkeelta. */
+.yo-luku[data-painettava] { cursor: pointer; text-align: left; font: inherit; }
+.yo-luku[data-painettava]:hover { border-color: var(--aksentti); }
+
 /* Poissaolon jakaminen opiskeluun ja taukoon. */
 .poissaolo-saadin { margin: 0.6rem 0 0.2rem; }
 .poissaolo-luvut {

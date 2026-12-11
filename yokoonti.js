@@ -92,8 +92,15 @@ function yoSeuraavaEhdotus(tilanne) {
   return { tehtava: tekemattomat.sort((a, b) => a.vaikeus - b.vaikeus)[0], syy: null };
 }
 
-function yoLuku(otsikko, arvo, vihje, lisamerkki) {
-  const laatta = el("div", "yo-luku");
+/* Viides parametri tekee laatasta painikkeen. Painettava laatta on nappi
+   eikä div, jotta se toimii myös näppäimistöllä. */
+function yoLuku(otsikko, arvo, vihje, lisamerkki, toiminto) {
+  const laatta = el(toiminto ? "button" : "div", "yo-luku");
+  if (toiminto) {
+    laatta.type = "button";
+    laatta.dataset.painettava = "1";
+    laatta.addEventListener("click", toiminto);
+  }
   lisaa(laatta, el("span", "yo-silmakulma", otsikko));
   const rivi = el("span", "yo-luku-rivi");
   lisaa(rivi, el("span", "yo-luku-arvo", arvo));
@@ -183,7 +190,8 @@ function yoKoontiSivu() {
     putki > 0 ? yoLiekki(putki) : null));
   lisaa(luvut, yoLuku("Hallussa", `${hallussa}/${tehtavat.length}`,
     "vähintään 75 % pisteistä"));
-  lisaa(luvut, yoLuku("Opiskeluun käytetty aika", yoKesto(yoAikaYhteensa()), null));
+  lisaa(luvut, yoLuku("Opiskeluun käytetty aika", yoKesto(yoAikaYhteensa()),
+    "avaa historia", null, avaaKalenteri));
   lisaa(juuri, luvut);
 
   /* Kurssitaulukko */

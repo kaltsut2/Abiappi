@@ -1155,8 +1155,19 @@ const ASETUSLEHTI = {
 /* Etusivulla ei ole ainetta eikä siten välilehtiä. Ilman tätä ruudun koon
    muutos etusivulla kaatuu, koska kokomuutoksen käsittelijä kysyy
    nykyistä lehteä. */
+/* Opiskeluhistoria on sama sivu kaikissa aineissa, joten se on moottorin
+   lehti eikä aineen. Piilossa palkista: sinne mennään tilannesivun
+   aikakortista, ei välilehdeltä. */
+const KALENTERILEHTI = {
+  id: "kalenteri", piilossa: true,
+  get nimi() { return aineTeksti("opiskeluhistoria", "Opiskeluhistoria"); },
+  piirra: () => kalenteriSivu(), levea: true, omaOtsikko: true,
+  kuvake: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.2"/>'
+        + '<path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/>',
+};
+
 function kaikkiValilehdet() {
-  return aine ? aine.valilehdet.concat([ASETUSLEHTI]) : [];
+  return aine ? aine.valilehdet.concat([KALENTERILEHTI, ASETUSLEHTI]) : [];
 }
 
 /* Välilehtipalkin paikka riippuu ruudun leveydestä: tietokoneen selaimessa
@@ -1231,6 +1242,15 @@ function piirraAlapalkki() {
 
 /* Mihin paluunuoli vie kustakin tilasta. null = ei paluuta. */
 function paluuToiminto() {
+  /* Kalenterista palataan sinne, mistä tultiin: se ei ole minkään aineen
+     oma sivu, joten aine ei osaa vastata tähän. */
+  if (valilehti === "kalenteri") {
+    return () => {
+      if (kalenterinPaiva) { kalenterinPaiva = null; piirra(); return; }
+      vaihdaValilehti(kalenterinPaluulehti || aine.oletusValilehti
+                      || aine.valilehdet[0].id);
+    };
+  }
   if (valilehti === "harjoitukset" && harjoitusIstunto) {
     return () => { harjoitusIstunto = null; piirra(); };
   }

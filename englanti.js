@@ -1839,6 +1839,9 @@ rekisteroiAine({
     poissaoloVahvista: "Save it like this",
     poissaoloKaikkiOpiskelua: "I was studying",
     poissaoloKaikkiTaukoa: "I was on a break",
+    opiskeluhistoria: "Study history",
+    /* Tyhjä arvo tarkoittaa suomea, mikä tahansa muu englantia. */
+    kalenteriEnglanniksi: "1",
   },
   vari: "var(--luokka-substantiivi)",
   /* Etusivulla aine tunnistetaan lipusta; kuvake jää varalle, jos lippu
