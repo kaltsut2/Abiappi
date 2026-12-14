@@ -180,6 +180,37 @@ function aineenNimi(moduuli) {
 
 /* Jokaisen aineen päiväloki. Luetaan levyltä, paitsi avoin aine muistista,
    jonka loki on tuoreempi kuin viimeksi tallennettu. */
+/* Muiden aineiden tiedot reposta. Täytetään taustalla, kun kalenteri
+   avataan, ja käytetään jos se on laitteen omaa varastoa tuoreempi. */
+const synkatutAineet = new Map();
+let synkatutHaettu = false;
+
+async function haeMuidenAineidenTiedot() {
+  if (synkatutHaettu || typeof synkkaHaeAine !== "function") return;
+  synkatutHaettu = true;
+  const muut = AINEET.filter((m) => !aine || m.id !== aine.id);
+  const tulokset = await Promise.all(muut.map((m) => synkkaHaeAine(m.id)));
+  let muuttui = false;
+  muut.forEach((m, i) => {
+    if (tulokset[i]) { synkatutAineet.set(m.id, tulokset[i]); muuttui = true; }
+  });
+  /* Piirretään uudelleen vain jos jotain tuli: turha piirto veisi
+     vierityskohdan ja avatun päivän. */
+  if (muuttui && valilehti === "kalenteri") piirraSisalto();
+}
+
+/* Tuoreempi kahdesta: repossa oleva kopio voi olla toiselta laitteelta ja
+   siten uudempi, mutta tässä laitteessa tehty työ voi olla vielä
+   synkronoimatta. Päiväkohtainen suurempi arvo on oikea kummassakin
+   tapauksessa, koska aika vain kasvaa. */
+function yhdistaPaivalokit(a, b) {
+  const ulos = { ...(a || {}) };
+  for (const [paiva, sek] of Object.entries(b || {})) {
+    ulos[paiva] = Math.max(ulos[paiva] || 0, sek || 0);
+  }
+  return ulos;
+}
+
 function kaikkienAineidenLoki() {
   const loki = {};
   /* Kaksi ämpäriä päivää ja ainetta kohti: sovelluksessa mitattu ja muualla
@@ -201,6 +232,21 @@ function kaikkienAineidenLoki() {
         const raaka = localStorage.getItem(moduuli.tallennusavain);
         tiedot = raaka ? JSON.parse(raaka) : {};
       } catch { tiedot = {}; }
+      /* Laitteen oma varasto on tuore vain jos aine on avattu tässä
+         laitteessa. Repo tietää myös muilla laitteilla tehdyn. */
+      const synkattu = synkatutAineet.get(moduuli.id);
+      if (synkattu) {
+        tiedot = {
+          ...tiedot,
+          aikaloki: yhdistaPaivalokit(tiedot.aikaloki, synkattu.aikaloki),
+          aikalokiMuu: yhdistaPaivalokit(tiedot.aikalokiMuu, synkattu.aikalokiMuu),
+          yoYritykset: (synkattu.yoYritykset || []).length > (tiedot.yoYritykset || []).length
+            ? synkattu.yoYritykset : tiedot.yoYritykset,
+          aikalokiAlkoi: Math.min(tiedot.aikalokiAlkoi || Infinity,
+                                  synkattu.aikalokiAlkoi || Infinity),
+        };
+        if (!Number.isFinite(tiedot.aikalokiAlkoi)) delete tiedot.aikalokiAlkoi;
+      }
     }
 
     for (const [paiva, sekunnit] of Object.entries(tiedot.aikaloki || {})) {
@@ -264,6 +310,9 @@ function kalenterinKesto(sekunnit) {
 let kalenterinPaluulehti = null;
 
 function avaaKalenteri() {
+  /* Haetaan muiden aineiden tiedot taustalla. Kalenteri piirtyy heti
+     laitteen omilla tiedoilla, ja täydentyy kun haku valmistuu. */
+  haeMuidenAineidenTiedot();
   kalenterinKuukausi = null;
   kalenterinPaiva = null;
   kalenterinPaluulehti = valilehti;
@@ -292,6 +341,7 @@ function kalenteriSivu() {
   lisaa(otsake, el("span", "yo-haalea yo-pieni",
     `${kalenterinKesto(kaikkiSek)} ${kalenterinKielella("yhteensä", "in total")}`));
   lisaa(juuri, otsake);
+  lisaa(juuri, kalenterinAine_erittely(loki));
 
   lisaa(juuri, kalenteriRuudukko(loki, merkit, nyt));
   if (kalenterinPaiva) lisaa(juuri, kalenterinPaivanSivu(loki, merkit));
@@ -327,6 +377,37 @@ function kalenterinRajat(loki, merkit, nyt) {
 function paivanSumma(paiva) {
   return Object.values(paiva || {})
     .reduce((s, o) => s + (o.appi || 0) + (o.muu || 0), 0);
+}
+
+/* Kokonaisaika aineittain. Otsikon luku on kaikkien aineiden summa, mikä ei
+   kerro mihin aika on mennyt – tämä rivi kertoo.
+
+   Kirjoitettu koe jätetään pois: ruotsi on tehty, eikä sen aika kuvaa enää
+   mitään tulevaa. Siksi rivien summa voi olla otsikon lukua pienempi, eikä
+   sitä esitetä summana. */
+function kalenterinAine_erittely(loki) {
+  const ajat = new Map();
+  for (const paiva of Object.values(loki)) {
+    for (const [aineId, osuus] of Object.entries(paiva)) {
+      ajat.set(aineId, (ajat.get(aineId) || 0) + (osuus.appi || 0) + (osuus.muu || 0));
+    }
+  }
+
+  const rivit = AINEET
+    .filter((m) => !(m.laskuri && m.laskuri.tehty) && ajat.get(m.id))
+    .map((m) => ({ moduuli: m, sek: ajat.get(m.id) }));
+  if (!rivit.length) return el("div");
+
+  const lohko = el("div", "kalenteri-erittely");
+  for (const { moduuli, sek } of rivit) {
+    const rivi = el("div", "kalenteri-erittelyrivi");
+    rivi.dataset.aine = moduuli.id;
+    lisaa(rivi, el("i"));
+    lisaa(rivi, el("span", "kasvaa", aineenNimi(moduuli)));
+    lisaa(rivi, el("span", "kalenteri-aika", kalenterinKesto(sek)));
+    lisaa(lohko, rivi);
+  }
+  return lohko;
 }
 
 function kalenteriRuudukko(loki, merkit, nyt) {
@@ -375,15 +456,6 @@ function kalenteriRuudukko(loki, merkit, nyt) {
 
   const paiviaKuussa = new Date(kalenterinKuukausi.getFullYear(),
                                 kalenterinKuukausi.getMonth() + 1, 0).getDate();
-  /* Palkin korkeus suhteutetaan kuukauden parhaaseen päivään: kiinteä
-     maksimi tekisi hiljaisesta kuukaudesta tyhjän näköisen. */
-  let paras = 0;
-  for (let p = 1; p <= paiviaKuussa; p++) {
-    const avain = paivaAvain(new Date(kalenterinKuukausi.getFullYear(),
-                                      kalenterinKuukausi.getMonth(), p));
-    paras = Math.max(paras, paivanSumma(loki[avain]));
-  }
-
   for (let p = 1; p <= paiviaKuussa; p++) {
     const pvm = new Date(kalenterinKuukausi.getFullYear(),
                          kalenterinKuukausi.getMonth(), p);
@@ -398,15 +470,17 @@ function kalenteriRuudukko(loki, merkit, nyt) {
     if (merkit[avain]) solu.dataset.merkki = "1";
     lisaa(solu, el("span", "kalenteri-numero", String(p)));
 
-    /* Vaakapalkki solun alareunassa: pystypylväs jäi pienessä solussa
-       muutaman pikselin korkuiseksi eikä kertonut mitään. Palkin pituus
-       on päivän osuus kuukauden parhaasta, ja se jakautuu aineittain,
-       joten päivästä näkee myös mitä tehtiin eikä vain kuinka kauan. */
+    /* Palkki on aina koko solun levyinen ja kertoo vain aineiden
+       keskinäisen suhteen. Aiemmin pituus kuvasi päivän osuutta kuukauden
+       parhaasta, mikä tuotti kaksi ongelmaa: sama 72 minuutin päivä näytti
+       eri pituiselta eri kuukausina, eikä lyhyen päivän 8 prosentin
+       palkkiin mahtunut kahta väriä luettavasti.
+
+       Määrä luetaan numerosta, joka näkyy nyt myös puhelimessa – ilman
+       sitä mobiilikalenterista katoaisi määrä kokonaan. */
     if (summa) {
-      lisaa(solu, el("span", "kalenteri-maara",
-        `${Math.round(summa / 60)} min`));
+      lisaa(solu, el("span", "kalenteri-maara", kalenterinKesto(summa)));
       const palkki = el("span", "kalenteri-palkki");
-      palkki.style.width = `${paras ? Math.max(8, (summa / paras) * 100) : 0}%`;
       for (const moduuli of AINEET) {
         const osuus = paivanLoki[moduuli.id];
         const yhteensa = osuus ? (osuus.appi || 0) + (osuus.muu || 0) : 0;

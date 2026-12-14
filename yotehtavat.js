@@ -524,6 +524,15 @@ function yoAikaYhteensa() {
   return sekunnit;
 }
 
+/* Tämän päivän opiskeluaika avoimessa aineessa. Kokonaisaika kertoo mitä on
+   tehty puolessa vuodessa, mikä ei auta tänään – tilannesivulla kiinnostaa
+   se, paljonko on jo tullut tehtyä. Kokonaisaika näkyy kalenterissa. */
+function yoAikaTanaan() {
+  const paiva = paivaAvain(Date.now());
+  return ((edistyminen.aikaloki || {})[paiva] || 0)
+       + ((edistyminen.aikalokiMuu || {})[paiva] || 0);
+}
+
 /* "3 h 20 min" tai "48 min". Tunnit ja minuutit erikseen, koska
    desimaalituntia ei lue kukaan. */
 function yoKesto(sekunnit) {

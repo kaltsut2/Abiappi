@@ -817,6 +817,10 @@ body[data-yolevea="2"] main { max-width: 87.5rem; }
     letter-spacing: -0.02em; color: #ffffff;
   }
   body[data-palkki="ylha"] .palkin-merkki { color: var(--aksentti); flex: none; }
+  /* Kuvake vie ainevalintaan, nimi tilannesivulle: eri kohteet, joten
+     kuvake saa oman osoittimensa ja kohdistusrenkaansa. */
+  body[data-palkki="ylha"] .palkin-merkki-nappi { cursor: pointer; border-radius: 6px; }
+  body[data-palkki="ylha"] .palkin-merkki-nappi:hover { opacity: 0.75; }
   body[data-palkki="ylha"] .palkin-brandi { cursor: pointer; }
   body[data-palkki="ylha"] .palkin-brandi:hover { color: var(--aksentti); }
   body[data-palkki="ylha"] .palkin-brandi:focus-visible {
@@ -2309,6 +2313,23 @@ body[data-aine]:not(.etusivulla) .sivuotsikko {
 /* Palkin oikea reuna kummassakin koossa. */
 .palkin-oikea { margin-left: auto; flex: none; display: flex; align-items: center; gap: 0.6rem; }
 
+/* Kokonaisaika aineittain kalenterin otsikon alla. */
+.kalenteri-erittely {
+  display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem;
+  margin: -0.3rem 0 1rem;
+}
+.kalenteri-erittelyrivi {
+  display: flex; align-items: center; gap: 0.45rem;
+  font-size: 0.82rem; color: var(--muste-2);
+}
+.kalenteri-erittelyrivi i {
+  width: 0.55rem; height: 0.55rem; border-radius: 2px; flex: none;
+  background: var(--aksentti);
+}
+.kalenteri-erittelyrivi .kalenteri-aika {
+  font-variant-numeric: tabular-nums; color: var(--muste);
+}
+
 /* Palautteen perustelu: tekstiä on enemmän kuin yksi rivi, joten se tarvitsee
    oman rivivälinsä ja erottuu väärän vastauksen kommentista ohuella viivalla. */
 .palaute .perustelu {
@@ -2401,8 +2422,10 @@ body[data-aine]:not(.etusivulla) .sivuotsikko {
    riittävän hyvin, ja tarkka luku on päivänäkymässä. */
 @media (max-width: 34rem) {
   .kalenteri { gap: 0.2rem; }
-  .kalenteri-paiva { height: 2.9rem; padding: 0.25rem 0.15rem; }
-  .kalenteri-maara { display: none; }
+  .kalenteri-paiva { height: 3.3rem; padding: 0.25rem 0.15rem; }
+  /* Määrä näkyy myös puhelimessa: palkki kertoo vain aineiden suhteen,
+     joten ilman numeroa määrä katoaisi kokonaan. */
+  .kalenteri-maara { font-size: 0.6rem; }
   .kalenteri-pylvas, .kalenteri-palkki { margin-top: auto; }
   .kalenteri-otsikko { font-size: 0.6rem; }
   /* Kapealla ruudulla palkki väistyy ensin: nimi ja aika ovat tietoa,

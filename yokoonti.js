@@ -191,7 +191,7 @@ function yoKoontiSivu() {
     putki > 0 ? yoLiekki(putki) : null));
   lisaa(luvut, yoLuku("Hallussa", `${hallussa}/${tehtavat.length}`,
     "vähintään 75 % pisteistä"));
-  lisaa(luvut, yoLuku("Opiskeluun käytetty aika", yoKesto(yoAikaYhteensa()),
+  lisaa(luvut, yoLuku("Opiskeltu aika tänään", yoKesto(yoAikaTanaan()),
     null, null, avaaKalenteri));
   lisaa(juuri, luvut);
 
