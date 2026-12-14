@@ -1091,15 +1091,23 @@ function enkkuOsatilanne() {
   for (const tila of osat.values()) {
     tila.hallussa = 0;
     tila.viimeksi = null;
+    tila.pisteet = 0;
+    tila.maksimi = 0;
     for (const t of tila.kaikki) {
       const paras = enkkuParas(t.id);
       if (!paras) continue;
       tila.tehdyt.push(enkkuOsuus(paras));
+      tila.pisteet += paras.pisteet || 0;
+      tila.maksimi += paras.maksimi || 0;
       if (enkkuOsuus(paras) >= ENKKU_HALLUSSA) tila.hallussa++;
       if (!tila.viimeksi || paras.aika > tila.viimeksi) tila.viimeksi = paras.aika;
     }
-    tila.keskiarvo = tila.tehdyt.length
-      ? tila.tehdyt.reduce((a, b) => a + b, 0) / tila.tehdyt.length : null;
+    /* Onnistumisprosentti lasketaan pisteistä, ei tehtävien keskiarvona.
+       Kokeessa kuuden pisteen tehtava ei paina yhtä paljon kuin
+       kahdeksantoista pisteen, joten tehtävien keskiarvo antaisi
+       ennusteelle väärän pohjan: puolikas pienessä tehtävässä painoi
+       yhtä paljon kuin puolikas suurimmassa. */
+    tila.keskiarvo = tila.maksimi ? tila.pisteet / tila.maksimi : null;
   }
   const jarjestys = Object.keys(ENKKU_OSAT);
   return [...osat.values()].sort(
@@ -1288,7 +1296,10 @@ function enkkuOsataulukko(tilanne) {
 
   const taulu = el("table", "yo-kurssitaulu enkku-budjettitaulu");
   const otsikot = el("tr");
-  for (const teksti of ["Section", "Exam points", "Mastered", "Your rate", "Points lost"]) {
+  /* Viimeinen sarake on ennuste koko osasta, ei luettelo jo menetetyistä
+     pisteistä. Otsikko sanoo sen, koska se luetaan ennen kortin selitettä. */
+  for (const teksti of ["Section", "Exam points", "Mastered", "Your rate",
+                        "Projected loss"]) {
     lisaa(otsikot, el("th", null, teksti));
   }
   lisaa(taulu, lisaa(el("thead"), otsikot));
