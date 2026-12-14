@@ -1857,8 +1857,13 @@ function lippulaatta(tunnus) {
 /* Etusivulla valittu aine. Ei tallennu: etusivu on paikka, jossa valitaan
    mihin mennään, ei tila jota muistetaan. */
 let etusivunValinta = null;
+/* Etusivun näppäinkuuntelija on dokumentissa, jotta nuolet toimivat heti
+   eikä vasta kun jokin kortti on kohdistettu. Vanha irrotetaan ennen uutta,
+   ettei uudelleenpiirto kerrytä niitä päällekkäin. */
+let etusivunNappaimet = null;
 
 function piirraEtusivu() {
+  if (etusivunNappaimet) document.removeEventListener("keydown", etusivunNappaimet);
   document.body.classList.add("etusivulla");
   delete document.body.dataset.aine;
   if (!AINEET.some((a) => a.id === etusivunValinta)) {
@@ -1908,9 +1913,45 @@ function piirraEtusivu() {
     etusivunValinta = id;
     document.body.dataset.etusivuAine = id;
     for (const [kortti, moduuli] of ruudut) {
-      kortti.setAttribute("aria-checked", String(moduuli.id === id));
+      const valittu = moduuli.id === id;
+      kortti.setAttribute("aria-checked", String(valittu));
+      /* Vaeltava tabindex: sarkain vie radioryhmään ja sieltä eteenpäin,
+         ei korttien läpi yksitellen. Näin ryhmä käyttäytyy kuten
+         radiopainikkeet muuallakin. */
+      kortti.tabIndex = valittu ? 0 : -1;
     }
   }
+
+  /* Nuolilla aineesta toiseen ja Enterillä eteenpäin: valinta on sivun
+     ainoa tehtävä, joten sen pitää onnistua näppäimistöltä ilman
+     sarkainta. Kierto on ympäripyörivä – kolmen kortin listassa reunaan
+     pysähtyminen olisi vain este. */
+  function siirraValintaa(askel) {
+    const i = AINEET.findIndex((m) => m.id === etusivunValinta);
+    const uusi = AINEET[(i + askel + AINEET.length) % AINEET.length];
+    valitseAine(uusi.id);
+    const kohta = ruudut.find(([, m]) => m.id === uusi.id);
+    /* Kohdistus seuraa valintaa, jotta ruudunlukija kertoo vaihdoksesta
+       ja Enter osuu samaan korttiin, joka näkyy valittuna. */
+    if (kohta) kohta[0].focus({ preventScroll: true });
+  }
+
+  etusivunNappaimet = (e) => {
+    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+      e.preventDefault(); siirraValintaa(1);
+    } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+      e.preventDefault(); siirraValintaa(-1);
+    } else if (e.key === "Enter") {
+      /* Seuraava-nappi hoitaa oman Enterinsä itse: ilman tätä aine
+         vaihtuisi kahdesti. */
+      if (document.activeElement && document.activeElement.closest(".etusivu-nappi")) return;
+      e.preventDefault();
+      vaihdaAine(etusivunValinta);
+    }
+  };
+  document.addEventListener("keydown", etusivunNappaimet);
+
   lisaa(sisus, kortit);
   valitseAine(etusivunValinta);
   lisaa(sisus, nappi("Seuraava", "ensisijainen leve etusivu-nappi",
