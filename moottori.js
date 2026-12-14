@@ -1833,6 +1833,10 @@ function tunnuslaatta(moduuli) {
                        moduuli.kuvake || KUVAKKEET.muodot);
   if (moduuli.tunnusvari) solmu.classList.add("tayte");
   solmu.dataset.tunnus = moduuli.id;
+  /* Laatta kantaa oman aineensa korostusvärin. Täytetyn laatan kuvake
+     käyttää var(--aksentti), joka ilman tätä ratkeaisi avoinna olevaan
+     aineeseen – matematiikan π näkyi englannin puolella punaisena. */
+  solmu.dataset.aine = moduuli.id;
   return solmu;
 }
 
