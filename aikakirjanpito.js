@@ -398,16 +398,20 @@ function kalenterinAine_erittely(loki) {
     .map((m) => ({ moduuli: m, sek: ajat.get(m.id) }));
   if (!rivit.length) return el("div");
 
-  const lohko = el("div", "kalenteri-erittely");
+  /* Sama rivimuoto kuin Edessä-kortissa: tunnus vasemmalla, nimi keskellä,
+     luku oikealla. Aineen kuvake on sama laatta kuin ainevalinnassa ja
+     päivänäkymässä, jolloin aine tunnistetaan samasta merkistä kaikkialla. */
+  const kortti = el("div", "yo-kortti");
+  lisaa(kortti, el("h2", "yo-kortin-otsikko",
+    kalenterinKielella("Aineittain", "By subject")));
   for (const { moduuli, sek } of rivit) {
-    const rivi = el("div", "kalenteri-erittelyrivi");
-    rivi.dataset.aine = moduuli.id;
-    lisaa(rivi, el("i"));
-    lisaa(rivi, el("span", "kasvaa", aineenNimi(moduuli)));
+    const rivi = el("div", "yo-lokirivi kalenteri-ainetotal");
+    lisaa(rivi, moduuli.lippu ? lippulaatta(moduuli.lippu) : tunnuslaatta(moduuli));
+    lisaa(rivi, el("span", "yo-lokirivi-nimi", aineenNimi(moduuli)));
     lisaa(rivi, el("span", "kalenteri-aika", kalenterinKesto(sek)));
-    lisaa(lohko, rivi);
+    lisaa(kortti, rivi);
   }
-  return lohko;
+  return kortti;
 }
 
 function kalenteriRuudukko(loki, merkit, nyt) {
