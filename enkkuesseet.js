@@ -161,6 +161,8 @@ function enkkuEsseetSivu() {
 
 function enkkuAvaaEssee(aihe) {
   enkkuAvoinEssee = aihe.tunnus;
+  /* Kello käyntiin, ks. enkkuAvaa. */
+  yoTauolla = false;
   enkkuEsseeVirhe = "";
   enkkuEsseenKoe = koeValimuisti.get(aihe.koe) || null;
   enkkuEsseekentat.clear();

@@ -260,6 +260,10 @@ function enkkuTehtavatSivu() {
    koska tiedosto on satoja kilotavuja ja tulee verkosta. */
 function enkkuAvaa(t) {
   enkkuAvoin = t.id;
+  /* Kello käyntiin: tallennettu yritys jätti sen tauolle, ja ilman tätä
+     tauko periytyisi seuraavaan tehtävään. Matematiikassa sama tehdään
+     tehtävää avattaessa. */
+  yoTauolla = false;
   enkkuVastaukset = {};
   enkkuTarkistus = null;
   enkkuLatausVirhe = "";
