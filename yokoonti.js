@@ -50,15 +50,22 @@ function yoKurssitilanne() {
   for (const tila of kurssit.values()) {
     tila.hallussa = 0;
     tila.viimeksi = null;
+    tila.pisteet = 0;
+    tila.maksimi = 0;
     for (const t of tila.kaikki) {
       const paras = yoTila(t);
       if (!paras) continue;
       tila.tehdyt.push(yoOsuus(paras));
+      tila.pisteet += paras.pisteet || 0;
+      tila.maksimi += paras.maksimi || 0;
       if (yoOsuus(paras) >= 0.75) tila.hallussa++;
       if (!tila.viimeksi || paras.aika > tila.viimeksi) tila.viimeksi = paras.aika;
     }
-    tila.keskiarvo = tila.tehdyt.length
-      ? tila.tehdyt.reduce((a, b) => a + b, 0) / tila.tehdyt.length : null;
+    /* Keskiarvo lasketaan pisteistä eikä tehtävien prosenttien
+       keskiarvona: kolmen pisteen tehtävä ei paina kokeessa yhtä paljon
+       kuin yhdeksän pisteen, joten tehtäväkohtainen keskiarvo antaisi
+       kurssista väärän kuvan. Sama tehtiin englannin osataulukossa. */
+    tila.keskiarvo = tila.maksimi ? tila.pisteet / tila.maksimi : null;
   }
   /* Kurssit samaan järjestykseen kuin teoriassa. */
   const jarjestys = (matikka?.luvut || []).map((l) => l.otsikko.split(" ")[0]);
