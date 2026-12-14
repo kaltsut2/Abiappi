@@ -61,12 +61,14 @@ function muistettuLehti(moduuli) {
    yksinkertaisin että ainoa varma tapa aloittaa puhtaalta pöydältä. */
 function vaihdaAine(id) {
   if (!AINEET.some((a) => a.id === id) || (aine && id === aine.id)) return;
+  tallennaHeti();
   try { localStorage.setItem(AINE_AVAIN, id); } catch (virhe) { /* ei kriittinen */ }
   location.reload();
 }
 
 /* Etusivulle palataan tyhjentämällä valinta. */
 function avaaEtusivu() {
+  tallennaHeti();
   try { localStorage.removeItem(AINE_AVAIN); } catch (virhe) { /* ei kriittinen */ }
   location.reload();
 }
@@ -288,6 +290,25 @@ function lataaEdistyminen() {
     console.warn("Edistymistä ei voitu lukea:", virhe);
   }
 }
+/* Kirjoittaa odottavan tallennuksen heti levylle. Tallennus on viivästetty
+   250 ms, jottei jokainen näppäily kirjoittaisi koko varastoa, mutta
+   sivun lataus tappaa odottavan ajastimen – ja sen mukana viimeisimmät
+   muutokset. Ainetta vaihtaessa ne ovat juuri niitä, jotka haluttiin
+   säilyttää. */
+function tallennaHeti() {
+  if (!edistyminen || !aine) return;
+  /* Kirjoitetaan myös ilman odottavaa ajastinta: kello kasvattaa
+     päivälokia joka sekunti mutta tallentaa vain kymmenen välein, joten
+     muistissa voi olla yhdeksän sekuntia levyä enemmän. */
+  clearTimeout(tallennusOdottaa);
+  tallennusOdottaa = null;
+  try {
+    localStorage.setItem(aine.tallennusavain, JSON.stringify(edistyminen));
+  } catch (virhe) {
+    console.warn("Edistymistä ei voitu tallentaa:", virhe);
+  }
+}
+
 function tallenna() {
   clearTimeout(tallennusOdottaa);
   tallennusOdottaa = setTimeout(() => {
@@ -1492,18 +1513,22 @@ function piirraYlapalkki() {
      ylärivi. Puhelimessa sama tila tarvitaan sivun otsikolle. */
   const vanhaMerkki = $(".palkin-merkki", nimi);
   if (vanhaMerkki) vanhaMerkki.remove();
-  /* Tunnus on työpöydällä myös reitti takaisin ainevalintaan, kuten
-     sivustoilla yleensä. Siksi erillistä kotipainiketta ei tarvita. */
+  /* Tunnuksen kaksi osaa vievät eri paikkaan. Nimi on reitti aineen
+     tilannesivulle, kuvake ainevalintaan – kuten sivustoilla, joissa
+     logo vie etusivulle ja nimi kulloisenkin osion alkuun. Aiemmin koko
+     tunnus vei ainevalintaan, jolloin tilannesivulle pääsi vain
+     välilehdeltä. */
   nimi.onclick = null;
   nimi.onkeydown = null;
   if (limesIho() && AINEET.length > 1) {
     nimi.setAttribute("role", "button");
     nimi.tabIndex = 0;
-    nimi.title = "Päävalikkoon";
+    nimi.title = aineTeksti("palkinNimiVihje", "Tilannesivulle");
     nimi.classList.add("palkin-brandi");
-    nimi.onclick = avaaEtusivu;
+    const tilanteeseen = () => vaihdaValilehti(aine.oletusValilehti || "koonti");
+    nimi.onclick = tilanteeseen;
     nimi.onkeydown = (e) => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); avaaEtusivu(); }
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tilanteeseen(); }
     };
   } else {
     nimi.removeAttribute("role");
@@ -1517,6 +1542,19 @@ function piirraYlapalkki() {
        tulkintansa, ja kaksi eri tunnusta on yksi liikaa. */
     const merkki = tunnusmerkki(26);
     merkki.classList.add("palkin-merkki");
+    /* Kuvake on oma painikkeensa, joka vie ainevalintaan. Klikkaus ei saa
+       kuplia nimeen asti, joka veisi tilannesivulle. */
+    if (AINEET.length > 1) {
+      merkki.setAttribute("role", "button");
+      merkki.tabIndex = 0;
+      merkki.title = aineTeksti("palkinMerkkiVihje", "Päävalikkoon");
+      merkki.classList.add("palkin-merkki-nappi");
+      const valikkoon = (e) => { e.stopPropagation(); avaaEtusivu(); };
+      merkki.onclick = valikkoon;
+      merkki.onkeydown = (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); valikkoon(e); }
+      };
+    }
     nimi.insertBefore(merkki, nimi.firstChild);
   }
 

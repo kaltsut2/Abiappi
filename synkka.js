@@ -93,6 +93,38 @@ function synkkaPyynto(metodi, runko, hyvaksy = "application/vnd.github+json") {
   });
 }
 
+/* Toisen aineen edistyminen suoraan reposta.
+
+   Kalenteri näyttää kaikki aineet, mutta avoin aine on ainoa, joka
+   synkronoituu. Muiden aineiden tiedot luetaan laitteen omasta varastosta,
+   joka on sitä vanhempi mitä kauemmin aine on ollut avaamatta – toisella
+   laitteella tehty matikka ei näy englannin puolella ennen kuin matikka
+   avataan siinä laitteessa. Tämä hakee ne suoraan, jotta kalenteri kertoo
+   saman riippumatta siitä, mistä aineesta se avataan.
+
+   Vain luku: toisen aineen tietoja ei kirjoiteta takaisin, koska niitä ei
+   ole tässä istunnossa muokattu. */
+async function synkkaHaeAine(aineId) {
+  if (!synkkaValmis()) return null;
+  const polku = `${aineId}-edistyminen.json`;
+  const osoite = `https://api.github.com/repos/${synkkaAsetukset.repo}`
+               + `/contents/${encodeURIComponent(polku)}?t=${Date.now()}`;
+  try {
+    const vastaus = await fetch(osoite, {
+      headers: {
+        Authorization: `Bearer ${synkkaAsetukset.token}`,
+        Accept: "application/vnd.github.raw+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+      },
+      cache: "no-store",
+    });
+    if (!vastaus.ok) return null;
+    return JSON.parse(await vastaus.text());
+  } catch {
+    return null;   /* verkko poikki: laitteen oma varasto kelpaa */
+  }
+}
+
 /* Virheilmoitus kertoo mitä tehdä, ei vain mikä meni pieleen. */
 function synkkaVirhe(koodi, teksti) {
   if (koodi === 401) {
